@@ -247,3 +247,24 @@ Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quic
   - [[sources/gridfinity-658edf9]], `package/gridfinity/plugin.json`, `placement` of `bin` and `baseplate`
     > Free spot: with Position X and Y at 0, the bin goes on the free spot nearest the origin, on the 42 mm grid, clear of what is already in the
 - conditions: Gridfinity 1.7.6, 2026-12-17. Quick parts go beside everything instead, to the right, 10 mm apart (lib.rs, Quick button comment).
+
+## feature-names-must-be-unique
+A plugin must not give its sketches or features fixed `name`s: SolidCraft refuses a feature name the design already has ("another feature is called `...`"), so the entry fails, preview included, the second time it runs in a design. Leave names out (SolidCraft numbers them) or make them unique.
+- status: draft
+- basis: Our own experiment in the app, first-hand, and the owner's report of the same failure.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 12
+- conditions: SolidCraft v0.66.0, Windows, 2026-12-17.
+
+## ribbon-group-button-opened-nothing
+In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdown) opened neither its menu nor a dialog when clicked; one button per entry (no `ribbon_groups`) opened each dialog at once.
+- status: draft
+- basis: Our own experiment in the app (computer use) and the owner's report; one plugin, one machine. Not traced to a cause in the source.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 11 and 12
+- conditions: SolidCraft v0.66.0, Windows, 2026-12-17.
+
+## ui-test-finds-what-cli-tests-miss
+`plugin test` passed every case while the plugin failed in the app's UI twice: a ribbon group button that opened nothing, and fixed feature names that broke a second run in one design (each `plugin test` case starts from a fresh design). A plugin needs a run in the real UI, including running each entry twice in one design.
+- status: draft
+- basis: Our own experiment, first-hand: CLI results and UI results for the same builds.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 10, 11 and 12
+- conditions: solidcraft-cli 0.67.0 and SolidCraft v0.66.0, 2026-12-17.

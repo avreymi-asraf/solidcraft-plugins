@@ -1,0 +1,7 @@
+{
+  "entry": "panel",
+  "description": "A second panel in a design that already has one: the plugin names no features, so nothing collides (0.1.1 failed here with `another feature is called`).",
+  "design": "panel.json",
+  "params": {"seed": 5},
+  "expect": {"model": {"body_count": 2}}
+}
