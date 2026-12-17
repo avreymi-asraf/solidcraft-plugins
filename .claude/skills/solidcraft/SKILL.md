@@ -15,8 +15,10 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 2. **Check and test** with the CLI: `solidcraft-cli plugin check <package>` and `solidcraft-cli plugin test <package> --require-cases`. That's fast, and it catches what the docs don't spell out.
 3. **Start the app in the sandbox**: `tools/cloud-app/start.sh` (see below). Copy the plugin's `.zip` to `/mnt/project-files/plugins/` too, so the owner has it.
 4. **Install** in the app: Preferences › Plugins › Install plugin… and `tools/cloud-app/ui.sh pickfile <zip>`, or `plugin.install` through MCP.
-5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. It reports fuel and host calls.
-6. **Test it in the UI. This step is required.** Click it as a user would, from its ribbon slot: its dialog, preview and result. A plugin that passes check, test and an MCP run can still be broken in the UI. See [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
+5. **Run the e2e cases as an agent would, with the CLI and then with MCP:** `tools/e2e/e2e.py cli|mcp <package> e2e/cases.json`. Those cases are planned option combinations plus a separate agent's "irrational user" cases, and each run reports fuel and host calls for profiling. In bridged 0.67 MCP, use `plugin.run`, because `<plugin-id>.<entry>` is unknown there.
+6. **Test it in the UI. This step is required.** Click it as a person would, from its ribbon slot: its dialog, preview and result, with the defaults and with odd values. A plugin that passes check, test and an MCP run can still be broken in the UI.
+
+**Testing policy** (the owner's, 2026-12-17): e2e tests are the important ones. Every plugin must suit three users: an agent with the CLI, an agent with MCP (different tools) and a person in the UI. Expect them to act irrationally. Failing is acceptable only where the software isn't meant to work, and even then without a hang, a crash or a broken design. Profiling comes after. Unit tests are only for complicated calculations. The details and the traps are in [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
 
 Designing the entries themselves (names, descriptions, replies, refusals) so that both a person and an agent can use them is covered in [references/agent-friendly-ui.md](references/agent-friendly-ui.md).
 
