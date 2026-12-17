@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "studio-showcase",
+  "name": "Studio Showcase",
+  "kind": "plugin",
+  "version": "0.3.0",
+  "licence": "MIT",
+  "min_app_version": "0.55.0",
+  "summary": "Give your CAD model a spin! Create looping showcases with studio lighting, HD PNGs and animated GIFs.",
+  "description": "README.md",
+  "category": "productivity",
+  "tags": [
+    "rendering",
+    "animation",
+    "turntable",
+    "gif",
+    "lighting",
+    "showcase"
+  ],
+  "permissions": [
+    "commands:file",
+    "files:read",
+    "files:write",
+    "clock"
+  ],
+  "files": [
+    {
+      "asset": "studio-showcase-0.3.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/showcase.gif",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshot.webp",
+      "role": "image"
+    }
+  ]
+}

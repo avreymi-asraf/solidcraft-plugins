@@ -1,0 +1,67 @@
+{
+  "entry": "teardrop",
+  "design": "holed.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 11,
+        "point": [
+          1.5,
+          20,
+          17
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 12,
+        "point": [
+          38.5,
+          20,
+          17
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 14,
+        "point": [
+          20,
+          39,
+          11
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 3,
+        "point": [
+          30,
+          0,
+          30
+        ]
+      }
+    ],
+    "diameter": 5,
+    "shape": "teardrop",
+    "extent": "next",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 4,
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 21159.181965975433
+      }
+    }
+  }
+}

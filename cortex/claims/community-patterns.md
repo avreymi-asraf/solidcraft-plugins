@@ -1,0 +1,249 @@
+---
+type: claims
+---
+# Patterns from community plugins
+
+What community plugins and templates do, and what they show beyond the docs.
+
+## community-template-endorsed-by-book
+The official book recommends starting from the community-maintained template `AlpDmr/solidcraft-plugin-template`, which it describes as a working Rust command plugin with test cases, build scripts for Linux, macOS and Windows, and a GitHub Actions release workflow, and it warns to check the template's SolidCraft and WIT versions against the target.
+- status: checked
+- basis: The vendor's description of a third-party repository, from the outside; the template itself has not been read for this claim.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Start from a template"
+    > Check the SolidCraft and WIT versions against the version you target.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. The template's own version at that time is not stated.
+
+## template-ci-check-test-release
+The community template's CI builds the plugin, runs `plugin check` and `plugin test --require-cases` on pull requests and on pushes to `main` and to `v*` tags, and on a `v*` tag first checks that the tag equals `v` + `plugin.json`'s `version` and that `updates.github` names the repository, then publishes `<id>.zip` as a GitHub release.
+- status: checked
+- basis: The template's own workflow, first-hand for what it is set up to do; we have not seen it run.
+  - [[sources/alpdmr-plugin-template-8eda628]], .github/workflows/ci.yml, jobs `build` and `release`
+    > on:
+    >   push:
+    >     branches: [main]
+    >     tags: ['v*']
+    >   pull_request:
+    > [...]
+    > run: ./solidcraft-cli plugin test "dist/$PLUGIN_ID" --require-cases
+    > [...] if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+    > [...] if [ "$repo" != "$GITHUB_REPOSITORY" ]; then
+    > [...] run: gh release create "$GITHUB_REF_NAME" "dist/$PLUGIN_ID.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+- conditions: Template at 8eda628, GitHub Actions, solidcraft-cli 0.55.0. The workflow's comment and the README say "every push"; its `on:` block limits pushes to `main` and `v*` tags.
+
+## plugin-validates-and-defaults-in-code
+The template's code does not rely on the form's schema: for each field it falls back to the same default as `input_schema` when the field is missing or null, and refuses a value that is not a finite number above 0 with `invalid-input` naming the field.
+- status: checked
+- basis: The template's own code and manifest, first-hand; one author's choice.
+  - [[sources/alpdmr-plugin-template-8eda628]], src/lib.rs, `number`
+    > None | Some(Value::Null) => Ok(default),
+    > [...] Some(n) if n.is_finite() && n > 0.0 => Ok(n),
+  - [[sources/alpdmr-plugin-template-8eda628]], plugin.json, entry `block`
+    > "length": {"type": "number", "title": "Length", "default": 40, "minimum": 0.1, "unit": "mm"},
+- conditions: Template at 8eda628.
+
+## add-entry-four-places
+In the template, adding an entry touches four places: `runtime.entries` in `plugin.json`, every command it runs in `runtime.commands`, an arm of the `match` in `src/lib.rs`, and a test case in `tests/`.
+- status: checked
+- basis: The template author's README, first-hand for the template's layout.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Make it yours", "To add an entry"
+    > 1. Add it to `runtime.entries` in `plugin.json`.
+    > 2. List every SolidCraft command it runs in `runtime.commands`.
+    > 3. Add its arm in `src/lib.rs`.
+    > 4. Give it a test case in `tests/`.
+- conditions: Template at 8eda628, Rust, one `execute` that dispatches on the entry name.
+
+## resolve-all-picks-before-editing
+Teardrop resolves every face pick through `model.faces` before its first cut, because, its author writes, each cut renumbers the faces, so a face index taken from the dialog is valid only against the model as it was before the run edits it.
+- status: checked
+- basis: One community plugin's code, with the reason in the author's comment; the renumbering is the author's statement about the host, not observed by us.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop`, comment before the `picks` loop; `README.md`, "How it works"
+    > Every pick names its face by index, and each cut renumbers the faces, so all picks are read [...] before the first cut.
+- conditions: SolidCraft 0.53.0, multi-pick edit entry. Captured 2026-12-17.
+
+## pick-point-off-exact-face
+Teardrop treats a viewport pick's `point` as approximate: on a flat face it projects the point back onto the face's exact plane (and refuses a point more than 0.5 mm off), and on a round face it trusts the `index` and uses the point only to detect a stale index.
+- status: checked
+- basis: One community plugin's code and comments, first-hand for the handling; that the point lies on the drawn mesh is the author's statement, and the test `new-hole-mesh-pick.json` uses a point 0.01 mm off the face.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`Some("plane")` branch) and `picked_face`
+    > pick point lies on the drawn mesh, so it is put back onto the exact plane. [...] A stale index (the model changed since the pick) names another face: the point tells.
+- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
+
+## exit-face-by-classify-walk
+Having no ray-cast command among those it uses, Teardrop finds where a line leaves a body by walking it with `inspect.classify_points` in windows of 256 points (0.02 mm apart at first, the spacing doubled each window), then narrowing the exit to 1e-7 mm, and passes that point as the extrude's `to`.
+- status: checked
+- basis: One community plugin's code and README, first-hand; the author notes the method can step over a gap narrower than the spacing at that depth. That the host offers no ray-cast is not shown, only that this plugin uses none.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `exit_point` and `SAMPLES`; `README.md`, "How it works"
+    > Points per classification call (the command takes at most 256). [...] A gap in the material narrower than the step at that depth can be stepped over.
+- conditions: SolidCraft 0.53.0; `inspect.classify_points` with at most 256 points per call, per the author. Captured 2026-12-17.
+
+## classify-centroid-hole-vs-boss
+Teardrop tells the wall of a hole from the outside of a boss by classifying a point on the round face's axis (the whole wall's centroid) with `inspect.classify_points`: `outside` means air on the axis, a hole; anything else is refused as a boss or bar.
+- status: checked
+- basis: One community plugin's code and a test case that expects the refusal; first-hand.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `convert`; test `convert-boss-refused.json`
+    > // A hole has air on its axis; a boss or a round bar has material there.
+- conditions: SolidCraft 0.53.0; only for a whole round wall, whose centroid lies on its axis. Captured 2026-12-17.
+
+## fully-defined-sketches
+Teardrop leaves every sketch it makes fully defined (centre on the sketch origin, a diameter dimension, tangent constraints, angle dimensions to the sketch's x axis, horizontal flats with a distance dimension), records `dof` from `sketch.solve` in its reply's `fully_defined`, and so leaves dimensions the user can edit in the timeline afterwards.
+- status: checked
+- basis: One community plugin's code and README. First-hand from the code: the diameter dimension, tangent constraints, angle dimensions, horizontal flats with their distance dimension, and `dof` read into `fully_defined` (the code does not act on it). The author's account, not shown by us: that the centre sits on the sketch origin (the code adds no constraint for it; its comment says the sketch ties a centre drawn there), that every sketch ends fully defined (also in test expectations we have not run), and that the dimensions can be edited afterwards.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `cut`; `README.md`, "How it works"
+    > Each sketch is fully defined (no degree of freedom left) [...] The dimensions hold the numbers from the dialog. You can edit them in the sketch afterwards
+- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
+
+## empty-changed-bodies-as-error
+Teardrop treats a `solid.extrude` reply whose `changed_bodies` is missing or empty as a failure of the run (`invalid_input` on `faces`: the hole "cuts nothing"), rather than as success.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, end of `cut`
+    > if reply["changed_bodies"].as_array().is_none_or(|b| b.is_empty()) {
+- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
+
+## invalid-input-names-the-pick
+Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pick one on the pick (`faces[i]`), mostly with a sentence that says what to do instead; it uses `trap` only for host replies it cannot use, but reports some unusable host replies (a face with no normal, centroid, bounding box or name) as `invalid_input` on the pick too.
+- status: draft
+- basis: One community plugin's code, first-hand; its refusal test cases match on words of the message.
+  - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`let field = format!("faces[{i}]")`), `invalid`, `run`, `first_curve`
+    > PluginError::InvalidInput(FieldFailure { field: field.into(), reason: reason.to_string() })
+- conditions: craft:plugin@0.2.0. Captured 2026-12-17. Not every message says what to do (e.g. "expected a number"), and the "cuts nothing" error names only `faces`.
+
+## requested-limits-teardrop
+Teardrop asks in its manifest for 1,000,000,000 fuel, 32 MiB of memory and a 5,000 ms deadline for a run that may cut several holes, each with a sketch: a new hole with extent "next" walks its axis with `inspect.classify_points`, and a converted hole makes one classify probe.
+- status: checked
+- basis: One community plugin's shipped manifest, first-hand for what it asks; whether these limits are needed or generous is not shown.
+  - [[sources/teardrop-holes-314b7d0]], `package/plugin.json`, `runtime.limits`
+    > "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
+
+## plan-as-data-then-run
+Gridfinity turns an entry's params into a plain list of host commands (JSON) in host-free code, and only a small runner in the guest sends them with `commands::run`, resolving symbolic references (`@created`, `@last`, sketch and body names) from earlier replies as it goes.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1322-1358 (`plan`), 955-1083 (`Runner::prepare`, `Runner::record`) and 1776-1790 (the loop in `build`)
+    > /// The command list for an entry, or a message saying what is wrong with the input.
+- conditions: Gridfinity 1.7.6, host 0.53.0, 2026-12-17. The same `plan` is what `cargo run --example plan` prints and what the native tests check.
+
+## validate-plan-before-destructive-edit
+Gridfinity's `edit` entry builds and checks the new part's plan before it deletes the old part, so invalid settings leave the design unchanged.
+- status: checked
+- basis: One community plugin's code, first-hand; the README says the same for users.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `edit` in `mod guest`
+    > // check the new settings before anything is deleted
+- conditions: Gridfinity 1.7.6, 2026-12-17.
+
+## per-part-settings-kept-in-design-storage
+To make its parts editable later, Gridfinity stores in the design's plugin storage, under each part's body name, the entry and params it was made with, its timeline folder, feature ids, the names its parameters got, and its component.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1085-1095 (`stored_item`) and 1813-1826 (in `build`)
+    > /// What the design keeps about a part the plugin made (SolidCraft 0.45 and later): the entry and
+- conditions: Since Gridfinity 1.4 on SolidCraft 0.45, per the README; Gridfinity 1.7.6, 2026-12-17. The picked `floor` selection is dropped before storing.
+
+## edit-entry-rebuilds-from-stored-settings
+Gridfinity edits a part by deleting it (its component, or its timeline folder, and its parameters) and running the original entry again with the stored params merged with the user's changes, in one run.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `edit`, `remove_part` and `rebuild` in `mod guest`
+    > /// Makes stored part `name` again with `params`: its folder (sketches and features) and
+- conditions: Gridfinity 1.7.6, 2026-12-17. Features the user added to the old part afterwards then fail; the reply carries a warning with their count.
+
+## keep-sentinels-in-edit-form
+Gridfinity's edit form uses sentinel values that mean "keep what the part has" (`"Keep"` in choices, 0 or -1 in numbers, empty text, `-` to clear), so a script that leaves a field out or at its sentinel changes nothing there.
+- status: checked
+- basis: One community plugin's manifest, code and README, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin.json` entry `edit` (field defaults and descriptions); README.md, "Edit bin"
+    > In a script, a field left out or at **Keep** (0 or -1 for numbers) keeps the bin's own value.
+- conditions: Gridfinity 1.7.6, 2026-12-17.
+
+## dialog-hook-fills-edit-form-from-pick
+Gridfinity's `edit` entry has `dialog_hook: true`, and its `update_fields` export, when a body is picked, reads that part's stored settings and returns `{"<field>": {"value": ...}}` for every field, so the form shows the part's current settings.
+- status: checked
+- basis: One community plugin's manifest and code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin.json` entry `edit`; `plugin/src/lib.rs`, `edit_dialog` and `impl DialogGuest`
+    > /// The Edit bin dialog's fields for what is picked (#20): the picked bin's own settings, or
+- conditions: Gridfinity 1.7.6 on SolidCraft 0.53.0, 2026-12-17. The README says a field the user already changed is not filled in again.
+
+## dialog-hook-hint-shows-derived-result
+Gridfinity's `bin` form uses the dialog hook to put a computed hint under a field (the bin's outside size, or why the settings cannot be made), returned as `{"height": {"hint": ...}}`.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1268-1280 (`bin_dialog`)
+    > json!({"height": {"hint": hint}})
+- conditions: Hints drawn under the field since SolidCraft 0.52, per the code comment; Gridfinity 1.7.6, 2026-12-17.
+
+## cheaper-preview-build
+When a run is a live preview, Gridfinity builds the same part without its magnet and screw holes, which take longest, so the preview keeps up; Run builds them.
+- status: checked
+- basis: One community plugin's code and README, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1252-1265 (`preview_params`) and line 1730; README.md, after the form description
+    > The form's live preview leaves out the magnet and screw holes, which are under the part and take
+- conditions: SolidCraft 0.52+ (`plugin.preview`), Gridfinity 1.7.6, 2026-12-17.
+
+## one-component-and-folder-per-run
+Gridfinity wraps each part in a component of its own (created and activated before the commands, the previous one activated again after) and groups every feature the run made into one timeline folder named like the part.
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1765-1812 (in `build`)
+    > // One folder in the timeline, named like the body, holds everything the run made.
+- conditions: Gridfinity 1.7.6, 2026-12-17. The folder and storage writes are best effort: their failure does not fail the run.
+
+## parameters-for-edits-without-rerun
+Gridfinity adds user parameters (height in units, each label's text) to the design, so the user can change those in Parameters without running the plugin again, and prefixes their names (`Bin2_`, ...) to avoid clashing with earlier parts.
+- status: checked
+- basis: One community plugin's README and code, first-hand for what it does.
+  - [[sources/gridfinity-658edf9]], README.md, "Height as a parameter" and "Label text"; `plugin/src/lib.rs`, `Runner::name_params`
+    > Change it in **Parameters** and the bin grows or shrinks with its walls,
+- conditions: Gridfinity 1.7.6, 2026-12-17. On edit, the stored params are updated with the parameters' current values first.
+
+## panel-actions-as-entries
+Gridfinity's panel does all its work through ordinary manifest entries named by its widgets (`on_select`, `on_change`, button `entry`), with empty `input_schema`s and no slots, and its `on_event` export does nothing.
+- status: checked
+- basis: One community plugin's manifest and code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin.json` entries `panel-refresh` to `settings-change` and `runtime.ui`; `plugin/src/lib.rs`, `impl UiGuest`
+    > // the entry the event names does the work
+- conditions: Gridfinity 1.7.6 on SolidCraft 0.53.0, 2026-12-17. Entries that only read are declared `read`, the rest `edit`.
+
+## panel-data-refreshed-from-storage
+Gridfinity's panel table is filled from the per-part settings in design storage, filtered to bodies still in the design, by clearing the panel's data and setting it path by path (`/parts/<i>/<key>`).
+- status: checked
+- basis: One community plugin's code, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `panel_refresh` and `part_rows`
+    > ui::clear_data(PANEL)?;
+- conditions: Gridfinity 1.7.6, 2026-12-17.
+
+## workspace-reuses-form-entries
+Gridfinity's workspace has a ribbon tab of its own made of its form entries and the panel entry, docks its panel at the bottom and keeps the host's Browser panel, and leaves the other workspaces as they were.
+- status: checked
+- basis: One community plugin's manifest and code, first-hand; README for the user-facing effect.
+  - [[sources/gridfinity-658edf9]], `plugin/src/panel.rs`, `workspace` (lines 214-222)
+    > "builtin_panels": ["browser"], "on_enter": null, "on_exit": null})
+- conditions: Workspaces since SolidCraft 0.51.2, per the code comment; Gridfinity 1.7.6, 2026-12-17.
+
+## plugin-settings-in-design-storage
+Gridfinity keeps its panel's Settings (defaults for its one-click parts) in the design's plugin storage under `settings`, beside the per-part `items`, so they travel with the design rather than with the user.
+- status: checked
+- basis: One community plugin's code and panel text, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `settings_change`; `plugin/src/panel.rs`, `declarations`
+    > "For the parts the Quick tab makes, kept in this design."
+- conditions: Gridfinity 1.7.6, 2026-12-17.
+
+## copy-one-cell-to-stay-in-budget
+To stay inside the per-run host-call and time limits at any size, Gridfinity builds one cell and copies it with pattern commands, joining the copies once at the end, rather than building each cell.
+- status: checked
+- basis: The author's README and the header comment of the plate builder, first-hand.
+  - [[sources/gridfinity-658edf9]], README.md, "Limits"
+    > The plugin makes one cell and copies it, so the number
+  - [[sources/gridfinity-658edf9]], `plugin/src/plate.rs` lines 1-9
+- conditions: Gridfinity 1.7.6, 2026-12-17; the plate comment dates from before SolidCraft 0.51 changed how host time counts.
+
+## new-parts-placed-on-free-spot
+Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quick part) on the free spot nearest the origin, on the 42 mm grid, clear of the bounding boxes `inspect.measure` reports for the bodies already in the design, when its placement is Free spot and Position X and Y are left at 0.
+- status: checked
+- basis: One community plugin's code and README, first-hand.
+  - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1716-1728 (in `build`)
+    > // a new bin or plate goes on a free spot, clear of what is already there
+    > if replaces.is_none() && matches!(entry, "bin" | "baseplate") && wants_free_spot(&params).map_err(&invalid)? {
+  - [[sources/gridfinity-658edf9]], `package/gridfinity/plugin.json`, `placement` of `bin` and `baseplate`
+    > Free spot: with Position X and Y at 0, the bin goes on the free spot nearest the origin, on the 42 mm grid, clear of what is already in the
+- conditions: Gridfinity 1.7.6, 2026-12-17. Quick parts go beside everything instead, to the right, 10 mm apart (lib.rs, Quick button comment).

@@ -1,0 +1,2339 @@
+{
+  "id": "fdm-toolkit",
+  "name": "FDM Toolkit",
+  "version": "0.24.0",
+  "description": "Design helpers for FDM 3D printing: heat-set inserts & bosses, nut pockets & side slots, print orientation, Preflight panel, tolerance calibration, hinges, snap-fits & more.",
+  "capabilities": [
+    "commands@0.2",
+    "user-storage@0.1",
+    "dialog@0.1",
+    "ui@0.1",
+    "design@0.1"
+  ],
+  "runtime": {
+    "module": "fdm-toolkit.wasm",
+    "commands": [
+      "solid.hole",
+      "model.faces",
+      "inspect.overhang.report",
+      "body.print_face",
+      "solid.move",
+      "inspect.measure",
+      "body.print_faces",
+      "solid.box",
+      "solid.cylinder",
+      "solid.offset_face",
+      "inspect.classify_points",
+      "solid.split_body",
+      "solid.chamfer",
+      "model.edges",
+      "face.delete",
+      "inspect.clearance",
+      "sketch.create",
+      "sketch.text",
+      "sketch.finish",
+      "solid.emboss",
+      "solid.pattern.circular",
+      "sketch.project",
+      "solid.cell_grid",
+      "plastic.snap_fit",
+      "solid.cone",
+      "sketch.polygon.circumscribed",
+      "sketch.line",
+      "solid.extrude",
+      "solid.combine"
+    ],
+    "entries": [
+      {
+        "name": "heat-set-hole",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on faces, one hole each. The hole goes straight into the face.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Thread",
+              "default": "M3",
+              "description": "Starting values for the hole. Check them against your insert's data sheet.",
+              "oneOf": [
+                {
+                  "const": "M2",
+                  "title": "M2 (Ø 3.2 mm)"
+                },
+                {
+                  "const": "M2.5",
+                  "title": "M2.5 (Ø 3.5 mm)"
+                },
+                {
+                  "const": "M3",
+                  "title": "M3 (Ø 4.0 mm)"
+                },
+                {
+                  "const": "M3.5",
+                  "title": "M3.5 (Ø 4.8 mm)"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4 (Ø 5.6 mm)"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5 (Ø 6.4 mm)"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6 (Ø 8.0 mm)"
+                },
+                {
+                  "const": "M8",
+                  "title": "M8 (Ø 10.0 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size"
+                }
+              ]
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "description": "Prefilled with the saved default or the table value for the size. 0 uses that value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "insert_length": {
+              "type": "number",
+              "title": "Insert length",
+              "description": "From the insert's data sheet. Prefilled with the saved default for the size.",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 60,
+              "unit": "mm"
+            },
+            "depth_reserve": {
+              "type": "number",
+              "title": "Depth reserve",
+              "description": "Extra depth below the insert for displaced material. Prefilled with the saved default for the size.",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "chamfer": {
+              "type": "number",
+              "title": "Lead-in chamfer",
+              "description": "Chamfer width at the rim of the hole, 90°. 0 = no chamfer. Prefilled with the saved default for the size.",
+              "default": 0.5,
+              "minimum": 0,
+              "maximum": 5,
+              "unit": "mm"
+            },
+            "through_depth": {
+              "type": "number",
+              "title": "Screw bore depth",
+              "description": "Optional concentric screw clearance bore deeper than the insert hole. 0 = insert hole only.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "save_as_default": {
+              "type": "boolean",
+              "title": "Save as default for this size",
+              "description": "Remembers diameter, length, reserve and chamfer for the chosen size. Applies to you in all designs.",
+              "default": false
+            }
+          },
+          "title": "Heat-set insert hole"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Heat-set insert hole"
+          }
+        ],
+        "dialog_hook": true
+      },
+      {
+        "name": "nut-pocket",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one captive nut pocket each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Thread",
+              "default": "M3",
+              "description": "Metric nut size (DIN 934 hex / DIN 562 square).",
+              "oneOf": [
+                { "const": "M2", "title": "M2 (4.0 mm)" },
+                { "const": "M2.5", "title": "M2.5 (5.0 mm)" },
+                { "const": "M3", "title": "M3 (5.5 mm)" },
+                { "const": "M4", "title": "M4 (7.0 mm)" },
+                { "const": "M5", "title": "M5 (8.0 mm)" },
+                { "const": "M6", "title": "M6 (10.0 mm)" },
+                { "const": "M8", "title": "M8 (13.0 mm)" },
+                { "const": "custom", "title": "Custom size" }
+              ]
+            },
+            "nut_type": {
+              "type": "string",
+              "title": "Nut type",
+              "default": "hex",
+              "oneOf": [
+                { "const": "hex", "title": "Hex nut (DIN 934)" },
+                { "const": "square", "title": "Square nut (DIN 562)" }
+              ]
+            },
+            "across_flats": {
+              "type": "number",
+              "title": "Across flats",
+              "description": "Width across flats before clearance. 0 uses the table value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "nut_height": {
+              "type": "number",
+              "title": "Nut height",
+              "description": "Nut thickness. 0 uses the table value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "extra_depth": {
+              "type": "number",
+              "title": "Extra depth",
+              "description": "Extra pocket depth so the nut sits flush or recessed.",
+              "default": 0.4,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "description": "Radial clearance per side. 0 uses your saved tolerance clearance (or 0.2 mm).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation",
+              "description": "Rotation of the nut in the face plane.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "screw_depth": {
+              "type": "number",
+              "title": "Screw bore depth",
+              "description": "Optional concentric screw clearance bore from the face. 0 = nut pocket only.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "bridge_layer": {
+              "type": "number",
+              "title": "Sacrificial bridge",
+              "description": "Solid layer left between nut pocket and deeper screw bore for support-free printing (e.g. 0.2 mm). Drill out after printing.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm"
+            }
+          },
+          "title": "Nut pocket"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Nut pocket"
+          }
+        ]
+      },
+      {
+        "name": "nut-slot",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Screw entry",
+              "description": "Points on flat screw-entry faces, one side-insertion nut slot each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Thread",
+              "default": "M3",
+              "description": "Metric nut size (DIN 934 hex / DIN 562 square).",
+              "oneOf": [
+                { "const": "M2", "title": "M2 (4.0 mm)" },
+                { "const": "M2.5", "title": "M2.5 (5.0 mm)" },
+                { "const": "M3", "title": "M3 (5.5 mm)" },
+                { "const": "M4", "title": "M4 (7.0 mm)" },
+                { "const": "M5", "title": "M5 (8.0 mm)" },
+                { "const": "M6", "title": "M6 (10.0 mm)" },
+                { "const": "M8", "title": "M8 (13.0 mm)" },
+                { "const": "custom", "title": "Custom size" }
+              ]
+            },
+            "nut_type": {
+              "type": "string",
+              "title": "Nut type",
+              "default": "hex",
+              "oneOf": [
+                { "const": "hex", "title": "Hex nut (DIN 934)" },
+                { "const": "square", "title": "Square nut (DIN 562)" }
+              ]
+            },
+            "slot_offset": {
+              "type": "number",
+              "title": "Slot offset",
+              "description": "Distance from the picked screw-entry face to the start of the nut slot.",
+              "default": 4,
+              "minimum": 0.5,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "slot_length": {
+              "type": "number",
+              "title": "Slot length",
+              "description": "Distance from the screw axis along the slide direction to exit the side wall.",
+              "default": 15,
+              "minimum": 2,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Slide direction",
+              "description": "Slide-in direction in the picked face's plane (0° = +X on top face).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            },
+            "screw_depth": {
+              "type": "number",
+              "title": "Screw bore depth",
+              "description": "Concentric screw clearance bore depth from the picked face. 0 = nut slot only.",
+              "default": 12,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "across_flats": {
+              "type": "number",
+              "title": "Across flats",
+              "description": "Width across flats before clearance. 0 uses the table value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "nut_height": {
+              "type": "number",
+              "title": "Nut height",
+              "description": "Nut thickness before clearance. 0 uses the table value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "description": "Clearance per side. 0 uses your saved tolerance clearance (or 0.2 mm).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm"
+            },
+            "bridge_layer": {
+              "type": "number",
+              "title": "Sacrificial bridge",
+              "description": "Solid layer left between screw bore and nut slot for support-free printing (e.g. 0.2 mm). Drill out after printing.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm"
+            }
+          },
+          "title": "Side nut slot"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Nut slot"
+          }
+        ]
+      },
+      {
+        "name": "insert-boss",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Positions",
+              "description": "Points on flat faces, one standoff boss with a heat-set insert hole each.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Thread",
+              "default": "M3",
+              "description": "Metric insert size. Reuses your saved dimensions from Heat-set insert hole.",
+              "oneOf": [
+                { "const": "M2", "title": "M2 (Ø 3.2 mm)" },
+                { "const": "M2.5", "title": "M2.5 (Ø 3.5 mm)" },
+                { "const": "M3", "title": "M3 (Ø 4.0 mm)" },
+                { "const": "M3.5", "title": "M3.5 (Ø 4.8 mm)" },
+                { "const": "M4", "title": "M4 (Ø 5.6 mm)" },
+                { "const": "M5", "title": "M5 (Ø 6.4 mm)" },
+                { "const": "M6", "title": "M6 (Ø 8.0 mm)" },
+                { "const": "M8", "title": "M8 (Ø 10.0 mm)" },
+                { "const": "custom", "title": "Custom size" }
+              ]
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "description": "Radial wall around the insert hole. At least 1.6–2.0 mm recommended for FDM.",
+              "default": 2,
+              "minimum": 0.8,
+              "maximum": 15,
+              "unit": "mm"
+            },
+            "boss_height": {
+              "type": "number",
+              "title": "Boss height",
+              "description": "Height above the face. 0 = insert length + depth reserve + 1 mm.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm"
+            },
+            "base_chamfer": {
+              "type": "number",
+              "title": "Base flare",
+              "description": "45° reinforcement flare at the boss base. 0 = straight cylinder.",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter",
+              "description": "Prefilled with the saved default or table value. 0 uses that value.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "insert_length": {
+              "type": "number",
+              "title": "Insert length",
+              "description": "From the insert's data sheet. Prefilled with the saved default for the size.",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 60,
+              "unit": "mm"
+            },
+            "depth_reserve": {
+              "type": "number",
+              "title": "Depth reserve",
+              "description": "Extra depth below the insert for displaced material.",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 20,
+              "unit": "mm"
+            },
+            "chamfer": {
+              "type": "number",
+              "title": "Lead-in chamfer",
+              "description": "90° chamfer at the top of the insert hole. 0 = none.",
+              "default": 0.5,
+              "minimum": 0,
+              "maximum": 5,
+              "unit": "mm"
+            }
+          },
+          "title": "Insert boss"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Insert boss"
+          }
+        ]
+      },
+      {
+        "name": "reset-sizes",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "size": {
+              "type": "string",
+              "title": "Size",
+              "default": "all",
+              "description": "Which saved dimensions to delete. The table values apply again afterwards.",
+              "oneOf": [
+                {
+                  "const": "all",
+                  "title": "All sizes"
+                },
+                {
+                  "const": "M2",
+                  "title": "M2"
+                },
+                {
+                  "const": "M2.5",
+                  "title": "M2.5"
+                },
+                {
+                  "const": "M3",
+                  "title": "M3"
+                },
+                {
+                  "const": "M3.5",
+                  "title": "M3.5"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6"
+                },
+                {
+                  "const": "M8",
+                  "title": "M8"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size"
+                }
+              ]
+            }
+          },
+          "title": "Reset saved dimensions"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Reset dimensions"
+          }
+        ]
+      },
+      {
+        "name": "orient-for-print",
+        "effect": "edit",
+        "job": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Print orientation",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "bodies"
+          ],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "The bodies to orient. Each is checked on its own.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "overhang_angle": {
+              "type": "number",
+              "title": "Overhang angle",
+              "description": "Surfaces steeper than this from vertical count as overhang, in degrees. 45° suits most printers.",
+              "default": 45,
+              "minimum": 20,
+              "maximum": 80
+            },
+            "max_candidates": {
+              "type": "integer",
+              "title": "Faces to check",
+              "description": "How many flat faces to try, largest first. More takes longer.",
+              "default": 24,
+              "minimum": 1,
+              "maximum": 64
+            },
+            "apply": {
+              "type": "boolean",
+              "title": "Set as print face",
+              "description": "Marks the best face as the body's print face, so slicer and STL or 3MF exports lay the body on it.",
+              "default": true
+            },
+            "rotate": {
+              "type": "boolean",
+              "title": "Rotate body",
+              "description": "Turns the body in the design so the best face lies on the XY plane, facing down. Adds a Move step to the timeline.",
+              "default": false
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Print orientation"
+          }
+        ]
+      },
+      {
+        "name": "preflight",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Preflight",
+          "x-solidcraft-preview": false,
+          "properties": {}
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Preflight"
+          }
+        ]
+      },
+      {
+        "name": "preflight-refresh",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Refresh Preflight",
+          "properties": {}
+        }
+      },
+      {
+        "name": "preflight-gaps",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Check gaps between bodies",
+          "properties": {}
+        }
+      },
+      {
+        "name": "preflight-changed",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Mark Preflight as outdated",
+          "properties": {
+            "design": {}
+          }
+        }
+      },
+      {
+        "name": "printer-profile",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Printer profile",
+          "x-solidcraft-preview": false,
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "bed_x": {
+              "type": "number",
+              "title": "Build volume X",
+              "default": 220,
+              "minimum": 10,
+              "maximum": 2000,
+              "description": "Width of the build plate in mm."
+            },
+            "bed_y": {
+              "type": "number",
+              "title": "Build volume Y",
+              "default": 220,
+              "minimum": 10,
+              "maximum": 2000,
+              "description": "Depth of the build plate in mm."
+            },
+            "bed_z": {
+              "type": "number",
+              "title": "Build volume Z",
+              "default": 250,
+              "minimum": 10,
+              "maximum": 2000,
+              "description": "Largest print height in mm."
+            },
+            "filament_diameter": {
+              "type": "number",
+              "title": "Filament diameter",
+              "default": 1.75,
+              "minimum": 1,
+              "maximum": 3.5,
+              "description": "In mm."
+            },
+            "density": {
+              "type": "number",
+              "title": "Filament density",
+              "default": 1.24,
+              "minimum": 0.5,
+              "maximum": 3,
+              "description": "In g/cm³. PLA about 1.24, PETG 1.27, ABS 1.04."
+            },
+            "price_per_kg": {
+              "type": "number",
+              "title": "Price per kg",
+              "default": 20,
+              "minimum": 0,
+              "maximum": 1000,
+              "description": "Price of one kilogram of filament, in your currency."
+            },
+            "fill_percent": {
+              "type": "number",
+              "title": "Material share",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100,
+              "description": "Share of the solid volume that gets printed, in %. 100 = solid; lower it for infill."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Printer profile"
+          }
+        ]
+      },
+      {
+        "name": "print-notes",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Print notes",
+          "x-solidcraft-preview": false,
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "The bodies to describe. None picked: every body in the design.",
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Print notes"
+          }
+        ]
+      },
+      {
+        "name": "tolerance-test",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Tolerance test",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "pin_diameter": {
+              "type": "number",
+              "title": "Pin diameter",
+              "default": 8,
+              "minimum": 3,
+              "maximum": 30,
+              "unit": "mm",
+              "description": "Nominal diameter of the pin. The holes are this much plus each clearance."
+            },
+            "first_clearance": {
+              "type": "number",
+              "title": "First clearance",
+              "default": 0.1,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Clearance of hole 1 (one dot), as the difference in diameter."
+            },
+            "step": {
+              "type": "number",
+              "title": "Step",
+              "default": 0.1,
+              "minimum": 0.02,
+              "maximum": 0.5,
+              "unit": "mm",
+              "description": "How much each further hole grows."
+            },
+            "count": {
+              "type": "integer",
+              "title": "Holes",
+              "default": 5,
+              "minimum": 2,
+              "maximum": 8,
+              "description": "Number of holes. Hole n is marked with n dots."
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 5,
+              "minimum": 2,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "Thickness of the plate. The pin is 5 mm longer."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Tolerance test"
+          }
+        ]
+      },
+      {
+        "name": "tolerance-save",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Save clearance",
+          "x-solidcraft-preview": false,
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "clearance"
+          ],
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Printer and material",
+              "default": "",
+              "maxLength": 40,
+              "description": "A name such as \"Mk4 PLA\". Empty: \"default\"."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "The clearance of the first hole the pin slides in, from the tolerance test."
+            },
+            "make_active": {
+              "type": "boolean",
+              "title": "Use from now on",
+              "default": true,
+              "description": "Apply clearance uses this profile when it names none."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Save clearance"
+          }
+        ]
+      },
+      {
+        "name": "apply-clearance",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Apply clearance",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Mating faces",
+              "description": "Faces that touch the other part: hole walls grow, pin and tab faces shrink.",
+              "minItems": 1,
+              "maxItems": 64,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "profile": {
+              "type": "string",
+              "title": "Printer and material",
+              "default": "",
+              "maxLength": 40,
+              "description": "A saved profile. Empty: the active one."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "0 uses the saved clearance; any other value is used instead."
+            },
+            "parts": {
+              "type": "string",
+              "title": "Faces picked on",
+              "default": "one",
+              "description": "One part: the faces move by half the clearance. Both parts: by a quarter each, so hole and pin together get the whole clearance.",
+              "oneOf": [
+                {
+                  "const": "one",
+                  "title": "One part"
+                },
+                {
+                  "const": "both",
+                  "title": "Both parts"
+                }
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Apply clearance"
+          }
+        ]
+      },
+      {
+        "name": "fit-pocket",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Fit pocket",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "holder",
+            "part"
+          ],
+          "properties": {
+            "holder": {
+              "type": "array",
+              "title": "Holder",
+              "description": "The body the pocket is cut into.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "part": {
+              "type": "array",
+              "title": "Part",
+              "description": "The body that goes in, placed where the pocket goes, for example a servo, battery holder or phone dummy.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "Gap all round the part. 0: your saved clearance from the tolerance test, else 0.3 mm."
+            },
+            "keep_part": {
+              "type": "boolean",
+              "title": "Keep part",
+              "default": true,
+              "description": "Keeps the part body. Off: the part is used up by the cut."
+            },
+            "round_edges": {
+              "type": "boolean",
+              "title": "Round edges",
+              "default": false,
+              "description": "Rounds the pocket's edges by the clearance, so the gap is the same everywhere."
+            },
+            "opening": {
+              "type": "boolean",
+              "title": "Opening",
+              "default": false,
+              "description": "Opens the pocket upwards (+Z) over the part's footprint, so the part drops in."
+            },
+            "opening_from": {
+              "type": "number",
+              "title": "Opening from",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10000,
+              "unit": "mm",
+              "description": "Height above the part's bottom where the opening starts. 0: half the part's height."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Fit pocket"
+          }
+        ]
+      },
+      {
+        "name": "split-for-printer",
+        "effect": "edit",
+        "job": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Split for printer",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "bodies"
+          ],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "Bodies too big for the build volume of your printer profile. Each is cut into equal pieces that fit.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "margin": {
+              "type": "number",
+              "title": "Margin",
+              "default": 5,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Space kept free on each side of the build plate."
+            },
+            "split_height": {
+              "type": "boolean",
+              "title": "Split the height too",
+              "default": true,
+              "description": "Cut bodies taller than the build height. Off: only the footprint is split."
+            },
+            "dowels": {
+              "type": "string",
+              "title": "Dowels",
+              "default": "filament",
+              "description": "Holes across each cut so the pieces line up when glued.",
+              "oneOf": [
+                {
+                  "const": "filament",
+                  "title": "Filament pieces"
+                },
+                {
+                  "const": "pins",
+                  "title": "Printed pins"
+                },
+                {
+                  "const": "none",
+                  "title": "No dowels"
+                }
+              ]
+            },
+            "pin_diameter": {
+              "type": "number",
+              "title": "Pin diameter",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "For printed pins. The hole adds your saved clearance (or 0.3 mm).",
+              "x-solidcraft-visible-when": {
+                "field": "dowels",
+                "eq": "pins"
+              }
+            },
+            "dowel_depth": {
+              "type": "number",
+              "title": "Hole depth",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Depth of each half of a dowel hole. Shortened for short pieces.",
+              "x-solidcraft-visible-when": {
+                "field": "dowels",
+                "in": [
+                  "filament",
+                  "pins"
+                ]
+              }
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Split for printer"
+          }
+        ]
+      },
+      {
+        "name": "pip-hinge",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Print-in-place hinge",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "default": 30,
+              "minimum": 6,
+              "maximum": 300,
+              "unit": "mm",
+              "description": "Along the hinge axis."
+            },
+            "knuckles": {
+              "type": "integer",
+              "title": "Knuckles",
+              "default": 5,
+              "minimum": 3,
+              "maximum": 15,
+              "description": "An odd number: the outer two hold the pin."
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Knuckle diameter",
+              "default": 8,
+              "minimum": 3,
+              "maximum": 40,
+              "unit": "mm",
+              "description": "The hinge's thickness at the axis."
+            },
+            "pin_diameter": {
+              "type": "number",
+              "title": "Pin diameter",
+              "default": 3.5,
+              "minimum": 1,
+              "maximum": 30,
+              "unit": "mm",
+              "description": "Leave at least 0.8 mm of knuckle wall around the bore."
+            },
+            "leaf_width": {
+              "type": "number",
+              "title": "Leaf width",
+              "default": 15,
+              "minimum": 3,
+              "maximum": 200,
+              "unit": "mm",
+              "description": "From the axis to each leaf's edge."
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Leaf thickness",
+              "default": 3,
+              "minimum": 0.8,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "At most half the knuckle diameter."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Gap between the moving parts. 0 uses the clearance saved with the tolerance test, or 0.3 mm."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Print-in-place hinge"
+          }
+        ]
+      },
+      {
+        "name": "part-label",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Part label",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Position",
+              "description": "A point on a flat face: the text is centred there and reads from outside.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "text": {
+              "type": "string",
+              "title": "Text",
+              "default": "",
+              "maxLength": 60,
+              "description": "One line. Empty: the body's name."
+            },
+            "height": {
+              "type": "number",
+              "title": "Letter height",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Height of the capitals. Below 4 mm, letters print poorly on most nozzles."
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth",
+              "default": 0.4,
+              "minimum": 0.1,
+              "maximum": 5,
+              "unit": "mm",
+              "description": "How deep the text is sunk or how high it is raised. Two layers are usually enough."
+            },
+            "relief": {
+              "type": "string",
+              "title": "Relief",
+              "default": "sunk",
+              "oneOf": [
+                {
+                  "const": "sunk",
+                  "title": "Sunk into the face"
+                },
+                {
+                  "const": "raised",
+                  "title": "Raised from the face"
+                }
+              ],
+              "description": "Sunk text also works on the face that lies on the plate."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Part label"
+          }
+        ]
+      },
+      {
+        "name": "living-hinge",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Living hinge",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Fold line",
+              "description": "A point on the plate's top face: the groove runs through it, across the whole body.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "direction": {
+              "type": "string",
+              "title": "Direction",
+              "default": "y",
+              "oneOf": [
+                {
+                  "const": "x",
+                  "title": "Along X"
+                },
+                {
+                  "const": "y",
+                  "title": "Along Y"
+                }
+              ],
+              "description": "The fold line's direction."
+            },
+            "width": {
+              "type": "number",
+              "title": "Groove width",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "Wider grooves fold further. The groove's floor is round."
+            },
+            "web": {
+              "type": "number",
+              "title": "Web thickness",
+              "default": 0.5,
+              "minimum": 0.2,
+              "maximum": 3,
+              "unit": "mm",
+              "description": "What is left at the bottom. Two to three layers suit PP and PETG."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Living hinge"
+          }
+        ]
+      },
+      {
+        "name": "knurl",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Knurl",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Round face",
+              "description": "A point on a round outer face, such as a knob's side. Grooves run along it, over its whole length.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "pitch": {
+              "type": "number",
+              "title": "Pitch",
+              "default": 1.5,
+              "minimum": 1,
+              "maximum": 5,
+              "unit": "mm",
+              "description": "Distance between grooves around the face; rounded so they go round evenly."
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth",
+              "default": 0.6,
+              "minimum": 0.2,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "How deep each groove is. At most 0.45 times the pitch."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Knurl"
+          }
+        ]
+      },
+      {
+        "name": "arrange",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Arrange on plate",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "bodies"
+          ],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "Set down on Z = 0 and laid out side by side within the printer profile's bed, as they stand. Turn them first with Print orientation.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "spacing": {
+              "type": "number",
+              "title": "Spacing",
+              "default": 5,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Gap between bodies. What does not fit goes on a further plate, 20 mm to the right."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Arrange on plate"
+          }
+        ]
+      },
+      {
+        "name": "lightweight-pattern",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Lightweight pattern",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Face",
+              "description": "A point on a flat face, on its material. The cells go through the wall there.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "shape": {
+              "type": "string",
+              "title": "Cells",
+              "default": "hexagon",
+              "oneOf": [
+                {
+                  "const": "hexagon",
+                  "title": "Hexagons"
+                },
+                {
+                  "const": "diamond",
+                  "title": "Diamonds"
+                },
+                {
+                  "const": "circle",
+                  "title": "Circles"
+                },
+                {
+                  "const": "voronoi",
+                  "title": "Voronoi"
+                }
+              ],
+              "description": "On walls hexagons stand on a point and diamonds have 45° sides, so they print without support."
+            },
+            "size": {
+              "type": "number",
+              "title": "Cell size",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "Across a cell (across the flats for hexagons)."
+            },
+            "line_width": {
+              "type": "number",
+              "title": "Line width",
+              "default": 0.45,
+              "minimum": 0.2,
+              "maximum": 1.2,
+              "unit": "mm",
+              "description": "Your slicer's extrusion width, usually a little more than the nozzle."
+            },
+            "lines": {
+              "type": "integer",
+              "title": "Lines per web",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 10,
+              "description": "The wall between cells is this many lines wide, so the slicer fills it without gaps."
+            },
+            "rim": {
+              "type": "number",
+              "title": "Rim",
+              "default": 3,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Kept solid along the face's edges and round its holes."
+            },
+            "depth": {
+              "type": "number",
+              "title": "Pocket depth",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "0: through the wall at the picked point (not through the far side of a box). Above 0: pockets this deep."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Lightweight pattern"
+          }
+        ]
+      },
+      {
+        "name": "snap-fit",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Snap-fit pair",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "arm_face",
+            "wall_face"
+          ],
+          "properties": {
+            "arm_face": {
+              "type": "array",
+              "title": "Arm on",
+              "description": "A point on the face the arm stands on, for example the underside of a lid. The arm points out of it.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "wall_face": {
+              "type": "array",
+              "title": "Window in",
+              "description": "A point on the other part's wall where the catch hooks in: the face towards the arm, at right angles to the first face.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "length": {
+              "type": "number",
+              "title": "Arm length",
+              "default": 12,
+              "minimum": 3,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "Longer arms bend more easily and strain less."
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Arm thickness",
+              "default": 1.6,
+              "minimum": 0.4,
+              "maximum": 10,
+              "unit": "mm",
+              "description": "Thicker arms hold harder but strain more."
+            },
+            "width": {
+              "type": "number",
+              "title": "Arm width",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Across the arm."
+            },
+            "catch_depth": {
+              "type": "number",
+              "title": "Catch depth",
+              "default": 1,
+              "minimum": 0.2,
+              "maximum": 5,
+              "unit": "mm",
+              "description": "How far the catch stands out, and how far the arm bends when it snaps in."
+            },
+            "catch_length": {
+              "type": "number",
+              "title": "Catch length",
+              "default": 2,
+              "minimum": 0.5,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "Length of the catch's ramp along the arm."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Gap round the catch and between arm and wall. 0: your saved clearance from the tolerance test, else 0.3 mm."
+            },
+            "max_strain": {
+              "type": "number",
+              "title": "Allowed strain",
+              "default": 2,
+              "minimum": 0.5,
+              "maximum": 10,
+              "unit": "%",
+              "description": "Strain at the arm's root the reply warns above. 2 % is a cautious value for PLA; check your filament's data sheet."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Snap-fit pair"
+          }
+        ]
+      },
+      {
+        "name": "flexure",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Flexure",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "title": "Kind",
+              "default": "serpentine",
+              "oneOf": [
+                {
+                  "const": "serpentine",
+                  "title": "Meander spring"
+                },
+                {
+                  "const": "parallel",
+                  "title": "Parallel-blade guide"
+                }
+              ],
+              "description": "Meander spring: pull the two pads apart along X. Guide: the moving pad slides along X and stays parallel, without play."
+            },
+            "blade_length": {
+              "type": "number",
+              "title": "Blade length",
+              "default": 20,
+              "minimum": 5,
+              "maximum": 200,
+              "unit": "mm",
+              "description": "Longer blades are softer and travel further."
+            },
+            "blade": {
+              "type": "number",
+              "title": "Blade thickness",
+              "default": 0.9,
+              "minimum": 0.3,
+              "maximum": 5,
+              "unit": "mm",
+              "description": "Best a whole number of your slicer's lines (2 × 0.45 mm)."
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap",
+              "default": 2,
+              "minimum": 0.5,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "Meander spring: space between blades."
+            },
+            "folds": {
+              "type": "integer",
+              "title": "Blades",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 30,
+              "description": "Meander spring: number of blades. More blades: softer, more travel."
+            },
+            "pad": {
+              "type": "number",
+              "title": "Pad size",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "The pads at the ends, for screws or glue."
+            },
+            "height": {
+              "type": "number",
+              "title": "Height",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Printed height (Z). Stiffness grows with it."
+            },
+            "width": {
+              "type": "number",
+              "title": "Guide width",
+              "default": 20,
+              "minimum": 5,
+              "maximum": 200,
+              "unit": "mm",
+              "description": "Parallel guide: distance across the two blades."
+            },
+            "modulus": {
+              "type": "number",
+              "title": "Modulus",
+              "default": 2300,
+              "minimum": 100,
+              "maximum": 100000,
+              "unit": "MPa",
+              "description": "Young's modulus of the printed material, for the estimate. About 2300 MPa is a rough value for PLA; check your filament's data sheet."
+            },
+            "max_strain": {
+              "type": "number",
+              "title": "Allowed strain",
+              "default": 2,
+              "minimum": 0.5,
+              "maximum": 10,
+              "unit": "%",
+              "description": "For the travel estimate. 2 % is a cautious value for PLA."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Flexure"
+          }
+        ]
+      },
+      {
+        "name": "cable-channel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Cable channel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "default": 100,
+              "minimum": 10,
+              "maximum": 1000,
+              "unit": "mm",
+              "description": "Along X. Longer than your bed: split it with Split for printer."
+            },
+            "inner_width": {
+              "type": "number",
+              "title": "Inside width",
+              "default": 15,
+              "minimum": 3,
+              "maximum": 200,
+              "unit": "mm",
+              "description": "Room for the cables, across."
+            },
+            "inner_height": {
+              "type": "number",
+              "title": "Inside height",
+              "default": 12,
+              "minimum": 3,
+              "maximum": 200,
+              "unit": "mm",
+              "description": "Room for the cables, up."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall",
+              "default": 1.6,
+              "minimum": 0.8,
+              "maximum": 10,
+              "unit": "mm",
+              "description": "Wall thickness; also the lid's lips."
+            },
+            "base": {
+              "type": "number",
+              "title": "Floor",
+              "default": 2,
+              "minimum": 0.8,
+              "maximum": 10,
+              "unit": "mm",
+              "description": "Floor thickness."
+            },
+            "lid": {
+              "type": "boolean",
+              "title": "Lid",
+              "default": true,
+              "description": "A press-on lid as a separate body beside the channel, printed plate down."
+            },
+            "lid_thickness": {
+              "type": "number",
+              "title": "Lid thickness",
+              "default": 1.6,
+              "minimum": 0.6,
+              "maximum": 10,
+              "unit": "mm",
+              "description": "The lid's plate."
+            },
+            "lip_height": {
+              "type": "number",
+              "title": "Lip height",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "How far the lid's lips reach between the walls."
+            },
+            "fit": {
+              "type": "number",
+              "title": "Fit",
+              "default": 0.1,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Gap between each lip and its wall. Smaller holds tighter."
+            },
+            "exit_pitch": {
+              "type": "number",
+              "title": "Exit spacing",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1000,
+              "unit": "mm",
+              "description": "0: no exits. Else slots through both walls this far apart, for cables leaving sideways."
+            },
+            "exit_width": {
+              "type": "number",
+              "title": "Exit width",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "Width of each exit slot."
+            },
+            "hole_pitch": {
+              "type": "number",
+              "title": "Screw hole spacing",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1000,
+              "unit": "mm",
+              "description": "0: no holes. Else holes through the floor this far apart."
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Screw hole diameter",
+              "default": 3.4,
+              "minimum": 1,
+              "maximum": 20,
+              "unit": "mm",
+              "description": "3.4 mm suits M3 screws."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Cable channel"
+          }
+        ]
+      },
+      {
+        "name": "hose-barb",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Hose barb",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "hose_diameter": {
+              "type": "number",
+              "title": "Hose inside diameter",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 60,
+              "unit": "mm",
+              "description": "The hose's inside diameter: the shaft is this wide, the barbs a little wider."
+            },
+            "second_diameter": {
+              "type": "number",
+              "title": "Second end diameter",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 60,
+              "unit": "mm",
+              "description": "0: same as the first end (coupler). Else the other hose's inside diameter (reducer); the larger end goes down."
+            },
+            "barbs": {
+              "type": "integer",
+              "title": "Barbs per end",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 6,
+              "description": "Ramps on each end. More hold tighter but are harder to push on."
+            },
+            "grip": {
+              "type": "number",
+              "title": "Grip",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 5,
+              "unit": "mm",
+              "description": "0: automatic, a tenth of the diameter (at least 0.5 mm). How far each barb stands out from the shaft."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall",
+              "default": 1.2,
+              "minimum": 0.8,
+              "maximum": 10,
+              "unit": "mm",
+              "description": "Wall between the bore and the smaller shaft."
+            },
+            "hex": {
+              "type": "boolean",
+              "title": "Hex grip",
+              "default": true,
+              "description": "A hex in the middle to hold with a spanner. Its underside is chamfered at 45°, so it prints without supports."
+            },
+            "hex_size": {
+              "type": "number",
+              "title": "Hex across flats",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "0: automatic, the largest barb plus 4 mm rounded up. Set your spanner size."
+            },
+            "hex_height": {
+              "type": "number",
+              "title": "Hex height",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Height of the hex."
+            },
+            "collar": {
+              "type": "number",
+              "title": "Collar",
+              "default": 3,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm",
+              "description": "Plain shaft between the middle and the first barb, where the hose ends."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Hose barb"
+          }
+        ]
+      },
+      {
+        "name": "language",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Plugin language",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "language": {
+              "type": "string",
+              "title": "Language",
+              "default": "en",
+              "description": "Language of the plugin's messages, hints and panel values. SolidCraft does not tell plugins its own language, and dialog titles and labels stay English.",
+              "oneOf": [
+                {
+                  "const": "en",
+                  "title": "English"
+                },
+                {
+                  "const": "de",
+                  "title": "Deutsch"
+                }
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Plugin language"
+          }
+        ]
+      },
+      {
+        "name": "elephant-foot",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Elephant foot chamfer",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "bodies"
+          ],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "Each body gets a chamfer on every edge of the face it is printed on: its print face, or the faces at its lowest point.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "size": {
+              "type": "number",
+              "title": "Chamfer",
+              "default": 0.4,
+              "minimum": 0.1,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "45° chamfer, about as wide as your first layer bulges. 0.3 to 0.5 mm suits most printers."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Elephant foot chamfer"
+          }
+        ]
+      },
+      {
+        "name": "printable-edges",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Printable edges",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "bodies"
+          ],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "Rounded edges that face down sag when printed. Each one becomes a 45° chamfer of the same size, which prints without support.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Printable edges"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 32,
+      "deadline_ms": 5000
+    },
+    "listeners": [
+      {
+        "entry": "preflight-changed",
+        "on": [
+          "design.changed"
+        ]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "preflight",
+          "title": "Preflight",
+          "zones": [
+            "bottom",
+            "right"
+          ],
+          "initially_visible": false,
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Refresh",
+                      "icon": null,
+                      "entry": "preflight-refresh"
+                    },
+                    {
+                      "label": "Check gaps",
+                      "icon": null,
+                      "entry": "preflight-gaps"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/bodies",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "body",
+                        "label": "Body",
+                        "unit": null
+                      },
+                      {
+                        "key": "status",
+                        "label": "Status",
+                        "unit": null
+                      },
+                      {
+                        "key": "orientation",
+                        "label": "Orientation",
+                        "unit": null
+                      },
+                      {
+                        "key": "size",
+                        "label": "Size mm",
+                        "unit": null
+                      },
+                      {
+                        "key": "fit",
+                        "label": "Build volume",
+                        "unit": null
+                      },
+                      {
+                        "key": "overhang",
+                        "label": "Overhang mm²",
+                        "unit": null
+                      },
+                      {
+                        "key": "gap",
+                        "label": "Nearest body mm",
+                        "unit": null
+                      },
+                      {
+                        "key": "volume",
+                        "label": "Volume cm³",
+                        "unit": null
+                      },
+                      {
+                        "key": "filament_g",
+                        "label": "Filament g",
+                        "unit": null
+                      },
+                      {
+                        "key": "filament_m",
+                        "label": "Filament m",
+                        "unit": null
+                      },
+                      {
+                        "key": "cost",
+                        "label": "Cost",
+                        "unit": null
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": "preflight-changed",
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/profile",
+                    "fields": [
+                      {
+                        "key": "state",
+                        "label": "Checked",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "clearance",
+                        "label": "Clearance",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "printer",
+                        "label": "Build volume",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "filament",
+                        "label": "Filament",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-fdm-toolkit"
+  }
+}

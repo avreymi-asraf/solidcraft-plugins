@@ -1,0 +1,1204 @@
+//! FDM Toolkit for SolidCraft: design helpers for FDM 3D printing.
+//!
+//! Entries:
+//! - `heat-set-hole`: holes for brass heat-set threaded inserts, prefilled from the user's
+//!   own saved dimensions (dialog hook), with saving as default.
+//! - `reset-sizes`: deletes the user's saved dimensions again.
+//! - `orient-for-print`: finds the flat face to print a body on with the least overhang and sets
+//!   it as the body's print face (a long job with progress).
+//! - `preflight`, `preflight-refresh`: the Preflight panel, a per-body check of build volume,
+//!   overhang and filament, refreshed when the design changes.
+//! - `printer-profile`: the printer and filament the Preflight panel checks against.
+//! - `tolerance-test`, `tolerance-save`, `apply-clearance`: a printable clearance test piece,
+//!   the measured clearance per printer and material, and applying it to mating faces.
+//! - `elephant-foot`: chamfers the edges of the face each body is printed on against the
+//!   squashed first layer.
+//! - `language`: the language of the plugin's messages (English or German), see `i18n`.
+//! - `split-for-printer`: cuts bodies too big for the printer into pieces with dowel holes (a long
+//!   job with progress).
+//! - `lightweight-pattern`: a grid of cells cut into a flat face to save material, laid out for
+//!   FDM (see `pattern`).
+//! - `snap-fit`: a snap arm on one part and the matching window in the other (see `snap`).
+//! - `flexure`: a printed meander spring or parallel-blade guide (see `flexure`).
+//! - `cable-channel`: a cable channel with a press-on lid, exits and screw holes (see `cable`).
+//! - `fit-pocket`: cuts a part out of a holder with the saved clearance (see `pocket`).
+//! - `hose-barb`: a barbed hose coupler or reducer with a hex grip, printable upright (see `hose`).
+
+mod arrange;
+mod boss;
+mod bottom;
+mod cable;
+mod flex;
+mod flexure;
+mod heat_set;
+mod hinge;
+mod hose;
+mod i18n;
+mod knurl;
+mod label;
+mod notes;
+mod nut;
+mod orient;
+mod pattern;
+mod pocket;
+mod preflight;
+mod rounds;
+mod snap;
+mod split;
+mod tolerance;
+
+#[cfg(target_arch = "wasm32")]
+mod component {
+    wit_bindgen::generate!({ path: "wit", world: "panel-dialog-plugin" });
+
+    use craft::plugin::log::Level;
+    use craft::plugin::types::{FieldFailure, PluginError, Value as Cell};
+    use craft::plugin::ui;
+    use craft::plugin::{commands, control, log, user_storage};
+    use exports::craft::plugin::dialog_provider;
+    use exports::craft::plugin::entry::Guest;
+    use exports::craft::plugin::ui_provider;
+    use serde_json::{Value, json};
+
+    use crate::arrange;
+    use crate::boss;
+    use crate::bottom;
+    use crate::cable;
+    use crate::flex;
+    use crate::flexure;
+    use crate::heat_set::{self, PlanError};
+    use crate::hinge;
+    use crate::hose;
+    use crate::i18n::{self, Lang, t, tf};
+    use crate::knurl;
+    use crate::label;
+    use crate::notes;
+    use crate::nut;
+    use crate::orient;
+    use crate::pattern;
+    use crate::pocket;
+    use crate::preflight::{self, Profile};
+    use crate::rounds;
+    use crate::snap;
+    use crate::split;
+    use crate::tolerance;
+
+    /// Key of the user's own dimensions in user storage.
+    const STORAGE_KEY: &str = "sizes";
+    /// Key of the printer profile in user storage.
+    const PRINTER_KEY: &str = "printer";
+    /// Key of the saved clearances in user storage.
+    const TOLERANCE_KEY: &str = "tolerances";
+    /// Key of the plugin's language in user storage.
+    const LANGUAGE_KEY: &str = "language";
+    const PANEL: &str = "preflight";
+
+    struct Plugin;
+
+    impl Guest for Plugin {
+        fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            use_stored_language();
+            let params: Value =
+                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
+            match entry.as_str() {
+                "heat-set-hole" => heat_set_hole(&params),
+                "nut-pocket" => nut_pocket(&params),
+                "nut-slot" => nut_slot(&params),
+                "insert-boss" => insert_boss(&params),
+                "reset-sizes" => reset_sizes(&params),
+                "orient-for-print" => orient_for_print(&params),
+                "preflight" => {
+                    let reply = refresh(false)?;
+                    ui::show_panel(PANEL, true)?;
+                    Ok(reply)
+                }
+                "preflight-refresh" => refresh(false),
+                // SolidCraft counts `inspect.clearance` as a changing command, which a read entry
+                // may not call: the gap check is its own (edit) entry and button.
+                "preflight-gaps" => refresh(true),
+                "preflight-changed" => {
+                    // Runs on every design change with a small budget: only mark the numbers as
+                    // outdated. Measuring here could run out of the listener's fuel.
+                    ui::set_data(PANEL, &to_data(preflight::stale_data()))?;
+                    Ok("{}".into())
+                }
+                "printer-profile" => printer_profile(&params),
+                "print-notes" => print_notes(&params),
+                "language" => language(&params),
+                "elephant-foot" => elephant_foot(&params),
+                "printable-edges" => printable_edges(&params),
+                "pip-hinge" => pip_hinge(&params),
+                "part-label" => part_label(&params),
+                "living-hinge" => living_hinge(&params),
+                "knurl" => knurl_face(&params),
+                "arrange" => arrange_on_plate(&params),
+                "lightweight-pattern" => lightweight_pattern(&params),
+                "snap-fit" => snap_fit(&params),
+                "flexure" => flexure_part(&params),
+                "cable-channel" => cable_channel(&params),
+                "hose-barb" => hose_barb(&params),
+                "fit-pocket" => fit_pocket(&params),
+                "tolerance-test" => tolerance_test(&params),
+                "split-for-printer" => split_for_printer(&params),
+                "tolerance-save" => {
+                    let (save, reply) =
+                        tolerance::save(&params, &stored_tolerances()?).map_err(from_plan)?;
+                    user_storage::set(TOLERANCE_KEY, &save.to_string())?;
+                    Ok(reply.to_string())
+                }
+                "apply-clearance" => {
+                    let (calls, reply) =
+                        tolerance::apply(&params, &stored_tolerances()?).map_err(from_plan)?;
+                    for call in &calls {
+                        commands::run("solid.offset_face", &call.to_string())?;
+                    }
+                    Ok(reply.to_string())
+                }
+                _ => Err(invalid("entry", tf("unknown entry `{0}`", &[&entry]))),
+            }
+        }
+    }
+
+    impl dialog_provider::Guest for Plugin {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
+            use_stored_language();
+            match entry.as_str() {
+                "language" => {
+                    Ok(json!({ "language": { "default": i18n::current().code() } }).to_string())
+                }
+                "heat-set-hole" | "insert-boss" => {
+                    let values: Value = serde_json::from_str(&values)
+                        .map_err(|e| invalid("values", e.to_string()))?;
+                    Ok(heat_set::dialog_patches(&values, &stored()?).to_string())
+                }
+                "nut-pocket" | "nut-slot" => Ok(hinge::patches(tolerance::active_clearance(
+                    &stored_tolerances()?,
+                ))
+                .to_string()),
+                "printer-profile" => Ok(profile()?.dialog_patches().to_string()),
+                "tolerance-save" => {
+                    let values: Value = serde_json::from_str(&values)
+                        .map_err(|e| invalid("values", e.to_string()))?;
+                    Ok(tolerance::save_patches(&values, &stored_tolerances()?).to_string())
+                }
+                "apply-clearance" => {
+                    Ok(tolerance::apply_patches(&stored_tolerances()?).to_string())
+                }
+                "snap-fit" => Ok(hinge::patches(
+                    tolerance::active_clearance(&stored_tolerances()?),
+                )
+                .to_string()),
+                "fit-pocket" => Ok(pocket::patches(tolerance::active_clearance(
+                    &stored_tolerances()?,
+                ))
+                .to_string()),
+                "pip-hinge" => Ok(hinge::patches(tolerance::active_clearance(
+                    &stored_tolerances()?
+                ))
+                .to_string()),
+                _ => Ok("{}".into()),
+            }
+        }
+    }
+
+    /// The saved dimensions; an empty object when nothing is stored.
+    fn stored() -> Result<Value, PluginError> {
+        Ok(user_storage::get(STORAGE_KEY)?
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_else(|| Value::Object(Default::default())))
+    }
+
+    fn heat_set_hole(params: &Value) -> Result<String, PluginError> {
+        let plan = heat_set::plan(params, &stored()?).map_err(from_plan)?;
+        for call in &plan.calls {
+            commands::run("solid.hole", &call.to_string())?;
+        }
+        if let Some(save) = &plan.save {
+            user_storage::set(STORAGE_KEY, &save.to_string())?;
+        }
+        Ok(plan.reply.to_string())
+    }
+
+    fn nut_pocket(params: &Value) -> Result<String, PluginError> {
+        let saved = tolerance::active_clearance(&stored_tolerances()?);
+        let r = nut::request(params, saved).map_err(from_plan)?;
+        for pick in &r.picks {
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": pick.body }).to_string(),
+            )?)?;
+            let n = label::face_normal(&faces, pick.index)
+                .ok_or_else(|| invalid("faces", t("pick flat faces only")))?;
+            let (x, y) =
+                label::frame(n).ok_or_else(|| invalid("faces", t("pick flat faces only")))?;
+            let sketch = parse(&commands::run(
+                "sketch.create",
+                &nut::sketch_call(pick, x, y).to_string(),
+            )?)?;
+            let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+            commands::run(
+                "sketch.polygon.circumscribed",
+                &nut::polygon_call(&r, &id).to_string(),
+            )?;
+            commands::run("sketch.finish", "{}")?;
+            commands::run(
+                "solid.extrude",
+                &nut::extrude_call(&r, &pick.body, &id).to_string(),
+            )?;
+            if let Some(cut) = nut::screw_cut_call(&r, pick, n) {
+                commands::run("solid.cylinder", &cut.to_string())?;
+            }
+        }
+        Ok(nut::reply(&r).to_string())
+    }
+
+    fn nut_slot(params: &Value) -> Result<String, PluginError> {
+        let saved = tolerance::active_clearance(&stored_tolerances()?);
+        let r = nut::slot_request(params, saved).map_err(from_plan)?;
+        for pick in &r.picks {
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": pick.body }).to_string(),
+            )?)?;
+            let n = label::face_normal(&faces, pick.index)
+                .ok_or_else(|| invalid("faces", t("pick flat faces only")))?;
+            let (x, y) =
+                label::frame(n).ok_or_else(|| invalid("faces", t("pick flat faces only")))?;
+            let (u, v) = nut::rotated_frame(x, y, r.angle);
+            let sketch = parse(&commands::run(
+                "sketch.create",
+                &nut::slot_sketch_call(pick, n, u, v, r.slot_offset).to_string(),
+            )?)?;
+            let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+            commands::run("sketch.line", &nut::slot_line_call(&r, &id).to_string())?;
+            commands::run("sketch.finish", "{}")?;
+            commands::run(
+                "solid.extrude",
+                &nut::slot_extrude_call(&r, &pick.body, &id).to_string(),
+            )?;
+            for (cmd, call) in nut::slot_screw_calls(&r, pick, n) {
+                commands::run(cmd, &call.to_string())?;
+            }
+        }
+        Ok(nut::slot_reply(&r).to_string())
+    }
+
+    fn insert_boss(params: &Value) -> Result<String, PluginError> {
+        let r = boss::request(params, &stored()?).map_err(from_plan)?;
+        for pick in &r.picks {
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": pick.body }).to_string(),
+            )?)?;
+            let n = label::face_normal(&faces, pick.index)
+                .ok_or_else(|| invalid("faces", t("pick flat faces only")))?;
+            commands::run("solid.cylinder", &boss::cylinder_call(&r, pick, n).to_string())?;
+            if let Some(cone) = boss::cone_call(&r, pick, n) {
+                commands::run("solid.cone", &cone.to_string())?;
+            }
+            commands::run("solid.hole", &boss::hole_call(&r, pick, n).to_string())?;
+        }
+        Ok(boss::reply(&r).to_string())
+    }
+
+    fn reset_sizes(params: &Value) -> Result<String, PluginError> {
+        let (left, reply) = heat_set::reset(params, &stored()?).map_err(from_plan)?;
+        if left.as_object().is_some_and(|m| m.is_empty()) {
+            user_storage::remove(STORAGE_KEY)?;
+        } else {
+            user_storage::set(STORAGE_KEY, &left.to_string())?;
+        }
+        Ok(reply.to_string())
+    }
+
+    fn orient_for_print(params: &Value) -> Result<String, PluginError> {
+        let request = orient::request(params).map_err(from_plan)?;
+        let mut replies = Vec::with_capacity(request.bodies.len());
+        let total = request.bodies.len() as f32;
+        for (i, body) in request.bodies.iter().enumerate() {
+            let faces: Value = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": body }).to_string(),
+            )?)?;
+            let candidates = orient::candidates(&faces, request.candidates);
+            let mut evaluations = Vec::with_capacity(candidates.len());
+            for (k, candidate) in candidates.iter().enumerate() {
+                if control::cancelled() {
+                    return Err(PluginError::Cancelled);
+                }
+                control::progress(
+                    (i as f32 + k as f32 / candidates.len().max(1) as f32) / total,
+                    &tf("{0}: face {1} of {2}", &[body, &(k + 1), &candidates.len()]),
+                );
+                let up = candidate.up();
+                let down = [-up[0], -up[1], -up[2]];
+                let along = parse(&commands::run(
+                    "inspect.overhang.report",
+                    &orient::report_call(body, up, request.angle).to_string(),
+                )?)?;
+                let against = parse(&commands::run(
+                    "inspect.overhang.report",
+                    &orient::report_call(body, down, request.angle).to_string(),
+                )?)?;
+                if let Some(e) = orient::evaluate(candidate, &along, &against) {
+                    evaluations.push(e);
+                }
+            }
+            orient::rank(&mut evaluations);
+            let mut rotated = false;
+            let mut applied = false;
+            if let Some(best) = evaluations.first() {
+                let mut face = best.clone();
+                if request.rotate {
+                    if let Some(call) = orient::move_call(body, best) {
+                        commands::run("solid.move", &call.to_string())?;
+                        rotated = true;
+                    }
+                    face.candidate.point = orient::moved_point(best);
+                }
+                if request.apply {
+                    commands::run(
+                        "body.print_face",
+                        &orient::print_face_call(body, &face).to_string(),
+                    )?;
+                    applied = true;
+                }
+            }
+            log::log(
+                Level::Info,
+                &orient::summary(body, &evaluations, applied, rotated),
+            );
+            replies.push(orient::body_reply(body, &evaluations, applied, rotated));
+        }
+        control::progress(1.0, &t("done"));
+        Ok(json!({ "bodies": replies }).to_string())
+    }
+
+    /// Sets the language the user chose for this call; English when none is stored.
+    fn use_stored_language() {
+        let stored = user_storage::get(LANGUAGE_KEY).ok().flatten();
+        i18n::set(i18n::from_stored(stored.as_deref()));
+    }
+
+    fn language(params: &Value) -> Result<String, PluginError> {
+        let lang = match params.get("language") {
+            None | Some(Value::Null) => Lang::En,
+            Some(v) => v
+                .as_str()
+                .and_then(Lang::from_code)
+                .ok_or_else(|| invalid("language", t("must be `en` or `de`")))?,
+        };
+        user_storage::set(LANGUAGE_KEY, &json!(lang.code()).to_string())?;
+        i18n::set(lang);
+        Ok(
+            json!({ "language": lang.code(), "message": t("Plugin language: English") })
+                .to_string(),
+        )
+    }
+
+    fn stored_tolerances() -> Result<Value, PluginError> {
+        Ok(user_storage::get(TOLERANCE_KEY)?
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or(Value::Null))
+    }
+
+    /// The name of the body a feature made, from its reply; `fallback` when it names none.
+    fn created(reply: &str, fallback: &str) -> String {
+        serde_json::from_str::<Value>(reply)
+            .ok()
+            .and_then(|v| {
+                v.get("created_bodies")?
+                    .get(0)?
+                    .as_str()
+                    .map(str::to_string)
+            })
+            .unwrap_or_else(|| fallback.to_string())
+    }
+
+    fn tolerance_test(params: &Value) -> Result<String, PluginError> {
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let max_x = boxes.iter().map(|(_, b)| b.max[0]).reduce(f64::max);
+        let c = tolerance::coupon(params, tolerance::origin(max_x)).map_err(from_plan)?;
+        let plate = created(
+            &commands::run("solid.box", &c.plate.to_string())?,
+            tolerance::PLATE,
+        );
+        for cut in &c.cuts {
+            let mut cut = cut.clone();
+            cut["targets"] = json!([plate]);
+            commands::run("solid.cylinder", &cut.to_string())?;
+        }
+        let pin = created(
+            &commands::run("solid.cylinder", &c.pin.to_string())?,
+            tolerance::PIN,
+        );
+        Ok(tolerance::coupon_reply(&c, &plate, &pin).to_string())
+    }
+
+    fn elephant_foot(params: &Value) -> Result<String, PluginError> {
+        let request = bottom::request(params).map_err(from_plan)?;
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let print_faces = parse(&commands::run("body.print_faces", "{}")?)?;
+        let mut replies = Vec::with_capacity(request.bodies.len());
+        for body in &request.bodies {
+            let bbox = boxes
+                .iter()
+                .find(|(n, _)| n == body)
+                .map(|(_, b)| *b)
+                .ok_or_else(|| invalid("bodies", tf("no body named `{0}`", &[body])))?;
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": body }).to_string(),
+            )?)?;
+            let print_face = preflight::print_face(&print_faces, body);
+            let down = match &print_face {
+                Some(f) => preflight::up_from_faces(&faces, f).map(|u| [-u[0], -u[1], -u[2]]),
+                None => Some([0.0, 0.0, -1.0]),
+            };
+            let bottom = down
+                .map(|d| bottom::bottom_faces(&faces, d, print_face.as_deref(), bbox.min[2]))
+                .unwrap_or_default();
+            let edges = if bottom.is_empty() {
+                Vec::new()
+            } else {
+                let reply = parse(&commands::run(
+                    "model.edges",
+                    &json!({ "body": body }).to_string(),
+                )?)?;
+                bottom::bottom_edges(&reply, &bottom)
+            };
+            if !edges.is_empty() {
+                // One feature for all edges. A refused command discards the whole run, even when
+                // caught, so there is no retry edge by edge: the host's reason reaches the user.
+                let all = bottom::chamfer_call(body, &edges, request.size);
+                commands::run("solid.chamfer", &all.to_string())?;
+            }
+            log::log(
+                Level::Info,
+                &bottom::summary(body, request.size, edges.len()),
+            );
+            replies.push(bottom::body_reply(
+                body,
+                request.size,
+                edges.len(),
+                bottom.len(),
+            ));
+        }
+        Ok(json!({ "bodies": replies }).to_string())
+    }
+
+    fn arrange_on_plate(params: &Value) -> Result<String, PluginError> {
+        let r = arrange::request(params).map_err(from_plan)?;
+        let p = profile()?;
+        let all = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let mut boxes = Vec::with_capacity(r.bodies.len());
+        for body in &r.bodies {
+            let b = all
+                .iter()
+                .find(|(n, _)| n == body)
+                .map(|(_, b)| *b)
+                .ok_or_else(|| invalid("bodies", tf("no body named `{0}`", &[body])))?;
+            boxes.push((body.clone(), b));
+        }
+        let places = arrange::layout(&boxes, (p.bed_x, p.bed_y), r.spacing);
+        for place in &places {
+            if let Some(call) = arrange::move_call(place) {
+                commands::run("solid.move", &call.to_string())?;
+            }
+        }
+        Ok(arrange::reply(&places).to_string())
+    }
+
+    fn knurl_face(params: &Value) -> Result<String, PluginError> {
+        let r = knurl::request(params).map_err(from_plan)?;
+        let body = json!({ "body": r.body }).to_string();
+        let faces = parse(&commands::run("model.faces", &body)?)?;
+        let round = knurl::round_face(&faces, r.index)
+            .ok_or_else(|| invalid("face", t("pick one point on a round outer face")))?;
+        // A bore would get splines, not grip: the point just off the face must be outside.
+        let probe = knurl::probe(&round, r.point)
+            .ok_or_else(|| invalid("face", t("pick one point on a round outer face")))?;
+        let classified = parse(&commands::run(
+            "inspect.classify_points",
+            &json!({ "body": r.body, "points": [probe] }).to_string(),
+        )?)?;
+        if split::inside(&classified).first() != Some(&false) {
+            return Err(invalid("face", t("pick an outer face, not a hole")));
+        }
+        let edges = parse(&commands::run("model.edges", &body)?)?;
+        let range = knurl::extent(&edges, &round)
+            .ok_or_else(|| invalid("face", t("pick one point on a round outer face")))?;
+        let k = knurl::plan(&r, &round, range).map_err(from_plan)?;
+        let groove = commands::run("solid.cylinder", &k.groove.to_string())?;
+        let name = parse(&groove)?
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or("Knurl groove")
+            .to_string();
+        commands::run(
+            "solid.pattern.circular",
+            &knurl::pattern_call(&k, &name).to_string(),
+        )?;
+        Ok(knurl::reply(&r, &k).to_string())
+    }
+
+    fn living_hinge(params: &Value) -> Result<String, PluginError> {
+        let r = flex::request(params).map_err(from_plan)?;
+        let faces = parse(&commands::run(
+            "model.faces",
+            &json!({ "body": r.body }).to_string(),
+        )?)?;
+        if !flex::points_up(&faces, r.index) {
+            return Err(invalid(
+                "face",
+                t("pick the top face: the thin web must lie on the plate"),
+            ));
+        }
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let bbox = boxes
+            .iter()
+            .find(|(n, _)| *n == r.body)
+            .map(|(_, b)| *b)
+            .ok_or_else(|| invalid("face", tf("no body named `{0}`", &[&r.body])))?;
+        for (command, call) in flex::cuts(&r, &bbox).map_err(from_plan)? {
+            commands::run(command, &call.to_string())?;
+        }
+        Ok(flex::reply(&r).to_string())
+    }
+
+    fn lightweight_pattern(params: &Value) -> Result<String, PluginError> {
+        let r = pattern::request(params).map_err(from_plan)?;
+        let faces = parse(&commands::run(
+            "model.faces",
+            &json!({ "body": r.body }).to_string(),
+        )?)?;
+        let (n, centre, area) =
+            pattern::face(&faces, r.index).ok_or_else(|| invalid("face", t("pick a flat face")))?;
+        pattern::check(&r, area).map_err(from_plan)?;
+        let print_faces = parse(&commands::run("body.print_faces", "{}")?)?;
+        let up = preflight::print_face(&print_faces, &r.body)
+            .and_then(|f| preflight::up_from_faces(&faces, &f))
+            .unwrap_or([0.0, 0.0, 1.0]);
+        let lie = pattern::lie(n, up);
+        let (x, y) = pattern::frame(n, up).ok_or_else(|| invalid("face", t("pick a flat face")))?;
+        let wall = if r.depth > 0.0 {
+            None
+        } else {
+            let classes = parse(&commands::run(
+                "inspect.classify_points",
+                &pattern::probe(&r, n).to_string(),
+            )?)?;
+            pattern::wall_depth(&classes).map_err(from_plan)?
+        };
+        let depth = pattern::cut_depth(&r, wall);
+        let before = pattern::volume(&parse(&commands::run("inspect.measure", "{}")?)?, &r.body);
+        let sketch = parse(&commands::run(
+            "sketch.create",
+            &pattern::sketch_call(centre, x, y).to_string(),
+        )?)?;
+        let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+        commands::run("sketch.project", &pattern::project_call(&r).to_string())?;
+        commands::run("sketch.finish", "{}")?;
+        commands::run(
+            "solid.cell_grid",
+            &pattern::grid_call(&r, &id, lie, depth).to_string(),
+        )?;
+        let after = pattern::volume(&parse(&commands::run("inspect.measure", "{}")?)?, &r.body);
+        let density = profile()?.density;
+        Ok(pattern::reply(&r, lie, depth, before, after, density).to_string())
+    }
+
+    fn snap_fit(params: &Value) -> Result<String, PluginError> {
+        let r = snap::request(params).map_err(from_plan)?;
+        let normal = |pick: &snap::Pick, key: &str| -> Result<([f64; 3], Value), PluginError> {
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": pick.body }).to_string(),
+            )?)?;
+            let n = label::face_normal(&faces, pick.index)
+                .ok_or_else(|| invalid(key, t("pick a flat face")))?;
+            Ok((n, faces))
+        };
+        let (n_arm, arm_faces) = normal(&r.arm, "arm_face")?;
+        let (n_wall, _) = normal(&r.wall, "wall_face")?;
+        let (c, source) = snap::clearance(&r, tolerance::active_clearance(&stored_tolerances()?));
+        let plan = snap::plan(&r, n_arm, n_wall, c).map_err(from_plan)?;
+        let classes = parse(&commands::run(
+            "inspect.classify_points",
+            &snap::probe(&r, &plan).to_string(),
+        )?)?;
+        let depth = snap::window_depth(&r, &plan, &classes).map_err(from_plan)?;
+        let print_faces = parse(&commands::run("body.print_faces", "{}")?)?;
+        let up = preflight::print_face(&print_faces, &r.arm.body)
+            .and_then(|f| preflight::up_from_faces(&arm_faces, &f))
+            .unwrap_or([0.0, 0.0, 1.0]);
+        commands::run("plastic.snap_fit", &snap::arm_call(&r, &plan).to_string())?;
+        commands::run(
+            "solid.box",
+            &snap::window_call(&r, &plan, depth).to_string(),
+        )?;
+        Ok(snap::reply(&r, &plan, source, depth, up).to_string())
+    }
+
+    fn flexure_part(params: &Value) -> Result<String, PluginError> {
+        let r = flexure::request(params).map_err(from_plan)?;
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let max_x = boxes.iter().map(|(_, b)| b.max[0]).reduce(f64::max);
+        let mut name = String::new();
+        for (i, mut call) in flexure::box_calls(&r, tolerance::origin(max_x))
+            .into_iter()
+            .enumerate()
+        {
+            if i > 0 {
+                call["targets"] = json!([name]);
+            }
+            let reply = commands::run("solid.box", &call.to_string())?;
+            if i == 0 {
+                let fallback = call["body_name"].as_str().unwrap_or(flexure::SPRING);
+                name = created(&reply, fallback);
+            }
+        }
+        Ok(flexure::reply(&r, &name).to_string())
+    }
+
+    fn cable_channel(params: &Value) -> Result<String, PluginError> {
+        let r = cable::request(params).map_err(from_plan)?;
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let max_x = boxes.iter().map(|(_, b)| b.max[0]).reduce(f64::max);
+        let (mut channel, mut lid) = (String::new(), None);
+        for step in cable::steps(&r, tolerance::origin(max_x)) {
+            let mut call = step.params.clone();
+            if !step.creates {
+                let target = match step.part {
+                    cable::Part::Channel => channel.clone(),
+                    cable::Part::Lid => lid.clone().unwrap_or_default(),
+                };
+                call["targets"] = json!([target]);
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.creates {
+                match step.part {
+                    cable::Part::Channel => channel = created(&reply, cable::CHANNEL),
+                    cable::Part::Lid => lid = Some(created(&reply, cable::LID_NAME)),
+                }
+            }
+        }
+        let p = profile()?;
+        let bed = p.bed_x.max(p.bed_y);
+        Ok(cable::reply(&r, &channel, lid.as_deref(), bed).to_string())
+    }
+
+    fn fit_pocket(params: &Value) -> Result<String, PluginError> {
+        let r = pocket::request(params).map_err(from_plan)?;
+        let before = parse(&commands::run("inspect.measure", "{}")?)?;
+        let (holder, part) = pocket::boxes(&r, &split::bboxes(&before)).map_err(from_plan)?;
+        let (c, source) = pocket::clearance(&r, tolerance::active_clearance(&stored_tolerances()?));
+        commands::run("solid.combine", &pocket::combine_call(&r, c).to_string())?;
+        let opening = pocket::opening_call(&r, c, &holder, &part);
+        if let Some(call) = &opening {
+            commands::run("solid.box", &call.to_string())?;
+        }
+        let after = parse(&commands::run("inspect.measure", "{}")?)?;
+        let removed = pattern::volume(&before, &r.holder)
+            .zip(pattern::volume(&after, &r.holder))
+            .map(|(b, a)| b - a);
+        let enclosed = opening.is_none() && pocket::enclosed(&holder, &part, c);
+        Ok(pocket::reply(&r, c, source, opening.is_some(), enclosed, removed).to_string())
+    }
+
+    fn hose_barb(params: &Value) -> Result<String, PluginError> {
+        let r = hose::request(params).map_err(from_plan)?;
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let max_x = boxes.iter().map(|(_, b)| b.max[0]).reduce(f64::max);
+        let (mut barb, mut hex, mut sketch) = (String::new(), String::new(), Value::Null);
+        for step in hose::steps(&r, tolerance::origin(max_x)) {
+            let mut call = step.params.clone();
+            let own = match step.part {
+                hose::Part::Barb => barb.clone(),
+                hose::Part::Hex => hex.clone(),
+            };
+            match step.command {
+                "solid.chamfer" => call["body"] = json!(own),
+                "solid.combine" => {
+                    call["target"] = json!(barb);
+                    call["tools"] = json!([hex]);
+                }
+                c if !step.creates && c.starts_with("solid.") => call["targets"] = json!([own]),
+                _ => {}
+            }
+            if call.get("sketch").is_some_and(Value::is_null) {
+                call["sketch"] = sketch.clone();
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.creates {
+                match step.part {
+                    hose::Part::Barb => barb = created(&reply, hose::BODY),
+                    hose::Part::Hex => hex = created(&reply, hose::HEX_BODY),
+                }
+            }
+            if step.command == "sketch.create" {
+                sketch = parse(&reply)?.get("sketch").cloned().unwrap_or(Value::Null);
+            }
+        }
+        Ok(hose::reply(&r, &barb).to_string())
+    }
+
+    fn part_label(params: &Value) -> Result<String, PluginError> {
+        let l = label::request(params).map_err(from_plan)?;
+        let faces = parse(&commands::run(
+            "model.faces",
+            &json!({ "body": l.body }).to_string(),
+        )?)?;
+        let (x, y) = label::face_normal(&faces, l.index)
+            .and_then(label::frame)
+            .ok_or_else(|| invalid("face", t("pick a flat face")))?;
+        let text = if l.text.is_empty() {
+            l.body.clone()
+        } else {
+            l.text.clone()
+        };
+        let sketch = parse(&commands::run(
+            "sketch.create",
+            &label::sketch_call(&l, x, y).to_string(),
+        )?)?;
+        let id = sketch.get("sketch").cloned().unwrap_or(Value::Null);
+        commands::run(
+            "sketch.text",
+            &label::text_call(&text, l.height).to_string(),
+        )?;
+        let finished = parse(&commands::run("sketch.finish", "{}")?)?;
+        commands::run("solid.emboss", &label::emboss_call(&l, &id).to_string())?;
+        let profiles = finished.get("profiles").and_then(Value::as_u64);
+        Ok(label::reply(&l, &text, profiles).to_string())
+    }
+
+    fn pip_hinge(params: &Value) -> Result<String, PluginError> {
+        let saved = tolerance::active_clearance(&stored_tolerances()?);
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let max_x = boxes.iter().map(|(_, b)| b.max[0]).reduce(f64::max);
+        let h = hinge::plan(params, tolerance::origin(max_x), saved).map_err(from_plan)?;
+        let (mut a, mut b) = (hinge::LEAF_A.to_string(), hinge::LEAF_B.to_string());
+        for step in &h.steps {
+            let mut call = step.params.clone();
+            if let Some(leaf) = step.target {
+                let name = if leaf == hinge::Leaf::A { &a } else { &b };
+                call["targets"] = json!([name]);
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            match step.creates {
+                Some(hinge::Leaf::A) => a = created(&reply, hinge::LEAF_A),
+                Some(hinge::Leaf::B) => b = created(&reply, hinge::LEAF_B),
+                None => {}
+            }
+        }
+        let check = json!({ "bodies": [a], "against": [b], "nearest": 1 });
+        let measured = commands::run("inspect.clearance", &check.to_string())
+            .ok()
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            .and_then(|r| hinge::measured_gap(&r, &a, &b));
+        log::log(
+            Level::Info,
+            &tf(
+                "Print-in-place hinge with {0} mm clearance",
+                &[&i18n::decimal(h.clearance, 2)],
+            ),
+        );
+        Ok(hinge::reply(&h, &a, &b, measured).to_string())
+    }
+
+    fn printable_edges(params: &Value) -> Result<String, PluginError> {
+        let bodies = split::bodies(params).map_err(from_plan)?;
+        let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let print_faces = parse(&commands::run("body.print_faces", "{}")?)?;
+        let mut replies = Vec::with_capacity(bodies.len());
+        for body in &bodies {
+            if !boxes.iter().any(|(n, _)| n == body) {
+                return Err(invalid("bodies", tf("no body named `{0}`", &[body])));
+            }
+            let faces = parse(&commands::run(
+                "model.faces",
+                &json!({ "body": body }).to_string(),
+            )?)?;
+            let up = preflight::print_face(&print_faces, body)
+                .and_then(|f| preflight::up_from_faces(&faces, &f))
+                .unwrap_or([0.0, 0.0, 1.0]);
+            let report = parse(&commands::run(
+                "inspect.overhang.report",
+                &json!({ "body": body, "direction": up, "angle": rounds::LIMIT_DEG }).to_string(),
+            )?)?;
+            let plan = if rounds::overhanging(&report).is_empty() {
+                rounds::Plan::default()
+            } else {
+                let edges = parse(&commands::run(
+                    "model.edges",
+                    &json!({ "body": body }).to_string(),
+                )?)?;
+                rounds::plan(&faces, &edges, &report, up)
+            };
+            // A refused command discards the whole run, so each step is one call: the plan has
+            // already left out the rounds the host would not delete.
+            if !plan.convert.is_empty() {
+                let points: Vec<[f64; 3]> = plan.convert.iter().map(|c| c.face_point).collect();
+                commands::run(
+                    "face.delete",
+                    &rounds::delete_call(body, &points).to_string(),
+                )?;
+                let all: Vec<&rounds::Conversion> = plan.convert.iter().collect();
+                for (width, points) in rounds::by_width(&all) {
+                    let call = rounds::chamfer_call(body, &points, width);
+                    commands::run("solid.chamfer", &call.to_string())?;
+                }
+            }
+            log::log(Level::Info, &rounds::summary(body, plan.convert.len()));
+            replies.push(rounds::body_reply(body, &plan));
+        }
+        Ok(json!({ "bodies": replies }).to_string())
+    }
+
+    fn split_for_printer(params: &Value) -> Result<String, PluginError> {
+        let request = split::request(params).map_err(from_plan)?;
+        let p = profile()?;
+        let clearance =
+            tolerance::active_clearance(&stored_tolerances()?).unwrap_or(split::DEFAULT_CLEARANCE);
+        let total = request.bodies.len() as f32;
+        let mut replies = Vec::with_capacity(request.bodies.len());
+        for (i, body) in request.bodies.iter().enumerate() {
+            let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+            let closed = split::closed(&measure, body);
+            let boxes = split::bboxes(&measure);
+            let bbox = boxes
+                .iter()
+                .find(|(n, _)| n == body)
+                .map(|(_, b)| *b)
+                .ok_or_else(|| invalid("bodies", tf("no body named `{0}`", &[body])))?;
+            let plan = split::plan(&bbox, &p, &request).map_err(from_plan)?;
+            let planes = plan.all();
+            let hole = split::hole(&request, &p, clearance, &plan, &bbox).filter(|_| closed);
+            let no_dowels = split::no_dowels(&request, &plan, hole, closed);
+            let steps = (2 * planes.len()).max(1) as f32;
+            let mut step = 0.0;
+            let mut tick = |what: &str| -> Result<(), PluginError> {
+                if control::cancelled() {
+                    return Err(PluginError::Cancelled);
+                }
+                control::progress((i as f32 + step / steps) / total, &tf(what, &[body]));
+                step += 1.0;
+                Ok(())
+            };
+            let mut dowels = 0;
+            let mut faces_without = 0;
+            if let Some((diameter, depth)) = hole {
+                for &(axis, at) in &planes {
+                    tick("{0}: dowel holes")?;
+                    for cell in split::cells(&bbox, &plan, axis, split::keep(depth)) {
+                        let mut chosen = Vec::new();
+                        for grid in split::GRIDS {
+                            let candidates =
+                                split::candidates(axis, at, cell, diameter, depth, grid);
+                            let mut ok = Vec::new();
+                            for call in split::classify_calls(body, &candidates) {
+                                ok.extend(split::inside(&parse(&commands::run(
+                                    "inspect.classify_points",
+                                    &call.to_string(),
+                                )?)?));
+                            }
+                            let found = split::choose(&candidates, &ok);
+                            if found.len() > chosen.len() {
+                                chosen = found;
+                            }
+                            if chosen.len() >= 2 {
+                                break;
+                            }
+                        }
+                        if chosen.is_empty() {
+                            faces_without += 1;
+                        }
+                        for center in chosen {
+                            let call = split::drill_call(body, axis, center, diameter, depth);
+                            commands::run("solid.cylinder", &call.to_string())?;
+                            dowels += 1;
+                        }
+                    }
+                }
+            }
+            let mut pieces = vec![body.clone()];
+            for &(axis, at) in &planes {
+                tick("{0}: splitting")?;
+                let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+                for piece in split::crossed(&pieces, &boxes, axis, at) {
+                    let reply = parse(&commands::run(
+                        "solid.split_body",
+                        &split::split_call(&piece, axis, at).to_string(),
+                    )?)?;
+                    pieces.extend(split::created(&reply));
+                }
+            }
+            let boxes = split::bboxes(&parse(&commands::run("inspect.measure", "{}")?)?);
+            let reply = split::body_reply(
+                body,
+                &plan,
+                &pieces,
+                &boxes,
+                dowels,
+                faces_without,
+                hole,
+                &request,
+                no_dowels,
+            );
+            log::log(
+                Level::Info,
+                &tf(
+                    "{0}: {1} piece(s), {2} dowel hole(s)",
+                    &[body, &pieces.len(), &dowels],
+                ),
+            );
+            replies.push(reply);
+        }
+        control::progress(1.0, &t("done"));
+        Ok(json!({ "bodies": replies }).to_string())
+    }
+
+    fn stored_profile() -> Result<Value, PluginError> {
+        Ok(user_storage::get(PRINTER_KEY)?
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or(Value::Null))
+    }
+
+    fn profile() -> Result<Profile, PluginError> {
+        Ok(Profile::from_stored(&stored_profile()?))
+    }
+
+    fn printer_profile(params: &Value) -> Result<String, PluginError> {
+        let p = Profile::with_params(&stored_profile()?, params).map_err(from_plan)?;
+        user_storage::set(PRINTER_KEY, &p.to_json().to_string())?;
+        // Update an open panel; without one the profile is still saved.
+        let _ = refresh(false);
+        Ok(json!({ "printer": p.to_json() }).to_string())
+    }
+
+    /// Measures every body and fills the Preflight panel.
+    /// Measures every body for the panel; `with_gaps` also finds each body's nearest other.
+    fn print_notes(params: &Value) -> Result<String, PluginError> {
+        let wanted = notes::request(params).map_err(from_plan)?;
+        let p = profile()?;
+        let (rows, _) = measure_rows(&p)?;
+        let picked = notes::pick(&rows, &wanted).map_err(from_plan)?;
+        let reply = notes::reply(&picked, &p);
+        if let Some(text) = reply.get("text").and_then(Value::as_str) {
+            log::log(Level::Info, text);
+        }
+        Ok(reply.to_string())
+    }
+
+    fn refresh(with_gaps: bool) -> Result<String, PluginError> {
+        let p = profile()?;
+        let (mut rows, closed) = measure_rows(&p)?;
+        let clearance = tolerance::active_clearance(&stored_tolerances()?);
+        if with_gaps && (2..=preflight::MAX_BODIES).contains(&closed.len()) {
+            let call =
+                json!({ "bodies": closed, "nearest": 1, "clearance": clearance.unwrap_or(0.0) });
+            if let Some(reply) = commands::run("inspect.clearance", &call.to_string())
+                .ok()
+                .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            {
+                for (name, gap) in preflight::gaps(&reply) {
+                    if let Some(row) = rows.iter_mut().find(|r| r.body == name) {
+                        preflight::add_gap(row, gap, clearance);
+                    }
+                }
+            }
+        }
+        ui::clear_data(PANEL)?;
+        ui::set_data(PANEL, &to_data(preflight::panel_data(&rows, &p, clearance)))?;
+        Ok(preflight::reply(&rows).to_string())
+    }
+
+    /// One Preflight row per body, without the gap check, and the names of the closed bodies.
+    fn measure_rows(p: &Profile) -> Result<(Vec<preflight::Row>, Vec<String>), PluginError> {
+        let measure = parse(&commands::run("inspect.measure", "{}")?)?;
+        let bodies = preflight::bodies(&measure);
+        let print_faces = if bodies.is_empty() {
+            Value::Null
+        } else {
+            parse(&commands::run("body.print_faces", "{}")?)?
+        };
+        let mut rows = Vec::with_capacity(bodies.len());
+        for body in &bodies {
+            if !body.closed {
+                rows.push(preflight::row(body, None, [0.0, 0.0, 1.0], None, p));
+                continue;
+            }
+            let face = preflight::print_face(&print_faces, &body.name);
+            let up = match &face {
+                Some(f) => {
+                    let faces = parse(&commands::run(
+                        "model.faces",
+                        &json!({ "body": body.name }).to_string(),
+                    )?)?;
+                    preflight::up_from_faces(&faces, f).unwrap_or([0.0, 0.0, 1.0])
+                }
+                None => [0.0, 0.0, 1.0],
+            };
+            let along = commands::run(
+                "inspect.overhang.report",
+                &json!({ "body": body.name, "direction": up }).to_string(),
+            )
+            .ok()
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok());
+            let against = if preflight::is_plus_z(up) {
+                None
+            } else {
+                commands::run(
+                    "inspect.overhang.report",
+                    &json!({ "body": body.name, "direction": [-up[0], -up[1], -up[2]] })
+                        .to_string(),
+                )
+                .ok()
+                .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            };
+            let overhang = along
+                .as_ref()
+                .and_then(|a| preflight::overhang(a, against.as_ref()));
+            rows.push(preflight::row(body, face.as_deref(), up, overhang, p));
+        }
+        let closed = bodies
+            .iter()
+            .filter(|b| b.closed)
+            .map(|b| b.name.clone())
+            .collect();
+        Ok((rows, closed))
+    }
+
+    fn to_data(cells: Vec<(String, preflight::Cell)>) -> Vec<craft::plugin::types::Datum> {
+        cells
+            .into_iter()
+            .map(|(path, cell)| craft::plugin::types::Datum {
+                path,
+                value: match cell {
+                    preflight::Cell::Text(t) => Cell::Text(t),
+                    preflight::Cell::Number(n) => Cell::Number(n),
+                },
+            })
+            .collect()
+    }
+
+    impl ui_provider::Guest for Plugin {
+        fn describe() -> ui::Declarations {
+            declarations()
+        }
+        fn on_event(_event: ui::UiEvent) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_enter(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_exit(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+    }
+
+    /// The same panel as `runtime.ui` in plugin.json.
+    fn declarations() -> ui::Declarations {
+        use ui::{
+            ButtonSpec, Column, Declarations, DockZone, Field, FieldKind, FormSpec, Layout, Node,
+            PanelSpec, SelectionMode, TableSpec, Widget,
+        };
+        let column = |key: &str, label: &str| Column {
+            key: key.into(),
+            label: label.into(),
+            unit: None,
+        };
+        let text_field = |key: &str, label: &str| Field {
+            key: key.into(),
+            label: label.into(),
+            kind: FieldKind::Text,
+            choices: Vec::new(),
+            on_change: None,
+        };
+        Declarations {
+            ui_version: 1,
+            panels: vec![PanelSpec {
+                id: PANEL.into(),
+                title: "Preflight".into(),
+                zones: vec![DockZone::Bottom, DockZone::Right],
+                layout: Layout {
+                    root: 0,
+                    nodes: vec![
+                        Node {
+                            widget: Widget::Group(vec![1, 2, 3]),
+                        },
+                        Node {
+                            widget: Widget::Toolbar(vec![
+                                ButtonSpec {
+                                    label: "Refresh".into(),
+                                    icon: None,
+                                    entry: "preflight-refresh".into(),
+                                },
+                                ButtonSpec {
+                                    label: "Check gaps".into(),
+                                    icon: None,
+                                    entry: "preflight-gaps".into(),
+                                },
+                            ]),
+                        },
+                        Node {
+                            widget: Widget::Table(TableSpec {
+                                bind: "/bodies".into(),
+                                row_id: "id".into(),
+                                columns: vec![
+                                    column("body", "Body"),
+                                    column("status", "Status"),
+                                    column("orientation", "Orientation"),
+                                    column("size", "Size mm"),
+                                    column("fit", "Build volume"),
+                                    column("overhang", "Overhang mm²"),
+                                    column("gap", "Nearest body mm"),
+                                    column("volume", "Volume cm³"),
+                                    column("filament_g", "Filament g"),
+                                    column("filament_m", "Filament m"),
+                                    column("cost", "Cost"),
+                                ],
+                                select: SelectionMode::None,
+                                // Names the listener's entry so it stays out of the Plugins menu;
+                                // with no selection it never fires from here.
+                                on_select: Some("preflight-changed".into()),
+                                on_edit: None,
+                            }),
+                        },
+                        Node {
+                            widget: Widget::Form(FormSpec {
+                                bind: "/profile".into(),
+                                fields: vec![
+                                    text_field("state", "Checked"),
+                                    text_field("clearance", "Clearance"),
+                                    text_field("printer", "Build volume"),
+                                    text_field("filament", "Filament"),
+                                ],
+                            }),
+                        },
+                    ],
+                },
+            }],
+            workspaces: Vec::new(),
+        }
+    }
+
+    fn parse(text: &str) -> Result<Value, PluginError> {
+        serde_json::from_str(text).map_err(|e| invalid("reply", e.to_string()))
+    }
+
+    fn from_plan(e: PlanError) -> PluginError {
+        match e {
+            PlanError::Field { field, reason } => invalid(field, reason),
+        }
+    }
+
+    fn invalid(field: &str, reason: impl Into<String>) -> PluginError {
+        PluginError::InvalidInput(FieldFailure {
+            field: field.into(),
+            reason: t(&reason.into()),
+        })
+    }
+
+    export!(Plugin);
+}

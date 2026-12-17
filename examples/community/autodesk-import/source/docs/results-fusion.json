@@ -1,0 +1,434 @@
+[
+ {
+  "run": 1,
+  "date": "2026-12-02",
+  "time": "21:41",
+  "commit": "2201daf",
+  "change": "the first run: each design's solids, read by the shared reader, as SolidCraft reads them",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2136,
+  "incomplete": 45,
+  "no_reference": 104,
+  "no_solid": 94,
+  "timeout": 3,
+  "error": 1,
+  "bodies": 54449,
+  "not_solids": 3659,
+  "solidcraft": "0.52.0-288797552-1795921396",
+  "seconds": 3025
+ },
+ {
+  "run": 2,
+  "date": "2026-12-02",
+  "time": "23:35",
+  "commit": "cbd073d",
+  "change": "a design's bodies are chosen for each component, and only those the design lists",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2140,
+  "incomplete": 38,
+  "no_reference": 104,
+  "no_solid": 97,
+  "timeout": 3,
+  "error": 1,
+  "bodies": 53919,
+  "not_solids": 2972,
+  "solidcraft": "0.52.0-288797552-1795921396",
+  "seconds": 433
+ },
+ {
+  "run": 3,
+  "date": "2026-12-03",
+  "time": "02:45",
+  "commit": "4337918",
+  "change": "each file written as one design and opened; an occurrence the timeline removed is no loss",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2141,
+  "incomplete": 38,
+  "no_reference": 106,
+  "no_solid": 97,
+  "timeout": 0,
+  "error": 1,
+  "bodies": 58733,
+  "not_solids": 2992,
+  "solidcraft": "0.52.0-288797552-1795921396",
+  "opened": {
+   "files": 691,
+   "exact": 516,
+   "incomplete": 148,
+   "differs": 8,
+   "no_reference": 8,
+   "no_solid": 7,
+   "timeout": 3,
+   "error": 1,
+   "bodies": {
+    "distinct": 45248,
+    "places": 73619
+   },
+   "occurrences": {
+    "read": 42866,
+    "placed": 37783
+   }
+  },
+  "seconds": 582
+ },
+ {
+  "run": 4,
+  "date": "2026-12-03",
+  "time": "07:29",
+  "commit": "ea584cb",
+  "change": "Through the plugin on every file: no file differs. The report counts the bodies SolidCraft shows, a torus sliver at the axis point is written as itself, thread surfaces cost less fuel, a design whose streams do not fit is refused by the plugin (EnderWire's ERROR is the run's memory cap: alone it is DESIGN INCOMPLETE)",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2141,
+  "incomplete": 38,
+  "no_reference": 106,
+  "no_solid": 97,
+  "timeout": 0,
+  "error": 1,
+  "bodies": 58733,
+  "not_solids": 2992,
+  "solidcraft": "0.52.0-288797552-1795921396",
+  "opened": {
+   "files": 691,
+   "exact": 516,
+   "incomplete": 153,
+   "differs": 0,
+   "no_reference": 12,
+   "no_solid": 7,
+   "timeout": 1,
+   "error": 2,
+   "bodies": {
+    "distinct": 48608,
+    "places": 77565
+   },
+   "occurrences": {
+    "read": 43262,
+    "placed": 38102
+   }
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 507,
+   "incomplete": 150,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 11,
+   "no_solid": 7,
+   "refused": 16,
+   "timeout": 0,
+   "error": 0
+  },
+  "seconds": 2990
+ },
+ {
+  "run": 5,
+  "date": "2026-12-04",
+  "time": "16:01",
+  "commit": "d2af020",
+  "change": "SolidCraft 0.54.1 (design document solidcraft/77). Timeouts measured again with 2 jobs. PrintNC-V3.0.f3d through the plugin is listed REFUSED but was killed at the run's memory cap (one SolidCraft process over 9.5 GB)",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2155,
+  "incomplete": 37,
+  "no_reference": 78,
+  "no_solid": 97,
+  "timeout": 15,
+  "error": 1,
+  "bodies": 50669,
+  "not_solids": 2961,
+  "solidcraft": "0.54.1-349848-1796240985",
+  "opened": {
+   "files": 691,
+   "exact": 525,
+   "incomplete": 132,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "timeout": 19,
+   "error": 1,
+   "bodies": {
+    "distinct": 36576,
+    "places": 58245
+   },
+   "occurrences": {
+    "read": 29199,
+    "placed": 28627
+   }
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 514,
+   "incomplete": 133,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 12,
+   "no_solid": 7,
+   "refused": 17,
+   "timeout": 8,
+   "error": 0
+  },
+  "seconds": 6696
+ },
+ {
+  "run": 6,
+  "date": "2026-12-05",
+  "time": "11:53",
+  "commit": "460cacb",
+  "change": "The plugin sets itself no limit: no file refused for its size, no body left out for its work",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2155,
+  "incomplete": 37,
+  "no_reference": 80,
+  "no_solid": 97,
+  "timeout": 13,
+  "error": 1,
+  "bodies": 52942,
+  "not_solids": 2961,
+  "solidcraft": "0.54.1-349848-1796240985",
+  "opened": {
+   "files": 691,
+   "exact": 525,
+   "incomplete": 137,
+   "differs": 0,
+   "no_reference": 8,
+   "no_solid": 7,
+   "timeout": 13,
+   "error": 1,
+   "bodies": {
+    "distinct": 43366,
+    "places": 68688
+   },
+   "occurrences": {
+    "read": 39839,
+    "placed": 35081
+   }
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 520,
+   "incomplete": 120,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "refused": 1,
+   "timeout": 36,
+   "error": 0
+  },
+  "seconds": 8391
+ },
+ {
+  "run": 7,
+  "date": "2026-12-06",
+  "time": "17:46",
+  "commit": "65862b2",
+  "change": "Unchanged importer; measured again for the release",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2158,
+  "incomplete": 39,
+  "no_reference": 87,
+  "no_solid": 97,
+  "timeout": 1,
+  "error": 1,
+  "bodies": 58752,
+  "not_solids": 2992,
+  "solidcraft": "0.54.1-349848-1796240985",
+  "opened": {
+   "files": 691,
+   "exact": 525,
+   "incomplete": 139,
+   "differs": 0,
+   "no_reference": 10,
+   "no_solid": 7,
+   "timeout": 9,
+   "error": 1,
+   "bodies": {
+    "distinct": 48072,
+    "places": 76577
+   },
+   "occurrences": {
+    "read": 42943,
+    "placed": 38104
+   }
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 520,
+   "incomplete": 119,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "refused": 1,
+   "timeout": 37,
+   "error": 0
+  },
+  "seconds": 6974
+ },
+ {
+  "run": 8,
+  "date": "2026-12-10",
+  "time": "10:26",
+  "commit": "7e3217b",
+  "change": "History per component: base features, entries without geometry, holes, Combines, extrudes from and to a face, splines and ellipses; a design with histories is checked as it is handed over",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2161,
+  "incomplete": 34,
+  "no_reference": 86,
+  "no_solid": 97,
+  "timeout": 4,
+  "error": 1,
+  "bodies": 51261,
+  "not_solids": 2981,
+  "solidcraft": "0.54.1-349848-1796240985",
+  "opened": {
+   "files": 691,
+   "exact": 526,
+   "incomplete": 130,
+   "differs": 0,
+   "no_reference": 9,
+   "no_solid": 7,
+   "timeout": 18,
+   "error": 1,
+   "bodies": {
+    "distinct": 40859,
+    "places": 67529
+   },
+   "occurrences": {
+    "read": 42077,
+    "placed": 37261
+   }
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 523,
+   "incomplete": 117,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "refused": 1,
+   "timeout": 36,
+   "error": 0
+  },
+  "seconds": 7489
+ },
+ {
+  "run": 9,
+  "date": "2026-12-11",
+  "time": "08:51",
+  "commit": "df53cd0",
+  "change": "Features only the timeline holds give a component its history (electronics parts, circuit boards); a body moved into a new component is written once, with the extrude that made it",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2170,
+  "incomplete": 25,
+  "no_reference": 86,
+  "no_solid": 97,
+  "timeout": 4,
+  "error": 1,
+  "bodies": 50633,
+  "not_solids": 2980,
+  "solidcraft": "0.54.1-349848-1796240985",
+  "opened": {
+   "files": 691,
+   "exact": 530,
+   "incomplete": 122,
+   "differs": 0,
+   "no_reference": 9,
+   "no_solid": 7,
+   "timeout": 22,
+   "error": 1,
+   "bodies": {
+    "distinct": 38513,
+    "places": 62371
+   },
+   "occurrences": {
+    "read": 40255,
+    "placed": 35519
+   }
+  },
+  "history": {
+   "whole": 32,
+   "partly": 74,
+   "components": 9570,
+   "kept": 409
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 527,
+   "incomplete": 107,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "refused": 1,
+   "timeout": 42,
+   "error": 0
+  },
+  "seconds": 8451
+ },
+ {
+  "run": 10,
+  "date": "2026-12-13",
+  "time": "15:54",
+  "commit": "f5d25f2",
+  "change": "SolidCraft 0.62.0; cosmetic threads; a body SolidCraft healed is confirmed and compared as the saved design holds it",
+  "designs": 2383,
+  "files": 691,
+  "solids": 2161,
+  "incomplete": 24,
+  "no_reference": 93,
+  "no_solid": 97,
+  "timeout": 7,
+  "error": 1,
+  "bodies": 50426,
+  "not_solids": 2986,
+  "solidcraft": "0.62.0-349696-1797039849",
+  "opened": {
+   "files": 691,
+   "exact": 524,
+   "incomplete": 140,
+   "differs": 0,
+   "no_reference": 9,
+   "no_solid": 7,
+   "timeout": 10,
+   "error": 1,
+   "bodies": {
+    "distinct": 40463,
+    "places": 67358
+   },
+   "occurrences": {
+    "read": 41499,
+    "placed": 36686
+   }
+  },
+  "history": {
+   "whole": 76,
+   "partly": 79,
+   "components": 4013,
+   "kept": 979,
+   "base_only": 5266,
+   "no_history": 4714
+  },
+  "plugin": {
+   "files": 691,
+   "exact": 524,
+   "incomplete": 136,
+   "unchecked": 0,
+   "differs": 0,
+   "no_reference": 7,
+   "no_solid": 7,
+   "refused": 1,
+   "timeout": 16,
+   "error": 0
+  },
+  "seconds": 1510
+ }
+]

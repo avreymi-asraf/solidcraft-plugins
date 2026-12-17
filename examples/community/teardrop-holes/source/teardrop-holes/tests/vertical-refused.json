@@ -1,0 +1,12 @@
+{
+  "entry": "teardrop",
+  "design": "block.json",
+  "params": {
+    "faces": [{"type": "face", "body": "Body1", "point": [20, 10, 20]}],
+    "diameter": 5, "up": "+Z"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "straight up or down"
+  }
+}

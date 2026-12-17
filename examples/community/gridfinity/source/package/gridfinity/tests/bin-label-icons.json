@@ -1,0 +1,21 @@
+{
+  "entry": "bin",
+  "params": {
+    "width": 4,
+    "depth": 3,
+    "height": 6,
+    "dividers_x": 3,
+    "dividers_y": 2,
+    "inside_label_tab": "Printed text",
+    "inside_label_text": "[socket] M3x10;[button] M3x8;[countersunk] M3;[grub] M4;[wood] 3x16;[bolt] M5;[nut] M3;[locknut] M4;[square] M3;[washer] M3;[insert] M3;[nut]"
+  },
+  "expect": {
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 197044.083
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

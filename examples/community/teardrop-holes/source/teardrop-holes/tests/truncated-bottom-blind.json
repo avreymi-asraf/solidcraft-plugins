@@ -1,0 +1,51 @@
+{
+  "entry": "teardrop",
+  "design": "block.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          40,
+          10,
+          10
+        ]
+      }
+    ],
+    "diameter": 8,
+    "shape": "truncated",
+    "flat_top": 0.3,
+    "flat_bottom": true,
+    "bottom_gap": 0.2,
+    "extent": "depth",
+    "depth": 12,
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 1,
+        "diameter": 8,
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 15361.968838358935
+      },
+      "bodies": [
+        {
+          "name": "Body1",
+          "center_of_mass": [
+            19.418535712644427,
+            10,
+            9.999066010776625
+          ]
+        }
+      ]
+    }
+  }
+}

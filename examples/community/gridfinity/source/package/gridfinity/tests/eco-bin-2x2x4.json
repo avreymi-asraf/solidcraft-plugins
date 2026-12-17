@@ -1,0 +1,22 @@
+{
+  "entry": "bin",
+  "params": {
+    "width": 2,
+    "depth": 2,
+    "height": 4,
+    "inside": "Eco (thin walls, hollow feet)",
+    "dividers_x": 1,
+    "inside_scoop": "Custom",
+    "inside_scoop_radius": 10,
+    "inside_label_tab": "For sticker"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 35234.204
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

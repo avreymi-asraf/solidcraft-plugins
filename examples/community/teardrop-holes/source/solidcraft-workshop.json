@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "teardrop-holes",
+  "name": "Teardrop Holes",
+  "kind": "plugin",
+  "version": "1.1.0",
+  "licence": "MIT",
+  "min_app_version": "0.53.0",
+  "summary": "Horizontal holes that print without support: new teardrop holes, or existing round holes turned into teardrops.",
+  "description": "README.md",
+  "category": "mechanical",
+  "tags": ["3d-printing", "holes", "teardrop", "overhang", "support-free"],
+  "permissions": [
+    "commands:inspect",
+    "commands:model",
+    "commands:sketch",
+    "commands:solid"
+  ],
+  "files": [
+    {"asset": "teardrop-holes-1.1.0.zip", "role": "package"},
+    {"path": "docs/shapes.png", "role": "image"},
+    {"path": "docs/shapes-iso.png", "role": "image"},
+    {"path": "docs/convert-through-hole.png", "role": "image"}
+  ]
+}

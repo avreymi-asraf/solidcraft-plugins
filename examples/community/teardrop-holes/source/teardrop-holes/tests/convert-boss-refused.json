@@ -1,0 +1,24 @@
+{
+  "entry": "teardrop",
+  "design": "holed.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          20,
+          8,
+          17
+        ]
+      }
+    ],
+    "shape": "teardrop",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "boss"
+  }
+}

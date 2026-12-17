@@ -1,0 +1,37 @@
+{
+  "entry": "teardrop",
+  "design": "block.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          0,
+          10,
+          10
+        ]
+      }
+    ],
+    "diameter": 10,
+    "shape": "teardrop",
+    "extent": "next",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 1,
+        "diameter": 10,
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 12643.805509807655
+      }
+    }
+  }
+}

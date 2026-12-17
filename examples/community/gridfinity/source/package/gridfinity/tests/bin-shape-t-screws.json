@@ -1,0 +1,19 @@
+{
+  "entry": "bin",
+  "params": {
+    "width": 3,
+    "depth": 2,
+    "height": 3,
+    "leave_out": "1-1, 3-1",
+    "holes_screw": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 45266.334
+      }
+    },
+    "tolerance": 0.0001
+  }
+}
