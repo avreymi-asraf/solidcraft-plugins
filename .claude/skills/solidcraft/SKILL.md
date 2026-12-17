@@ -1,11 +1,11 @@
 ---
 name: solidcraft
-description: Get and drive SolidCraft for plugin work - build solidcraft-cli, reach the desktop app on the owner's Windows PC through its MCP server and computer use, install a plugin and run its entries, and avoid the known GUI and checker traps. Use before building, installing, checking, testing or running a SolidCraft plugin, or when SolidCraft or its CLI is not reachable.
+description: Get and drive SolidCraft for plugin work - build solidcraft-cli, run the real desktop app on a virtual screen in the cloud sandbox (or reach the one on the owner's Windows PC), install a plugin and run its entries, and avoid the known GUI and checker traps. Use before building, installing, checking, testing or running a SolidCraft plugin, or when SolidCraft or its CLI is not reachable.
 ---
 
 # SolidCraft: getting it and driving it
 
-How an agent in this project gets a working SolidCraft to build plugins against: the CLI in the cloud sandbox for `plugin check` and `plugin test`, and the real desktop app on the owner's PC for installing and running. What a plugin is and how to write one lives in the cortex (`cortex/pages/overview-how-to-build-a-solidcraft-plugin.md`); this skill is about the tools around it.
+How an agent in this project gets a working SolidCraft to build plugins against: the CLI in the cloud sandbox for `plugin check` and `plugin test`, and the real desktop app for installing, running and the UI test. The desktop app runs in the sandbox itself (see [The app in the cloud](#the-app-in-the-cloud)); the owner's PC is the fallback. What a plugin is and how to write one lives in the cortex (`cortex/pages/overview-how-to-build-a-solidcraft-plugin.md`); this skill is about the tools around it.
 
 Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and solidcraft-cli 0.67.0 built from upstream 641e72b7. The record is `sources/extract/exp-obtain-cli-and-app-2026-12-17.md`. Check versions again before trusting a detail.
 
@@ -13,9 +13,9 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 
 1. **Build** the component in the sandbox: Rust, target `wasm32-unknown-unknown`, then `wasm-tools component new`. See [Toolchain](#toolchain).
 2. **Check and test** with the CLI: `solidcraft-cli plugin check <package>` and `solidcraft-cli plugin test <package> --require-cases`. That's fast, and it catches what the docs don't spell out.
-3. **Ship to the PC**: copy the `.zip` to `/mnt/project-files/plugins/`, then `device_commit_files` to `C:\Users\avrahamas\code\solidcraft-plugins\`.
-4. **Install** in the app: Preferences › Plugins › Install plugin…, or `plugin.install` through MCP when it is allowed that folder.
-5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. Look at the result with the MCP `screenshot`.
+3. **Start the app in the sandbox**: `tools/cloud-app/start.sh` (see below). Copy the plugin's `.zip` to `/mnt/project-files/plugins/` too, so the owner has it.
+4. **Install** in the app: Preferences › Plugins › Install plugin… and `tools/cloud-app/ui.sh pickfile <zip>`, or `plugin.install` through MCP.
+5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. It reports fuel and host calls.
 6. **Test it in the UI. This step is required.** Click it as a user would, from its ribbon slot: its dialog, preview and result. A plugin that passes check, test and an MCP run can still be broken in the UI. See [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
 
 ## Toolchain
@@ -27,6 +27,15 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 - **wasm-tools:** `cargo install wasm-tools --locked`.
 - **Plugin builds need a toolchain that has the wasm target.** If `stable` lacks it you get `error[E0463]` on the first crate. Use `RUSTUP_TOOLCHAIN=1.99.1`, or `rustup target add wasm32-unknown-unknown`.
 - **Versions:** the plugin WIT is identical in v0.66.0 and 0.67.0, so a 0.67 CLI checks plugins for the 0.66 app. Re-check with `git diff v0.66.0 HEAD -- crates/craft-plugin/wit` when the versions move.
+
+## The app in the cloud
+
+The Linux build of the desktop app runs in the sandbox on a virtual screen (Xvfb, Vulkan on the CPU through Mesa lavapipe), and is driven with real clicks and keys (xdotool), screenshots, and MCP bridged to it. Everything a UI test needs worked there on 2026-12-17: the install review, the ribbon buttons, plugin dialogs with live preview, face picking, the result. Scripts and traps: [tools/cloud-app/README.md](../../../tools/cloud-app/README.md).
+
+- `tools/cloud-app/start.sh` unpacks the built app from `/mnt/project-files/tools/solidcraft-app-*.xz` and starts it in about 20 s. Building it again takes about 70 minutes (dev profile, `-j3`, then `-j1` for the engine crate; release builds run out of memory).
+- **The browser version is no substitute.** solidcraft.io/app and `apps/solidcraft-web` cannot run plugins: there is no WASM-in-browser plugin backend upstream.
+- **It is 0.67.0 (upstream main), the PC has 0.66.0.** The plugin WIT is the same. Before calling a plugin done for the owner, check the release notes for UI changes between the two, or do one last check on the PC.
+- Look at screenshots with the Read tool. `ui.sh shot` moves the pointer first, because the app repaints only on input.
 
 ## The app on the owner's PC
 
