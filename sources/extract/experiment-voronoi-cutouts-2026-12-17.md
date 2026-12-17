@@ -60,3 +60,20 @@ licence: MIT OR Apache-2.0
    5 passed, 0 failed
    ```
 9. Icon `icons/voronoi.svg` checked with `design-language/check_icons.py --strict` (PR 2): first draft `ok` with a style finding "stroke-width 1.6 is a hairline at 16-24 px"; redrawn at 2.55: `ok`, 0 findings.
+10. First run against SolidCraft itself (2026-12-17, solidcraft-cli 0.67.0 built from upstream 641e72b7 by the "Get SolidCraft app and CLI running" thread; Linux x86_64). `plugin check dist/voronoi-cutouts` failed with one error, reported by that thread:
+    ```
+    runtime.entries.panel.extensions: only an import or export slot claims file extensions and has a label
+    ```
+    The cause was an entry-level `"label"` on the two command entries. Moving each label to its ribbon slot (`"slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Panel"}]`) fixed it; run by us:
+    ```
+    voronoi-cutouts 0.1.0 (command plugin): no problems
+    entry   voronoi-cutouts.panel (command; fields: border, cells, height, relax, rounding, seed, thickness, wall, width)
+    entry   voronoi-cutouts.cut (command; fields: cells, depth, extent, face, height, relax, rounding, seed, wall, width)
+    pass  cut-off-the-face (cut), 246 ms
+    pass  cut-top-face (cut), 1320 ms
+    pass  panel-border-too-wide (panel), 247 ms
+    pass  panel-default (panel), 2035 ms
+    pass  panel-sharp-corners (panel), 640 ms
+    voronoi-cutouts 0.1.0: 5 passed, 0 failed, 0 skipped
+    ```
+    The cases' `expect.model` volumes (computed by the plugin's own arithmetic for exact fillets, tolerance 1e-4) matched SolidCraft's measured volumes, and the 40-hole panel with one `sketch.fillet` call over 240 corners and a `cut-top-face` design written as `"format": "solidcraft/57"` both worked.

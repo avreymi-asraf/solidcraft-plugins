@@ -46,5 +46,5 @@ Needs Rust with `wasm32-unknown-unknown` and `wasm-tools` (built with Rust 1.97,
 The mock host (`../../tools/mock-host`) runs the component with wasmtime, answers its commands with
 made-up replies and draws what it sketched; see its source header.
 
-Status: built and run in the mock host. Not yet run in SolidCraft itself, so the volumes in
+Status: `plugin check` passes and `plugin test --require-cases` passes 5 of 5 cases on solidcraft-cli 0.67.0 (2026-12-17). Not yet installed in the desktop app.
 `tests/` (the plugin's own exact arithmetic) are what `plugin test` should confirm.

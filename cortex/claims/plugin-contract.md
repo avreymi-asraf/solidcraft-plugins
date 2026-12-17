@@ -1733,3 +1733,10 @@ A plugin's workspace appears in the workspace switcher only after SolidCraft is 
   - [[sources/gridfinity-658edf9]], README.md, "The Gridfinity workspace"
     > after installing or updating the plugin, restart SolidCraft first
 - conditions: Workspaces since SolidCraft 0.51.2 (per `panel.rs` comment); README for 0.53.0, 2026-12-17.
+
+## command-entry-label-refused
+A command entry may not carry its own `"label"`: `plugin check` refuses it with "only an import or export slot claims file extensions and has a label" (reported under `runtime.entries.<name>.extensions`). Give a command's button text as its ribbon slot's `label` instead.
+- status: draft
+- basis: Our own experiment: the error was reported by another thread's run and the fix run by us, first-hand. It contradicts the docs' list of button labels, which names "the entry's own label".
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
+- conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), 2026-12-17; the other thread reports the same rule in v0.66.0's source.

@@ -19,7 +19,6 @@
     "entries": [
       {
         "name": "panel",
-        "label": "Voronoi Panel",
         "effect": "edit",
         "dialog_hook": true,
         "input_schema": {
@@ -45,11 +44,10 @@
               "description": "Change it for another pattern with the same settings."}
           }
         },
-        "slots": [{"kind": "ribbon", "name": "Model"}]
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Panel"}]
       },
       {
         "name": "cut",
-        "label": "Voronoi Cutout",
         "effect": "edit",
         "dialog_hook": true,
         "input_schema": {
@@ -80,7 +78,7 @@
             "seed": {"type": "integer", "title": "Seed", "default": 1, "minimum": 0}
           }
         },
-        "slots": [{"kind": "ribbon", "name": "Model"}]
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Cutout"}]
       }
     ],
     "ribbon_groups": [{"label": "Voronoi", "icon": "icons/voronoi.svg", "entries": ["panel", "cut"]}],

@@ -650,3 +650,10 @@ Drawing what a geometry plugin sketched (the mock host's SVG) caught a bug unit 
 - basis: One experiment of ours, first-hand.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 7
 - conditions: 2026-12-17.
+
+## fillet-batch-and-exact-volumes-confirmed
+In a real `plugin test` run, one `sketch.fillet` call with a `points` list rounded 240 corners of 40 closed `sketch.line` outlines, and the volumes a plugin computed itself for exact fillets (polygon area less r²·(tan(φ/2) − φ/2) per corner) matched SolidCraft's measured volumes within 1e-4.
+- status: draft
+- basis: Our own experiment, first-hand.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
+- conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), Linux x86_64, 2026-12-17.
