@@ -5,7 +5,7 @@ origin: "Claude, thread 'Plan a text-on-object lettering plugin'"
 published: 2026-12-17
 captured: 2026-12-17
 location: "plugins/lettering 0.1.0; solidcraft-cli 0.67.0 (641e72b7); cloud desktop app 0.67.0 (934fab2a)"
-version: lettering 0.1.0
+version: lettering 0.1.0, then 0.1.1
 read: full
 route: written here
 raw: sources/raw/exp-lettering-e2e-2026-12-17/
@@ -27,8 +27,8 @@ list and report as it handed them over, and screenshots: the UI before and after
 agent's pictures from the reply's camera, and two of the irrational agent's pictures.
 
 **Limits:** One sandbox with 4 cores, so the times are rough. MCP ran bridged (`--connect`) to the
-cloud app, not headless. The UI test covered about twenty steps by hand, not all 110 cases. Nothing
-was checked on the owner's PC (SolidCraft 0.66).
+cloud app, not headless. The UI test covered about twenty steps by hand, not all 110 cases. The
+owner's PC (SolidCraft 0.66) came later, in the 0.1.1 section.
 
 ## Setup
 - **Plugin:** two entries, `add` (ribbon "Lettering") and `edit` (ribbon "Edit Lettering", with a
@@ -130,3 +130,50 @@ milliseconds.
 - **Agents can see the result.** The reply's `look` is a camera aimed at the words; MCP
   `screenshot {camera}` and `solidcraft-cli snapshot --camera` render it face on (the raw folder has
   three such pictures).
+
+## 0.1.1: letter spacing and moving the words
+
+After the owner's PC test of 0.1.0 (SolidCraft 0.66.0, installed from the zip, by a separate agent
+at the owner's request: add, edit, undo, the Parameters table and an MCP run all worked), the owner
+asked for two things: several Hebrew words showed reversed in the dialog, and a way to move the
+whole text or a single letter, as simply as possible. Measured on 0.67.0 in the cloud app, and on
+the PC's 0.66.0 where marked.
+
+- **The dialog's text box lines up right-to-left words left to right** (0.66 on the PC, and
+  0.67): each Hebrew word is shaped right to left, but the words of "לבית שלי שלוש פינות" stand in
+  reverse order. The preview and the part read correctly, because `sketch.text` does its own bidi.
+  A host bug a plugin cannot fix (`screenshots/ui-0.1.1-hebrew-text-box-vs-preview.png`).
+- **Single letters can't be moved.** `sketch.text` makes one text object and no command explodes
+  it into curves. One text per letter would lose the shaping, Arabic joining and right-to-left
+  order. `sketch.text` takes `letter_spacing` (extra mm, or an expression) and `line_spacing`, so
+  0.1.1 adds a Letter spacing field. The run passes the spacing a straight line or arc needs, as
+  an expression of the size parameter, plus the person's extra mm.
+- **A face pick with `maxItems: 1` ignores a second click on the same face at another point**
+  (0.66 and 0.67): the point stays. Clearing the field (×) and clicking again works. Both dialogs
+  now say how to move the words.
+- **The first pick field fills from the viewport selection when a dialog opens**, so Edit's
+  optional Move to can start filled, and the words would then move to the selected face unasked.
+- **What the dialog hook sees, and what a `value` patch does** (the cortex question
+  dialog-hook-value-patch-vs-set-values). When Edit opened with a face selected, the hook's
+  `values` were `{"place": [<the pick>], "show_line": false}`: the pre-filled pick and the
+  checkbox. The fields the hook itself fills through `default` (lettering, text, size) were not in
+  them. A hook that returned `place: {value: []}` emptied the pre-filled pick, but in the dialog it
+  also undid every face the person clicked afterwards: the field showed the click while the
+  preview and the run got `[]`. The same hook, run by `plugin.run` in a CLI script with `place`
+  set (case edit-move), left the script's `place` alone: the reply's settings had the script's
+  point. So a `value` patch rules the dialog, every time the hook is called, and never changes
+  what a script sends. Since `values` alone can't tell the opening call from later ones, 0.1.1
+  keeps the pre-fill and shows a `hint` under Move to instead ("The words move to this spot. Clear
+  it to keep them where they are."). In the app (screenshots `ui-0.1.1-edit-*`): with a face
+  selected the hint shows and the preview shows the move; clearing keeps the words; a click near
+  the edge is refused in the preview with the fix; Update moves them; changing Letter spacing alone
+  keeps them in place.
+
+Results, with the build that ships (rebuilt byte for byte after the side experiment above): `plugin
+check` ok, `plugin test --require-cases` 11 of 11, `cargo test --lib` 15. e2e 115 of 115 with the
+CLI (`cli-0.1.1.*`) and 115 of 115 with MCP bridged to the app (`mcp-0.1.1.*`). The five new cases
+are letter spacing of 2 mm, -0.5 mm on Hebrew words, spacing on a circle, a refused overlap, and an
+edit of the spacing alone. edit-move now checks the reply's `place`, which needed `e2e.py`'s
+`contains()` to compare lists item by item. A lettering made by 0.1.0 opens in Edit with Letter
+spacing 0.
+

@@ -37,6 +37,7 @@ step, and visual.
 | Text | The words. One lettering takes up to about 80 Latin letters (see below); split longer words into several. | always |
 | Face (Move to, in Edit) | The face the words go on, centred on the click. Flat or round (cylinder, cone, sphere). In Edit, empty keeps the words where they are. | always |
 | Size | The height of a capital letter. | always |
+| Letter spacing | Extra space between the letters, in mm: above 0 spreads them out, below 0 brings them closer (at most half the Size closer). | always |
 | Relief | Raised, Recessed, Cut through. | always |
 | Depth | How far the letters stand out or sink in. | Raised or Recessed |
 | Line | Straight, Arc, Circle, Along an edge. | always |
@@ -53,6 +54,14 @@ step, and visual.
 In Edit Lettering every field but Lettering is optional: a field left out keeps the lettering's
 value, and an empty Move to or Edge keeps the face or edge. That holds for programs too (see
 [For agents](#for-agents)).
+
+**Moving the words.** While adding, clear Face (×) and click the new spot: the preview follows.
+For a lettering already made, click the new spot in Edit Lettering's Move to, on the same face or
+another. If a face is selected when Edit opens, SolidCraft fills Move to with it; a line under the
+field then says the words will move there, and clearing it keeps them where they are. Single
+letters can't be moved: SolidCraft keeps the words as one text, which is what keeps Hebrew and
+Arabic in the right order and Arabic letters joined. Letter spacing spreads them out or closes
+them up instead.
 
 What it refuses, in words that name the field to change: words that run off the face, past its
 edge, over a hole or into something raised on it; words longer than the circle or arc they follow
@@ -104,7 +113,10 @@ MCP, a CLI script) goes through the same code, so a refusal reads the same every
 
 Both entries are ordinary SolidCraft plugin entries. In a CLI script, or in MCP bridged to the app
 on 0.67, run them with `plugin.run {path, entry, approval, params}` on the installed folder (the
-approval comes from `plugin.install {dry_run: true}` or `plugin.tools`). A face or edge from a
+approval comes from `plugin.install {dry_run: true}` or `plugin.tools`). On the 0.66 app's MCP each
+entry is a command of its own: `call_command` with id `lettering.add` (or `lettering.edit`) and
+params `{approval, params: {...fields}}`, the approval from `plugin.tools {name: "lettering.add"}`.
+Fields sent flat, outside `params`, fail with "Lettering: is required". A face or edge from a
 script: `[{"type": "face", "body": "Body1", "point": [x, y, z]}]`, or `{"type": "edge", "body":
 "Body1", "index": 1}`; a point alone finds the face under it.
 
@@ -180,13 +192,26 @@ default toolchain lacks the target). Built against `craft:plugin@0.2.0` from Sol
 
 ## Status
 
-Version 0.1.0, 2026-12-17. On SolidCraft 0.67.0 (CLI and the desktop app in the cloud sandbox):
+Version 0.1.1, 2026-12-17. On SolidCraft 0.67.0 (CLI and the desktop app in the cloud sandbox):
 
 - `plugin check`: no problems. `plugin test --require-cases`: 11 of 11. `cargo test --lib`: 15.
-- e2e: 110 of 110 with the CLI and 110 of 110 with MCP bridged to the app, the same verdicts. 30 of
+- e2e: 115 of 115 with the CLI and 115 of 115 with MCP bridged to the app, the same verdicts. 30 of
   the cases came from a separate "irrational user" agent; every bug it found is fixed.
 - UI: installed from the zip and used by hand: both entries, the live preview, Hebrew and Latin,
-  every line kind, two letterings in one design, Edit, undo and the Parameters table.
-- Not yet tried in SolidCraft 0.66 on Windows. The plugin interface is the same in 0.66 and 0.67.
+  every line kind, two letterings in one design, Edit (moving, letter spacing), undo and the
+  Parameters table.
+- SolidCraft 0.66.0 on Windows (the owner's PC, version 0.1.0): installed from the zip, and Add,
+  Edit, undo, the Parameters table and an MCP run all worked.
+
+0.1.1 added Letter spacing, says in both dialogs how to move the words, and explains Edit's Move to
+when SolidCraft fills it from the selection. A lettering made by 0.1.0 opens in Edit with Letter
+spacing 0.
+
+Known SolidCraft issues (0.66 and 0.67), not the plugin's:
+
+- The dialog's text box shows several right-to-left words, such as Hebrew, in the wrong order,
+  though each word is right. The preview and the part have them in the right order.
+- A second click on the same face, at another point, doesn't move a face pick. Clear the field (×)
+  and click again.
 
 The full record, with what each test found: `sources/extract/exp-lettering-e2e-2026-12-17.md`.

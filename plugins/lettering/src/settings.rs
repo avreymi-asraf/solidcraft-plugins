@@ -92,6 +92,8 @@ pub struct Settings {
     /// The face; `None` only when editing a lettering without picking a new face.
     pub place: Option<Pick>,
     pub size: f64,
+    /// Extra mm between the letters, beyond what the font and the line give them.
+    pub spacing: f64,
     /// An installed font's family, or "" for the built-in Liberation Sans.
     pub font: String,
     pub style: Style,
@@ -133,6 +135,13 @@ impl Settings {
             p => Some(read_pick(p, "place", "face")?),
         };
         let size = positive(&v, "size", DEFAULT_SIZE, "the height of capital letters")?;
+        let spacing = number(&v, "letter_spacing", 0.0)?;
+        if spacing < -size / 2.0 {
+            return Err(invalid("letter_spacing", format!("must be at least -{} mm, half the Size: any closer and the letters run into each other", round6(size / 2.0))));
+        }
+        if spacing >= MAX_LENGTH {
+            return Err(invalid("letter_spacing", "must be below 100 m"));
+        }
         let font = match &v["font"] {
             Value::Null => String::new(),
             Value::String(s) => crate::fonts::family(s.trim()).to_string(),
@@ -188,6 +197,7 @@ impl Settings {
             text,
             place,
             size,
+            spacing,
             font,
             style,
             relief,
@@ -214,6 +224,7 @@ impl Settings {
             m.insert("place".into(), json!([pick_json(p, "face")]));
         }
         m.insert("size".into(), json!(round6(self.size)));
+        m.insert("letter_spacing".into(), json!(round6(self.spacing)));
         m.insert("font".into(), json!(crate::fonts::shown(&self.font)));
         m.insert("style".into(), json!(match self.style {
             Style::Regular => "regular",
