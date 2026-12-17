@@ -29,7 +29,7 @@ Where they live: `../sources/raw/`, `../sources/extract/<source-id>.md`. Docs an
 
 ## 3. Claims
 New here means: something an agent building its first SolidCraft plugin would not guess and that changes what it does: a requirement, a limit, a failure and its cause, a working pattern. Generic Rust or WebAssembly knowledge is not new.
-Every claim carries: the SolidCraft version or commit (and the WIT version) it holds for, the date, and for an experiment the toolchain versions and the OS.
+Conditions: a claim names the SolidCraft version or commit and the date when they are known and matter; they are optional otherwise. A claim from an experiment should carry them, with the toolchain versions and the OS (owner, 2026-12-17).
 
 ## 4. Pages
 Page types: method (a way to build a plugin, end to end), concept (a part of the contract: manifest, worlds, permissions, limits, testing), finding (something an experiment showed), comparison (methods or plugin kinds side by side).
