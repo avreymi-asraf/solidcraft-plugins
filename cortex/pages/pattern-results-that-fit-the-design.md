@@ -7,7 +7,7 @@ aliases: [what a run leaves behind, fully defined sketches, user parameters, tim
 # Results that fit the design
 
 ## In short
-Both community plugins take care over *what a run leaves in the design*, not only over getting the shape right. Teardrop (1.1.0) leaves fully defined sketches whose dimensions can be edited. Gridfinity (1.7.6) puts each part in its own component and timeline folder, adds named user parameters, and places a new part where it does not collide with what is already there. Each practice comes from one author's code, on SolidCraft 0.53.0, captured 2026-12-17. None is a vendor rule, and we have not observed any of the effects in the app.
+Both community plugins take care over *what a run leaves in the design*, not only over getting the shape right. Teardrop (1.1.0) constrains and dimensions its sketches and, by its author's account, leaves them fully defined with dimensions the user can edit. Gridfinity (1.7.6) puts each part in its own component and timeline folder, adds named user parameters, and places a new part where it does not collide with what is already there. Each practice comes from one author's code (and, where said, their README), on SolidCraft 0.53.0, captured 2026-12-17. None is a vendor rule, and we have not observed any of the effects in the app.
 
 ## The practices
 
@@ -20,7 +20,7 @@ Both community plugins take care over *what a run leaves in the design*, not onl
 **Placed clear of what is there (Gridfinity).** A new bin or base plate goes on the free spot nearest the origin, on the 42 mm grid, clear of the bounding boxes `inspect.measure` reports for existing bodies. This happens when the placement is Free spot and Position X and Y are left at 0. Edits, drawer plates and Quick parts are placed otherwise ([[claims/community-patterns#new-parts-placed-on-free-spot]]).
 
 ## What follows
-As we read it, the two authors share an aim: the user should be able to keep working on the result with the host's own tools (sketch dimensions, Parameters, the timeline) without coming back to the plugin. This fits the vendor's statement that plugins emit native features and that the host does not replay plugin code when parameters change ([[claims/plugin-contract#plugin-emits-native-features-only]]): whatever should stay editable has to be native. A skill could list these as options for a generator plugin. Which ones pay off depends on the plugin.
+As we read it, the two authors share an aim: the user should be able to keep working on the result with the host's own tools (sketch dimensions, Parameters, the timeline) without coming back to the plugin. This fits the vendor's statement (v0.66.0) that plugins emit native features and that the initial plugin boundary does not promise automatic replay of plugin code when parameters change ([[claims/plugin-contract#plugin-emits-native-features-only]]): what should stay editable without counting on such replay has to be native. A skill could list these as options for a generator plugin. Which ones pay off depends on the plugin.
 
 ## Where it stops holding
 - Each practice is from one plugin at SolidCraft 0.53.0. The component, folder and parameter commands they use are not described here; see the contract area.

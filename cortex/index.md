@@ -72,6 +72,7 @@ Contract, forms and budgets:
 - [[questions/dialog-hook-value-patch-vs-set-values]]: does a dialog hook's `value` patch overwrite what the user or a script set?
 - [[questions/do-control-calls-count-against-host-calls]]: do progress and cancel checks spend the 256 host calls? (narrowed: v0.66.0 docs say only `progress` does)
 - [[questions/host-ray-cast-command]]: is there a command that gives where a line leaves a body?
+- [[questions/pattern-gridfinity-refusal-shape]]: does Gridfinity refuse bad input with `invalid_input` naming the field, as the template and Teardrop do?
 
 Testing and publishing:
 - [[questions/test-failing-default-run]]: does a failing default run of an uncased entry count as a failure or a skip?
