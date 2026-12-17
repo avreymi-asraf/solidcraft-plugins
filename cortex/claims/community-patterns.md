@@ -101,7 +101,7 @@ Teardrop treats a `solid.extrude` reply whose `changed_bodies` is missing or emp
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
 ## invalid-input-names-the-pick
-Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pick one on the pick (`faces[i]`), mostly with a sentence that says what to do instead; it uses `trap` only for host replies it cannot use, but reports some unusable host replies (a face with no normal, centroid, bounding box or name) as `invalid_input` on the pick too.
+Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pick one on the pick (`faces[i]`), with a sentence that mostly says what is wrong and in a few cases what to do ("pick a face of a body", "pick it again"); it uses `trap` only for host replies it cannot use, but reports some unusable host replies (a face with no normal, centroid, bounding box or name) as `invalid_input` on the pick too.
 - status: draft
 - basis: One community plugin's code, first-hand; its refusal test cases match on words of the message.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`let field = format!("faces[{i}]")`), `invalid`, `run`, `first_curve`
@@ -250,7 +250,7 @@ Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quic
 
 ## feature-names-must-be-unique
 A plugin must not give its sketches or features fixed `name`s: SolidCraft refuses a feature name the design already has ("another feature is called `...`"), so the entry fails, preview included, the second time it runs in a design. Leave names out (SolidCraft numbers them) or make them unique.
-- status: draft
+- status: checked
 - basis: Two of our own experiments, first-hand, with two plugins: our Voronoi plugin in the app (with the owner's report of the same failure), and a community plugin, SKADIS Board Generator, whose `fit-coupon` failed with the same refusal over headless MCP after the plugin's earlier entries had run in the same design. The second shows the host's refusal again; that it was the plugin's own earlier feature that held the name is our reading of the sweep's order.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 12
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep (`skadis-board.fit-coupon`; `file.new` only before each plugin)
@@ -259,20 +259,20 @@ A plugin must not give its sketches or features fixed `name`s: SolidCraft refuse
 
 ## ribbon-group-button-opened-nothing
 In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdown) opened neither its menu nor a dialog when clicked; one button per entry (no `ribbon_groups`) opened each dialog at once.
-- status: draft
+- status: checked
 - basis: Our own experiment in the app (computer use) and the owner's report; one plugin, one machine. Not traced to a cause in the source.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 11 and 12
 - conditions: SolidCraft v0.66.0, Windows, 2026-12-17.
 
 ## ui-test-finds-what-cli-tests-miss
-`plugin test` passed every case while the plugin failed in the app's UI twice: a ribbon group button that opened nothing, and fixed feature names that broke a second run in one design (each `plugin test` case starts from a fresh design). A plugin needs a run in the real UI, including running each entry twice in one design.
+`plugin test` passed every case while the plugin failed in the app's UI twice: a ribbon group button that opened nothing, and fixed feature names that broke a second run in one design. Our conclusion, not the record's: test each plugin in the real UI too, including running each entry twice in one design.
 - status: draft
 - basis: Our own experiment, first-hand: CLI results and UI results for the same builds.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 10, 11 and 12
 - conditions: solidcraft-cli 0.67.0 and SolidCraft v0.66.0, 2026-12-17.
 
 ## form-reopening-edit-blocks-agents
-OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and that left an agent over MCP no way to change the gear: their edit entries failed with `interactive_required`, and OmiGears' `spur` takes no argument that names an existing gear (`record` was refused as unknown).
+OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and both edit entries failed over MCP with `interactive_required`; for OmiGears this left an agent no way to change the gear, since `spur` takes no argument that names an existing gear (`record` was refused as unknown). For First Gear Maker other routes were not checked.
 - status: draft
 - basis: Our own experiment, first-hand: the calls in order and their replies, and the edit entry's schema.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
@@ -283,7 +283,7 @@ OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by r
 
 ## gridfinity-edit-works-for-agents
 Gridfinity 1.7.6's `edit` entry, which takes the part as a pick plus only the fields to change, let an agent change a bin it had made in one call: `{"bin": [<body>], "cells_x": 2}` turned the 1x1x3 bin into a 2x1x3 one.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the call and its reply.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
     > {"err": false, "result": {"body": "Gridfinity bin 2x1x3 (83.5 x 41.5 x 25.1 mm)", "commands": 43}
@@ -291,7 +291,7 @@ Gridfinity 1.7.6's `edit` entry, which takes the part as a pick plus only the fi
 
 ## panel-selection-refusals
 Entries that act on what is selected in the plugin's own panel refused an agent's call with no arguments by asking for a click or a selection there: Machinability's and Moldability's `show` ("click a finding in the panel first"), five Nomenclature entries ("select one or more parts in the table first", in French) and SendCutSend's `pick` and `use` ("select a material in the SendCutSend table first").
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the refusals word for word. Only `{}` was tried; whether an agent could pass the panel row as an argument was not tested.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
     > machinability.show | "Machinability: click a finding in the panel first"
@@ -302,7 +302,7 @@ Entries that act on what is selected in the plugin's own panel refused an agent'
 - conditions: `solidcraft-cli 0.67.0 mcp --headless`, Workshop versions of 2026-12-17. TopOpt's `create-body` similarly names a panel button ("click 3. Optimize first") rather than its tool.
 
 ## refusal-lists-next-steps
-Two analysis plugins answered an agent's premature or stale call with every missing step in one message: TopOpt 0.13.0's `optimize`, called before setup, listed the three setup steps still missing, and Go/No-Go 0.5.2 reported a requirement on a body that did not exist with the entry that removes it and the bodies that do exist.
+TopOpt 0.13.0's `optimize`, called by an agent before setup, refused with every missing setup step in one message (three); in the same spirit, Go/No-Go 0.5.2's `check` marked a requirement on a body not made yet as pending, naming the entry that removes it and the bodies that do exist.
 - status: draft
 - basis: Our own experiment, first-hand: the two replies.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, TopOpt first attempt
@@ -313,7 +313,7 @@ Two analysis plugins answered an agent's premature or stale call with every miss
 
 ## check-result-headline-status-counts
 Go/No-Go 0.5.2's `check` returns, beside its details, a one-sentence `headline`, a `status` word (`review`) and counts of requirements by outcome (passed, failed, skipped, restating sizes, unparsed, unsupported), so an agent can decide from a few keys.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the reply.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 5
     > "headline": "Requirements 4/5 passed, 1 skipped (3 of them restate sizes); no advisories; coverage assertions only (not run: section area, snap fits).",
@@ -322,7 +322,7 @@ Go/No-Go 0.5.2's `check` returns, beside its details, a one-sentence `headline`,
 
 ## fix-reports-gone-kept-new
 Machinability 0.2.2's findings carry rule ids, severities and row numbers, and its `fix-finding` takes a finding's number and an action and replies with the findings that went, those kept, those new, and the new rating, so an agent sees the effect of a fix without another call.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: `rate` and `fix-finding` replies (cut at 500 characters in the record).
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Machinability
     > --- machinability.fix-finding {"action": "through", "finding": 2}
@@ -331,7 +331,7 @@ Machinability 0.2.2's findings carry rule ids, severities and row numbers, and i
 
 ## catalogue-flow-by-ids
 SolidParts 1.0.6 let an agent go from a text search to a placed, resized part in five calls, each taking ids the one before returned: `search` (part id), `sizes` (size id), `describe`, `insert` (component number), and `configure` on that component with a changed `Length`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the calls and replies.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, SolidParts (runs/07-solidparts.txt)
     > --- solidparts.configure {"component": 1, "changes": {"Length": "35 mm"}} 7.2s
@@ -339,7 +339,7 @@ SolidParts 1.0.6 let an agent go from a text search to a placed, resized part in
 
 ## most-entries-run-with-no-arguments
 Called once each with `{}`, 179 of the 305 non-job command tools of the 78 Workshop plugins ran; the plugin refused 73 and the schema 53. Generators typically made a default part and replied with its body name and key dimensions.
-- status: draft
+- status: checked
 - basis: Our own sweep, first-hand; "ran" means something ran with defaults, not that it did the right thing.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 3
     > sweep calls 366 Counter({'ok': 179, 'error': 73, 'skipped-job': 61, 'schema': 53})
@@ -349,7 +349,7 @@ Called once each with `{}`, 179 of the 305 non-job command tools of the 78 Works
 
 ## mcp-plus-failed-command-rolls-back
 MCP Plus 0.1.1's README says a failing script returns ok with `error: true` and keeps the steps before the error, but a script whose host command failed came back as a plugin error, and the box it had made before failing was gone from the design.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand, against the plugin's README as quoted in the record. That the failed host command is what turned it into a plugin error is our reading, in line with the vendor's rule that a refused host call discards the run ([[claims/plugin-contract#refusal-poisons-transaction]]).
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 4, MCP Plus README line and "run fails after a step", "design after"
     > "A failing script returns ok with `error: true`, so the steps before the error stay (a plugin error would roll the whole run back)."

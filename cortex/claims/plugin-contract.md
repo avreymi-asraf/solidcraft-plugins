@@ -227,7 +227,7 @@ Because a panel click runs one of the plugin's entries as an ordinary command, a
 
 ## plugin-call-is-one-transaction
 A plugin call is one transaction: a successful call is one undo step, and a failed guest call rolls back its design edits and deletes its staged file writes.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the plugin reference and the book (overview and Limits), from the same maintainers. Our own experiment saw the rollback of design edits once: an MCP Plus call that made a box and then failed left the design without that box. The undo step and the staged file writes were not observed.
   - [[sources/solidcraft-plugins-md-7830a1cc]], introduction
     > One successful plugin call is one undo step; a failed guest call rolls back the transaction. Granted file writes are staged and published only after the guest succeeds and the app commits. A rollback deletes staged files without replacing their targets.
@@ -1394,7 +1394,7 @@ A plugin's workspace appears in the workspace switcher only after SolidCraft is 
 
 ## log-message-over-limit-fails-run
 A log message longer than the 1 KiB limit fails the whole call rather than being cut: FDM Toolkit 0.24.0's `print-notes` failed with `plugin limit exceeded: log message length (1024 bytes): 1079 bytes`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand, one plugin; the limit itself is the vendor's ([[claims/plugin-contract#json-size-limits]]).
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
     > fdm-toolkit.print-notes | "FDM Toolkit: plugin limit exceeded: log message length (1024 bytes): 1079 bytes"
@@ -1402,7 +1402,7 @@ A log message longer than the 1 KiB limit fails the whole call rather than being
 
 ## granted-folder-subfolder-must-exist
 A plugin's file access below its granted folder is refused while the subfolder it names does not exist: TopOpt 0.13.0's `refresh`, `design-body`, `add-support` and `add-load` all failed with "permission denied: <path>: its folder does not exist (nothing exists below <granted folder>); create the folder first" until `topopt/solver` was created inside the granted folder by hand, after which the same calls and the whole flow ran.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the same refusal for five calls, then the same calls succeeding once the folder existed. That the host, not TopOpt, wrote the message is our reading of its wording.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, TopOpt first attempt
     > its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first

@@ -17,6 +17,8 @@ licence: "our record; plugin outputs quoted from community plugins under their o
 
 **Where it got its information:** First-hand: scripts we wrote and ran (raw folder), their printed output copied by the scripts into files, and those files quoted below. Plugin behaviour is the plugins' own; the host behaviour is solidcraft-cli 0.67.0. Numbers in item 2 and 3 are the printed output of `survey.py` and `report.py`, run on the saved manifests and tool list.
 
+**Correction to Text item 1 (found in verification):** `tools/install_all.py` in the raw folder re-zips every package it installs, not only those that nest plugin.json in a folder; SolidParts was the exception, installed from its original zip.
+
 **Limits:** One run per call; no repeat timing. The sweep calls each tool with `{}` only, so "ok" means "something ran with defaults", not "did the right thing". 16 importer/exporter tools were not called (they need a file path); 61 long-job entries were skipped by the sweep (a few were run by hand). Error categories in item 7 are our grouping, by reading each message. Token estimate is characters / 4.
 
 **Left out:** The Text cuts each reply at 500 characters (the sweep's refusals at 200) and quotes only the sweep's refusals; the successful sweep replies, the full tool list and the saved manifests are in the raw folder (`runs/09-sweep.jsonl`, `survey.json`, `scores.json`), not here. `scores.json` and `score.py` (a per-plugin scoring of the manifests) are not quoted, and nothing was drawn from them. Not drawn into claims: the Ball Chain Lab regression entries shipped as tools, the long-job timings, and the McMaster-Carr helper app message.
