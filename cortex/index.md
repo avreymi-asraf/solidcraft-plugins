@@ -46,6 +46,11 @@
 
 ## Package, install and publish
 - Claims: [[claims/package-publish]]: the zip, install review and hashes, grants, GitHub releases and updates, host-version gates, Workshop publishing
+- [[pages/package-layout-and-zip]]: what the package folder and the zip hold, the layouts and limits the host accepts, and why tests stay out
+- [[pages/install-approval-and-grants]]: the routes in, the dry run and its hashes, what `approve` may contain, why a rebuild must be reinstalled, grants versus run consent
+- [[pages/publish-github-releases-and-updates]]: how a GitHub release must look to be installed from a URL or offered as an update, and a release pipeline
+- [[pages/publish-host-version-gates]]: which SolidCraft versions a release runs on: unknown-field refusal, `min_host_version`, `extensions`, one release per host range
+- [[pages/publish-solidcraft-workshop]]: the `solidcraft-workshop.json` listing as two community plugins write it, and where it does not match the manifest
 
 ## Patterns from community plugins
 - Claims: [[claims/community-patterns]]: what working community plugins and the template do that the docs do not say
@@ -56,3 +61,5 @@
 - [[questions/do-control-calls-count-against-host-calls]]: do progress and cancel checks spend the 256 host calls?
 - [[questions/dialog-hook-value-patch-vs-set-values]]: does a dialog hook's `value` patch overwrite what the user or a script set?
 - [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin?
+- [[questions/publish-what-does-the-workshop-check]]: what the Workshop requires of `solidcraft-workshop.json`, what it checks, and what its `permissions` mean
+- [[questions/publish-release-tag-vs-manifest-version]]: must a release tag equal the packaged `version` for an update to be offered?
