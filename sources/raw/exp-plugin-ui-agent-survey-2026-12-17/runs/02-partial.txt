@@ -1,0 +1,52 @@
+### fail script
+{
+ "err": true,
+ "result": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`"
+}
+### design after
+{
+ "err": false,
+ "result": {
+  "error": false,
+  "text": "0 bodies, 0 parts, total volume 0"
+ },
+ "fuel": 26947001,
+ "calls": 2,
+ "ms": 7
+}
+### bad arg strict
+{
+ "rpc_error": {
+  "code": -32602,
+  "message": "mcp-plus.run: unknown argument `extra`; its arguments are: code"
+ }
+}
+### wrong type
+{
+ "rpc_error": {
+  "code": -32602,
+  "message": "go-no-go.spec: argument `thread` must be of type \"string\""
+ }
+}
+### spec
+{
+ "err": false,
+ "result": {
+  "clearance_hole_mm": {
+   "close": 8.4,
+   "loose": 10.0,
+   "normal": 9.0
+  },
+  "coarse": true,
+  "minor_d_mm": 6.647,
+  "nominal_d_mm": 8.0,
+  "notes": [],
+  "pitch_mm": 1.25,
+  "spec": "M8x1.25",
+  "standing": "stock",
+  "tap_drill_mm": 6.8
+ },
+ "fuel": 72051,
+ "calls": 0,
+ "ms": 0
+}

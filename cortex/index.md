@@ -18,7 +18,7 @@
 - Claims: [[claims/dialogs-and-inputs]]: input schemas and dialogs, `x-solidcraft-*` annotations, conditions, dialog hooks, selection and folder fields, preview, placement, entries as agent tools
 - [[pages/entry-forms-from-input-schemas]]: how an `input_schema` becomes a dialog: field order, `oneOf` choices, `mm` lengths, conditions, selection and folder fields, `$defs`, icons; why the plugin still validates in code
 - [[pages/dialog-hooks-and-live-preview]]: `dialog_hook` / `update-fields` setup and patches, the hook's pre-run call for scripts and MCP, live preview without grants, `plugin.preview`
-- [[pages/entry-placement-and-agent-use]]: slots and what they really add, `host_ui: false`, entries run without a form, entries as strict MCP tools
+- [[pages/entry-placement-and-agent-use]]: slots and what they really add, `host_ui: false`, entries run without a form, entries as strict MCP tools, and what worked and broke when an agent ran the 78 Workshop plugins over MCP
 
 ## Build methods and toolchains
 - Claims: [[claims/build-methods]]: languages, toolchains, build target, component wrapping, crate setup, WIT files and binding generators
@@ -85,3 +85,4 @@ Testing and publishing:
 - [[questions/publish-release-tag-vs-manifest-version]]: must a release tag equal the packaged `version` for an update to be offered?
 - [[questions/publish-what-does-the-workshop-check]]: what the Workshop requires of `solidcraft-workshop.json`, what it checks, and what its `permissions` mean
 - [[questions/publish-update-offer-host-version-gate]]: is an installed plugin offered an update whose `min_host_version` its host does not meet?
+- [[questions/publish-install-zip-top-folder]]: does `plugin.install` accept a zip with `plugin.json` inside one top-level folder (reference) or only at the root (our MCP survey, 0.67.0)?

@@ -528,8 +528,8 @@ Teardrop's README says the expected volumes (and some centres of mass) of all it
 - conditions: 25 cases on four test designs, Teardrop 1.1.0. Captured 2026-12-17.
 
 ## host-tests-as-json-cases-in-package
-Gridfinity keeps host tests as JSON files in `package/<id>/tests/`, each naming an `entry`, its `params`, optionally a `design` file to start from, and an `expect` of either the model (body count, total volume) with a `tolerance` beside it and optionally a `reply`, or an error (kind and message), and runs them with `solidcraft-cli plugin test package/<id>`.
-- status: draft
+Gridfinity keeps host tests as JSON files in `package/<id>/tests/`, each naming an `entry`, its `params`, optionally a `design` file to start from, and an `expect` of either the model (body count and/or total volume, with a `tolerance` in some cases) and optionally a `reply`, or an error (kind and message), and runs them with `solidcraft-cli plugin test package/<id>`.
+- status: checked
 - basis: One community plugin's README and its test files, first-hand for its own use; we did not run them.
   - [[sources/gridfinity-658edf9]], README.md, "Build", last paragraph
     > `solidcraft-cli plugin test package/gridfinity` runs each one on the real host and checks the body count and volume.
@@ -579,7 +579,7 @@ Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin r
 
 ## command-entry-label-refused
 `plugin check` refuses a command entry that has a `label` key, with an error that names the `extensions` field: "only an import or export slot claims file extensions and has a label"; only importer and exporter entries take `label` and `extensions`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand, plus the host source it points to.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
     > error   runtime.entries.panel.extensions: only an import or export slot claims file extensions and has a label
@@ -588,29 +588,29 @@ Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin r
 
 ## cli-builds-from-source
 `solidcraft-cli` can be built from the public upstream source with `cargo build -p solidcraft-cli`; the tree is all Rust, the pinned toolchain installs itself, and the plate-maker example then passes `plugin check` and `plugin test --require-cases`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Routes to a CLI in the sandbox" and "Building and testing the official plate-maker example"
-- conditions: upstream 641e72b7 (0.67.0), Rust 1.99.1, Linux x86_64, 4 cores and 15 GB RAM: about 35 minutes with `-j3`; default parallelism ran out of memory. 2026-12-17.
+- conditions: upstream 641e72b7 (0.67.0), Rust 1.99.1, Linux x86_64, 4 cores and 15 GB RAM: about 35 minutes (34m59s) with `-j3`; a build at default parallelism, run beside `cargo install wasm-tools`, was killed (SIGKILL). 2026-12-17.
 
 ## pypi-wheel-downloads-cli-from-github
 The `solidcraft` package on PyPI is pure Python and downloads `solidcraft-cli` from GitHub releases on first use, so it does not help where GitHub release downloads are blocked.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the wheel's file list and `solidcraft/_download.py`.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Routes to a CLI in the sandbox"
 - conditions: solidcraft 0.66.0 on PyPI, 2026-12-17.
 
 ## mcp-server-file-scope
-The SolidCraft MCP server reads plugin packages only inside its allowed folders (the open design's folder, folders it opened or saved designs in, its recovery and scratch folders, and each `--allow-path DIR`), so `plugin.check` or `plugin.install` on any other folder is refused until the server is started with `--allow-path`.
-- status: draft
-- basis: Our own experiment, first-hand, agreeing with the vendor's MCP doc.
+The SolidCraft MCP server reads plugin packages only inside its allowed folders (the open design's folder, folders it opened or saved designs in, its recovery and scratch folders, and each `--allow-path DIR`), so `plugin.check` on another folder was refused, with the allowed folders listed and `--allow-path DIR` named as the way to add one.
+- status: checked
+- basis: Our own experiment, first-hand for `plugin.check`; the folder list comes from the vendor's MCP doc as summarised in the record. How `plugin.install` is scoped is not in this source.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
     > allow another folder with `--allow-path DIR`
 - conditions: SolidCraft v0.66.0 on Windows, MCP server as configured in the Claude desktop app, 2026-12-17.
 
 ## mock-host-runs-plugins-without-solidcraft
 A small wasmtime 48 host (`tools/mock-host`) can run a command plugin's component outside SolidCraft: it answers `commands::run` with mock replies (canned ones from a `--replies` file), counts the commands run, the host calls and the fuel used, and runs the `tests/*.json` cases as pass/fail without checking `expect.model`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: built and used on Voronoi Cutouts. Not compared against SolidCraft's own answers yet.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 4, 5 and 8
 - conditions: wasmtime 48.0.11 (SolidCraft's `craft-plugin-wasm` pins wasmtime 48), 2026-12-17.
@@ -630,8 +630,24 @@ Drawing what a geometry plugin sketched (the mock host's SVG) caught a bug unit 
 - conditions: 2026-12-17.
 
 ## fillet-batch-and-exact-volumes-confirmed
-In a real `plugin test` run, one `sketch.fillet` call with a `points` list rounded 240 corners of 40 closed `sketch.line` outlines, and the volumes a plugin computed itself for exact fillets (polygon area less r²·(tan(φ/2) − φ/2) per corner) matched SolidCraft's measured volumes within 1e-4.
-- status: draft
+In a real `plugin test` run, one `sketch.fillet` call rounded the 240 corners of a 40-hole panel, and the volumes the plugin computed by its own arithmetic for exact fillets matched SolidCraft's measured volumes within 1e-4.
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
 - conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), Linux x86_64, 2026-12-17.
+
+## mcp-error-carries-last-log-lines
+Over MCP, the error text of at least one failed plugin run carried the last lines the plugin logged, so the agent got the plugin's own log without asking for it: FDM Threads' `diagnostics` refusal went on with "The last lines the plugin logged before it stopped:" and a `warn:` line.
+- status: checked
+- basis: Our own experiment, first-hand, one plugin; the vendor's book describes the same for the app ([[claims/check-test-debug#failure-shows-last-three-log-lines]]).
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
+    > fdm90-threads.diagnostics | "FDM Threads: select the inside of a hole (or the outside of a shaft) first\nThe last lines the plugin logged before it stopped:\nwarn: selection:
+- conditions: solidcraft-cli 0.67.0 over headless MCP, FDM Threads 2.9.3, 2026-12-17. One plugin seen; the full text in the raw sweep log (sources/raw/exp-plugin-ui-agent-survey-2026-12-17/runs/09-sweep.jsonl) ends with one `warn:` line.
+
+## computer-use-clicks-ignored-by-app
+In one session driving the desktop app through computer use, keyboard input reached SolidCraft 0.66.0 (Ctrl+, opened Preferences, S opened command search) but no injected mouse click had any effect, in Preferences or the main window, slow move, press and release included.
+- status: checked
+- basis: Our own experiment, first-hand, one session on one machine; the cause was not found. An earlier session on the same app did click ribbon buttons ([[claims/community-patterns#ribbon-group-button-opened-nothing]]), so this is not shown to hold always.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 9
+    > but no injected mouse click had any effect, in Preferences or the main window, including slow move/press/release sequences.
+- conditions: SolidCraft 0.66.0 on the owner's Windows PC, computer use, 2026-12-17 about 09:20-09:35 UTC; the session ended when the PC locked.

@@ -1,0 +1,34 @@
+### file.new
+{
+ "isError": false,
+ "result": {
+  "name": "Untitled"
+ }
+}
+### run ok
+{
+ "err": false,
+ "result": {
+  "error": false,
+  "text": "+ A: vol 1000  bbox [0, 0, 0]..[10, 10, 10]  faces 6\nbodies now: 1, total volume 1000"
+ },
+ "fuel": 31880960,
+ "calls": 5,
+ "ms": 6
+}
+### run fails after a step
+{
+ "err": true,
+ "result": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`"
+}
+### design after
+{
+ "err": false,
+ "result": {
+  "error": false,
+  "text": "1 bodies, 0 parts, total volume 1000\ntop level: A (vol 1000, bbox [0, 0, 0]..[10, 10, 10], faces 6)"
+ },
+ "fuel": 30200668,
+ "calls": 2,
+ "ms": 4
+}

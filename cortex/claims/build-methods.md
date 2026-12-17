@@ -342,36 +342,36 @@ Gridfinity's release build sets `RUSTFLAGS="--remap-path-prefix=$HOME=~"`, so th
 - conditions: Gridfinity 1.7.6, 2026-12-17.
 
 ## build-needs-pinned-toolchain-target
-A plugin build under a Rust toolchain without the `wasm32-unknown-unknown` target fails with `error[E0463]` (can't find crate for `core`/`std`) on the first dependency; selecting a toolchain that has it (here `RUSTUP_TOOLCHAIN=1.99.1`) fixes it.
-- status: draft
+A plugin build under a Rust toolchain without the `wasm32-unknown-unknown` target fails with `error[E0463]` (in our run, on crate `zmij`: no `wasm32-unknown-unknown` std); selecting a toolchain that has it (here `RUSTUP_TOOLCHAIN=1.99.1`) fixes it.
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
 - conditions: sandbox where `stable` had only the host target and 1.99.1 (installed by SolidCraft's rust-toolchain.toml) had wasm32. 2026-12-17.
 
 ## component-imports-only-used-interfaces
-A Rust component built with wit-bindgen 0.63 against a full world (`command-plugin`, `command-dialog-plugin`) imports only the interfaces the code calls: two built plugins that call only `commands::run` (one with a dialog hook) import just `types` and `commands`. Whether SolidCraft then asks for fewer grants is not tested.
-- status: draft
+Two Rust components built for SolidCraft (the official plate-maker example and Voronoi Cutouts, `command-dialog-plugin`, wit-bindgen 0.63) each import only `types` and `commands`, plus their exports: the component imports only the interfaces the plugin uses, not the whole world. Whether SolidCraft then asks for fewer grants is not tested.
+- status: checked
 - basis: Our own experiment, first-hand: `wasm-tools component wit` on two built components. Whether SolidCraft relies on this is not tested.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 1 and 3
 - conditions: wit-bindgen 0.63.0, wasm-tools 1.264.0, rustc 1.97.0, Linux x86_64, 2026-12-17.
 
 ## native-cargo-test-with-wit-bindgen
 With `crate-type = ["cdylib", "rlib"]`, `cargo test --lib` builds and runs a plugin crate's tests natively (x86_64) with the `wit_bindgen::generate!` bindings in the same crate.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 3
 - conditions: wit-bindgen 0.63.0, rustc 1.97.0, Linux x86_64, 2026-12-17.
 
 ## wit-unchanged-066-to-067
 `plugin.wit` (`craft:plugin@0.2.0`) is identical (empty `diff`) at SolidCraft 7830a1cc (v0.66.0) and 641e72b7 (v0.67.0); that a plugin built against one links against the other is expected but not run.
-- status: draft
+- status: checked
 - basis: Our own diff of the two files, first-hand. "Links against both" is inferred from the identical WIT, not run.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 2
 - conditions: 2026-12-17.
 
 ## build-times-and-sizes
 On a Linux x86_64 sandbox a first `cargo install wasm-tools` takes about 2 minutes; a small plugin's release build about 13 s; components measured 70,561 bytes (plate-maker) and 163,029 bytes (Voronoi Cutouts at `opt-level = "s"`; 200,000 bytes, about 23 % larger, at `opt-level = 3`). One machine, one build each.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand, one machine.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 1 and 3
 - conditions: rustc 1.97.0, wasm-tools 1.264.0, 2026-12-17.

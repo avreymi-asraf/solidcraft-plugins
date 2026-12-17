@@ -1,0 +1,251 @@
+### mcp-plus.run
+{
+ "content": [
+  {
+   "text": "{\n  \"result\": {\n    \"error\": false,\n    \"text\": \"+ Plate: vol 18295.2213  bbox [0, 0, 0]..[60, 40, 8]  faces 10\\nbodies now: 1, total volume 18295.221\"\n  },\n  \"usage\": {\n    \"deadline_ms\": 30000,\n    \"fuel_consumed\": 30012352,\n    \"fuel_limit\": 50000000000,\n    \"host_calls\": 9,\n    \"host_calls_limit\": 256,\n    \"memory_limit_bytes\": 134217728,\n    \"memory_peak_bytes\": 5439488,\n    \"running_ms\": 14\n  }\n}",
+   "type": "text"
+  }
+ ],
+ "structuredContent": {
+  "result": {
+   "result": {
+    "error": false,
+    "text": "+ Plate: vol 18295.2213  bbox [0, 0, 0]..[60, 40, 8]  faces 10\nbodies now: 1, total volume 18295.221"
+   },
+   "usage": {
+    "deadline_ms": 30000,
+    "fuel_consumed": 30012352,
+    "fuel_limit": 50000000000,
+    "host_calls": 9,
+    "host_calls_limit": 256,
+    "memory_limit_bytes": 134217728,
+    "memory_peak_bytes": 5439488,
+    "running_ms": 14
+   }
+  }
+ }
+}
+### mcp-plus.design
+{
+ "content": [
+  {
+   "text": "{\n  \"result\": {\n    \"error\": false,\n    \"text\": \"1 bodies, 0 parts, total volume 18295.221\\ntop level: Plate (vol 18295.2213, bbox [0, 0, 0]..[60, 40, 8], faces 10)\"\n  },\n  \"usage\": {\n    \"deadline_ms\": 30000,\n    \"fuel_consumed\": 27272500,\n    \"fuel_limit\": 50000000000,\n    \"host_calls\": 2,\n    \"host_calls_limit\": 256,\n    \"memory_limit_bytes\": 134217728,\n    \"memory_peak_bytes\": 5439488,\n    \"running_ms\": 11\n  }\n}",
+   "type": "text"
+  }
+ ],
+ "structuredContent": {
+  "result": {
+   "result": {
+    "error": false,
+    "text": "1 bodies, 0 parts, total volume 18295.221\ntop level: Plate (vol 18295.2213, bbox [0, 0, 0]..[60, 40, 8], faces 10)"
+   },
+   "usage": {
+    "deadline_ms": 30000,
+    "fuel_consumed": 27272500,
+    "fuel_limit": 50000000000,
+    "host_calls": 2,
+    "host_calls_limit": 256,
+    "memory_limit_bytes": 134217728,
+    "memory_peak_bytes": 5439488,
+    "running_ms": 11
+   }
+  }
+ }
+}
+### mcp-plus.run failing
+{
+ "content": [
+  {
+   "text": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`",
+   "type": "text"
+  }
+ ],
+ "isError": true,
+ "structuredContent": {
+  "result": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`"
+ }
+}
+### gng set-req
+{
+ "content": [
+  {
+   "text": "{\n  \"result\": {\n    \"targets\": {\n      \"Lid\": {\n        \"lines\": [\n          \"bbox 60 40 3\"\n        ],\n        \"process\": null\n      },\n      \"Plate\": {\n        \"lines\": [\n          \"single_solid\",\n          \"bbox 60 40 8\",\n          \"holes 4\",\n          \"hole d=6 through count=4\"\n        ],\n        \"process\": null\n      }\n    }\n  },\n  \"usage\": {\n    \"deadline_ms\": 30000,\n    \"fuel_consumed\": 239472,\n    \"fuel_limit\": 20000000000,\n    \"host_calls\": 2,\n    \"host_calls_limit\": 256,\n    \"memory_limit_bytes\": 67108864,\n    \"memory_peak_bytes\": 1179648,\n    \"running_ms\": 0\n  }\n}",
+   "type": "text"
+  }
+ ],
+ "structuredContent": {
+  "result": {
+   "result": {
+    "targets": {
+     "Lid": {
+      "lines": [
+       "bbox 60 40 3"
+      ],
+      "process": null
+     },
+     "Plate": {
+      "lines": [
+       "single_solid",
+       "bbox 60 40 8",
+       "holes 4",
+       "hole d=6 through count=4"
+      ],
+      "process": null
+     }
+    }
+   },
+   "usage": {
+    "deadline_ms": 30000,
+    "fuel_consumed": 239472,
+    "fuel_limit": 20000000000,
+    "host_calls": 2,
+    "host_calls_limit": 256,
+    "memory_limit_bytes": 67108864,
+    "memory_peak_bytes": 1179648,
+    "running_ms": 0
+   }
+  }
+ }
+}
+### gng intent
+{
+ "content": [
+  {
+   "text": "{\n  \"result\": {\n    \"intent\": {\n      \"lines\": [\n        \"single_solid\",\n        \"bbox 60 40 8\",\n        \"holes 4\",\n        \"hole d=6 through count=4\"\n      ],\n      \"material\": \"PETG\",\n      \"process\": \"printed\",\n      \"up\": \"+Z\"\n    },\n    \"notes\": [],\n    \"target\": \"Plate\"\n  },\n  \"usage\": {\n    \"deadline_ms\": 30000,\n    \"fuel_consumed\": 195445,\n    \"fuel_limit\": 20000000000,\n    \"host_calls\": 2,\n    \"host_calls_limit\": 256,\n    \"memory_limit_bytes\": 67108864,\n    \"memory_peak_bytes\": 1179648,\n    \"running_ms\": 0\n  }\n}",
+   "type": "text"
+  }
+ ],
+ "structuredContent": {
+  "result": {
+   "result": {
+    "intent": {
+     "lines": [
+      "single_solid",
+      "bbox 60 40 8",
+      "holes 4",
+      "hole d=6 through count=4"
+     ],
+     "material": "PETG",
+     "process": "printed",
+     "up": "+Z"
+    },
+    "notes": [],
+    "target": "Plate"
+   },
+   "usage": {
+    "deadline_ms": 30000,
+    "fuel_consumed": 195445,
+    "fuel_limit": 20000000000,
+    "host_calls": 2,
+    "host_calls_limit": 256,
+    "memory_limit_bytes": 67108864,
+    "memory_peak_bytes": 1179648,
+    "running_ms": 0
+   }
+  }
+ }
+}
+### gng check
+{
+ "content": [
+  {
+   "text": "{\n  \"result\": {\n    \"advisories\": [],\n    \"coverage\": {\n      \"not_run\": [\n        \"section area\",\n        \"snap fits\"\n      ],\n      \"pairs_checked\": 0,\n      \"scope\": \"assertions\",\n      \"unchecked_pairs\": []\n    },\n    \"headline\": \"Requirements 4/5 passed, 1 skipped (3 of them restate sizes); no advisories; coverage assertions only (not run: section area, snap fits).\",\n    \"intended_fits\": [],\n    \"print\": {\n      \"Plate\": {\n        \"bed_contact_mm2\": 2286.9026644707683,\n        \"footprint_mm\": [\n          60.0,\n          40.0\n        ],\n        \"height_mm\": 8.0,\n        \"material\": \"PETG\",\n        \"min_printable_wall_mm\": 1.0,\n        \"nozzle_mm\": 0.4,\n        \"overhang_deg\": 45.0,\n        \"overhang_mm2\": 0.0,\n        \"plan_mm\": [\n          60.0,\n          40.0\n        ],\n        \"support_free\": true,\n        \"up\": \"+Z\",\n        \"up_stated\": true\n      }\n    },\n    \"problems\": [],\n    \"requirements\": {\n      \"failed\": 0,\n      \"passed\": 4,\n      \"restating_sizes\": 3,\n      \"skipped\": 1,\n      \"unparsed\": 0,\n      \"unsupported\": 0\n    },\n    \"status\": \"review\",\n    \"targets\": [\n      {\n        \"failed\": [],\n        \"passed\": [],\n        \"skipped\": [\n          {\n            \"msg\": \"pending: no body named Lid yet. If it was renamed or deleted, update or remove this requirement (remove-requirements). Bodies: Plate\",\n            \"src\": \"bbox 60 40 3\",\n            \"target\": \"Lid\"\n          }\n        ],\n        \"target\": \"Lid\",\n        \"unparsed\": [],\n        \"unsupported\": []\n      },\n      {\n        \"failed\": [],\n        \"passed\": [\n          {\n            \"msg\": \"one closed solid\",\n            \"src\": \"single_solid\",\n            \"target\": \"Plate\"\n          },\n          {\n            \"msg\": \"measured 60.00 \u00d7 40.00 \u00d7 8.00\",\n            \"src\": \"bbox 60 40 8\",\n            \"target\": \"Plate\"\n          },\n          {\n            \"msg\": \"4 holes\",\n            \"src\": \"holes 4\",\n            \"target\": \"Plate\"\n          },\n          {\n            \"msg\": \"4 matching, need \u2265 4\",\n            \"src\": \"hole d=6 through count=4\",\n            \"target\": \"Plate\"\n          }\n        ],\n        \"skipped\": [],\n        \"target\": \"Plate\",\n        \"unparsed\": [],\n        \"unsupported\": []\n      }\n    ]\n  },\n  \"usage\": {\n    \"deadline_ms\": 600000,\n    \"fuel_consumed\": 173386489,\n    \"fuel_limit\": 20000000000,\n    \"host_calls\": 42,\n    \"host_calls_limit\": 1048576,\n    \"memory_limit_bytes\": 67108864,\n    \"memory_peak_bytes\": 3407872,\n    \"running_ms\": 55\n  }\n}",
+   "type": "text"
+  }
+ ],
+ "structuredContent": {
+  "result": {
+   "result": {
+    "advisories": [],
+    "coverage": {
+     "not_run": [
+      "section area",
+      "snap fits"
+     ],
+     "pairs_checked": 0,
+     "scope": "assertions",
+     "unchecked_pairs": []
+    },
+    "headline": "Requirements 4/5 passed, 1 skipped (3 of them restate sizes); no advisories; coverage assertions only (not run: section area, snap fits).",
+    "intended_fits": [],
+    "print": {
+     "Plate": {
+      "bed_contact_mm2": 2286.9026644707683,
+      "footprint_mm": [
+       60.0,
+       40.0
+      ],
+      "height_mm": 8.0,
+      "material": "PETG",
+      "min_printable_wall_mm": 1.0,
+      "nozzle_mm": 0.4,
+      "overhang_deg": 45.0,
+      "overhang_mm2": 0.0,
+      "plan_mm": [
+       60.0,
+       40.0
+      ],
+      "support_free": true,
+      "up": "+Z",
+      "up_stated": true
+     }
+    },
+    "problems": [],
+    "requirements": {
+     "failed": 0,
+     "passed": 4,
+     "restating_sizes": 3,
+     "skipped": 1,
+     "unparsed": 0,
+     "unsupported": 0
+    },
+    "status": "review",
+    "targets": [
+     {
+      "failed": [],
+      "passed": [],
+      "skipped": [
+       {
+        "msg": "pending: no body named Lid yet. If it was renamed or deleted, update or remove this requirement (remove-requirements). Bodies: Plate",
+        "src": "bbox 60 40 3",
+        "target": "Lid"
+       }
+      ],
+      "target": "Lid",
+      "unparsed": [],
+      "unsupported": []
+     },
+     {
+      "failed": [],
+      "passed": [
+       {
+        "msg": "one closed solid",
+        "src": "single_solid",
+        "target": "Plate"
+       },
+       {
+        "msg": "measured 60.00 \u00d7 40.00 \u00d7 8.00",
+        "src": "bbox 60 40 8",
+        "target": "Plate"
+       },
+       {
+        "msg": "4 holes",
+        "src": "holes 4",
+        "target": "Plate"
+       },
+       {
+        "msg": "4 matching, need \u2265 4",
+        "src": "hole d=6 through count=4",
+        "target": "Plate"
+       }
+      ],
+      "skipped": [],
+      "target": "Plate",
+      "unparsed": [],
+      "unsupported": []
+     }
+    ]
+   },
+   "usage": {
+    "deadline_ms": 600000,
+    "fuel_consumed": 173386489,

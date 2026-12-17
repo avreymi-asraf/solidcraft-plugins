@@ -28,6 +28,10 @@ The CLI is a separate process: it does not inherit the desktop's plugin settings
 ## The desktop
 A desktop control client must send `plugin.run` as one standalone `engine.execute`, never inside `engine.batch` or `engine.script` ([[claims/check-test-debug#desktop-needs-standalone-plugin-run]]). Listing or enabling a plugin in Preferences > Plugins never runs it ([[claims/check-test-debug#listing-never-executes]]); the test guide adds that its build has no plugin action panel or installer, while the vendor's tutorial at the same commit describes an install screen in Preferences > Plugins and the plugin reference describes docked panels ([[claims/package-publish#install-ui-shows-requests]], [[claims/plugin-contract#panel-is-command-plugin-with-ui]]); which build the guide describes is open ([[questions/test-guide-describes-which-build]]).
 
+Driving the app by computer use is not reliable yet. In one session on SolidCraft 0.66.0 the keyboard reached the app and no injected mouse click did, though an earlier session had clicked ribbon buttons ([[claims/check-test-debug#computer-use-clicks-ignored-by-app]]). The keyboard route (S for command search, Ctrl+, for Preferences) is the one to try first. Running "Install Plugin" from command search gave only the error "provide exactly one of path or url" ([[claims/package-publish#install-from-command-search-has-no-picker]]).
+
+The same headless MCP server is also the way to see a plugin as an agent sees it: `solidcraft-cli --plugins-dir D --keep-plugin-approvals mcp --headless` lists every entry as a tool and runs it ([[claims/package-publish#headless-approvals-per-run]] for the flags), and a failed run's error carries the plugin's last log lines ([[claims/check-test-debug#mcp-error-carries-last-log-lines]]; see [[pages/entry-placement-and-agent-use]]).
+
 ## Where it stops holding
 - The script form, the desktop rule and the CLI/desktop settings split rest on the test guide alone, written for a Windows test distribution; paths in a script are relative to where the CLI runs.
 - The flow itself (inspect, approval hash, run) is also in the runtime reference.

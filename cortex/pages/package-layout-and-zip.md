@@ -40,6 +40,9 @@ Extra files: the template puts the files `plugin.json` refers to, such as icons,
 ## The zip's name and the version
 The zip name matters for updates: an update asset must be named `<id>.zip` or `<id>-<version>.zip` ([[claims/package-publish#updates-from-github]]); see [[pages/publish-github-releases-and-updates]]. Gridfinity takes the version for the name from `plugin.json` alone; its `Cargo.toml` version (1.7.1) is used nowhere in packaging, while its Workshop file repeats the version by hand ([[claims/package-publish#manifest-version-is-the-only-version]]). In Gridfinity's build, then, the manifest's `version` is the one that counts, and any other copy has to be kept in step by the author. The host's update check compares a release tag with the installed `version` ([[claims/package-publish#updates-from-github]]); which other version fields the host reads, if any, no claim says.
 
+## Open
+- [[questions/publish-install-zip-top-folder]] — our Workshop survey says `plugin.install` over MCP (0.67.0) needed `plugin.json` at the zip's root, against the reference's "or inside one top-level folder"; not shown by a refused install ([[claims/package-publish#mcp-install-zip-root-reported]]).
+
 ## Where it stops holding
 The limits and layout rules are from the docs at 7830a1cc (v0.66.0). The community plugins were built for SolidCraft 0.53 and the template for 0.50-0.55. Whether older hosts accepted both layouts is not recorded.
 

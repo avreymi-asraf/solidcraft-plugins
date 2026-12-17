@@ -20,7 +20,7 @@ Every run has four budgets: fuel, memory, a guest-time deadline and a count of h
 
 Sources: [[claims/plugin-contract#default-invocation-budget]], [[claims/plugin-contract#host-ceilings-user-only]], [[claims/plugin-contract#default-runtime-limits]], [[claims/plugin-contract#host-call-ceiling-equals-default]].
 
-Size limits sit beside them: the component at most 16 MiB for a command plugin and 64 MiB for an importer, `plugin.json` 16 KiB, parameters, each host result and the final result 1 MiB of JSON each, and log lines 1 KiB each ([[claims/plugin-contract#limits-sizes-command-vs-importer]], [[claims/plugin-contract#json-size-limits]]); stack up to 1 MiB for a command and 64 MiB for an importer or exporter ([[claims/plugin-contract#command-stack-limit]]).
+Size limits sit beside them: the component at most 16 MiB for a command plugin and 64 MiB for an importer, `plugin.json` 16 KiB, parameters, each host result and the final result 1 MiB of JSON each, and log lines 1 KiB each ([[claims/plugin-contract#limits-sizes-command-vs-importer]], [[claims/plugin-contract#json-size-limits]]). A longer log line is not cut: we saw it fail the whole call with `plugin limit exceeded` ([[claims/plugin-contract#log-message-over-limit-fails-run]], one plugin, solidcraft-cli 0.67.0); stack up to 1 MiB for a command and 64 MiB for an importer or exporter ([[claims/plugin-contract#command-stack-limit]]).
 
 ## Request, ceiling, approval
 - Omitting `limits` requests the defaults however high the ceilings are; a `limits` object must give fuel, memory and deadline ([[claims/plugin-contract#default-invocation-budget]]).

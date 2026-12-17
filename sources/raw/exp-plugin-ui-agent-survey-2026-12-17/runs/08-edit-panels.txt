@@ -1,0 +1,19 @@
+SCHEMA omigears.edit {"additionalProperties": false, "properties": {"gear": {"description": "The gear to change: pick its body or one of its faces, and its own form opens with the inputs it was made with", "maxItems": 1, "minItems": 1, "title": "Gear", "type": "array", "x-solidcraft-help": "https://github.com/omigamedev/omigears#editing-a-gear", "x-solidcraft-selection": {"accept": ["body", "face"], "version": 1}}}, "required": ["gear"], "type": "object", "x-solidcraft-icon": "icons/edit.svg"}
+SCHEMA gridfinity.edit {"additionalProperties": false, "properties": {"bin": {"description": "Click the bin to change. Its settings come from when it was made (Gridfinity 1.4 or later), with the height and label texts as they are now in Parameters", "maxItems": 1, "minItems": 1, "title": "Bin", "type": "array", "x-solidcraft-selection": {"accept": ["body"], "version": 1}}, "cells_x": {"default": 0, "description": "Cells along X. 0 keeps the bin's width", "maximum": 24, "minimum": 0, "multipleOf": 0.5, "title": "Width 
+SCHEMA gridfinity.panel-refresh {"additionalProperties": false, "type": "object"}
+SCHEMA first-gear-maker.edit-gear {"additionalProperties": false, "properties": {}, "title": "Edit gear", "type": "object", "x-solidcraft-field-order": "declared", "x-solidcraft-icon": "icons/edit_gear.svg", "x-solidcraft-sections": "collapsible"}
+SCHEMA woodwork.rebuild {"additionalProperties": false, "properties": {"rebuild_anyway": {"default": false, "description": "Build again even if that loses what you added to the cabinet; without it, the run stops and lists it.", "title": "Rebuild anyway", "type": "boolean"}, "selection": {"description": "Any part of each cabinet; empty: all of them; leaving it out is refused.", "title": "Cabinets", "type": "array"}, "with": {"default": "settings", "description": "Each cabinet built again where it stands.", "oneOf": [{"c
+--- omigears.spur {}
+{"err": false, "result": {"base_diameter_mm": 37.58770483143634, "bodies": ["Spur gear z20 m2"], "body": "Spur gear z20 m2", "components": ["Spur gear z20 m2"], "face_width_mm": 10.0, "fit": {"backlash_mm": 0.1, "bore_clearance_mm": 0.35, "made_by": "print", "running_clearance_mm": 0.55}, "mating_note": "a gear of the same module and pressure angle meshes (z1 + z2) x module / 2 away; Mating gear's teeth builds it in mesh", "module_mm": 2.0, "pitch_diameter_mm": 40.0, "pressure_angle_deg": 20.0, "print_faces": ["Spur gear z20 m2"], "record": "1", "root_diameter_mm": 35.0, "root_fillet_mm": 0.6, "teeth": 20, "tip_diameter_mm": 44.0, "warnings": []}, "fuel": 32040486, "calls": 15, "ms": 5}
+--- omigears.edit {}
+{"rpc_error": {"code": -32602, "message": "omigears.edit: missing required argument `gear`"}}
+--- gridfinity.bin {}
+{"err": false, "result": {"body": "Gridfinity bin 1x1x3 (41.5 x 41.5 x 25.1 mm)", "commands": 42}, "fuel": 10077770, "calls": 53, "ms": 3}
+--- gridfinity.panel-refresh {}
+{"err": false, "result": {"parts": 1}, "fuel": 1483585, "calls": 5, "ms": 0}
+--- gridfinity.edit {}
+{"err": true, "result": "Gridfinity: is required"}
+--- first-gear-maker.spur {}
+{"err": false, "result": {"base_diameter": 37.5877, "body": "Spur Gear m2 z20", "bore_diameter": 5.0, "gear": 30, "module": 2.0, "notes": [], "pitch_diameter": 40.0, "placement": {"axis": [0.0, 0.0, 1.0], "axis_from": "z", "origin": [0.0, 0.0, 0.0], "position_from": "origin"}, "preset": "custom", "root_diameter": 35.0, "teeth": 20, "tip_diameter": 44.0, "type": "Spur Gear", "undercut": false, "width": 10.0}, "fuel": 34386801, "calls": 10, "ms": 8}
+--- first-gear-maker.edit-gear {}
+{"err": true, "result": "First Gear Maker: select a gear (you can do it now): its body, or a feature inside its timeline folder (the folder itself selects nothing)"}

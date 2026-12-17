@@ -1,0 +1,18 @@
+--- mcp-plus.run {"code": "box(120, 20, 40, name='Beam')\n"}  wall 0.6s
+{"err": false, "result": {"error": false, "text": "+ Beam: vol 96000  bbox [0, 0, 0]..[120, 20, 40]  faces 6\nbodies now: 1, total volume 96000"}, "fuel": 28783025, "calls": 5, "ms": 9}
+--- topopt.refresh {}  wall 0.3s
+{"err": false, "result": {}, "fuel": 1426843, "calls": 4, "ms": 0}
+--- topopt.design-body {"body": [{"type": "body", "name": "Beam"}], "max_elements": 4000}  wall 0.1s
+{"err": false, "result": {"body": "Beam", "dropped_items": 0}, "fuel": 1758121, "calls": 7, "ms": 0}
+--- topopt.add-support {"faces": [{"type": "face", "body": "Beam", "index": 2, "point": [0.0, 12.360679774997896, 7.639320225002103]}]}  wall 0.1s
+{"err": false, "result": {"item": 1}, "fuel": 2086193, "calls": 8, "ms": 0}
+--- topopt.add-load {"faces": [{"type": "face", "body": "Beam", "index": 4, "point": [120.0, 7.639320225002103, 7.639320225002103]}], "mode": "vector", "fz": -200}  wall 0.1s
+{"err": false, "result": {"item": 2}, "fuel": 2199188, "calls": 8, "ms": 0}
+--- topopt.refresh {}  wall 0.1s
+{"err": false, "result": {}, "fuel": 1744793, "calls": 5, "ms": 0}
+--- topopt.optimize {}  wall 34.6s
+{"err": false, "result": {"cases": [{"case": 1, "compliance": 10.967921775420052, "max_displacement_mm": 0.05722979203630285, "stress_max_mpa": 9.900809180518328, "stress_p99_mpa": 9.205463172582597}], "compliance": 11.459193891808619, "elements": 2592, "genus": 15, "grid": [36, 6, 12], "h": 3.343925071055387, "inserted": false, "iterations": 150, "mass_g": 72.38303691485865, "max_displacement_mm": 0.05722979203630285, "mesh_volume_mm3": 26808.532190688387, "outcome": "iteration limit", "seconds": 35.0, "solver": "CPU, 1 thread", "stl": "topopt/Beam.ply", "stress_max_mpa": 9.900809180518328, "stress_p99_mpa": 9.205463172582597, "triangles": 30000, "trimmed": 0.0, "volume_fraction": 0.27925554365300403, "warnings": ["the body is only 6 elements thick somewhere: use a smaller element size for thin parts"]}, "fuel": 338111796501, "calls": 332, "ms": 34393}
+--- topopt.refresh {}  wall 0.1s
+{"err": false, "result": {}, "fuel": 1925409, "calls": 5, "ms": 0}
+--- topopt.create-body {}  wall 15.0s
+{"err": false, "result": {"body": "Beam (2)", "convert": "solid", "converted": true, "measure": {"area_mm2": 16985.114421256003, "bbox": {"max": [120.0, 20.0, 40.0], "min": [0.0, -1.1102230246251563e-16, -1.1102230246251563e-16]}, "center_of_mass": [55.22108106812127, 10.002461246341044, 19.990142816088987], "closed": true, "density_g_cm3": 1.29, "edges": 38900, "face_types": {"plane": 25059}, "faces": 25059, "kernel": {"edges": 39134, "faces": 25101, "shells": 1, "vertices": 14019}, "mass_g": 34.58300652732273, "material": "Default", "measured_by": "smlib", "name": "Beam (2)", "notes": [], "vertices": 13827, "volume_mm3": 26808.532191723043}}, "fuel": 2550165, "calls": 10, "ms": 1}

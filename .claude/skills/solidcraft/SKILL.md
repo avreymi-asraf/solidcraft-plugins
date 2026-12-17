@@ -18,6 +18,8 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. Look at the result with the MCP `screenshot`.
 6. **Test it in the UI. This step is required.** Click it as a user would, from its ribbon slot: its dialog, preview and result. A plugin that passes check, test and an MCP run can still be broken in the UI. See [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
 
+Designing the entries themselves (names, descriptions, replies, refusals) so that both a person and an agent can use them is covered in [references/agent-friendly-ui.md](references/agent-friendly-ui.md).
+
 ## Toolchain
 
 - **Getting the CLI.** GitHub release downloads and `gh api` are refused from the sandbox. The PyPI `solidcraft` wheel is pure Python and downloads the CLI from those same GitHub releases, so it doesn't help either. What works is building from source:

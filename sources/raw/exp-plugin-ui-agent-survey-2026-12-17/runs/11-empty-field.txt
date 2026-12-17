@@ -1,0 +1,2 @@
+airfoil-sketch.rebuild {"content": [{"text": "Airfoil Sketch: is required", "type": "text"}], "isError": true, "structuredContent": {"result": "Airfoil Sketch: is required"}}
+teardrop-holes.teardrop {"content": [{"text": "Teardrop Holes: is required", "type": "text"}], "isError": true, "structuredContent": {"result": "Teardrop Holes: is required"}}

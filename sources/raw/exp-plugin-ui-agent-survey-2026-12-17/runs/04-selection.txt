@@ -1,0 +1,6 @@
+--- mcp-plus.run {"code": "box(80, 50, 10, name='Tile')\n"}  wall 0.6s
+{"err": false, "result": {"error": false, "text": "+ Tile: vol 40000  bbox [0, 0, 0]..[80, 50, 10]  faces 6\nbodies now: 1, total volume 40000"}, "fuel": 28782537, "calls": 5, "ms": 13}
+--- curve-generator.raindrops {"target": [{"type": "face", "body": "Tile", "index": 0, "point": [17.83009433971698, 17.83009433971698, 10.0]}]}  wall 1.5s
+{"err": false, "result": {"block_mm": [80.0, 50.0], "body": "Tile", "control_points": 58, "face_mm": [80.0, 50.0], "fit_error_mm": 0.111, "highest_z_mm": 9.946, "lowest_z_mm": 5.95, "name": "Raindrops 1", "slice_spacing_mm": 1.522222, "slices": 37, "smallest_hollow_radius_mm": 2.32, "steepest_slope_deg": 39.8, "texture": "CG1", "thick_mm": 10.0, "volume_removed_mm3": 8324.69}, "fuel": 1302231622, "calls": 130, "ms": 254}
+--- curve-generator.show-textures {}  wall 0.2s
+{"err": false, "result": {"textures": 1}, "fuel": 1055514, "calls": 5, "ms": 0}

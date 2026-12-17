@@ -1,0 +1,2343 @@
+[
+ {
+  "key": "0ndrec__topopt",
+  "name": "TopOpt",
+  "ver": "0.13.0",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 11,
+  "kinds": {
+   "command": 11
+  },
+  "nprops": 27,
+  "desc": 26,
+  "title": 27,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 11,
+   "x-solidcraft-selection": 5,
+   "unit": 8
+  },
+  "shaders": false,
+  "module": "topopt.wasm"
+ },
+ {
+  "key": "3forzing__configuration-batch-exporter",
+  "name": "Configuration Batch Exporter",
+  "ver": "0.2.4",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 3,
+  "desc": 1,
+  "title": 2,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-visible-when": 1
+  },
+  "shaders": false,
+  "module": "configuration-batch-exporter.wasm"
+ },
+ {
+  "key": "3forzing__studio-showcase",
+  "name": "Studio Showcase",
+  "ver": "0.3.0",
+  "caps": [
+   "commands@0.2",
+   "host@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 25,
+  "desc": 10,
+  "title": 25,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-preview": 1,
+   "x-solidcraft-visible-when": 24,
+   "x-solidcraft-when": 1
+  },
+  "shaders": false,
+  "module": "studio-showcase.wasm"
+ },
+ {
+  "key": "assodio89__bahtinov",
+  "name": "Masque de Bahtinov / Bahtinov mask",
+  "ver": "1.2.3",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1",
+   "ui@0.1"
+  ],
+  "nent": 3,
+  "kinds": {
+   "command": 3
+  },
+  "nprops": 33,
+  "desc": 33,
+  "title": 33,
+  "hostui_false": 0,
+  "dialog_false": 1,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 2,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 8,
+   "x-solidcraft-visible-when": 32,
+   "x-solidcraft-image": 12,
+   "x-solidcraft-dialog": 1
+  },
+  "shaders": false,
+  "module": "bahtinov.wasm"
+ },
+ {
+  "key": "assodio89__boites",
+  "name": "Bo\u00eetes / Boxes",
+  "ver": "1.6.3",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 61,
+  "desc": 61,
+  "title": 61,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 6,
+   "x-solidcraft-visible-when": 60,
+   "x-solidcraft-image": 20
+  },
+  "shaders": false,
+  "module": "boites.wasm"
+ },
+ {
+  "key": "assodio89__charnieres",
+  "name": "Charni\u00e8res / Hinges",
+  "ver": "1.1.2",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 19,
+  "desc": 11,
+  "title": 19,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 4,
+   "x-solidcraft-visible-when": 18,
+   "x-solidcraft-image": 6
+  },
+  "shaders": false,
+  "module": "charnieres.wasm"
+ },
+ {
+  "key": "assodio89__clips",
+  "name": "Clips / Clips",
+  "ver": "1.0.1",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 23,
+  "desc": 7,
+  "title": 23,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 4,
+   "x-solidcraft-visible-when": 22,
+   "x-solidcraft-image": 12
+  },
+  "shaders": false,
+  "module": "clips.wasm"
+ },
+ {
+  "key": "assodio89__flacons",
+  "name": "Flacons / Bottles",
+  "ver": "1.0.3",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 31,
+  "desc": 17,
+  "title": 31,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 6,
+   "x-solidcraft-visible-when": 30,
+   "x-solidcraft-image": 4
+  },
+  "shaders": false,
+  "module": "flacons.wasm"
+ },
+ {
+  "key": "assodio89__joints",
+  "name": "Joints / Gaskets",
+  "ver": "1.3.3",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 2,
+  "kinds": {
+   "command": 2
+  },
+  "nprops": 38,
+  "desc": 24,
+  "title": 34,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 2,
+   "x-solidcraft-field-order": 2,
+   "x-solidcraft-sections": 2,
+   "x-solidcraft-section": 12,
+   "x-solidcraft-visible-when": 35,
+   "x-solidcraft-image": 14
+  },
+  "shaders": false,
+  "module": "joints.wasm"
+ },
+ {
+  "key": "assodio89__pieds",
+  "name": "Pieds / Feet",
+  "ver": "1.2.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 25,
+  "desc": 1,
+  "title": 22,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 4,
+   "x-solidcraft-visible-when": 19,
+   "x-solidcraft-image": 18
+  },
+  "shaders": false,
+  "module": "pieds.wasm"
+ },
+ {
+  "key": "assodio89__poignees",
+  "name": "Poign\u00e9es et boutons / Handles and knobs",
+  "ver": "1.0.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 45,
+  "desc": 7,
+  "title": 43,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-visible-when": 42,
+   "x-solidcraft-image": 38,
+   "x-solidcraft-section": 1
+  },
+  "shaders": false,
+  "module": "poignees.wasm"
+ },
+ {
+  "key": "cncchrisw__lightburn-export",
+  "name": "LightBurn Export",
+  "ver": "1.0.0",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "exporter": 1
+  },
+  "nprops": 10,
+  "desc": 1,
+  "title": 10,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-section": 2
+  },
+  "shaders": false,
+  "module": "lightburn-export.wasm"
+ },
+ {
+  "key": "cyprien__hackbricks",
+  "name": "HackBricks",
+  "ver": "0.8.3",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1"
+  ],
+  "nent": 20,
+  "kinds": {
+   "command": 20
+  },
+  "nprops": 94,
+  "desc": 93,
+  "title": 94,
+  "hostui_false": 3,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 3,
+  "ext": {
+   "x-solidcraft-icon": 19,
+   "x-solidcraft-field-order": 19,
+   "unit": 4,
+   "x-solidcraft-visible-when": 15,
+   "x-solidcraft-image": 16,
+   "x-solidcraft-defaults": 2
+  },
+  "shaders": false,
+  "module": "hackbricks.wasm"
+ },
+ {
+  "key": "daggerdude42__galaxy",
+  "name": "360 Galaxy",
+  "ver": "3.0.2",
+  "caps": [
+   "shaders@0.2"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "daggerdude42__liquid-craft",
+  "name": "Liquid Craft",
+  "ver": "3.1.0",
+  "caps": [
+   "themes@0.1",
+   "shaders@0.2"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "daggerdude42__mcp-plus",
+  "name": "MCP Plus",
+  "ver": "0.1.1",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 2,
+  "kinds": {
+   "command": 2
+  },
+  "nprops": 1,
+  "desc": 1,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": false,
+  "module": "mcp-plus.wasm"
+ },
+ {
+  "key": "daggerdude42__rain",
+  "name": "Rain on the Window",
+  "ver": "4.1.0",
+  "caps": [
+   "shaders@0.2"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "daggerdude42__rgb-wave",
+  "name": "RGB Wave",
+  "ver": "2.0.2",
+  "caps": [
+   "shaders@0.2"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "dduniverse__airfoil-sketch",
+  "name": "Airfoil Sketch",
+  "ver": "0.5.0",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "ui@0.1",
+   "forms@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 34,
+  "desc": 34,
+  "title": 34,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 2,
+   "x-solidcraft-sections": 2,
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-section": 8,
+   "x-solidcraft-selection": 4,
+   "x-solidcraft-visible-when": 17,
+   "unit": 10
+  },
+  "shaders": false,
+  "module": "airfoil-sketch.wasm"
+ },
+ {
+  "key": "defencore__solidparts",
+  "name": "SolidParts",
+  "ver": "1.0.6",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 13,
+  "kinds": {
+   "command": 13
+  },
+  "nprops": 65,
+  "desc": 15,
+  "title": 42,
+  "hostui_false": 12,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-submit-label": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-preview": 1,
+   "x-solidcraft-image": 1197,
+   "x-solidcraft-visible-when": 17,
+   "x-solidcraft-when": 5,
+   "x-solidcraft-choices": 2,
+   "unit": 9
+  },
+  "shaders": false,
+  "module": "solidparts.wasm"
+ },
+ {
+  "key": "depixel8__skadis",
+  "name": "SKADIS Board Generator",
+  "ver": "0.5.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 4,
+  "kinds": {
+   "command": 4
+  },
+  "nprops": 19,
+  "desc": 0,
+  "title": 19,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "unit": 14
+  },
+  "shaders": false,
+  "module": "skadis-board.wasm"
+ },
+ {
+  "key": "emaxx620__fdm-bolt-nut-designer",
+  "name": "FDM Bolt & Nut Designer",
+  "ver": "3.4.0",
+  "caps": [
+   "commands@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 37,
+  "desc": 37,
+  "title": 37,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-image": 16,
+   "x-solidcraft-defaults": 2,
+   "x-solidcraft-when": 59,
+   "x-solidcraft-visible-when": 28,
+   "unit": 15
+  },
+  "shaders": false,
+  "module": "fdm-bolt-nut-designer.wasm"
+ },
+ {
+  "key": "emaxx620__fdm90-threads",
+  "name": "FDM Threads",
+  "ver": "2.9.3",
+  "caps": [
+   "commands@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 2,
+  "kinds": {
+   "command": 2
+  },
+  "nprops": 26,
+  "desc": 21,
+  "title": 26,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 8,
+   "x-solidcraft-visible-when": 25,
+   "x-solidcraft-selection": 2,
+   "x-solidcraft-defaults": 1,
+   "x-solidcraft-when": 25,
+   "unit": 9
+  },
+  "shaders": false,
+  "module": "fdm90-threads.wasm"
+ },
+ {
+  "key": "emaxx620__lightbulb-socket-threads",
+  "name": "Lightbulb Socket Threads",
+  "ver": "1.6.0",
+  "caps": [
+   "commands@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 9,
+  "desc": 9,
+  "title": 9,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-image": 10,
+   "unit": 2
+  },
+  "shaders": false,
+  "module": "lightbulb-socket-threads.wasm"
+ },
+ {
+  "key": "gundestrup__din168",
+  "name": "DIN 168 Glass Threads",
+  "ver": "0.3.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1"
+  ],
+  "nent": 4,
+  "kinds": {
+   "command": 4
+  },
+  "nprops": 42,
+  "desc": 41,
+  "title": 42,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-submit-label": 4,
+   "x-solidcraft-section": 16,
+   "x-solidcraft-help": 8,
+   "unit": 20
+  },
+  "shaders": false,
+  "module": "din168.wasm"
+ },
+ {
+  "key": "hainlein__arcweave-export",
+  "name": "ArcWeave Exporter",
+  "ver": "0.3.1",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 4,
+  "kinds": {
+   "exporter": 4
+  },
+  "nprops": 116,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-icon": 4
+  },
+  "shaders": false,
+  "module": "arcweave-export.wasm"
+ },
+ {
+  "key": "hainlein__arcweave",
+  "name": "ArcWeave",
+  "ver": "0.3.1",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 4,
+  "kinds": {
+   "command": 4
+  },
+  "nprops": 42,
+  "desc": 5,
+  "title": 7,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-field-order": 3,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-icon": 4,
+   "unit": 2
+  },
+  "shaders": false,
+  "module": "arcweave.wasm"
+ },
+ {
+  "key": "hainlein__fdm-toolkit",
+  "name": "FDM Toolkit",
+  "ver": "0.24.0",
+  "caps": [
+   "commands@0.2",
+   "user-storage@0.1",
+   "dialog@0.1",
+   "ui@0.1",
+   "design@0.1"
+  ],
+  "nent": 30,
+  "kinds": {
+   "command": 30
+  },
+  "nprops": 151,
+  "desc": 148,
+  "title": 150,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 24,
+   "x-solidcraft-selection": 19,
+   "unit": 90,
+   "x-solidcraft-preview": 6,
+   "x-solidcraft-visible-when": 2
+  },
+  "shaders": false,
+  "module": "fdm-toolkit.wasm"
+ },
+ {
+  "key": "harryzauna__cartouche",
+  "name": "Cartouche",
+  "ver": "0.7.0",
+  "caps": [
+   "commands@0.2",
+   "forms@0.1"
+  ],
+  "nent": 2,
+  "kinds": {
+   "command": 2
+  },
+  "nprops": 12,
+  "desc": 0,
+  "title": 12,
+  "hostui_false": 0,
+  "dialog_false": 1,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-dialog": 1,
+   "x-solidcraft-icon": 2,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-preview": 1,
+   "x-solidcraft-submit-label": 1,
+   "x-solidcraft-section": 3
+  },
+  "shaders": false,
+  "module": "cartouche.wasm"
+ },
+ {
+  "key": "harryzauna__nomenclature",
+  "name": "Nomenclature",
+  "ver": "0.7.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "ui@0.1",
+   "forms@0.1"
+  ],
+  "nent": 10,
+  "kinds": {
+   "command": 10
+  },
+  "nprops": 18,
+  "desc": 0,
+  "title": 18,
+  "hostui_false": 0,
+  "dialog_false": 8,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-dialog": 8,
+   "x-solidcraft-icon": 9,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-submit-label": 2,
+   "x-solidcraft-preview": 2,
+   "x-solidcraft-section": 3,
+   "unit": 2
+  },
+  "shaders": false,
+  "module": "nomenclature.wasm"
+ },
+ {
+  "key": "imkaustubhgupta__bearing-generator",
+  "name": "Bearing Generator",
+  "ver": "0.3.4",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 21,
+  "desc": 19,
+  "title": 21,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-image": 2,
+   "unit": 12,
+   "x-solidcraft-visible-when": 14,
+   "x-solidcraft-section": 3
+  },
+  "shaders": false,
+  "module": "bearing-generator.wasm"
+ },
+ {
+  "key": "imkaustubhgupta__embedded-hex-nut",
+  "name": "Embedded Hex Nut",
+  "ver": "1.1.0",
+  "caps": [
+   "commands@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 10,
+  "desc": 7,
+  "title": 10,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-image": 2,
+   "x-solidcraft-selection": 1,
+   "unit": 8
+  },
+  "shaders": false,
+  "module": "embedded-hex-nut.wasm"
+ },
+ {
+  "key": "kjkroeker__model-importer",
+  "name": "File Importer",
+  "ver": "0.4.1",
+  "caps": [
+   "formats@0.2",
+   "evaluate@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "importer": 1
+  },
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": false,
+  "module": "model-importer.wasm"
+ },
+ {
+  "key": "kjkroeker__print-sketch",
+  "name": "Print Sketch",
+  "ver": "0.1.1",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 6,
+  "desc": 0,
+  "title": 6,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-preview": 1
+  },
+  "shaders": false,
+  "module": "print-sketch.wasm"
+ },
+ {
+  "key": "lamassafa__mesh-to-panels",
+  "name": "Mesh to Panels",
+  "ver": "1.0.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 25,
+  "desc": 17,
+  "title": 25,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-selection": 1,
+   "x-solidcraft-section": 5,
+   "unit": 11,
+   "x-solidcraft-visible-when": 8,
+   "x-solidcraft-defaults": 1,
+   "x-solidcraft-font": 1
+  },
+  "shaders": false,
+  "module": "mesh-to-panels.wasm"
+ },
+ {
+  "key": "lamassafa__shaper-origin-svg",
+  "name": "Shaper Origin SVG",
+  "ver": "0.2.1",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "exporter": 1
+  },
+  "nprops": 8,
+  "desc": 6,
+  "title": 8,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-selection": 1,
+   "unit": 2
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "loganrf__shipshape",
+  "name": "Shipshape",
+  "ver": "0.7.0",
+  "caps": [
+   "commands@0.2",
+   "host@0.1",
+   "storage@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 32,
+  "kinds": {
+   "command": 32
+  },
+  "nprops": 609,
+  "desc": 2,
+  "title": 15,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 32,
+   "x-solidcraft-field-order": 32,
+   "x-solidcraft-sections": 32,
+   "x-solidcraft-unit-from": 65,
+   "x-solidcraft-section": 168,
+   "x-solidcraft-visible-when": 190,
+   "x-solidcraft-enabled-when": 3,
+   "unit": 3
+  },
+  "shaders": false,
+  "module": "shipshape.wasm"
+ },
+ {
+  "key": "luwi8011__mcmaster",
+  "name": "McMaster-Carr",
+  "ver": "0.3.1",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1
+  },
+  "shaders": false,
+  "module": "mcmaster.wasm"
+ },
+ {
+  "key": "luwi8011__sendcutsend",
+  "name": "SendCutSend",
+  "ver": "0.3.4",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1",
+   "forms@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 11,
+  "kinds": {
+   "command": 11
+  },
+  "nprops": 10,
+  "desc": 0,
+  "title": 7,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 1,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-selection": 3,
+   "x-solidcraft-visible-when": 1
+  },
+  "shaders": false,
+  "module": "sendcutsend.wasm"
+ },
+ {
+  "key": "markusreichart__stacked-bridges",
+  "name": "Stacked Bridges",
+  "ver": "1.0.1",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 6,
+  "desc": 4,
+  "title": 6,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-selection": 1,
+   "unit": 2,
+   "x-solidcraft-visible-when": 2
+  },
+  "shaders": false,
+  "module": "stacked-bridges.wasm"
+ },
+ {
+  "key": "markusreichart__teardrop-holes",
+  "name": "Teardrop Holes",
+  "ver": "1.1.0",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 10,
+  "desc": 5,
+  "title": 10,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-selection": 1,
+   "unit": 5,
+   "x-solidcraft-visible-when": 3
+  },
+  "shaders": false,
+  "module": "teardrop-holes.wasm"
+ },
+ {
+  "key": "mistermaker__christmas-snow",
+  "name": "Christmas Snow",
+  "ver": "1.1.0",
+  "caps": [
+   "shaders@0.2",
+   "themes@0.1"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "mistermaker__for-scale",
+  "name": "Opensourcecad.nl For scale plugin",
+  "ver": "0.3.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 1,
+  "desc": 0,
+  "title": 1,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-image": 14
+  },
+  "shaders": false,
+  "module": "for-scale.wasm"
+ },
+ {
+  "key": "mistermaker__oprp",
+  "name": "OpensourceCad.nl Pattern recognition Plugin (OPRP)",
+  "ver": "0.6.8",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 3,
+  "kinds": {
+   "command": 3
+  },
+  "nprops": 7,
+  "desc": 6,
+  "title": 7,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "unit": 1
+  },
+  "shaders": false,
+  "module": "oprp.wasm"
+ },
+ {
+  "key": "mkinney__machinability",
+  "name": "Machinability",
+  "ver": "0.2.2",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1",
+   "user-storage@0.1",
+   "design@0.1",
+   "forms@0.1",
+   "storage@0.1"
+  ],
+  "nent": 19,
+  "kinds": {
+   "command": 19
+  },
+  "nprops": 28,
+  "desc": 4,
+  "title": 28,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-section": 5,
+   "x-solidcraft-visible-when": 6,
+   "unit": 13
+  },
+  "shaders": false,
+  "module": "machinability.wasm"
+ },
+ {
+  "key": "mkinney__moldability",
+  "name": "Moldability",
+  "ver": "0.1.0",
+  "caps": [
+   "commands@0.2",
+   "ui@0.1",
+   "user-storage@0.1",
+   "design@0.1",
+   "forms@0.1"
+  ],
+  "nent": 3,
+  "kinds": {
+   "command": 3
+  },
+  "nprops": 6,
+  "desc": 0,
+  "title": 6,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-section": 3,
+   "unit": 2
+  },
+  "shaders": false,
+  "module": "moldability.wasm"
+ },
+ {
+  "key": "mmmatth__code-maker",
+  "name": "Code Maker",
+  "ver": "0.7.2",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 27,
+  "desc": 24,
+  "title": 27,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-visible-when": 15,
+   "x-solidcraft-selection": 1,
+   "x-solidcraft-defaults": 1,
+   "unit": 7
+  },
+  "shaders": false,
+  "module": "code-maker.wasm"
+ },
+ {
+  "key": "mrgreen__sign-maker",
+  "name": "Sign Maker",
+  "ver": "0.5.0",
+  "caps": [
+   "commands@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 17,
+  "desc": 9,
+  "title": 17,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-submit-label": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-section": 4,
+   "x-solidcraft-section-open": 4,
+   "unit": 7,
+   "x-solidcraft-font": 1,
+   "x-solidcraft-visible-when": 6,
+   "x-solidcraft-icon": 15
+  },
+  "shaders": false,
+  "module": "sign-maker.wasm"
+ },
+ {
+  "key": "mrhansen7692__drawer-bin-planner",
+  "name": "Drawer Bin Planner",
+  "ver": "1.1.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 26,
+  "desc": 15,
+  "title": 26,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "unit": 12,
+   "x-solidcraft-visible-when": 4
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "omi__omichassis",
+  "name": "OmiChassis",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 8,
+  "kinds": {
+   "command": 8
+  },
+  "nprops": 141,
+  "desc": 92,
+  "title": 85,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 2,
+  "ext": {
+   "x-solidcraft-icon": 8,
+   "x-solidcraft-field-order": 7,
+   "x-solidcraft-sections": 7,
+   "x-solidcraft-help": 37,
+   "x-solidcraft-section": 28,
+   "x-solidcraft-image": 52,
+   "x-solidcraft-visible-when": 69,
+   "x-solidcraft-selection": 1
+  },
+  "shaders": false,
+  "module": "omichassis.wasm"
+ },
+ {
+  "key": "omi__omidrive",
+  "name": "OmiDrive",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 9,
+  "kinds": {
+   "command": 9
+  },
+  "nprops": 171,
+  "desc": 92,
+  "title": 92,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 9,
+   "x-solidcraft-field-order": 8,
+   "x-solidcraft-sections": 8,
+   "x-solidcraft-help": 23,
+   "x-solidcraft-visible-when": 76,
+   "x-solidcraft-section": 26,
+   "x-solidcraft-image": 51,
+   "x-solidcraft-selection": 1
+  },
+  "shaders": false,
+  "module": "omidrive.wasm"
+ },
+ {
+  "key": "omi__omigears",
+  "name": "OmiGears",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 20,
+  "kinds": {
+   "command": 20
+  },
+  "nprops": 334,
+  "desc": 78,
+  "title": 81,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 2,
+  "ext": {
+   "x-solidcraft-icon": 22,
+   "x-solidcraft-field-order": 19,
+   "x-solidcraft-sections": 19,
+   "x-solidcraft-help": 17,
+   "x-solidcraft-visible-when": 32,
+   "x-solidcraft-image": 20,
+   "x-solidcraft-section": 8,
+   "x-solidcraft-selection": 1
+  },
+  "shaders": false,
+  "module": "omigears.wasm"
+ },
+ {
+  "key": "omi__omilaser-export",
+  "name": "OmiLaser Export",
+  "ver": "0.51.0",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 2,
+  "kinds": {
+   "exporter": 2
+  },
+  "nprops": 9,
+  "desc": 1,
+  "title": 1,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 2,
+   "x-solidcraft-sections": 2,
+   "x-solidcraft-section": 1
+  },
+  "shaders": false,
+  "module": "omilaser-export.wasm"
+ },
+ {
+  "key": "omi__omilaser",
+  "name": "OmiLaser",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 7,
+  "kinds": {
+   "command": 7
+  },
+  "nprops": 109,
+  "desc": 95,
+  "title": 92,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 7,
+   "x-solidcraft-field-order": 6,
+   "x-solidcraft-sections": 6,
+   "x-solidcraft-help": 26,
+   "x-solidcraft-section": 24,
+   "x-solidcraft-visible-when": 57,
+   "x-solidcraft-image": 39,
+   "x-solidcraft-selection": 5
+  },
+  "shaders": false,
+  "module": "omilaser.wasm"
+ },
+ {
+  "key": "omi__omimold",
+  "name": "OmiMold",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 89,
+  "desc": 61,
+  "title": 49,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-help": 20,
+   "x-solidcraft-section": 17,
+   "x-solidcraft-image": 31,
+   "x-solidcraft-visible-when": 29,
+   "x-solidcraft-selection": 2
+  },
+  "shaders": false,
+  "module": "omimold.wasm"
+ },
+ {
+  "key": "omi__omipower",
+  "name": "OmiPower",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 65,
+  "desc": 55,
+  "title": 53,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 2,
+  "ext": {
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-help": 17,
+   "x-solidcraft-section": 10,
+   "x-solidcraft-image": 60,
+   "x-solidcraft-visible-when": 37,
+   "x-solidcraft-selection": 1
+  },
+  "shaders": false,
+  "module": "omipower.wasm"
+ },
+ {
+  "key": "omi__omiprint",
+  "name": "OmiPrint",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 93,
+  "desc": 93,
+  "title": 93,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-help": 24,
+   "x-solidcraft-section": 17,
+   "x-solidcraft-visible-when": 69,
+   "x-solidcraft-selection": 6,
+   "x-solidcraft-image": 41
+  },
+  "shaders": false,
+  "module": "omiprint.wasm"
+ },
+ {
+  "key": "omi__omiwheels",
+  "name": "OmiWheels",
+  "ver": "0.51.0",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "forms@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 75,
+  "desc": 59,
+  "title": 57,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-help": 22,
+   "x-solidcraft-section": 16,
+   "x-solidcraft-image": 27,
+   "x-solidcraft-visible-when": 32,
+   "x-solidcraft-selection": 1
+  },
+  "shaders": false,
+  "module": "omiwheels.wasm"
+ },
+ {
+  "key": "ooishoo__first-gear-maker",
+  "name": "First Gear Maker",
+  "ver": "0.2.0",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "forms@0.1",
+   "storage@0.1"
+  ],
+  "nent": 10,
+  "kinds": {
+   "command": 10
+  },
+  "nprops": 164,
+  "desc": 12,
+  "title": 42,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-field-order": 10,
+   "x-solidcraft-sections": 10,
+   "x-solidcraft-icon": 10,
+   "unit": 7,
+   "x-solidcraft-visible-when": 13,
+   "x-solidcraft-section": 3
+  },
+  "shaders": false,
+  "module": "first-gear-maker.wasm"
+ },
+ {
+  "key": "patrickiel__autodesk-import",
+  "name": "Autodesk Import",
+  "ver": "0.4.0",
+  "caps": [
+   "formats@0.2",
+   "evaluate@0.2"
+  ],
+  "nent": 2,
+  "kinds": {
+   "importer": 2
+  },
+  "nprops": 5,
+  "desc": 3,
+  "title": 5,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 2
+  },
+  "shaders": false,
+  "module": "autodesk-import.wasm"
+ },
+ {
+  "key": "patrickiel__inventor-import",
+  "name": "Inventor Import",
+  "ver": "0.2.4",
+  "caps": [
+   "formats@0.2",
+   "evaluate@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "importer": 1
+  },
+  "nprops": 3,
+  "desc": 2,
+  "title": 3,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1
+  },
+  "shaders": false,
+  "module": "inventor-import.wasm"
+ },
+ {
+  "key": "pawelcel__easypdm",
+  "name": "EasyPDM",
+  "ver": "26.12.10",
+  "caps": [
+   "commands@0.1"
+  ],
+  "nent": 5,
+  "kinds": {
+   "command": 5
+  },
+  "nprops": 4,
+  "desc": 4,
+  "title": 4,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 5
+  },
+  "shaders": false,
+  "module": "easypdm.wasm"
+ },
+ {
+  "key": "philsx__mise-a-plat-cnc",
+  "name": "Mise \u00e0 plat CNC",
+  "ver": "0.9.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 3,
+  "kinds": {
+   "command": 3
+  },
+  "nprops": 20,
+  "desc": 12,
+  "title": 20,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 3,
+   "x-solidcraft-field-order": 2,
+   "x-solidcraft-preview": 3,
+   "x-solidcraft-submit-label": 3,
+   "x-solidcraft-selection": 2,
+   "unit": 8
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "pozek__ball-chain-lab",
+  "name": "Ball Chain Lab",
+  "ver": "0.5.2",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "forms@0.1",
+   "storage@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 13,
+  "kinds": {
+   "command": 13
+  },
+  "nprops": 94,
+  "desc": 66,
+  "title": 81,
+  "hostui_false": 9,
+  "dialog_false": 1,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "unit": 45,
+   "x-solidcraft-visible-when": 24,
+   "x-solidcraft-icon": 5,
+   "x-solidcraft-field-order": 2,
+   "x-solidcraft-sections": 2,
+   "x-solidcraft-submit-label": 4,
+   "x-solidcraft-section": 16,
+   "x-solidcraft-image": 35,
+   "x-solidcraft-choices": 2,
+   "x-solidcraft-section-open": 9,
+   "x-solidcraft-enabled-when": 1,
+   "x-solidcraft-dialog": 1
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "qsmits__go-no-go",
+  "name": "Go/No-Go",
+  "ver": "0.5.2",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "ui@0.1"
+  ],
+  "nent": 6,
+  "kinds": {
+   "command": 6
+  },
+  "nprops": 13,
+  "desc": 11,
+  "title": 13,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 2
+  },
+  "shaders": false,
+  "module": "go-no-go.wasm"
+ },
+ {
+  "key": "raykholo__digital-rain",
+  "name": "Digital Rain",
+  "ver": "1.1.0",
+  "caps": [
+   "shaders@0.2",
+   "themes@0.1"
+  ],
+  "nent": 0,
+  "kinds": {},
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": true,
+  "module": null
+ },
+ {
+  "key": "raykholo__dutchman",
+  "name": "Dutchman",
+  "ver": "0.6.0",
+  "caps": [
+   "dialog@0.1",
+   "evaluate@0.2",
+   "folders@0.1",
+   "formats@0.2",
+   "host@0.1",
+   "user-storage@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "importer": 1
+  },
+  "nprops": 4,
+  "desc": 4,
+  "title": 4,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-grant": 1,
+   "x-solidcraft-visible-when": 1
+  },
+  "shaders": false,
+  "module": "dutchman.wasm"
+ },
+ {
+  "key": "reztierk__threemf-color",
+  "name": "3MF Color Importer",
+  "ver": "0.1.1",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "importer": 1
+  },
+  "nprops": 2,
+  "desc": 2,
+  "title": 2,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "sphaerox__print-threads",
+  "name": "Print Threads with Clearance",
+  "ver": "1.1.0",
+  "caps": [
+   "commands@0.2"
+  ],
+  "nent": 4,
+  "kinds": {
+   "command": 4
+  },
+  "nprops": 55,
+  "desc": 42,
+  "title": 55,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-sections": 4,
+   "x-solidcraft-selection": 1,
+   "x-solidcraft-section": 14,
+   "x-solidcraft-visible-when": 8,
+   "unit": 33
+  },
+  "shaders": false,
+  "module": "print-threads.wasm"
+ },
+ {
+  "key": "tharje__gridfinity",
+  "name": "Gridfinity",
+  "ver": "1.7.6",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "storage@0.1",
+   "ui@0.1"
+  ],
+  "nent": 17,
+  "kinds": {
+   "command": 17
+  },
+  "nprops": 114,
+  "desc": 114,
+  "title": 114,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 1,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-icon": 4,
+   "x-solidcraft-visible-when": 31,
+   "unit": 45,
+   "x-solidcraft-selection": 2
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "tharje__opengrid",
+  "name": "openGrid",
+  "ver": "0.4.0",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1"
+  ],
+  "nent": 4,
+  "kinds": {
+   "command": 4
+  },
+  "nprops": 40,
+  "desc": 36,
+  "title": 40,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 4,
+   "x-solidcraft-field-order": 4,
+   "x-solidcraft-visible-when": 4,
+   "unit": 13,
+   "x-solidcraft-selection": 2
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "tomasdjo__woodwork",
+  "name": "Woodwork",
+  "ver": "0.8.0",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1",
+   "storage@0.1"
+  ],
+  "nent": 18,
+  "kinds": {
+   "command": 18
+  },
+  "nprops": 195,
+  "desc": 195,
+  "title": 195,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 18,
+   "x-solidcraft-field-order": 8,
+   "x-solidcraft-help": 13,
+   "x-solidcraft-visible-when": 112,
+   "x-solidcraft-defaults": 35,
+   "x-solidcraft-enabled-when": 5,
+   "x-solidcraft-selection": 3,
+   "x-solidcraft-section": 1
+  },
+  "shaders": false,
+  "module": "woodwork.wasm"
+ },
+ {
+  "key": "trentster__curve-generator",
+  "name": "Curve Generator",
+  "ver": "1.0.8",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "user-storage@0.1",
+   "forms@0.1",
+   "ui@0.1",
+   "dialog@0.1",
+   "design@0.1"
+  ],
+  "nent": 9,
+  "kinds": {
+   "command": 9
+  },
+  "nprops": 151,
+  "desc": 151,
+  "title": 151,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 1,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 8,
+   "x-solidcraft-field-order": 7,
+   "x-solidcraft-selection": 16,
+   "x-solidcraft-section": 28,
+   "x-solidcraft-help": 7,
+   "x-solidcraft-enabled-when": 23,
+   "unit": 67,
+   "x-solidcraft-visible-when": 21
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "trentster__inlay-fit",
+  "name": "Inlay Fit",
+  "ver": "1.0.1",
+  "caps": [
+   "commands@0.2",
+   "storage@0.1",
+   "user-storage@0.1",
+   "forms@0.1",
+   "ui@0.1",
+   "dialog@0.1"
+  ],
+  "nent": 6,
+  "kinds": {
+   "command": 6
+  },
+  "nprops": 13,
+  "desc": 13,
+  "title": 13,
+  "hostui_false": 0,
+  "dialog_false": 1,
+  "panels": 2,
+  "workspaces": 0,
+  "ribbon_groups": 1,
+  "ext": {
+   "x-solidcraft-icon": 2,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-preview": 1,
+   "x-solidcraft-submit-label": 2,
+   "x-solidcraft-selection": 1,
+   "x-solidcraft-section": 3,
+   "x-solidcraft-visible-when": 8,
+   "unit": 5,
+   "x-solidcraft-enabled-when": 1,
+   "x-solidcraft-dialog": 1
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ },
+ {
+  "key": "vcmystic__self-forming-threads",
+  "name": "Self-Forming Threads",
+  "ver": "0.8.2",
+  "caps": [
+   "commands@0.2",
+   "dialog@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 19,
+  "desc": 15,
+  "title": 19,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-selection": 4,
+   "x-solidcraft-defaults": 1,
+   "x-solidcraft-when": 55,
+   "x-solidcraft-visible-when": 4,
+   "unit": 11
+  },
+  "shaders": false,
+  "module": "self-forming-threads.wasm"
+ },
+ {
+  "key": "withshalom__nc1-exporter",
+  "name": "NC1 (DSTV) Exporter",
+  "ver": "0.1.0",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "exporter": 1
+  },
+  "nprops": 0,
+  "desc": 0,
+  "title": 0,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {},
+  "shaders": false,
+  "module": "nc1-exporter.wasm"
+ },
+ {
+  "key": "withshalom__nc1-importer",
+  "name": "NC1 (DSTV) Importer",
+  "ver": "0.1.0",
+  "caps": [
+   "formats@0.2"
+  ],
+  "nent": 1,
+  "kinds": {
+   "importer": 1
+  },
+  "nprops": 2,
+  "desc": 2,
+  "title": 2,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "unit": 1
+  },
+  "shaders": false,
+  "module": "nc1-importer.wasm"
+ },
+ {
+  "key": "yassine__solidcraft-sprockets",
+  "name": "Sprockets",
+  "ver": "0.2.0",
+  "caps": [
+   "commands@0.1"
+  ],
+  "nent": 1,
+  "kinds": {
+   "command": 1
+  },
+  "nprops": 12,
+  "desc": 12,
+  "title": 12,
+  "hostui_false": 0,
+  "dialog_false": 0,
+  "panels": 0,
+  "workspaces": 0,
+  "ribbon_groups": 0,
+  "ext": {
+   "x-solidcraft-icon": 1,
+   "x-solidcraft-field-order": 1,
+   "x-solidcraft-sections": 1,
+   "x-solidcraft-submit-label": 1,
+   "x-solidcraft-version-badge": 1,
+   "x-solidcraft-preview-in-footer": 1,
+   "x-solidcraft-section": 3,
+   "x-solidcraft-defaults": 3,
+   "x-solidcraft-when": 40,
+   "x-solidcraft-visible-when": 7,
+   "unit": 7
+  },
+  "shaders": false,
+  "module": "plugin.wasm"
+ }
+]

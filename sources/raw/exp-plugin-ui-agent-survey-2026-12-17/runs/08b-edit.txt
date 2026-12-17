@@ -1,0 +1,15 @@
+--- omigears.spur {}
+{"err": false, "result": {"base_diameter_mm": 37.58770483143634, "bodies": ["Spur gear z20 m2"], "body": "Spur gear z20 m2", "components": ["Spur gear z20 m2"], "face_width_mm": 10.0, "fit": {"backlash_mm": 0.1, "bore_clearance_mm": 0.35, "made_by": "print", "running_clearance_mm": 0.55}, "mating_note": "a gear of the same module and pressure angle meshes (z1 + z2) x module / 2 away; Mating gear's teeth builds it in mesh", "module_mm": 2.0, "pitch_diameter_mm": 40.0, "pressure_angle_deg": 20.0, "print_faces": ["Spur gear z20 m2"], "record": "1", "root_diameter_mm": 35.0, "root_fillet_mm": 0.6, "teeth": 20, "tip_diameter_mm": 44.0, "warnings": []}, "fuel": 32040404, "calls": 15, "ms": 5}
+--- omigears.edit {"gear": [{"type": "body", "name": "Spur gear z20 m2"}]}
+{"err": true, "result": "OmiGears: interactive_required: opening omigears.spur requires the app form; call the entry with params instead"}
+--- omigears.spur {"teeth": 30, "record": "1"}
+{"rpc_error": {"code": -32602, "message": "omigears.spur: unknown argument `record`; its arguments are: backlash, bore, bore_flat, bore_shape, clearance, crowning, fit, hub, hub_diameter, joints, mate_bore, mate_teeth, module, plane, pressure_angle, profile_shift, relief_length, root_fillet, teeth, thickness, tip_relief, tooth_size"}}
+--- gridfinity.bin {}
+{"err": false, "result": {"body": "Gridfinity bin 1x1x3 (41.5 x 41.5 x 25.1 mm)", "commands": 42}, "fuel": 10080338, "calls": 53, "ms": 3}
+--- gridfinity.edit {"bin": [{"type": "body", "name": "Gridfinity bin 1x1x3 (41.5 x 41.5 x 25.1 mm)"}], "cells_x": 2}
+{"err": false, "result": {"body": "Gridfinity bin 2x1x3 (83.5 x 41.5 x 25.1 mm)", "commands": 43}, "fuel": 10220592, "calls": 59, "ms": 4}
+--- first-gear-maker.spur {}
+{"err": false, "result": {"base_diameter": 37.5877, "body": "Spur Gear m2 z20", "bore_diameter": 5.0, "gear": 55, "module": 2.0, "notes": [], "pitch_diameter": 40.0, "placement": {"axis": [0.0, 0.0, 1.0], "axis_from": "z", "origin": [0.0, 0.0, 0.0], "position_from": "origin"}, "preset": "custom", "root_diameter": 35.0, "teeth": 20, "tip_diameter": 44.0, "type": "Spur Gear", "undercut": false, "width": 10.0}, "fuel": 35330186, "calls": 10, "ms": 5}
+{'isError': False, 'notes': ['[Selected in SolidCraft right now: 1 item(s). A face or edge name stays the same when the model is edited; indices and points are as they were then (`model.faces` and `model.edges` list the current ones).]\nBodies:\n- Spur Gear m2 z20'], 'result': {'selected': 1}}
+--- first-gear-maker.edit-gear {}
+{"err": true, "result": "First Gear Maker: interactive_required: opening first-gear-maker.spur requires the app form; call the entry with params instead"}

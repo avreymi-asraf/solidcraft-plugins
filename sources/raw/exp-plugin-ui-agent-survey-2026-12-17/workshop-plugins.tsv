@@ -1,0 +1,79 @@
+path	name	latestVersion	category
+/plugin/0ndrec/topopt	TopOpt	0.13.0	generators
+/plugin/3forzing/configuration-batch-exporter	Configuration Batch Exporter	0.2.4	mechanical
+/plugin/3forzing/studio-showcase	Studio Showcase	0.3.0	productivity
+/plugin/assodio89/bahtinov	Masque de Bahtinov / Bahtinov mask	1.2.3	hobby
+/plugin/assodio89/boites	Boîtes / Boxes	1.6.3	organizers
+/plugin/assodio89/charnieres	Charnières / Hinges	1.1.2	mechanical
+/plugin/assodio89/clips	Clips / Clips	1.0.1	organizers
+/plugin/assodio89/flacons	Flacons / Bottles	1.0.3	home
+/plugin/assodio89/joints	Joints / Gaskets	1.3.3	parts
+/plugin/assodio89/pieds	Pieds / Feet	1.2.0	home
+/plugin/assodio89/poignees	Poignées et boutons / Handles and knobs	1.0.0	home
+/plugin/cncchrisw/lightburn-export	LightBurn Export	1.0.0	importers
+/plugin/cyprien/hackbricks	HackBricks	0.8.3	electronics
+/plugin/daggerdude42/galaxy	360 Galaxy	3.0.2	other
+/plugin/daggerdude42/liquid-craft	Liquid Craft	3.1.0	other
+/plugin/daggerdude42/mcp-plus	MCP Plus: Python CAD scripts for AI agents	0.1.1	productivity
+/plugin/daggerdude42/rain	Rain on the Window	4.1.0	other
+/plugin/daggerdude42/rgb-wave	RGB Wave	2.0.2	other
+/plugin/dduniverse/airfoil-sketch	Airfoil Sketch	0.5.0	generators
+/plugin/defencore/solidparts	SolidParts	1.0.6	parts
+/plugin/depixel8/skadis	Skadis	0.5.0	generators
+/plugin/emaxx620/fdm-bolt-nut-designer	FDM Bolt & Nut Designer	3.4.0	generators
+/plugin/emaxx620/fdm90-threads	FDM Threads	2.9.3	generators
+/plugin/emaxx620/lightbulb-socket-threads	Lightbulb Socket Threads	1.6.0	generators
+/plugin/gundestrup/din168	DIN 168 Glass Threads	0.3.0	generators
+/plugin/hainlein/arcweave	ArcWeave	0.3.1	generators
+/plugin/hainlein/arcweave-export	ArcWeave Exporter	0.3.1	tools
+/plugin/hainlein/fdm-toolkit	FDM Toolkit	0.24.0	tools
+/plugin/harryzauna/cartouche	Cartouche	0.7.0	productivity
+/plugin/harryzauna/nomenclature	Nomenclature	0.7.0	productivity
+/plugin/imkaustubhgupta/bearing-generator	Bearing Generator	0.3.4	generators
+/plugin/imkaustubhgupta/embedded-hex-nut	Embedded Hex Nut	1.1.0	tools
+/plugin/kjkroeker/model-importer	Model Importer	0.4.1	importers
+/plugin/kjkroeker/print-sketch	Print Sketch	0.3.3	productivity
+/plugin/lamassafa/mesh-to-panels	Mesh to Panels	1.0.0	tools
+/plugin/lamassafa/shaper-origin-svg	Shaper Origin SVG	0.2.1	tools
+/plugin/loganrf/shipshape	Shipshape	0.7.0	other
+/plugin/luwi8011/mcmaster	McMaster-Carr	0.3.1	parts
+/plugin/luwi8011/sendcutsend	SendCutSend	0.3.4	productivity
+/plugin/markusreichart/stacked-bridges	Stacked Bridges	1.0.1	mechanical
+/plugin/markusreichart/teardrop-holes	Teardrop Holes	1.1.0	mechanical
+/plugin/mistermaker/christmas-snow	Christmas Snow	1.1.0	other
+/plugin/mistermaker/for-scale	Opensourcecad.nl For scale plugin	0.3.0	tools
+/plugin/mistermaker/oprp	OpensourceCad.nl Pattern recognition Plugin (OPRP)	0.6.8	productivity
+/plugin/mkinney/machinability	Machinability	0.2.2	productivity
+/plugin/mkinney/moldability	Moldability	0.1.0	productivity
+/plugin/mmmatth/code-maker	Code Maker	0.7.2	generators
+/plugin/mrgreen/sign-maker	Sign Maker	0.5.0	generators
+/plugin/mrhansen7692/drawer-bin-planner	Drawer Bin Planner	1.1.0	generators
+/plugin/omi/omichassis	OmiChassis	0.51.0	generators
+/plugin/omi/omidrive	OmiDrive	0.51.0	generators
+/plugin/omi/omigears	OmiGears	0.51.0	generators
+/plugin/omi/omilaser	OmiLaser	0.51.0	generators
+/plugin/omi/omilaser-export	OmiLaser Export	0.51.0	productivity
+/plugin/omi/omimold	OmiMold	0.51.0	generators
+/plugin/omi/omipower	OmiPower	0.51.0	generators
+/plugin/omi/omiprint	OmiPrint	0.51.0	generators
+/plugin/omi/omiwheels	OmiWheels	0.51.0	generators
+/plugin/ooishoo/first-gear-maker	First Gear Maker	0.2.0	generators
+/plugin/patrickiel/autodesk-import	Autodesk Import	0.4.0	importers
+/plugin/patrickiel/inventor-import	Inventor Import	0.2.4	importers
+/plugin/pawelcel/easypdm	EasyPDM	26.12.10	productivity
+/plugin/philsx/mise-a-plat-cnc	Mise à plat CNC (Flat Layout)	0.9.0	productivity
+/plugin/pozek/ball-chain-lab	Ball Chain Lab	0.5.2	generators
+/plugin/qsmits/go-no-go	Go/No-Go: Design Checks	0.5.2	productivity
+/plugin/raykholo/digital-rain	Digital Rain	1.1.0	other
+/plugin/raykholo/dutchman	Dutchman	0.6.0	importers
+/plugin/reztierk/threemf-color	3MF Color Importer	0.1.1	importers
+/plugin/sphaerox/print-threads	Print Threads with Clearance	1.1.0	generators
+/plugin/tharje/gridfinity	Gridfinity	1.7.6	generators
+/plugin/tharje/opengrid	openGrid	0.4.0	generators
+/plugin/tomasdjo/woodwork	Woodwork	0.8.0	generators
+/plugin/trentster/curve-generator	Curve Generator	1.0.8	generators
+/plugin/trentster/inlay-fit	Inlay Fit	1.0.1	tools
+/plugin/vcmystic/self-forming-threads	Self-Forming Threads	0.8.2	generators
+/plugin/withshalom/nc1-exporter	NC1 (DSTV) Exporter	0.1.0	productivity
+/plugin/withshalom/nc1-importer	NC1 (DSTV) Importer	0.1.0	importers
+/plugin/yassine/solidcraft-sprockets	Sprockets	0.2.0	generators

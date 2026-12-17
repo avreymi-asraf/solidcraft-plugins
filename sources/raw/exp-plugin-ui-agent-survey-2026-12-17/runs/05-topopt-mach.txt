@@ -1,0 +1,16 @@
+--- mcp-plus.run {"code": "box(120, 20, 40, name='Beam')\n"}  wall 0.4s
+{"err": false, "result": {"error": false, "text": "+ Beam: vol 96000  bbox [0, 0, 0]..[120, 20, 40]  faces 6\nbodies now: 1, total volume 96000"}, "fuel": 28784397, "calls": 5, "ms": 8}
+--- topopt.refresh {}  wall 0.2s
+{"err": true, "result": "TopOpt: permission denied: /home/user/research/grants/topopt/results/topopt/solver/alive.json: its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first"}
+--- topopt.design-body {"body": [{"type": "body", "name": "Beam"}]}  wall 0.1s
+{"err": true, "result": "TopOpt: permission denied: /home/user/research/grants/topopt/results/topopt/solver/alive.json: its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first"}
+--- topopt.add-support {"faces": [{"type": "face", "body": "Beam", "index": 2, "point": [0.0, 12.360679774997896, 7.639320225002103]}]}  wall 0.1s
+{"err": true, "result": "TopOpt: permission denied: /home/user/research/grants/topopt/results/topopt/solver/alive.json: its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first"}
+--- topopt.add-load {"faces": [{"type": "face", "body": "Beam", "index": 0, "point": [9.172374697017803, 9.172374697017803, 40.0]}], "mode": "normal", "magnitude": 500}  wall 0.1s
+{"err": true, "result": "TopOpt: permission denied: /home/user/research/grants/topopt/results/topopt/solver/alive.json: its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first"}
+--- topopt.refresh {}  wall 0.1s
+{"err": true, "result": "TopOpt: permission denied: /home/user/research/grants/topopt/results/topopt/solver/alive.json: its folder does not exist (nothing exists below /home/user/research/grants/topopt/results); create the folder first"}
+--- topopt.optimize {}  wall 0.1s
+{"err": true, "result": "TopOpt: not ready yet: choose the design body; add at least one support; add at least one load"}
+--- topopt.create-body {}  wall 0.1s
+{"err": true, "result": "TopOpt: there is no result yet: click 3. Optimize first and wait until it finishes"}
