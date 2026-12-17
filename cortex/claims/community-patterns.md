@@ -15,7 +15,7 @@ The official book recommends starting from the community-maintained template `Al
 
 ## template-ci-check-test-release
 The community template's CI builds the plugin, runs `plugin check` and `plugin test --require-cases` on pull requests and on pushes to `main` and to `v*` tags, and on a `v*` tag first checks that the tag equals `v` + `plugin.json`'s `version` and that `updates.github` names the repository, then publishes `<id>.zip` as a GitHub release.
-- status: draft
+- status: checked
 - basis: The template's own workflow, first-hand for what it is set up to do; we have not seen it run.
   - [[sources/alpdmr-plugin-template-8eda628]], .github/workflows/ci.yml, jobs `build` and `release`
     > on:
@@ -86,7 +86,7 @@ Teardrop tells the wall of a hole from the outside of a boss by classifying a po
 
 ## fully-defined-sketches
 Teardrop leaves every sketch it makes fully defined (centre on the sketch origin, a diameter dimension, tangent constraints, angle dimensions to the sketch's x axis, horizontal flats with a distance dimension), records `dof` from `sketch.solve` in its reply's `fully_defined`, and so leaves dimensions the user can edit in the timeline afterwards.
-- status: draft
+- status: checked
 - basis: One community plugin's code and README. First-hand from the code: the diameter dimension, tangent constraints, angle dimensions, horizontal flats with their distance dimension, and `dof` read into `fully_defined` (the code does not act on it). The author's account, not shown by us: that the centre sits on the sketch origin (the code adds no constraint for it; its comment says the sketch ties a centre drawn there), that every sketch ends fully defined (also in test expectations we have not run), and that the dimensions can be edited afterwards.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `cut`; `README.md`, "How it works"
     > Each sketch is fully defined (no degree of freedom left) [...] The dimensions hold the numbers from the dialog. You can edit them in the sketch afterwards
@@ -110,7 +110,7 @@ Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pic
 
 ## requested-limits-teardrop
 Teardrop asks in its manifest for 1,000,000,000 fuel, 32 MiB of memory and a 5,000 ms deadline for a run that may cut several holes, each with a sketch: a new hole with extent "next" walks its axis with `inspect.classify_points`, and a converted hole makes one classify probe.
-- status: draft
+- status: checked
 - basis: One community plugin's shipped manifest, first-hand for what it asks; whether these limits are needed or generous is not shown.
   - [[sources/teardrop-holes-314b7d0]], `package/plugin.json`, `runtime.limits`
     > "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
@@ -239,7 +239,7 @@ To stay inside the per-run host-call and time limits at any size, Gridfinity bui
 
 ## new-parts-placed-on-free-spot
 Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quick part) on the free spot nearest the origin, on the 42 mm grid, clear of the bounding boxes `inspect.measure` reports for the bodies already in the design, when its placement is Free spot and Position X and Y are left at 0.
-- status: draft
+- status: checked
 - basis: One community plugin's code and README, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1716-1728 (in `build`)
     > // a new bin or plate goes on a free spot, clear of what is already there

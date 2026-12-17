@@ -49,7 +49,7 @@ Field conditions have no expression language: each is one of `{"field", "eq"}`, 
 
 ## dialog-hook-setup
 For a command entry (or an importer entry that uses the general patches), computed defaults or choices through a dialog hook need `dialog@0.1` in `capabilities`, `"dialog_hook": true` on the entry, and an exported `dialog-provider.update-fields(entry, values)` (world `command-dialog-plugin` for commands), and the hook may only patch `visible`, `enabled`, `choices`, `default`, `value` and `hint` of declared fields.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
     > For computed defaults or lookups, add `"dialog@0.1"` to `capabilities` and `"dialog_hook": true` to the individual entry. Export the additive `dialog-provider` interface:
@@ -73,7 +73,7 @@ An entry's dialog hook also runs once before every scripted, `plugin.run` or MCP
 
 ## selection-field-annotation
 A field that takes viewport picks is an array with `"x-solidcraft-selection": {"version": 1, "accept": [...]}`, an annotation with exactly those two keys; an unknown version or category, a keyword such as `uniqueItems` or a detailed `items` schema on the property, or any other array field (except the reserved names `bodies`, `body_ids`, `selection`, `target`, `targets`) leaves the dialog's Run button off.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Selection fields", "What it takes"
     > An unknown version or category, or any other keyword on the property (`uniqueItems`, a detailed `items` schema), leaves Run off with the note to run the entry from the agent or the CLI.
@@ -123,7 +123,7 @@ Fields shared by several entries can be defined once under a top-level `$defs` i
 
 ## icon-svg-subset
 An entry or option icon (`x-solidcraft-icon`) must be an SVG inside the package that passes SolidCraft's icon subset: `viewBox="0 0 64 64"`, absolute paths, only the icon palette's role colours or `currentColor`, no text, raster, `<use>` or styles; a refused image is left out, so an entry shows the generic plugin icon and a `oneOf` dropdown whose options do not all have a valid picture shows the titles alone.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
     > `viewBox="0 0 64 64"`; absolute `M L C Q A Z` paths, circles, groups with a clip or opacity, masks and clip paths. Every colour is one of the icon palette's role colours (`crates/color/inputs/palette.toml`, the `source` values) or `currentColor`
@@ -155,7 +155,7 @@ Slots place entries in only a few host places: a `menu` slot adds a host menu it
 
 ## plugin-entries-are-strict-mcp-tools
 Every installed, enabled plugin's command entry is an MCP and assistant tool named `<plugin>.<entry>`, and MCP tool arguments are checked strictly against the entry's declared schema, with object schemas closed unless they allow `additionalProperties` or use unsupported schema keywords; nothing runs when the arguments don't fit.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugins as tools for agents", "Named tools" and "Strict arguments"
     > A command entry is the tool `<plugin>.<entry>`, with its input schema as the tool's arguments.

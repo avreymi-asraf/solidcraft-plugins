@@ -165,7 +165,7 @@ By default, approvals given to `solidcraft-cli` or headless MCP last only for th
 
 ## install-not-in-batch
 On desktop, `plugin.install` and `plugin.remove` must be sent as separate `engine.execute` requests: `engine.batch` and `engine.script` refuse them before any earlier step runs.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Removing", after the command table
     > On desktop, send `plugin.install` and `plugin.remove` as separate `engine.execute` requests. `engine.batch` and `engine.script` refuse these external file operations before any earlier step runs.
@@ -260,7 +260,7 @@ The approval hash identifies a package's exact content only; it is not a publish
 
 ## install-review-before-code-runs
 A plugin's file-format slots are declared in the manifest (kind, extensions, label, options, needs_plugin_data), so the install review shows them before any of its code runs; a panel plugin's static `ui-provider.describe()` declarations are read at install time so the approval screen can list them without running any entry, though `describe()` is itself guest code.
-- status: draft
+- status: checked
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc. How the host reads `describe()` without running an entry is not said.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], header comment (lines 8-10) and `ui-provider` (lines 405-406)
     > A plugin [...]
@@ -272,7 +272,7 @@ A plugin's file-format slots are declared in the manifest (kind, extensions, lab
 
 ## package-folder-and-zip
 The template's build makes two things: the package folder `dist/<id>/` with `plugin.json`, `plugin.wasm`, `tests/` (and `assets/` when present), which `plugin check` and `plugin test` read, and `dist/<id>.zip`, the same without `tests/`, which is what is installed and released.
-- status: draft
+- status: checked
 - basis: The template's build script and README, first-hand for what it builds; that the installed zip must lack `tests/` is not said, only that the template leaves them out.
   - [[sources/alpdmr-plugin-template-8eda628]], scripts/build.sh, header comment and zip line
     > The zip holds the package without its tests.
@@ -380,7 +380,7 @@ Gridfinity's release zip holds one top folder named by the plugin id (`gridfinit
 
 ## manifest-version-is-the-only-version
 Gridfinity's `build.sh` names the release zip from `plugin.json`'s `version` alone, and `Cargo.toml`'s version (1.7.1) is used nowhere in packaging; `solidcraft-workshop.json` carries its own hand-written version and asset name (1.7.6, `gridfinity-1.7.6.zip`), which match the manifest but are not taken from it.
-- status: draft
+- status: checked
 - basis: One community plugin's files, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/Cargo.toml` `[package]`; `plugin.json`; `solidcraft-workshop.json`
     > version = "1.7.1"

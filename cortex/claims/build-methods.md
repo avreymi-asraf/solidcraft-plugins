@@ -73,7 +73,7 @@ The official layout keeps the package folder (`<id>/` with `plugin.json`, the bu
 
 ## official-examples-in-source-tree
 The book's first two example plugins, Plate Maker (a command) and Box Importer (an importer), live in SolidCraft's source under `docs/book/plugin-examples` and are rebuilt against the current WIT with every change to it (`cargo xtask plugin-examples`).
-- status: draft
+- status: checked
 - basis: The vendor's own statement about its own CI. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph
     > Both examples are in SolidCraft's source, in `docs/book/plugin-examples`, and are built against

@@ -303,7 +303,7 @@ A component's first call is compiled with Wasmtime's baseline compiler Winch, an
 
 ## execution-native-only
 Plugins execute only in a native SolidCraft build on x86-64 or AArch64 with the engine's `plugins` feature: other native architectures keep the plugin commands but report no execution host, the browser build publishes the command descriptions but refuses execution, and a build with the feature off keeps metadata, inspection and the mesh query.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Platforms and validation"
     > Native execution on x86-64 or AArch64 requires the engine's `plugins` Cargo feature.
@@ -466,7 +466,7 @@ For headless use, the template's CI downloads `solidcraft-cli` from the `tangenc
 
 ## plugin-test-runs-cases-on-real-design
 `solidcraft-cli plugin test <package folder>` runs every case in the package's `tests/` against a real SolidCraft design, and an entry with no case runs once with its form's defaults when they are enough.
-- status: draft
+- status: checked
 - basis: The template author's README, second-hand on the CLI's behaviour; not observed.
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
     > `plugin test` runs every
@@ -488,7 +488,7 @@ With `--require-cases`, `plugin test` fails an entry that has neither a test cas
 
 ## test-case-file-format
 The template's two `plugin test` cases are JSON files in `tests/`, each naming an `entry`, a `description` and its `params`: one expects a `reply` and a `model` (`body_count`, `total.volume_mm3`), the other an `error` code and its `message`.
-- status: draft
+- status: checked
 - basis: The template's two test cases, first-hand as files; that the CLI accepts exactly these keys rests on the template's CI, which we have not seen pass.
   - [[sources/alpdmr-plugin-template-8eda628]], tests/default-block.json
     > "reply": {"result": {"block": [40, 20, 10]}},
@@ -566,7 +566,7 @@ A Teardrop test case can expect a refusal: `"expect": {"error": "invalid_input",
 
 ## partial-reply-expectations
 Teardrop's test cases list only some of the reply's keys under `expect.reply.result`: in `convert-all-both-walls-picked.json` the result leaves out `diameter`, the first `features` item lists only `kind` and `diameter` (the code also returns `sketch`, `feature`, `dof` and `length`), and the second only `kind` (the code also returns `note`).
-- status: draft
+- status: checked
 - basis: One community plugin's test files compared by us with what its code returns; first-hand. That the runner matches subsets follows only if these cases pass, which we have not run.
   - [[sources/teardrop-holes-314b7d0]], `tests/convert-all-both-walls-picked.json`; `lib.rs`, `cut` and `convert`
     > "kind": "converted", "diameter": 6 [...] "kind": "covered"
@@ -574,7 +574,7 @@ Teardrop's test cases list only some of the reply's keys under `expect.reply.res
 
 ## expectations-from-geometry
 Teardrop's README says the expected volumes (and some centres of mass) of all its cases are worked out from the profile's geometry in `src/expected.py`, not taken from a run; the script itself computes them only for the 40 x 20 x 20 mm block design (three cases and their centres of mass), so only for those cases is it shown that a test cannot pass by recording whatever the plugin did.
-- status: draft
+- status: checked
 - basis: The author's README for all cases (the author's account); the script, first-hand, for the block cases only, and `teardrop-through.json` matches it; the hollow, holed and boss cases rest on the README alone. The last part of the sentence is our inference from the script.
   - [[sources/teardrop-holes-314b7d0]], `README.md`, "Build and test"; `source/src/expected.py`
     > Each case checks the resulting volume, and some the centre of mass, against values worked out from the profile's geometry in `src/expected.py`, not taken from a run.
@@ -599,7 +599,7 @@ A panel event is tested on the host like any entry: Gridfinity's test for its Se
 
 ## manifest-ui-generated-and-checked-by-test
 Gridfinity generates its panel and workspace declarations in Rust, prints them with `cargo run --example panel_ui` for `plugin.json`'s `runtime.ui`, and a unit test fails when the manifest's `runtime.ui` differs from the code or one of the panel's entries is missing from the manifest or has another effect; other entries, and form entries' schemas, are not checked.
-- status: draft
+- status: checked
 - basis: One community plugin's example and test, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/examples/panel_ui.rs`; `plugin/src/panel.rs` lines 287-296 (`manifest_has_the_panel`)
     > assert_eq!(m["runtime"]["ui"], declarations());
@@ -617,7 +617,7 @@ Gridfinity can print the host commands an entry would run, as a SolidCraft comma
 
 ## volumes-checked-against-reference-generator
 Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin runs match those of a separate reference generator (`gen/gridfinity.py`, which writes SolidCraft command scripts), that two shapes were compared from their STL exports instead, and that every shape was checked by measuring cross-sections of its STL export.
-- status: draft
+- status: checked
 - basis: The author's README and their recorded volumes file; first-hand by the author, not repeated by us.
   - [[sources/gridfinity-658edf9]], README.md, "Layout"
     > `gen/gridfinity.py` the reference generator (writes SolidCraft command scripts; `gen/reference/`

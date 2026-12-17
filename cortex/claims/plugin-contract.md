@@ -294,7 +294,7 @@ An importer's entry has `"kind": "importer"` and the `extensions` it opens, lowe
 
 ## importer-reads-source-in-1mib-chunks
 An importer reads the opened file through `source::read` at path `""` in chunks of at most 1 MiB, and writes the new design through `design::write`, also in chunks; the design is what SolidCraft saves, a `.sc` file or the same design as plain JSON, and the book's example writes JSON.
-- status: draft
+- status: checked
 - basis: The vendor's own tutorial, first-hand, prose and example code. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "An importer", paragraph before the code and the code
     > It reads the file through `source`, in chunks of at most 1 MiB, and writes a SolidCraft design through `design`.
@@ -468,7 +468,7 @@ A plugin can call only the app commands its manifest lists, and commands that re
 
 ## files-named-by-grant
 A plugin's `file` and `doc` commands name a file in a granted folder as `grant:<name>/<path>`, where `<name>` is the folder's name in `runtime.permissions.files`, so a plugin never needs the folder's absolute path.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Commands and permissions", second paragraph
     > A `file` or `doc` command names a file in a granted folder by the grant's name, the `name` the manifest gives that folder in `runtime.permissions.files`: `grant:<name>/<path>` (for example `{"path": "grant:exports/part.step"}`), so a plugin never needs the folder's absolute path.
@@ -496,7 +496,7 @@ An entry declared `"effect": "read"` is refused edit commands and the `write-fil
 
 ## default-runtime-limits
 Unless the user raises them, a plugin's manifest may ask for at most 128 MiB of memory and 100,000,000,000 fuel, and a command entry's `deadline_ms` is at most 30 seconds (an importer's or exporter's up to 10 minutes); a larger memory or fuel request is shown at install and runs only if approved for that exact package.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand; figures from "Installing" and "Long jobs".
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > When the plugin asks for more memory than the ceiling in **Preferences > Plugins** (128 MiB unless changed), or more fuel than **Max plugin fuel** (100,000,000,000 unless changed), the screen says how much it asks for and what the default limit is.
@@ -516,7 +516,7 @@ A command plugin may ask for at most 1 MiB of stack (`stack_kib`), while an impo
 
 ## long-command-as-job
 A command entry that may run longer than its deadline must declare `"job": true`, which gives it a fixed ten minutes of guest time, at least 1,048,576 host calls, and no Preview box; the cancellable progress row is not special to jobs, since every plugin run started from a dialog or by an agent gets one.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Long jobs"
     > A job runs for up to ten minutes, a fixed limit.
@@ -659,7 +659,7 @@ Panels built from the UI kit's own controls (`"ui_version": 2`, a `controls` wid
 
 ## component-not-core-module
 A SolidCraft plugin's code must be a WebAssembly component, not a core `.wasm` module, and an import the host does not support fails instantiation; the host never falls back to starting another process.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand on its own host; one source, a statement of intent, not an observed run.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", last paragraph
     > The component must be a WebAssembly **component**, not an ordinary core `.wasm` module, DLL,
@@ -783,7 +783,7 @@ A refused host call, such as a missing permission or an exceeded call count, dis
 
 ## run-accepted-only-if-features-evaluate
 A run's edits are kept only if the result is valid JSON, every feature it added or changed evaluates (unless suppressed), no feature newly fails, and the budget held; then they land as one undo step, while a feature that fails mid-run is not a refusal and can still be fixed or deleted before the entry returns.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", steps 5 and 6
     > A feature that fails to compute is not a refusal: the
@@ -808,7 +808,7 @@ Every invocation gets a fresh component instance, so a plugin keeps nothing in g
 
 ## plugin-emits-native-features-only
 A plugin computes outside the kernel and emits ordinary native commands or validated native features through `timeline.add`; SolidCraft's initial plugin boundary does not promise persistent custom feature types or automatic replay of plugin code on parameter changes.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Per-design plugin data", last paragraph
     > A plugin computes its specialised behaviour externally, then emits ordinary native commands or
@@ -821,7 +821,7 @@ A plugin computes outside the kernel and emits ordinary native commands or valid
 
 ## model-mesh-size-limits
 `model.mesh`, a general read-only input boundary, returns a body's evaluated mesh and refuses meshes over 8192 vertices or 16384 triangles (after merging shared corners); a smaller mesh can still exceed the host-result JSON byte limit (1 MiB per the budgets table) and be refused.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Per-design plugin data", paragraph on `model.mesh`
     > The command refuses more than 8192 vertices or 16384 triangles after that, naming the counts. A plugin's host-call result must
@@ -1089,7 +1089,7 @@ A command plugin runs on a scratch design, and a refused host call, trap, invali
 
 ## plugin-output-is-native-geometry
 In the test guide's `example-box` sample, the box the command plugin creates appears as an ordinary editable native feature, reopening the saved design runs no plugin code, and the saved result can be evaluated without the component installed.
-- status: draft
+- status: checked
 - basis: One vendor document (the plugin test guide), first-hand on the host it documents but describing an experimental branch test build; not observed by us. Shown for the example-box sample only.
   - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Run the Windows test distribution", step 5 and the table of checks
     > The box should appear as an ordinary editable native feature.
@@ -1199,7 +1199,7 @@ The plugin WIT package at SolidCraft commit 7830a1cc is `craft:plugin@0.2.0`, an
 
 ## host-runs-wit-0-1-components
 A SolidCraft host at 7830a1cc still runs plugins built against the 0.1 WIT: it reads which version a component targets from the component's imports and exports.
-- status: draft
+- status: checked
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], header comment (lines 24-26)
     > A host [...]
@@ -1229,7 +1229,7 @@ The `command-plugin` world imports forms, commands, user-storage, design-state, 
 
 ## app-commands-are-json-data
 A plugin runs the app's commands through `commands.run(command, args)`, with the command named by a string and arguments and result as JSON strings; the WIT names no app type, and the command surface is the same one the app's MCP clients get.
-- status: draft
+- status: checked
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], header comment (line 27) and interface `commands` (lines 67-71)
     > App commands and their schemas are data; this world never names app types. [...]
@@ -1377,7 +1377,7 @@ The `folders@0.1` capability gives read-only access, chunked by offset and lengt
 
 ## storage-bytes-and-cache-files
 With `storage@0.1` a plugin keeps files in the open design as bytes, never text: `put-blob` writes only the running plugin's own files and is part of the run's one undo step, a file written with `cache` may be dropped by a save, and a plugin's files and main document are read in chunks of at most 1 MiB, by plugin name; the comment says anyone reads them, but inside a run `get-blob` reads only the running plugin's own.
-- status: draft
+- status: checked
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], interface `storage` (lines 124-139)
     > a cache file is one the plugin can make again, which [...]
@@ -1446,7 +1446,7 @@ Every SolidCraft command a plugin runs through `commands::run` must be listed in
 
 ## execute-receives-entry-and-form-json
 A command plugin exports one function, `execute(entry, params)`: SolidCraft calls it with the entry's name from `plugin.json` and the form's values as a JSON string, and the plugin returns a JSON string or a `plugin-error`.
-- status: draft
+- status: checked
 - basis: First-hand only for the guest side: the template's code implements one `Guest` method, `execute(String, String) -> Result<String, PluginError>`, from bindings generated off its copy of the WIT, which we have not stored. That SolidCraft calls it with the entry's name and the form's values as JSON, and that this is the whole export of every command plugin, rests on the template author's doc comment and that unstored WIT: second-hand on the host.
   - [[sources/alpdmr-plugin-template-8eda628]], src/lib.rs, module comment and `impl Guest for Plugin`
     > SolidCraft calls `execute` with an entry's name, from plugin.json, and the
@@ -1482,7 +1482,7 @@ Teardrop Holes 1.1.0 lists in `runtime.commands` exactly the 13 host commands it
 
 ## command-dialog-world-one-struct
 Teardrop, a Rust command plugin with a dialog hook, is generated with `wit_bindgen::generate!` for the world `command-dialog-plugin` and implements both `entry::Guest` (`execute`) and `dialog_provider::Guest` (`update_fields`) on one exported struct, with `dialog@0.1` beside `commands@0.2` in the manifest's `capabilities`.
-- status: draft
+- status: checked
 - basis: One community plugin's code and manifest, first-hand for what it ships; one author's way, not shown to be the only one.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, top of file (the `generate!` line and the two `impl ... Guest for Plugin` blocks); `package/plugin.json`, `capabilities`
     > "capabilities": ["commands@0.2", "dialog@0.1"], [...] wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
@@ -1702,7 +1702,7 @@ A body created with a name already in the design gets an automatic name (such as
 
 ## script-params-validated-against-schema
 Gridfinity's README says SolidCraft checks a script's settings against the entries' forms, and that the plugin's older short forms and field names are no longer accepted from scripts; it does not say whether the host's schema check in `plugin.run` or the plugin itself refuses the old names.
-- status: draft
+- status: checked
 - basis: The author's README statement about their own entries; not checked by us.
   - [[sources/gridfinity-658edf9]], README.md, after the parameter table in "Run from a script"
     > SolidCraft checks a script's settings against the forms, so use the names and choices above. [...] The older short forms (`"full"`, `"half"`, `"custom"`, `"open"`, and the names `magnets`, `screws`, `name` and `origin: [x, y]`) are no longer accepted from scripts;
