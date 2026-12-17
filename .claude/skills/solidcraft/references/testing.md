@@ -16,7 +16,7 @@ Yet its ribbon button did nothing in the app, for the agent through computer use
 
 1. **`solidcraft-cli plugin check <package>`.** The manifest, limits, permissions and component world. Run it after every build. It is fast and catches rules the docs don't spell out (see using-solidcraft.md, "The CLI's checks that surprised us").
 2. **`solidcraft-cli plugin test <package> --require-cases`.** The entry's logic against the real engine, headless: cases in `tests/`, each a boundary the plugin's purpose depends on (defaults, a refused input, an edge of the geometry). Format: `cortex/pages/test-case-format.md`. Keep the cases few and meaningful, as the testing skill says.
-3. **In the app, on the owner's PC: the UI test.** This one is required. Steps:
+3. **In the app: the UI test.** This one is required. Run it in the sandbox's own copy of the app (`tools/cloud-app/`, see its README), or on the owner's PC when the sandbox can't. Steps:
    1. Install the `.zip` through Preferences › Plugins › Install plugin…. Read the review: "It asks for", and each entry's placement. A line like "unrecognized tabs appear under Plugins" means the slot names a tab the app doesn't know, so fix it.
    2. Find each entry where a user would look for it: the ribbon tab and group it claims, any panel or workspace it adds.
    3. Click it as a user would. Its dialog must open, with fields in order and units. Check that the live preview appears if the plugin has a dialog hook, and that the submit label is right.
@@ -24,7 +24,7 @@ Yet its ribbon button did nothing in the app, for the agent through computer use
    5. Look at the result with a window screenshot. Check the timeline features and their names, that it is one undo step, and that the plugin's panel or result text shows.
    6. Record what happened, with screenshots, as an experiment source in the cortex (`sources/extract/exp-*.md`).
 
-   Drive the UI with computer use (keyboard fallbacks: Enter and Esc), and use MCP only to read the state: `inspect_design`, `screenshot` with `source: "window"`, `plugin.last_failure`. If the agent's clicks fail on a control, ask the owner to try it by hand before writing it off as a computer-use quirk. The Voronoi ribbon button failed for both.
+   In the sandbox, drive the UI with `tools/cloud-app/ui.sh` (click, key, type, pickfile, shot). On the PC, use computer use (keyboard fallbacks: Enter and Esc). In both, use MCP only to read the state: `inspect_design`, `screenshot` with `source: "window"`, `plugin.last_failure`. If the agent's clicks fail on a control, ask the owner to try it by hand before writing it off as a computer-use quirk. The Voronoi ribbon button failed for both.
 
 ## Where MCP runs help
 
