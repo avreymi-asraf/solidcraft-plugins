@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "audit-agent-context": {
+      "commit": "9ec90b4f03ae4bf3bdfc098edd18737ae7374527",
+      "computedHash": "0bdab01df24ef088954f92c6e1c3f123c3b122b404ef8a47dae203baf7f9607f",
+      "installMode": "copy",
+      "skillPath": "skills/audit-agent-context/SKILL.md",
+      "source": "avreymi-asraf/skills",
+      "sourceType": "github"
+    },
+    "coding-principles": {
+      "commit": "9ec90b4f03ae4bf3bdfc098edd18737ae7374527",
+      "computedHash": "699a9a19f0daa4742f389effaa58f3c76430c6089646bee805151c678187ec86",
+      "installMode": "copy",
+      "skillPath": "skills/coding-principles/SKILL.md",
+      "source": "avreymi-asraf/skills",
+      "sourceType": "github"
+    },
+    "cortex": {
+      "commit": "9ec90b4f03ae4bf3bdfc098edd18737ae7374527",
+      "computedHash": "cffac963d867a40f6c1ce8eef927c2f5cb413ce4c555bba4b47ad6f8637cb9a5",
+      "installMode": "copy",
+      "skillPath": "skills/cortex/SKILL.md",
+      "source": "avreymi-asraf/skills",
+      "sourceType": "github"
+    },
+    "grow-autonomy": {
+      "commit": "9ec90b4f03ae4bf3bdfc098edd18737ae7374527",
+      "computedHash": "47f456d33d80d0132ac0ec25488f433e7e51db88a3d8902f239a64019cac609d",
+      "installMode": "copy",
+      "skillPath": "skills/grow-autonomy/SKILL.md",
+      "source": "avreymi-asraf/skills",
+      "sourceType": "github"
+    },
+    "testing": {
+      "commit": "9ec90b4f03ae4bf3bdfc098edd18737ae7374527",
+      "computedHash": "35b8bdcfd46c4b2e506a9f9a0bc04ff90c11cdc7e8f47676d8f2df30bfacf37a",
+      "installMode": "copy",
+      "skillPath": "skills/testing/SKILL.md",
+      "source": "avreymi-asraf/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
