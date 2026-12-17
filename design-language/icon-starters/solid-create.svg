@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Create on a solid (starter)</title>
+  <defs><mask id="badge-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M0 0L64 0L64 64L0 64Z" fill="white"/><path d="M46 41L46 51M41 46L51 46" fill="none" stroke="black" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+  <path d="M8.29 19.20L27.00 30.00L27.00 51.60L8.29 40.80Z" fill="#b8c3cf"/>
+  <path d="M27.00 30.00L45.71 19.20L45.71 40.80L27.00 51.60Z" fill="#8e9faf"/>
+  <path d="M27.00 8.40L45.71 19.20L27.00 30.00L8.29 19.20Z" fill="#e2e8ef"/>
+  <path d="M27.00 8.40L45.71 19.20L45.71 40.80L27.00 51.60L8.29 40.80L8.29 19.20Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8.29 19.20L27.00 30.00L45.71 19.20M27.00 30.00L27.00 51.60" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="11" fill="#236ead" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" mask="url(#badge-cut)"/>
+</svg>

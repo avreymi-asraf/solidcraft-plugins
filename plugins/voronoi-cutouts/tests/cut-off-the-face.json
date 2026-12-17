@@ -1,0 +1,7 @@
+{
+  "entry": "cut",
+  "description": "A pick point that is not on the face is refused rather than cut somewhere else.",
+  "design": "block.json",
+  "params": {"face": [{"type": "face", "body": "Body1", "point": [50, 30, 14]}]},
+  "expect": {"error": "invalid_input", "message": "off the face"}
+}

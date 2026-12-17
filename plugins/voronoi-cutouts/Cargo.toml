@@ -1,0 +1,21 @@
+[package]
+name = "voronoi-cutouts"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# A crate of its own, not part of any workspace around it.
+[workspace]
+
+[dependencies]
+serde_json = "1"
+wit-bindgen = "0.63"
+
+[lib]
+name = "plugin"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

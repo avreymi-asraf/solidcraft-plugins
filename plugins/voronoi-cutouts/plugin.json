@@ -1,0 +1,87 @@
+{
+  "id": "voronoi-cutouts",
+  "name": "Voronoi Cutouts",
+  "version": "0.1.0",
+  "description": "Organic lightening holes: a Voronoi pattern with even walls and rounded corners, as a new panel or cut into a flat face.",
+  "min_host_version": "0.66.0",
+  "updates": {"github": "avreymi-asraf/solidcraft-plugins"},
+  "capabilities": ["commands@0.2", "dialog@0.1"],
+  "runtime": {
+    "module": "plugin.wasm",
+    "commands": [
+      "model.faces",
+      "sketch.create",
+      "sketch.fillet",
+      "sketch.finish",
+      "sketch.line",
+      "solid.extrude"
+    ],
+    "entries": [
+      {
+        "name": "panel",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/voronoi.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Make panel",
+          "properties": {
+            "width": {"type": "number", "title": "Width", "default": 120, "minimum": 1, "unit": "mm"},
+            "height": {"type": "number", "title": "Height", "default": 80, "minimum": 1, "unit": "mm"},
+            "thickness": {"type": "number", "title": "Thickness", "default": 3, "minimum": 0.1, "unit": "mm"},
+            "border": {"type": "number", "title": "Border", "default": 6, "minimum": 0, "unit": "mm",
+              "description": "Solid material left all round the edge of the plate."},
+            "cells": {"type": "integer", "title": "Cells", "default": 40, "minimum": 1, "maximum": 200,
+              "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "wall": {"type": "number", "title": "Wall", "default": 2.5, "minimum": 0.1, "unit": "mm",
+              "description": "The thickness of the walls between holes."},
+            "rounding": {"type": "number", "title": "Corner rounding", "default": 1.5, "minimum": 0, "unit": "mm",
+              "description": "The radius of every hole's corners; 0 leaves them sharp. Corners too tight for it are trimmed first."},
+            "relax": {"type": "integer", "title": "Evenness", "default": 3, "minimum": 0, "maximum": 20,
+              "description": "Smoothing passes (Lloyd relaxation): 0 is wild and random, 5 and more is close to a honeycomb."},
+            "seed": {"type": "integer", "title": "Seed", "default": 1, "minimum": 0,
+              "description": "Change it for another pattern with the same settings."}
+          }
+        },
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Panel"}]
+      },
+      {
+        "name": "cut",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "x-solidcraft-icon": "icons/voronoi.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Cut pattern",
+          "required": ["face"],
+          "properties": {
+            "face": {"type": "array", "title": "Face", "minItems": 1, "maxItems": 1,
+              "description": "Click a flat face: the pattern is centred where you click.",
+              "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+            "width": {"type": "number", "title": "Width", "default": 60, "minimum": 1, "unit": "mm",
+              "description": "The width of the patterned area, along the face's horizontal direction."},
+            "height": {"type": "number", "title": "Height", "default": 40, "minimum": 1, "unit": "mm"},
+            "extent": {"type": "string", "title": "Extent", "default": "all",
+              "oneOf": [
+                {"const": "all", "title": "Through all"},
+                {"const": "depth", "title": "Depth", "description": "Pockets of the depth given."}
+              ]},
+            "depth": {"type": "number", "title": "Depth", "default": 3, "minimum": 0.01, "unit": "mm",
+              "x-solidcraft-visible-when": {"field": "extent", "eq": "depth"}},
+            "cells": {"type": "integer", "title": "Cells", "default": 24, "minimum": 1, "maximum": 200,
+              "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "wall": {"type": "number", "title": "Wall", "default": 2.5, "minimum": 0.1, "unit": "mm"},
+            "rounding": {"type": "number", "title": "Corner rounding", "default": 1.5, "minimum": 0, "unit": "mm"},
+            "relax": {"type": "integer", "title": "Evenness", "default": 3, "minimum": 0, "maximum": 20},
+            "seed": {"type": "integer", "title": "Seed", "default": 1, "minimum": 0}
+          }
+        },
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Cutout"}]
+      }
+    ],
+    "ribbon_groups": [{"label": "Voronoi", "icon": "icons/voronoi.svg", "entries": ["panel", "cut"]}],
+    "limits": {"fuel": 2000000000, "memory_mib": 32, "deadline_ms": 10000, "host_calls": 256}
+  }
+}

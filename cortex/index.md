@@ -56,6 +56,10 @@
 - [[pages/pattern-staying-inside-budgets]]: copying one cell, counting host calls, cheaper previews, long jobs, what small plugins ask for
 - [[pages/pattern-panel-built-on-entries]]: Gridfinity's panel and workspace made of ordinary entries and stored data
 
+## Look and feel
+- Page: [[pages/plugin-design-language]]: how a plugin looks and reads like part of SolidCraft (words, placement, icons); the guide is `design-language/README.md`
+- Claims: [[claims/design-language]]: what the host draws, no styling hooks, case and wording, the host's icon parser, the app's icon style
+
 ## Open questions
 Build methods and versions:
 - [[questions/rust-route-end-to-end-experiment]]: the first recorded Rust build on v0.66.0, through `plugin check` and `plugin test`

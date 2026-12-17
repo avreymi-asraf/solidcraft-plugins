@@ -1389,3 +1389,4 @@ A plugin's workspace appears in the workspace switcher only after SolidCraft is 
   - [[sources/gridfinity-658edf9]], README.md, "The Gridfinity workspace"
     > after installing or updating the plugin, restart SolidCraft first
 - conditions: Workspaces since SolidCraft 0.51.2 (per `panel.rs` comment); README for 0.53.0, 2026-12-17.
+

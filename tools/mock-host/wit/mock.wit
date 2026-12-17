@@ -1,0 +1,16 @@
+// Two small worlds out of SolidCraft's plugin.wit (the file beside this one, copied unchanged):
+// just what the mock host offers and calls. A plugin that imports more than `commands` and `log`
+// fails to instantiate here, and the error names the missing import.
+package craft:plugin@0.2.0;
+
+world mock-command {
+    import commands;
+    import log;
+    export entry;
+}
+
+world mock-dialog {
+    import commands;
+    import log;
+    export dialog-provider;
+}

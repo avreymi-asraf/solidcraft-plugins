@@ -583,6 +583,7 @@ Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin r
 - basis: Our own experiment, first-hand, plus the host source it points to.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
     > error   runtime.entries.panel.extensions: only an import or export slot claims file extensions and has a label
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10 (the fix: the label moved to the ribbon slot's `label`, after which `plugin check` passed)
 - conditions: solidcraft-cli 0.67.0 built from 641e72b7; the same check is at v0.66.0. 2026-12-17.
 
 ## cli-builds-from-source
@@ -604,5 +605,33 @@ The SolidCraft MCP server reads plugin packages only inside its allowed folders 
 - status: draft
 - basis: Our own experiment, first-hand, agreeing with the vendor's MCP doc.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
-    > outside the folders this agent may use (...); allow another folder with `--allow-path DIR`
+    > allow another folder with `--allow-path DIR`
 - conditions: SolidCraft v0.66.0 on Windows, MCP server as configured in the Claude desktop app, 2026-12-17.
+
+## mock-host-runs-plugins-without-solidcraft
+A small wasmtime 48 host (`tools/mock-host`) can run a command plugin's component outside SolidCraft: it answers `commands::run` with mock replies (canned ones from a `--replies` file), counts the commands run, the host calls and the fuel used, and runs the `tests/*.json` cases as pass/fail without checking `expect.model`.
+- status: draft
+- basis: Our own experiment, first-hand: built and used on Voronoi Cutouts. Not compared against SolidCraft's own answers yet.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 4, 5 and 8
+- conditions: wasmtime 48.0.11 (SolidCraft's `craft-plugin-wasm` pins wasmtime 48), 2026-12-17.
+
+## wasmtime-48-error-not-anyhow
+In wasmtime 48 the API returns `wasmtime::Error`, which does not implement `std::error::Error`, so a host using `anyhow::Result` with `?` fails to compile (E0277); use `wasmtime::{Result, bail, format_err}` and `wasmtime::error::Context`.
+- status: checked
+- basis: Our own compile error and fix, first-hand.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 4
+- conditions: wasmtime 48.0.11, 2026-12-17.
+
+## visual-preview-catches-geometry-bugs
+Drawing what a geometry plugin sketched (the mock host's SVG) caught a bug unit tests passed over: holes silently dropped by a corner-rounding heuristic. A picture of the output is worth checking before any run in the app.
+- status: checked
+- basis: One experiment of ours, first-hand.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 7
+- conditions: 2026-12-17.
+
+## fillet-batch-and-exact-volumes-confirmed
+In a real `plugin test` run, one `sketch.fillet` call with a `points` list rounded 240 corners of 40 closed `sketch.line` outlines, and the volumes a plugin computed itself for exact fillets (polygon area less r²·(tan(φ/2) − φ/2) per corner) matched SolidCraft's measured volumes within 1e-4.
+- status: draft
+- basis: Our own experiment, first-hand.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
+- conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), Linux x86_64, 2026-12-17.

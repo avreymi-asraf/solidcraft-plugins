@@ -33,7 +33,7 @@ Conditions: a claim names the SolidCraft version or commit and the date when the
 
 ## 4. Pages
 Page types: method (a way to build a plugin, end to end), concept (a part of the contract: manifest, worlds, permissions, limits, testing), finding (something an experiment showed), comparison (methods or plugin kinds side by side).
-Areas of the index: plugin kinds and contract; build methods and toolchains; check, test and debug; package, install and publish; patterns from community plugins.
+Areas of the index: plugin kinds and contract; build methods and toolchains; check, test and debug; package, install and publish; patterns from community plugins; look and feel (added 2026-12-17 for the design-language work).
 
 ## 5. Moments
 `verify`: at the end of every `add`.
