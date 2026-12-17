@@ -182,8 +182,9 @@
     "border": 0,
     "rounding": 0
    },
-   "class": "must-refuse-clearly",
-   "note": "The only hole is the whole plate."
+   "class": "must-work",
+   "note": "One hole, no border, sharp: since 0.1.3 holes keep half a wall from the edge, so this is a frame (it used to cut the plate away).",
+   "bodies_added": 1
   },
   {
    "id": "panel-border-0",
@@ -206,8 +207,9 @@
     "wall": 0.1,
     "rounding": 0
    },
-   "class": "must-refuse-clearly",
-   "note": "A 1 mm strip cut into slots."
+   "class": "must-work",
+   "note": "A 1 mm strip cut into slots: since 0.1.3 holes keep half a wall from the edge, so this is one ladder-shaped body (it used to fall apart into 199 bodies).",
+   "bodies_added": 1
   },
   {
    "id": "panel-wall-50",
@@ -361,12 +363,12 @@
      {
       "type": "face",
       "body": "Body1",
-      "index": 4
+      "index": 0
      }
     ]
    },
    "class": "must-work",
-   "note": "A face picked from the tree: no point.",
+   "note": "A face picked from the tree: no point. Index 0 is the top face in the real CLI (index 4 is a 60x10 side, which 0.1.3 rightly refuses).",
    "design": "../tests/block.json",
    "bodies_added": 0
   },
@@ -595,8 +597,34 @@
     "rounding": 0,
     "wall": 0.1
    },
+   "class": "must-refuse-clearly",
+   "note": "A 1000x1 window on a 100 mm face: reaches past the face (was must-work before 0.1.3 checked the face edge).",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "cut-strip-in-face-relax-20",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "width": 90,
+    "height": 1,
+    "cells": 1,
+    "relax": 20,
+    "rounding": 0,
+    "wall": 0.1
+   },
    "class": "must-work",
-   "note": "A 1000x1 window, one cell, most smoothing.",
+   "note": "A 90x1 window, one cell, most smoothing: the dialog hook must stay in its fuel budget.",
    "design": "../tests/block.json",
    "bodies_added": 0
   },

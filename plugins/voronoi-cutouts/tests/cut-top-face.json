@@ -5,7 +5,7 @@
   "params": {"face": [{"type": "face", "body": "Body1", "point": [50, 30, 10]}], "width": 80, "height": 40, "cells": 30, "seed": 4},
   "expect": {
     "reply": {"result": {"body": "Body1", "holes": 29}},
-    "model": {"body_count": 1, "total": {"volume_mm3": 39858.44}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 42274.049}},
     "tolerance": 0.0001
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "voronoi-cutouts",
   "name": "Voronoi Cutouts",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Organic lightening holes: a Voronoi pattern with even walls and rounded corners, as a new panel or cut into a flat face.",
   "min_host_version": "0.66.0",
   "updates": {"github": "avreymi-asraf/solidcraft-plugins"},
@@ -9,6 +9,7 @@
   "runtime": {
     "module": "plugin.wasm",
     "commands": [
+      "model.edges",
       "model.faces",
       "sketch.create",
       "sketch.fillet",
