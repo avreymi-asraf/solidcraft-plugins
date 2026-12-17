@@ -1,0 +1,42 @@
+---
+name: solidcraft
+description: Get and drive SolidCraft for plugin work - build solidcraft-cli, reach the desktop app on the owner's Windows PC through its MCP server and computer use, install a plugin and run its entries, and avoid the known GUI and checker traps. Use before building, installing, checking, testing or running a SolidCraft plugin, or when SolidCraft or its CLI is not reachable.
+---
+
+# SolidCraft: getting it and driving it
+
+How an agent in this project gets a working SolidCraft to build plugins against: the CLI in the cloud sandbox for `plugin check` and `plugin test`, and the real desktop app on the owner's PC for installing and running. What a plugin is and how to write one lives in the cortex (`cortex/pages/overview-how-to-build-a-solidcraft-plugin.md`); this skill is about the tools around it.
+
+Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and solidcraft-cli 0.67.0 built from upstream 641e72b7. The record is `sources/extract/exp-obtain-cli-and-app-2026-12-17.md`. Check versions again before trusting a detail.
+
+## The loop
+
+1. **Build** the component in the sandbox: Rust, target `wasm32-unknown-unknown`, then `wasm-tools component new`. See [Toolchain](#toolchain).
+2. **Check and test** with the CLI: `solidcraft-cli plugin check <package>` and `solidcraft-cli plugin test <package> --require-cases`. That's fast, and it catches what the docs don't spell out.
+3. **Ship to the PC**: copy the `.zip` to `/mnt/project-files/plugins/`, then `device_commit_files` to `C:\Users\avrahamas\code\solidcraft-plugins\`.
+4. **Install** in the app: Preferences › Plugins › Install plugin…, or `plugin.install` through MCP when it is allowed that folder.
+5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. Look at the result with the MCP `screenshot`.
+6. **Test it in the UI. This step is required.** Click it as a user would, from its ribbon slot: its dialog, preview and result. A plugin that passes check, test and an MCP run can still be broken in the UI. See [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
+
+## Toolchain
+
+- **Getting the CLI.** GitHub release downloads and `gh api` are refused from the sandbox. The PyPI `solidcraft` wheel is pure Python and downloads the CLI from those same GitHub releases, so it doesn't help either. What works is building from source:
+  `git clone --depth 1 https://github.com/tangency-labs/solidcraft && cd solidcraft && cargo build -p solidcraft-cli -j3`
+  `rust-toolchain.toml` installs Rust 1.99.1 with the wasm target. The build takes about 35 minutes on 4 cores. Don't run other builds beside it, and keep `-j3`, because default parallelism ran out of memory.
+- **A built copy may already exist** at `/mnt/project-files/tools/solidcraft-cli-0.67.0-linux-x86_64`. Copy it, `chmod +x`, and run `--version`.
+- **wasm-tools:** `cargo install wasm-tools --locked`.
+- **Plugin builds need a toolchain that has the wasm target.** If `stable` lacks it you get `error[E0463]` on the first crate. Use `RUSTUP_TOOLCHAIN=1.99.1`, or `rustup target add wasm32-unknown-unknown`.
+- **Versions:** the plugin WIT is identical in v0.66.0 and 0.67.0, so a 0.67 CLI checks plugins for the 0.66 app. Re-check with `git diff v0.66.0 HEAD -- crates/craft-plugin/wit` when the versions move.
+
+## The app on the owner's PC
+
+The details are in [references/using-solidcraft.md](references/using-solidcraft.md), and how to test a plugin there is in [references/testing.md](references/testing.md). The essentials:
+
+- The owner's Windows PC runs SolidCraft with a local MCP server named `solidcraft`, reachable as `mcp__remote-devices__solidcraft__*` once the thread is connected to the device. Its tools are `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `screenshot`, `skill_reference` and others. It is bridged to the running app, so what it does shows in the open design.
+- **Prefer MCP over clicking.** It is faster and exact, and it reports fuel, memory and host-call usage. Use computer use for what MCP can't do: the install review, plugin dialogs and how things look. Every plugin still gets a UI test (step 6), because MCP skips the ribbon and the dialog.
+- **The MCP server only reads its own folders** (its recovery and scratch folders). For any other path, `plugin.check`, `plugin.inspect`, `plugin.install` and a screenshot `path` are refused until the owner adds `--allow-path <dir>` to the server's args in the Claude desktop config.
+- **Computer use stops while the PC is locked.** When a click reports `Lockapp` in front, ask the owner to unlock the PC.
+
+## Before writing a plugin
+
+Look for the feature in SolidCraft first: `find_commands` with the idea's words. For example, the built-in `solid.cell_grid` already makes Voronoi cell patterns. A plugin should add something the app doesn't have, or a much better workflow for it.
