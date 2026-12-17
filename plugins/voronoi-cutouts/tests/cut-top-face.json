@@ -1,0 +1,11 @@
+{
+  "entry": "cut",
+  "description": "An 80 x 40 mm pattern through the top of a 100 x 60 x 10 mm block, picked by a point (no face index, as a script would).",
+  "design": "block.json",
+  "params": {"face": [{"type": "face", "body": "Body1", "point": [50, 30, 10]}], "width": 80, "height": 40, "cells": 30, "seed": 4},
+  "expect": {
+    "reply": {"result": {"body": "Body1", "holes": 29}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 39858.44}},
+    "tolerance": 0.0001
+  }
+}

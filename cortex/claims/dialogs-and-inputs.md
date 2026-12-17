@@ -162,3 +162,12 @@ Every installed, enabled plugin's command entry is an MCP and assistant tool nam
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugins as tools for agents", "Strict arguments"
     > Object schemas accept only declared fields unless they allow others with `additionalProperties` or use unsupported schema keywords. Composition options do not implicitly close objects. Nothing runs when the arguments don't fit.
 - conditions: Docs at 7830a1cc (v0.66.0). Existing `<plugin>.<entry>` engine calls still pass inputs through unchanged; in the assistant chat each plugin tool call asks for approval every time.
+
+## dialog-hook-fuel-is-tight-for-computation
+A dialog hook that recomputes a plugin's geometry to preview it can exceed the hook's documented budget of 10,000,000 fuel: a 40-cell Voronoi preview took 4.4 million in a first build and a 200-cell one 29 million; after optimisation (grid search, no allocation in the hot loop, no trigonometry, `opt-level = 3`) they took 2.2 and 13 million. A hook should bound its own work and say when its hint is an estimate.
+- status: checked
+- basis: Our own measurements in a wasmtime 48 mock host, first-hand, against the documented budget. That SolidCraft's fuel units equal wasmtime's `consume_fuel` units is assumed, not measured.
+  - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 6
+  - [[sources/solidcraft-plugins-md-7830a1cc]], section "Computed fields with an optional dialog hook"
+    > Its independent budgets are at most 10,000,000 fuel, 16 MiB memory and 250 ms
+- conditions: wasm32-unknown-unknown, rustc 1.97.0, 2026-12-17.
