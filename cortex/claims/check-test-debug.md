@@ -5,21 +5,15 @@ type: claims
 
 How a plugin is checked, tested and debugged: `solidcraft-cli plugin check`, `plugin test`, the test-case format, and diagnosing failures.
 
-## plugin-check-static-install-checks
-`solidcraft-cli plugin check <folder|zip>` runs the checks SolidCraft makes at install and run without running the plugin: the manifest and its size, the permissions, the limits against the app's ceilings, and that the component can be linked (its world and its WIT version).
-- status: checked
-- basis: The vendor's own tutorial, first-hand. Nothing run by us.
-  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 6: check it"
-    > `plugin check` runs the checks SolidCraft runs when it installs and runs a plugin, without running the plugin
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
-
 ## plugin-check-gives-fix-and-exit-code
 `plugin check` prints each problem with how to fix it, exits with an error when there is one, and with `--json` prints the same as data (the reply of the `plugin.check` command, which MCP clients can also call).
-- status: checked
-- basis: The vendor's own tutorial, first-hand, with an example error and its fix line. Nothing run by us.
+- status: draft
+- basis: The vendor's own tutorial, first-hand, with an example error and its fix line; the community template's README says the same of the fix lines, second-hand on the CLI's behaviour and without output. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 6: check it"
     > Each problem comes with how to fix it, and the command exits with an error when there is one
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. On a folder, `tests/` and hidden files are left out, as they are from the `.zip`.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
+    > `plugin check` reports problems in the package, each with how to fix it.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17; template at 8eda628 (SolidCraft 0.50.0 or later, CI on 0.55.0). On a folder, `tests/` and hidden files are left out, as they are from the `.zip`.
 
 ## plugin-test-uses-real-installer-and-limits
 `solidcraft-cli plugin test` first checks the package as `plugin check` does, installs it into a scratch folder with SolidCraft's own installer, and runs each case on a new session through the same `plugin.run` (or `file.import` for an importer) the app uses, under its real limits, without installing anything for the user.
@@ -68,16 +62,6 @@ In test expectations an expected object needs only the keys listed, an expected 
     > An expected object needs only the keys you list; an array needs every item.
 - conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
 
-## untested-entry-smoke-run-or-skip
-`plugin test` runs an entry that has no case once with its fields' defaults if it needs nothing else and otherwise skips it, and `--require-cases` makes a skipped entry fail the run.
-- status: checked
-- basis: The vendor's own tutorial, first-hand, stated in the test step and again in the CI section; the panel example shows entries (`edit`, `update`) that refuse their defaults and so need their own cases. Nothing run by us.
-  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 7: test it", paragraph after the table
-    > An entry with no case runs once with its fields' defaults, if it needs nothing else, and is skipped otherwise.
-  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Check every push and publish releases"
-  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "A plugin with a panel", paragraph on Job List's tests
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. The chapter does not say whether a default run that fails counts as a failure or a skip.
-
 ## test-grants-default-all-requested
 A test case's `grants` default to everything the manifest asks for, as Install approves it, and `"grants": {}` makes a call that needs a command group or folder fail with `permission_denied`, which is how a refusal is tested.
 - status: checked
@@ -89,12 +73,14 @@ A test case's `grants` default to everything the manifest asks for, as Install a
 - conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
 
 ## test-the-folder-not-the-zip
-`plugin test` given a `.zip` runs only the cases inside that `.zip`, and a release `.zip` leaves `tests/` out, so tests are run on the package folder.
-- status: checked
-- basis: The vendor's own tutorial, first-hand. Nothing run by us.
+`plugin test` given a `.zip` runs only the cases in the `tests/` folder inside that `.zip`, and a release `.zip` leaves `tests/` out, so tests are run on the package folder.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the reference states what a `.zip`'s cases are, the tutorial adds that its release `.zip` leaves them out and draws the advice. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 7: test it", last paragraph
     > the `.zip` from Step 8 leaves them out, so test the folder.
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", second bullet
+    > a `.zip`'s are the `tests/` folder it holds, so a `.zip` made without one has none.
+- conditions: Docs and book at 7830a1cc (v0.66.0), captured 2026-12-17.
 
 ## plugin-test-out-dir-and-json
 `plugin test --out DIR` keeps each case's resulting design and log for inspection, `--json` prints pass or fail per case as data, and the command exits with an error when a case fails.
@@ -140,13 +126,15 @@ A Rust plugin's panic shows up only as a `trap` unless the plugin logs it, so th
 
 ## plugin-check-static
 `solidcraft-cli plugin check <folder|plugin.zip>` (command `plugin.check`) validates a package without running it, through the installer's reader and limits, the manifest, permissions, limits and the component against its world and the app's WIT version, and reports each problem with its severity, field and fix.
-- status: checked
-- basis: Vendor reference, first-hand.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, written by the same maintainers (the reference and the tutorial), so one line of evidence stated twice; the tutorial adds that these are the checks made at install and run. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", first bullet
     > `plugin.check` (`solidcraft-cli plugin check <folder|plugin.zip>`) checks a package without running it, through the code Install and a call use: the installer's reader and limits, the manifest, the permissions (`net` is refused), the limits against the app's ceilings, and the component against its world
   - [[sources/solidcraft-plugins-md-7830a1cc]], same bullet
     > Each problem has a severity, the field, what is wrong and how to fix it.
-- conditions: Docs at 7830a1cc (v0.66.0). In a folder, `tests/` and hidden files are left out. Also reports invalid icons and schema conditions.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 6: check it"
+    > `plugin check` runs the checks SolidCraft runs when it installs and runs a plugin, without running the plugin
+- conditions: Docs and book at 7830a1cc (v0.66.0), captured 2026-12-17. In a folder, `tests/` and hidden files are left out. Also reports invalid icons and schema conditions.
 
 ## plugin-test-cases
 `solidcraft-cli plugin test <folder|plugin.zip>` installs the package into a scratch plugins folder and runs the JSON cases in its `tests/` folder through `plugin.run`, `file.import` and `file.export`, each case naming the entry, its parameters or file, the grants and what to expect.
@@ -159,20 +147,21 @@ A Rust plugin's panic shows up only as a `trap` unless the plugin logs it, so th
 - conditions: Docs at 7830a1cc (v0.66.0). The doc gives no case schema; it points to book/src/dev/plugins.md. Each case gets its own temporary settings folder.
 
 ## require-cases-in-ci
-`plugin test` runs an entry with no case once with its defaults when it needs nothing else and otherwise reports it as skipped, and only with `--require-cases` does a skipped entry fail the run, which the doc recommends for CI.
-- status: checked
-- basis: Vendor reference, first-hand.
+`plugin test` runs an entry with no case once with its defaults when it needs nothing else and otherwise reports it as skipped, and only with `--require-cases` does a skipped entry fail the run, which the docs recommend for CI.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, by the same maintainers, so one line of evidence; the community template's README and CI comment say the same from the outside (one author, second-hand on the CLI), and its CI runs the flag. The book's panel example shows entries that refuse their defaults and so need their own cases. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", second bullet
     > An entry with no case runs once with its defaults when it needs nothing else, and is reported as skipped otherwise. It exits with an error when a case fails, and with `--require-cases` also when an entry is skipped, in a folder or a `.zip` alike: use it in CI so an untested entry fails the run.
-- conditions: Docs at 7830a1cc (v0.66.0).
-
-## zip-tests-folder
-When `plugin test` is given a `.zip`, its cases are the `tests/` folder inside the zip, so a zip built without `tests/` has no cases.
-- status: checked
-- basis: Vendor reference, first-hand.
-  - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", second bullet
-    > a `.zip`'s are the `tests/` folder it holds, so a `.zip` made without one has none.
-- conditions: Docs at 7830a1cc (v0.66.0).
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 7: test it", paragraph after the table
+    > An entry with no case runs once with its fields' defaults, if it needs nothing else, and is skipped otherwise.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], sections "Check every push and publish releases" and "A plugin with a panel", paragraph on Job List's tests
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
+    > `--require-cases` fails an entry that has neither, so a new entry
+    > cannot go untested.
+  - [[sources/alpdmr-plugin-template-8eda628]], .github/workflows/ci.yml, comment before step "Test"
+    > An entry without a case runs with its defaults; one whose
+    > # defaults are not enough fails the run.
+- conditions: Docs and book at 7830a1cc (v0.66.0), captured 2026-12-17; template at 8eda628, solidcraft-cli 0.55.0 in CI. None of them says whether a default run that fails counts as a failure or a skip.
 
 ## last-failure-readable
 After a plugin run fails or is stopped by the host, the plugin's panels show the reason in a banner, and on its next run the plugin can read it with the `plugin.last_failure` command (listed in `runtime.commands`, no command group needed).
@@ -222,8 +211,8 @@ Before repeated CLI or headless runs, `solidcraft-cli plugin precompile <plugin>
 
 ## inspect-before-run
 Running a plugin is two steps: `plugin.inspect` returns the manifest and content hash without instantiating the component, and `plugin.run` takes that exact hash, an exported entry name and JSON parameters.
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", steps 2 and 3
     > `plugin.inspect` reads bounded bytes through the caller's existing file scope and returns
     > the manifest and content approval hash. It neither instantiates the component nor invokes
@@ -231,17 +220,24 @@ Running a plugin is two steps: `plugin.inspect` returns the manifest and content
     > [...]
     > The user reviews the package and explicitly calls `plugin.run` with that exact hash, an
     > exported entry and JSON parameters.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
+  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Inspect and run another package", first paragraph
+    > `plugin.inspect` reads its static manifest and component bytes without executing
+    > plugin code. Review the package, its command grants and limits before passing its
+    > returned `approval` hash to `plugin.run`.
+- conditions: SolidCraft commit 7830a1cc (v0.66.0), CLI/MCP; docs captured 2026-12-17. The hash is returned as `approval`.
 
 ## inspect-reports-limit-fit
 `plugin.inspect` reports whether a package's requested limits fit the current host ceilings (`within_host_limits`, with an optional `limits_error`), so an over-budget request shows before any run.
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Approve the package's actual request"
     > Its reply
     > contains the exact requested manifest limits, current `host_limits`, `within_host_limits`, and
     > an optional `limits_error`.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
+  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Explicitly allow a larger plugin budget", desktop step 1
+    > Inspect the package with `plugin.inspect` and read `manifest.runtime.limits`, `host_limits`,
+    > `within_host_limits` and any `limits_error`. This step does not execute code.
+- conditions: SolidCraft commit 7830a1cc (v0.66.0); docs captured 2026-12-17.
 
 ## run-reply-reports-usage
 A finished `plugin.run` reply carries a `usage` object beside `result` and `messages`, with fuel consumed, host calls, peak memory and guest running time, each next to its limit.
@@ -265,16 +261,21 @@ In the CLI, `--debug` prints the run's consumed fuel, remaining fuel and fuel li
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17. Written only after an entry returns valid JSON.
 
 ## cli-plugin-limits-file
-A headless CLI or `mcp --headless` process takes raised host ceilings from a JSON file passed with `--plugin-limits` (keys `max_fuel`, `max_memory_mib`, `max_host_calls`, `max_deadline_ms`); `--connect` and non-headless `mcp` refuse the flag because the desktop owns those preferences.
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source, with example commands.
+A headless CLI or `mcp --headless` process takes raised host ceilings from a JSON file passed with `--plugin-limits` (keys `max_fuel`, `max_memory_mib`, `max_host_calls`, `max_deadline_ms`); `--connect` and non-headless `mcp` refuse the flag because the desktop owns those preferences, set in Preferences > Plugins.
+- status: draft
+- basis: Two vendor documents at the same commit, first-hand, by the same maintainers, each with example commands: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Change the host ceilings without rebuilding"
     > solidcraft-cli --plugin-limits plugin-limits.json run inspect-plugin.json --results
     > solidcraft-cli --plugin-limits plugin-limits.json mcp --headless --allow-path /path/to/plugins
     > [...]
     > `--connect` and non-headless `mcp`
     > refuse this flag because the connected desktop owns its preferences.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17. File at most 16 KiB; unknown keys, zero, fractional and out-of-range values are refused; missing keys keep the defaults.
+  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Explicitly allow a larger plugin budget", CLI steps 1 to 3
+    > {"max_fuel": 200000000000, "max_memory_mib": 512, "max_host_calls": 2000, "max_deadline_ms": 120000}
+  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], same section, CLI step 3
+    > Headless MCP uses the same flag with `mcp --headless`. For a connected desktop, change the
+    > desktop preferences instead; the CLI refuses to override a connected application's policy.
+- conditions: SolidCraft commit 7830a1cc (v0.66.0); docs captured 2026-12-17. File at most 16 KiB; unknown keys, zero, fractional and out-of-range values are refused; missing keys keep the defaults.
 
 ## over-ceiling-vs-exhausted
 A budget failure comes in two kinds: `over_ceiling` (the manifest requests more than the host allows; it names the Preferences field and `--plugin-limits` key to raise) and `exhausted` (the run used up its own requested budget; the author must raise the manifest request and get fresh approval); neither retries or commits a partial result.
@@ -311,16 +312,6 @@ Plugins execute only in a native SolidCraft build on x86-64 or AArch64 with the 
     > same command descriptions but refuses execution without a native host. Turning off this feature
     > keeps metadata, inspection and the general mesh query available while excluding Wasmtime.
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
-
-## inspect-reads-without-executing
-`plugin.inspect` reads a package's static manifest and component bytes without executing plugin code, and returns an `approval` hash that `plugin.run` must be given.
-- status: checked
-- basis: One vendor document (the plugin test guide), first-hand on the host it documents but describing an experimental branch test build; not observed by us.
-  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Inspect and run another package", first paragraph
-    > `plugin.inspect` reads its static manifest and component bytes without executing
-    > plugin code. Review the package, its command grants and limits before passing its
-    > returned `approval` hash to `plugin.run`.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0), CLI/MCP.
 
 ## approval-hash-covers-exact-content
 The approval hash identifies the exact package content, so any change to the manifest, even whitespace, needs a new `plugin.inspect` and the new hash before `plugin.run` accepts it.
@@ -377,26 +368,6 @@ The standalone CLI does not inherit the desktop app's plugin settings; its ceili
   - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Explicitly allow a larger plugin budget", CLI step 2
     > Missing
     > settings keys use the original ceilings; omitting the flag uses all original ceilings.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0).
-
-## raise-ceilings-cli-plugin-limits
-To run a plugin whose manifest asks for more than the original ceilings, the standalone CLI (and `mcp --headless`) takes `--plugin-limits <json>` with keys `max_fuel`, `max_memory_mib`, `max_host_calls` and `max_deadline_ms`, but refuses to override the policy of a connected desktop, whose ceilings are set in Preferences > Plugins.
-- status: checked
-- basis: One vendor document (the plugin test guide), first-hand on the host it documents but describing an experimental branch test build; not observed by us.
-  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Explicitly allow a larger plugin budget", CLI steps 1 to 3
-    > {"max_fuel": 200000000000, "max_memory_mib": 512, "max_host_calls": 2000, "max_deadline_ms": 120000}
-  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], same section, CLI step 3
-    > Headless MCP uses the same flag with `mcp --headless`. For a connected desktop, change the
-    > desktop preferences instead; the CLI refuses to override a connected application's policy.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0).
-
-## inspect-reports-limits-fit
-`plugin.inspect` reports whether the manifest's requested limits fit the host's, through `manifest.runtime.limits`, `host_limits`, `within_host_limits` and `limits_error`, without running code.
-- status: checked
-- basis: One vendor document (the plugin test guide), first-hand on the host it documents but describing an experimental branch test build; not observed by us.
-  - [[sources/solidcraft-plugin-test-guide-7830a1cc]], "Explicitly allow a larger plugin budget", desktop step 1
-    > Inspect the package with `plugin.inspect` and read `manifest.runtime.limits`, `host_limits`,
-    > `within_host_limits` and any `limits_error`. This step does not execute code.
 - conditions: SolidCraft commit 7830a1cc (v0.66.0).
 
 ## newer-capability-error
@@ -456,14 +427,6 @@ For headless use, the template's CI downloads `solidcraft-cli` from the `tangenc
     > tar -xzf "$name.tar.gz" --strip-components=1 "$name/solidcraft-cli"
 - conditions: SolidCraft 0.55.0, linux x86_64, GitHub Actions; template at 8eda628.
 
-## plugin-check-on-package-folder
-`solidcraft-cli plugin check <package folder>` reports problems in a built package, each with how to fix it.
-- status: checked
-- basis: The template author's README, second-hand on the CLI's behaviour; no output shown.
-  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
-    > `plugin check` reports problems in the package, each with how to fix it.
-- conditions: solidcraft-cli 0.55.0 (CI) / SolidCraft 0.50.0 or later (README); template at 8eda628.
-
 ## plugin-test-runs-cases-on-real-design
 `solidcraft-cli plugin test <package folder>` runs every case in the package's `tests/` against a real SolidCraft design, and an entry with no case runs once with its form's defaults when they are enough.
 - status: checked
@@ -474,29 +437,19 @@ For headless use, the template's CI downloads `solidcraft-cli` from the `tangenc
     > defaults, when they are enough
 - conditions: As the README states it at 8eda628 (SolidCraft 0.50.0-0.55.0).
 
-## require-cases-flag
-With `--require-cases`, `plugin test` fails an entry that has neither a test case nor form defaults enough to run it.
-- status: checked
-- basis: The template author's README and the comment in its CI, the same author twice; second-hand on the CLI.
-  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
-    > `--require-cases` fails an entry that has neither, so a new entry
-    > cannot go untested.
-  - [[sources/alpdmr-plugin-template-8eda628]], .github/workflows/ci.yml, comment before step "Test"
-    > An entry without a case runs with its defaults; one whose
-    > # defaults are not enough fails the run.
-- conditions: solidcraft-cli 0.55.0 in CI; template at 8eda628.
-
 ## test-case-file-format
-The template's two `plugin test` cases are JSON files in `tests/`, each naming an `entry`, a `description` and its `params`: one expects a `reply` and a `model` (`body_count`, `total.volume_mm3`), the other an `error` code and its `message`.
-- status: checked
-- basis: The template's two test cases, first-hand as files; that the CLI accepts exactly these keys rests on the template's CI, which we have not seen pass.
+Community plugins' `plugin test` cases are JSON files in the package's `tests/` folder, each naming an `entry` and its `params` (the template adds a `description`; Teardrop adds a `design` file from the same folder), with an `expect` that holds either a `reply` and a `model` (`body_count`, `total.volume_mm3`, and in Teardrop `bodies[].center_of_mass`) or an `error` kind and a `message`.
+- status: draft
+- basis: The test files of two community plugins by different authors, first-hand as files: the template's two cases and Teardrop's. Neither was run by us, so which keys the runner requires is not shown; that the CLI accepts these keys rests on each project's own CI or routine.
   - [[sources/alpdmr-plugin-template-8eda628]], tests/default-block.json
     > "reply": {"result": {"block": [40, 20, 10]}},
     > "model": {"body_count": 1, "total": {"volume_mm3": 8000}}
   - [[sources/alpdmr-plugin-template-8eda628]], tests/negative-length.json
     > "error": "invalid_input",
     > "message": "must be a number above 0"
-- conditions: Template at 8eda628, solidcraft-cli 0.55.0. Two examples only: they do not show which other keys or combinations the format allows.
+  - [[sources/teardrop-holes-314b7d0]], `tests/teardrop-through.json`, `tests/diameter-from-picked-hole.json`
+    > "design": "block.json", [...] "volume_mm3": 15160.951377451915
+- conditions: Template at 8eda628 (solidcraft-cli 0.55.0); Teardrop at 314b7d0 (SolidCraft 0.53.0); captured 2026-12-17. In Teardrop, picks in `params` are given as `{"type": "face", "body", "point"}`, with or without `index`.
 
 ## test-reply-wraps-result
 In a test case, the expected `reply` puts the JSON that `execute` returns under a `result` key: the template's entry returns `{"block": [...]}` and its case expects `{"result": {"block": [...]}}`.
@@ -540,14 +493,6 @@ Teardrop's README checks the built plugin folder with `solidcraft-cli plugin che
     > solidcraft-cli plugin check teardrop-holes solidcraft-cli plugin test teardrop-holes --require-cases
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
-## test-case-file-format-2
-A Teardrop test case is a JSON file in the plugin folder's `tests/` with `entry`, `design` (the file name of a design in the same folder), `params` (picks given as `{"type": "face", "body", "point"}`, with or without `index`) and `expect`, which holds `reply.result` and `model` checks (`body_count`, `total.volume_mm3`, `bodies[].center_of_mass`).
-- status: checked
-- basis: One community plugin's test files, first-hand; we have not run them, so not shown which keys the runner requires.
-  - [[sources/teardrop-holes-314b7d0]], `tests/teardrop-through.json`, `tests/diameter-from-picked-hole.json`
-    > "design": "block.json", [...] "volume_mm3": 15160.951377451915
-- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
-
 ## test-design-file-format
 The designs Teardrop's tests run on are small saved design files in `tests/` (format `"solidcraft/76"`) built from features such as `box`, `shell`, `hole` and `cylinder`.
 - status: checked
@@ -558,11 +503,13 @@ The designs Teardrop's tests run on are small saved design files in `tests/` (fo
 
 ## refusal-test-cases
 A Teardrop test case can expect a refusal: `"expect": {"error": "invalid_input", "message": "<words>"}`, where the words are part of the plugin's message (e.g. "boss", "straight up or down").
-- status: checked
-- basis: One community plugin's test files compared by us with its code's messages, first-hand; that `message` matches a part of the text is our reading of the cases, since the code's messages are longer than the expected words.
+- status: draft
+- basis: One community plugin's test files compared by us with its code's messages, first-hand; that `message` matches a part of the text was our reading of the cases, since the code's messages are longer than the expected words, and the vendor's tutorial states it as the field's meaning at a later version. Not run by us.
   - [[sources/teardrop-holes-314b7d0]], `tests/vertical-refused.json`, `tests/convert-boss-refused.json`; `lib.rs`, `sketch_axes`, `convert`
     > "error": "invalid_input", "message": "straight up or down"
-- conditions: SolidCraft 0.53.0. Captured 2026-12-17.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 7: test it", case field table, row `expect.message`
+    > Text the error contains.
+- conditions: Teardrop on SolidCraft 0.53.0; book at 7830a1cc (v0.66.0). Captured 2026-12-17.
 
 ## partial-reply-expectations
 Teardrop's test cases list only some of the reply's keys under `expect.reply.result`: in `convert-all-both-walls-picked.json` the result leaves out `diameter`, the first `features` item lists only `kind` and `diameter` (the code also returns `sketch`, `feature`, `dof` and `length`), and the second only `kind` (the code also returns `note`).
