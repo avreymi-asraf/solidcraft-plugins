@@ -14,6 +14,9 @@
 - [[pages/panels-and-workspaces]]: docked panels, buttons and forms, listeners, workspaces, screens
 - [[pages/plugin-data-and-storage]]: design storage and per-user settings
 - Claims: [[claims/dialogs-and-inputs]]: input schemas and dialogs, `x-solidcraft-*` annotations, conditions, dialog hooks, selection and folder fields, preview, placement, entries as agent tools
+- [[pages/entry-forms-from-input-schemas]]: how an `input_schema` becomes a dialog: field order, `oneOf` choices, `mm` lengths, conditions, selection and folder fields, `$defs`, icons; why the plugin still validates in code
+- [[pages/dialog-hooks-and-live-preview]]: `dialog_hook` / `update-fields` setup and patches, the hook's pre-run call for scripts and MCP, live preview without grants, `plugin.preview`
+- [[pages/entry-placement-and-agent-use]]: slots and what they really add, `host_ui: false`, entries run without a form, entries as strict MCP tools
 
 ## Build methods and toolchains
 - Claims: [[claims/build-methods]]: languages, toolchains, build target, component wrapping, crate setup, WIT files and binding generators
@@ -31,3 +34,5 @@
 - [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin? (narrowed: the docs point to 0.2; an experiment remains)
 - [[questions/does-the-test-guide-describe-an-older-host]]: no grant UI, no panels, no storage in the test guide, against the other docs of the same commit
 - [[questions/do-control-calls-count-against-host-calls]]: do progress and cancel checks spend the 256 host calls?
+- [[questions/dialog-hook-value-patch-vs-set-values]]: does a dialog hook's `value` patch overwrite what the user or a script set?
+- [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin?
