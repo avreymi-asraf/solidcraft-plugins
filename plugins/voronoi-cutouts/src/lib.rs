@@ -88,13 +88,15 @@ fn panel(v: &Value) -> Result<Value, PluginError> {
     let pattern = pattern(v, width - 2.0 * border, height - 2.0 * border)?;
     let holes = voronoi::holes(&pattern);
 
-    let outline = run("sketch.create", json!({"plane": "XY", "name": "Voronoi panel outline"}))?;
+    let outline = run("sketch.create", json!({"plane": "XY"}))?;
+    // No names for the sketches, features or body: SolidCraft refuses a feature name the design
+    // already has, so a second panel (or the dialog's preview beside an earlier one) would fail.
     let (hw, hh) = (width / 2.0, height / 2.0);
     run("sketch.line", json!({"points": [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]], "closed": true}))?;
     run("sketch.finish", json!({}))?;
     let plate = run(
         "solid.extrude",
-        json!({"sketch": outline["sketch"], "distance": thickness, "name": "Voronoi panel", "body_name": "Voronoi panel"}),
+        json!({"sketch": outline["sketch"], "distance": thickness}),
     )?;
     let body = plate["created_bodies"][0]
         .as_str()
@@ -106,7 +108,7 @@ fn panel(v: &Value) -> Result<Value, PluginError> {
         let sketch = sketch_holes(json!("XY"), &holes, pattern.rounding)?;
         run(
             "solid.extrude",
-            json!({"sketch": sketch, "operation": "cut", "targets": [body], "through_all": true, "name": "Voronoi cutouts"}),
+            json!({"sketch": sketch, "operation": "cut", "targets": [body], "through_all": true}),
         )?;
     }
     Ok(json!({
@@ -164,7 +166,7 @@ fn cut(v: &Value) -> Result<Value, PluginError> {
     let plane = json!({"origin": origin, "x_dir": x, "y_dir": y});
     let sketch = sketch_holes(plane, &holes, pattern.rounding)?;
     let mut extrude =
-        json!({"sketch": sketch, "operation": "cut", "direction": "negative", "targets": [body], "name": "Voronoi cutouts"});
+        json!({"sketch": sketch, "operation": "cut", "direction": "negative", "targets": [body]});
     match through {
         None => extrude["through_all"] = json!(true),
         Some(depth) => extrude["distance"] = json!(depth),
@@ -183,7 +185,7 @@ fn cut(v: &Value) -> Result<Value, PluginError> {
 /// One sketch on `plane` holding every hole as a closed outline, its corners rounded; returns
 /// the sketch's id. One `sketch.line` per hole, and the fillets in batches.
 fn sketch_holes(plane: Value, holes: &[Hole], rounding: f64) -> Result<Value, PluginError> {
-    let made = run("sketch.create", json!({"plane": plane, "name": "Voronoi cutouts"}))?;
+    let made = run("sketch.create", json!({"plane": plane}))?;
     let mut corners = Vec::new();
     for hole in holes {
         let reply = run("sketch.line", json!({"points": hole.points, "closed": true}))?;

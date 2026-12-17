@@ -46,5 +46,9 @@ Needs Rust with `wasm32-unknown-unknown` and `wasm-tools` (built with Rust 1.97,
 The mock host (`../../tools/mock-host`) runs the component with wasmtime, answers its commands with
 made-up replies and draws what it sketched; see its source header.
 
-Status: `plugin check` passes and `plugin test --require-cases` passes 5 of 5 cases on solidcraft-cli 0.67.0 (2026-12-17). Not yet installed in the desktop app. The volumes in `tests/` are the plugin's own exact
-arithmetic, and SolidCraft's measured volumes match them.
+Status (0.1.2, 2026-12-17): `plugin check` passes and `plugin test --require-cases` passes 6 of 6
+on solidcraft-cli 0.67.0. Tested by hand in SolidCraft v0.66.0 on Windows: both ribbon buttons open
+their dialogs, the live preview and hint work, and three panels and a cutout in one design all
+finish. Two bugs only the UI showed are fixed: a `ribbon_groups` button that opened nothing (0.1.1),
+and fixed feature names that broke a second run in one design (0.1.2; `tests/panel-second-in-design.json`
+now guards it).
