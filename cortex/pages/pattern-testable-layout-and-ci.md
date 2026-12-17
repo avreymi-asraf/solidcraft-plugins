@@ -11,7 +11,7 @@ All three community codebases carry test cases for the host's `plugin test`. The
 
 ## The common core: check, then test with cases
 - The template's CI builds the plugin and runs `plugin check` and `plugin test --require-cases` on pull requests and on pushes to `main` and to `v*` tags. The workflow's comment and the README say "every push", but its `on:` block is narrower ([[claims/community-patterns#template-ci-check-test-release]]).
-- Teardrop's README gives the same two steps ([[claims/check-test-debug#check-then-test-require-cases]]). By the template author's account, `--require-cases` fails an entry that has neither a test case nor defaults enough to run ([[claims/check-test-debug#require-cases-flag]]).
+- Teardrop's README gives the same two steps ([[claims/check-test-debug#check-then-test-require-cases]]). By the template author's account, `--require-cases` fails an entry that has neither a test case nor defaults enough to run ([[claims/check-test-debug#require-cases-in-ci]]).
 - Gridfinity keeps its host tests as JSON cases in the package and runs them with `plugin test` ([[claims/check-test-debug#host-tests-as-json-cases-in-package]], a draft), but its build script does not run them ([[claims/build-methods#build-script-tests-before-building]]).
 
 ## Making expectations trustworthy

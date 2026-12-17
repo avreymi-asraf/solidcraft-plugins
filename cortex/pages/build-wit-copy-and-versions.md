@@ -21,8 +21,8 @@ Both community plugins whose WIT handling was read keep a copy in their reposito
 ## What a version mismatch does
 Three things the vendor says, which have to be read together:
 - A component built from another SolidCraft version's WIT gets "built against craft:plugin@..." from `plugin check`; fix by copying this version's `plugin.wit` ([[claims/build-methods#wit-version-mismatch-refused]]).
-- The host reads the WIT version from the component's imports and exports, still runs 0.1 components, and refuses only a version it does not run, or two versions at once ([[claims/plugin-contract#wit-version-read-from-component]], [[claims/plugin-contract#host-runs-wit-0-1-components]]).
-- While the version is 0.x a minor may break the one before ([[claims/plugin-contract#wit-0x-minor-may-break]]), and a static import of an interface the host lacks fails to load even if the capability is listed as optional ([[claims/plugin-contract#optional-capability-not-optional-import]]).
+- The host reads the WIT version from the component's imports and exports, still runs 0.1 components, and refuses only a version it does not run, or two versions at once ([[claims/plugin-contract#wit-version-read-from-component]], [[claims/plugin-contract#wit-version-read-from-component]]).
+- While the version is 0.x a minor may break the one before ([[claims/plugin-contract#zero-x-minors-may-break]]), and a static import of an interface the host lacks fails to load even if the capability is listed as optional ([[claims/plugin-contract#optional-capability-not-optional-import]]).
 
 Our reading: what matters is the WIT *package* version (`craft:plugin@0.2.0`) and the interfaces imported, not the SolidCraft release number. Teardrop's 0.53.0 copy and the 7830a1cc copy are both `craft:plugin@0.2.0`. If the interfaces a plugin imports are unchanged between those releases, a component from either copy should load on both; if 0.66.0 added an interface to a world and the plugin imports it, an older host would refuse it. None of this is tested, and the troubleshooting row suggests the check may be stricter ([[questions/build-wit-version-mismatch]]).
 

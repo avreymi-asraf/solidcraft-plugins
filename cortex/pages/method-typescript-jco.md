@@ -12,7 +12,7 @@ The vendor names a JavaScript route in two sentences and shows nothing more. The
 That is all the cortex holds. **No build is recorded anywhere**: not in the vendor's docs (which state the method, they do not show a run), not in any community plugin read so far (all are Rust), and not by us. Until an experiment exists, this route is a claim of the vendor's, not a method.
 
 ## What is known
-- The host's rule that decides it: no WASI is linked, and any import the host does not publish fails the component, even unused network imports ([[claims/plugin-contract#no-wasi-no-network]], [[claims/plugin-contract#network-imports-refused-even-unused]]). A JavaScript component built by `jco componentize` carries a JS engine and, by default, WASI imports; the vendor's instruction to turn the five features off is aimed at exactly that rule. The link between the two is our reading.
+- The host's rule that decides it: no WASI is linked, and any import the host does not publish fails the component, even unused network imports ([[claims/plugin-contract#no-wasi-no-network]], [[claims/plugin-contract#no-wasi-no-network]]). A JavaScript component built by `jco componentize` carries a JS engine and, by default, WASI imports; the vendor's instruction to turn the five features off is aimed at exactly that rule. The link between the two is our reading.
 - The vendor allows any language that produces a component without unsupported imports, and names no third language shown to work ([[claims/build-methods#any-language-producing-clean-components]]).
 - The vendor's JavaScript example names the 0.1 interfaces, while the current WIT at the same commit is 0.2.0; the host serves both ([[claims/plugin-contract#wit-0-2-and-0-1-both-served]]). Which a new plugin should target is [[questions/which-commands-capability-to-declare]].
 
@@ -20,7 +20,7 @@ That is all the cortex holds. **No build is recorded anywhere**: not in the vend
 - Whether a component from `jco componentize` with those features off really has no WASI import left, and so passes `plugin check` ([[questions/does-jco-component-load-without-wasi]]).
 - Which jco version; none is named ([[claims/build-methods#js-jco-with-wasi-features-off]]).
 - How TypeScript fits: `jco types` gives type declarations, but the docs say nothing about compiling TypeScript to the JavaScript `componentize` takes.
-- Size and speed: a component carrying a JS engine is likely far larger than a Rust one (Rust components here are 0.16 to 0.79 MB, [[claims/build-methods#cargo-crate-shape]], [[claims/build-methods#rust-core-module-then-wasm-tools-component]]), and the host meters fuel and memory ([[claims/plugin-contract#default-guest-budget]]). Whether a JS plugin fits the default budget is unknown. This is reasoning, not a finding.
+- Size and speed: a component carrying a JS engine is likely far larger than a Rust one (Rust components here are 0.16 to 0.79 MB, [[claims/build-methods#cargo-crate-shape]], [[claims/build-methods#rust-core-module-then-wasm-tools-component]]), and the host meters fuel and memory ([[claims/plugin-contract#default-invocation-budget]]). Whether a JS plugin fits the default budget is unknown. This is reasoning, not a finding.
 
 ## Open
 - [[questions/does-jco-component-load-without-wasi]] — the experiment that would make this a method.

@@ -26,7 +26,7 @@ Size limits sit beside them: the component at most 16 MiB for a command plugin a
 - Omitting `limits` requests the defaults however high the ceilings are; a `limits` object must give fuel, memory and deadline ([[claims/plugin-contract#default-invocation-budget]]).
 - More memory or fuel than the ceiling is shown at install and runs only if approved for that exact package ([[claims/plugin-contract#default-runtime-limits]]).
 - Raising a ceiling does not raise a package's request, and changing a request changes the content hash, so it needs a fresh inspect and approval ([[claims/plugin-contract#raising-ceiling-does-not-change-request]], [[claims/plugin-contract#consent-hash-covers-exact-bytes]]).
-- Ceilings are raised in Preferences or, for the CLI, with a `--plugin-limits` file; never by a package or a design ([[claims/plugin-contract#host-ceilings-user-only]], [[claims/package-publish#host-ceilings-raised-by-user-or-cli-file]], [[claims/check-test-debug#raise-ceilings-cli-plugin-limits]]).
+- Ceilings are raised in Preferences or, for the CLI, with a `--plugin-limits` file; never by a package or a design ([[claims/plugin-contract#host-ceilings-user-only]], [[claims/package-publish#host-ceilings-raised-by-user-or-cli-file]], [[claims/check-test-debug#cli-plugin-limits-file]]).
 - Going over a ceiling and running out are reported differently, `over_ceiling` and `exhausted` ([[claims/check-test-debug#over-ceiling-vs-exhausted]]); running out discards the run ([[claims/plugin-contract#refusal-poisons-transaction]]).
 
 ## What counts

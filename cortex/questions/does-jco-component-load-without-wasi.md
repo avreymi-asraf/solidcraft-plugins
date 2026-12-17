@@ -14,8 +14,8 @@ The vendor says JavaScript "works" with `jco componentize` when `stdio`, `random
 - [[claims/build-methods#guest-binding-generators]] — `jco types` for TypeScript bindings.
 - [[claims/build-methods#guest-imports-run-exports-entry]] — the JS guest imports `run` from `craft:plugin/commands@0.1.0` and exports `entry`.
 - [[claims/build-methods#any-language-producing-clean-components]] — any language without unsupported imports; none named as shown.
-- [[claims/plugin-contract#network-imports-refused-even-unused]], [[claims/plugin-contract#no-wasi-no-network]] — the rule the component must meet.
-- [[claims/plugin-contract#default-guest-budget]] — 10 million fuel and 64 MiB by default, which a JS engine may exceed.
+- [[claims/plugin-contract#no-wasi-no-network]], [[claims/plugin-contract#no-wasi-no-network]] — the rule the component must meet.
+- [[claims/plugin-contract#default-invocation-budget]] — 10 million fuel and 64 MiB by default, which a JS engine may exceed.
 
 ## What would answer it
 An experiment: a minimal command plugin in TypeScript, bindings from `jco types` on the 7830a1cc WIT (both 0.1 and 0.2 worlds), compiled to JS and componentized with the five features off; inspect its imports with `wasm-tools component wit`; run `plugin check` and `plugin test` on v0.66.0; record jco and componentize-js versions, component size, and fuel used against the default budget. A community plugin in JavaScript, if one exists, would be a source to add first.

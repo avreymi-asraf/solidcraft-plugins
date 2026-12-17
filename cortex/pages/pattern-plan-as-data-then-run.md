@@ -21,7 +21,7 @@ Teardrop (1.1.0, SolidCraft 0.53.0) does not split its code this way. Each comma
 ## Where it stops holding
 - It rests on one plugin at one version. The cortex holds no vendor statement for or against it.
 - A plan whose later steps depend on what earlier steps return must either use symbolic references, which the runner fills in, or move back into guest code. Gridfinity uses references. How far that stretches is not recorded.
-- Whether validating first is *needed* before a destructive edit depends on the host. The vendor's tutorial (v0.66.0) says a failed run keeps nothing, even when the guest caught the error ([[claims/plugin-contract#failed-run-keeps-nothing-even-if-caught]]). By that account a failed rebuild would also leave the old part in place. Validating first would then give a clearer refusal rather than protect the design. This is our reading across two host versions (0.53 and 0.66) and has not been tested.
+- Whether validating first is *needed* before a destructive edit depends on the host. The vendor's tutorial (v0.66.0) says a failed run keeps nothing, even when the guest caught the error ([[claims/plugin-contract#refusal-poisons-transaction]]). By that account a failed rebuild would also leave the old part in place. Validating first would then give a clearer refusal rather than protect the design. This is our reading across two host versions (0.53 and 0.66) and has not been tested.
 
 ## Related
 - [[pages/pattern-edit-part-from-stored-settings]]: the edit entry that relies on checking the plan first.

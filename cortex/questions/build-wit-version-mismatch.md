@@ -11,8 +11,8 @@ The tutorial's troubleshooting row says a component "built against craft:plugin@
 
 ## What we have
 - [[claims/build-methods#wit-version-mismatch-refused]] — the troubleshooting row; how far apart versions may be is not said.
-- [[claims/plugin-contract#wit-version-read-from-component]], [[claims/plugin-contract#host-runs-wit-0-1-components]] — the host reads the package version from the component.
-- [[claims/plugin-contract#wit-0x-minor-may-break]] — 0.x minors may break.
+- [[claims/plugin-contract#wit-version-read-from-component]], [[claims/plugin-contract#wit-version-read-from-component]] — the host reads the package version from the component.
+- [[claims/plugin-contract#zero-x-minors-may-break]] — 0.x minors may break.
 - [[claims/plugin-contract#optional-capability-not-optional-import]] — an import the host lacks fails to load.
 - [[claims/build-methods#vendored-wit-generate]], [[claims/build-methods#rust-bindings-from-vendored-wit]] — community copies from 0.53.0 and 0.55.0.
 - [[claims/plugin-contract#old-preview-kits-need-rebuild]] — the older `solidcraft:plugin@1.0.0` preview WIT is refused outright.
