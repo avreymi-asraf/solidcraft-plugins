@@ -1,0 +1,15 @@
+plugins 78
+plugins declaring commands@ 61
+command plugins with a root input_schema description on at least one entry 8 ['curve-generator', 'inlay-fit', 'machinability', 'mise-a-plat-cnc', 'moldability', 'shipshape', 'solidparts', 'topopt']
+plugin description length: median 172.5 max 239
+entries with effect read 58 in plugins 26
+plugins declaring forms@ 27
+tools/list tools 392 plugin tools 382
+tools/list JSON chars 1973783
+plugin inputSchema chars 1531892 of which x-solidcraft-* key/value chars 393889 (26%)
+median plugin tool definition chars 2568.5
+largest tool definitions [(127485, 'solidparts.pick'), (27747, 'sendcutsend.apply'), (27643, 'sendcutsend.check')]
+largest plugins (chars, tools) [('omigears', 186848, 20), ('shipshape', 171904, 32), ('solidparts', 149087, 13), ('omidrive', 101886, 9), ('omichassis', 86681, 8), ('woodwork', 82445, 18)]
+plugins whose tool descriptions differ only in the entry name 43 of 72
+description text before <plugin-text>, summed over plugin tools 149932
+sweep calls 366 Counter({'ok': 179, 'error': 73, 'skipped-job': 61, 'schema': 53})

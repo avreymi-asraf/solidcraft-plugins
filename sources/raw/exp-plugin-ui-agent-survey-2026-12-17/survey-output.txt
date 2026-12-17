@@ -1,0 +1,34 @@
+plugins 78
+caps [('commands', 61), ('storage', 29), ('dialog', 28), ('forms', 27), ('user-storage', 19), ('ui', 14), ('formats', 11), ('shaders', 6), ('design', 4), ('evaluate', 4), ('host', 3), ('themes', 3), ('folders', 1)]
+ext [('x-solidcraft-image', 1737), ('x-solidcraft-visible-when', 1270), ('unit', 512), ('x-solidcraft-section', 480), ('x-solidcraft-icon', 259), ('x-solidcraft-field-order', 216), ('x-solidcraft-help', 214), ('x-solidcraft-when', 185), ('x-solidcraft-sections', 131), ('x-solidcraft-selection', 88), ('x-solidcraft-unit-from', 65), ('x-solidcraft-defaults', 46), ('x-solidcraft-enabled-when', 33), ('x-solidcraft-submit-label', 19), ('x-solidcraft-preview', 16), ('x-solidcraft-section-open', 13), ('x-solidcraft-dialog', 12), ('x-solidcraft-choices', 4), ('x-solidcraft-font', 2), ('x-solidcraft-grant', 1), ('x-solidcraft-version-badge', 1), ('x-solidcraft-preview-in-footer', 1)]
+props 3819 with description 2043 with title 2418
+host_ui false plugins 3 entries 24
+dialog false 5
+with panels 14 workspaces 2 ribbon_groups 25
+no module ['daggerdude42__galaxy', 'daggerdude42__liquid-craft', 'daggerdude42__rain', 'daggerdude42__rgb-wave', 'mistermaker__christmas-snow', 'raykholo__digital-rain']
+entries total 382
+loganrf__shipshape 32 {'command': 32} props 609 desc 2 pan 0 ws 0 rg 0 hu0 0 ['commands@0.2', 'host@0.1', 'storage@0.1', 'dialog@0.1']
+hainlein__fdm-toolkit 30 {'command': 30} props 151 desc 148 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'user-storage@0.1', 'dialog@0.1', 'ui@0.1', 'design@0.1']
+cyprien__hackbricks 20 {'command': 20} props 94 desc 93 pan 0 ws 0 rg 3 hu0 3 ['commands@0.2', 'dialog@0.1']
+omi__omigears 20 {'command': 20} props 334 desc 78 pan 0 ws 0 rg 2 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
+mkinney__machinability 19 {'command': 19} props 28 desc 4 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'ui@0.1', 'user-storage@0.1', 'design@0.1', 'forms@0.1', 'storage@0.1']
+tomasdjo__woodwork 18 {'command': 18} props 195 desc 195 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'dialog@0.1', 'storage@0.1']
+tharje__gridfinity 17 {'command': 17} props 114 desc 114 pan 1 ws 1 rg 0 hu0 0 ['commands@0.2', 'dialog@0.1', 'storage@0.1', 'ui@0.1']
+defencore__solidparts 13 {'command': 13} props 65 desc 15 pan 0 ws 0 rg 0 hu0 12 ['commands@0.2', 'dialog@0.1', 'user-storage@0.1']
+pozek__ball-chain-lab 13 {'command': 13} props 94 desc 66 pan 0 ws 0 rg 0 hu0 9 ['commands@0.2', 'dialog@0.1', 'forms@0.1', 'storage@0.1', 'user-storage@0.1']
+0ndrec__topopt 11 {'command': 11} props 27 desc 26 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'ui@0.1', 'storage@0.1', 'forms@0.1']
+luwi8011__sendcutsend 11 {'command': 11} props 10 desc 0 pan 1 ws 1 rg 1 hu0 0 ['commands@0.2', 'ui@0.1', 'forms@0.1', 'user-storage@0.1']
+harryzauna__nomenclature 10 {'command': 10} props 18 desc 0 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'storage@0.1', 'ui@0.1', 'forms@0.1']
+ooishoo__first-gear-maker 10 {'command': 10} props 164 desc 12 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'dialog@0.1', 'forms@0.1', 'storage@0.1']
+omi__omidrive 9 {'command': 9} props 171 desc 92 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
+trentster__curve-generator 9 {'command': 9} props 151 desc 151 pan 1 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'user-storage@0.1', 'forms@0.1', 'ui@0.1', 'dialog@0.1', 'design@0.1']
+omi__omichassis 8 {'command': 8} props 141 desc 92 pan 0 ws 0 rg 2 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
+omi__omilaser 7 {'command': 7} props 109 desc 95 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1', 'dialog@0.1']
+qsmits__go-no-go 6 {'command': 6} props 13 desc 11 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'storage@0.1', 'ui@0.1']
+trentster__inlay-fit 6 {'command': 6} props 13 desc 13 pan 2 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'user-storage@0.1', 'forms@0.1', 'ui@0.1', 'dialog@0.1']
+3forzing__configuration-batch-exporter 5 {'command': 5} props 3 desc 1 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'ui@0.1']
+dduniverse__airfoil-sketch 5 {'command': 5} props 34 desc 34 pan 1 ws 0 rg 0 hu0 0 ['commands@0.2', 'dialog@0.1', 'ui@0.1', 'forms@0.1']
+omi__omimold 5 {'command': 5} props 89 desc 61 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
+omi__omipower 5 {'command': 5} props 65 desc 55 pan 0 ws 0 rg 2 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
+omi__omiprint 5 {'command': 5} props 93 desc 93 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1', 'dialog@0.1']
+omi__omiwheels 5 {'command': 5} props 75 desc 59 pan 0 ws 0 rg 1 hu0 0 ['commands@0.2', 'storage@0.1', 'forms@0.1']
