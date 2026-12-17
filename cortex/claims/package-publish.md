@@ -18,10 +18,13 @@ A plugin's release `.zip` holds `plugin.json`, the component and any required as
 ## install-ui-shows-requests
 A person installs a plugin in **Preferences › Plugins › Install plugin…** by picking the `.zip`; a confirmation screen shows what the plugin asks for, **Install** approves it, and its entries appear at once.
 - status: checked
-- basis: The vendor's own tutorial, first-hand. Nothing run by us.
+- basis: The vendor's own tutorial, first-hand; the community template's README says the same, second-hand on the app's behaviour. Neither was run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 8: install it"
     > The confirmation screen shows what the plugin asks for; **Install** approves it.
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Install it"
+    > In SolidCraft, open **Preferences › Plugins**, choose **Install plugin…** and pick `dist/<id>.zip`.
+    > The confirmation shows what the plugin asks for, and **Install** approves it.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17; the template README at 8eda628, written for SolidCraft 0.50.0-0.55.0, says the template's command then appears in the Model tab.
 
 ## plugin-install-command-dry-run
 A program installs a plugin with the `plugin.install` command, which never opens a dialog, and can send `"dry_run": true` first to review what the plugin asks for.
@@ -50,10 +53,13 @@ For updates through GitHub, the manifest sets `updates.github` to `owner/name`, 
 ## release-asset-sha256-digest
 SolidCraft verifies a plugin update download with the SHA-256 digest GitHub lists for the release asset, so the asset must have one.
 - status: checked
-- basis: The vendor's own tutorial, first-hand, one step. Nothing run by us; when GitHub lists such a digest is not explained.
+- basis: The vendor's own tutorial, first-hand, one step; the community template's README says the same, second-hand on the app's behaviour, and adds that only stable releases are offered. Nothing run by us; when GitHub lists such a digest is not explained.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Check every push and publish releases", step 4
     > Verify the release asset has a SHA-256 digest listed by GitHub. SolidCraft uses this digest to verify downloads.
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Release a new version"
+    > SolidCraft offers stable releases only, and checks the download against the sha256 digest GitHub
+    > lists for it.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17; template README at 8eda628.
 
 ## host-ceilings-raised-by-user-or-cli-file
 The host's ceilings are raised by the user in **Preferences › Plugins** (e.g. **Max plugin host calls**, **Max plugin guest time (ms)**) or, for `solidcraft-cli`, by `max_host_calls` / `max_deadline_ms` in a file passed with `--plugin-limits`.
@@ -74,8 +80,8 @@ A plugin package is a `.zip` holding one plugin, with `plugin.json` and its comp
 - conditions: Docs at 7830a1cc (v0.66.0). Absolute paths, `..`, symlinks and device entries are refused.
 
 ## install-runs-no-code
-Installing, enabling, reviewing or opening a plugin's dialog never runs plugin code, so a plugin's first code runs on its first call.
-- status: draft
+Installing, reviewing, enabling or discovering a plugin never runs plugin code, and opening a command dialog runs none unless the entry has a dialog hook, which runs while its dialog is open and as fields change; so a plugin without dialog hooks first runs code on its first call.
+- status: checked
 - basis: Vendor reference, first-hand; stated in several sections.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Installation never runs plugin code.
@@ -88,12 +94,19 @@ Installing, enabling, reviewing or opening a plugin's dialog never runs plugin c
 ## grants-need-explicit-approve
 A plugin gets no command groups, folders, extra fuel or extra memory unless `approve` is given at install (or Install is pressed in the review dialog); a package copied into the plugins folder by hand starts with no grants.
 - status: checked
-- basis: Vendor reference, first-hand; repeated in "Headless use".
+- basis: Two vendor references at one commit, first-hand: `docs/plugins.md` (in "Installing", repeated in "Headless use") and the runtime reference (two sections). Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Omitting `approve` grants no groups, folders, fuel or memory, including when replacing a plugin.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > A package copied into the plugin directory by hand also starts with no grants.
-- conditions: Docs at 7830a1cc (v0.66.0).
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", step 1
+    > `plugin.install` stores only the supplied
+    > `approve` grants; omitting `approve` grants nothing. A manually installed package also receives no
+    > stored grants.
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph on `plugin.install`
+    > Omitting `approve` leaves no grants, including after replacement. Explicit approvals
+    > replace the stored set, so stale grants cannot survive an update.
+- conditions: Docs at 7830a1cc (v0.66.0). Each folder approval has `name`, an absolute local `path`, `read` and `write` (runtime reference).
 
 ## changed-package-must-be-reinstalled
 Grants are bound to a hash of the exact manifest and component, so a package whose files were edited in place is refused until it is installed again with `"replace": true` and `approve`.
@@ -114,10 +127,17 @@ In `plugin.install`'s `approve` object, `memory_mib` and `fuel` must each be omi
 ## dry-run-review-hashes
 `plugin.install` with `"dry_run": true` validates and describes a package without installing it and returns an `approval` hash (manifest and component) and an `archive` hash (whole zip) to pass back when installing the reviewed package.
 - status: checked
-- basis: Vendor reference, first-hand.
+- basis: Two vendor references at one commit, first-hand: `docs/plugins.md` names both hashes; the runtime reference says the same of the dry run's validation and of writing nothing, without naming the hashes.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Set `"dry_run": true` to check and describe the zip, including approval validation, without writing files or grants. The response includes an `approval` hash of the exact manifest and component.
-- conditions: Docs at 7830a1cc (v0.66.0). Local-path installs may omit the hashes; URL installs require both; replacing the same id requires `"replace": true`.
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", step 1
+    > Install a plugin zip through **Preferences > Plugins** or `plugin.install`. Its `dry_run: true`
+    > mode describes the package without writing files or grants.
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Consent and identity", second paragraph
+    > `plugin.install` with `dry_run: true`
+    > validates and describes the archive,
+    > including supplied approvals, without writing anything.
+- conditions: Docs at 7830a1cc (v0.66.0). Local-path installs may omit the hashes; URL installs require both; replacing the same id requires `"replace": true`. The runtime reference adds that the dry run also validates supplied approvals.
 
 ## github-release-install
 Installing from a GitHub URL requires a stable, versioned release whose assets contain exactly one plugin `.zip`, with the SHA-256 digest GitHub lists; source archives are not installed.
@@ -156,16 +176,19 @@ Arbitrary plugin metadata belongs in the top-level `extensions` object, whose un
 ## headless-approvals-per-run
 By default, approvals given to `solidcraft-cli` or headless MCP last only for that run; `--keep-plugin-approvals` makes them shared with the desktop app, and `--plugins-dir DIR` gives a CI job its own plugins and approvals.
 - status: checked
-- basis: Vendor reference, first-hand.
+- basis: Two vendor references at one commit, first-hand: `docs/plugins.md` and the runtime reference.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Headless use"
     > By default the approvals given in a run last for that run only. With `--keep-plugin-approvals` they use the same approvals as the desktop app
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Headless use", "Where they are kept"
     > `--plugins-dir DIR` points a run at another folder: a CI job or a script can keep its own plugins, and with `--keep-plugin-approvals` its own approvals, there, apart from the user's.
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Change the host ceilings without rebuilding", last paragraph
+    > Approvals given at install last for the run; with `--keep-plugin-approvals` these processes read
+    > and write the same grant store as the desktop app, or the one in `--plugins-dir DIR`
 - conditions: Docs at 7830a1cc (v0.66.0). With `mcp`, both need `--headless`.
 
 ## install-not-in-batch
-`plugin.install` and `plugin.remove` must be sent as separate `engine.execute` requests: `engine.batch` and `engine.script` refuse them before any earlier step runs.
-- status: draft
+On desktop, `plugin.install` and `plugin.remove` must be sent as separate `engine.execute` requests: `engine.batch` and `engine.script` refuse them before any earlier step runs.
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Removing", after the command table
     > On desktop, send `plugin.install` and `plugin.remove` as separate `engine.execute` requests. `engine.batch` and `engine.script` refuse these external file operations before any earlier step runs.
@@ -181,32 +204,6 @@ Updating a plugin that has registered workspace panels requires restarting Solid
     > The entries resolve immediately, with no restart.
 - conditions: Docs at 7830a1cc (v0.66.0).
 
-## install-from-zip-dry-run
-A plugin installs from a `.zip` through Preferences > Plugins or `plugin.install`, whose `dry_run: true` validates and describes the package, including supplied approvals, without writing files or grants.
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source, two sections.
-  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", step 1
-    > Install a plugin zip through **Preferences > Plugins** or `plugin.install`. Its `dry_run: true`
-    > mode describes the package without writing files or grants.
-  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Consent and identity", second paragraph
-    > `plugin.install` with `dry_run: true`
-    > validates and describes the archive,
-    > including supplied approvals, without writing anything.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
-
-## install-grants-only-what-approved
-`plugin.install` stores only the grants passed in its `approve` object, and replaces the stored set; omitting `approve`, or installing a package by hand, leaves the plugin with no command groups and no folders.
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source, two sections.
-  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", step 1
-    > `plugin.install` stores only the supplied
-    > `approve` grants; omitting `approve` grants nothing. A manually installed package also receives no
-    > stored grants.
-  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph on `plugin.install`
-    > Omitting `approve` leaves no grants, including after replacement. Explicit approvals
-    > replace the stored set, so stale grants cannot survive an update.
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17. Each folder approval has `name`, an absolute local `path`, `read` and `write`.
-
 ## grants-are-not-run-consent
 Install-time grants authorize only command groups and folders; every run still needs the inspected content hash, and agent chat asks separately before running external code.
 - status: checked
@@ -218,15 +215,6 @@ Install-time grants authorize only command groups and folders; every run still n
     > Each execution still requires the
     > reviewed manifest-and-component identity
     > from `plugin.inspect`. Agent chat separately asks before running external code
-- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
-
-## headless-grants-need-flag
-A CLI or headless MCP process keeps install approvals only for that run unless started with `--keep-plugin-approvals`, which makes it share the desktop app's grant store (or the one in `--plugins-dir DIR`).
-- status: checked
-- basis: The vendor's runtime reference, first-hand; one source.
-  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Change the host ceilings without rebuilding", last paragraph
-    > Approvals given at install last for the run; with `--keep-plugin-approvals` these processes read
-    > and write the same grant store as the desktop app, or the one in `--plugins-dir DIR`
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
 
 ## remove-vs-revoke
@@ -259,8 +247,8 @@ The approval hash identifies a package's exact content only; it is not a publish
 - conditions: SolidCraft commit 7830a1cc (v0.66.0).
 
 ## install-review-before-code-runs
-What a plugin offers is shown at install review before any of its code runs: file-format slots are declared in the manifest (kind, extensions, label, options, needs_plugin_data), and a panel plugin's static `ui-provider.describe()` declarations are read at install time so the approval screen can list them.
-- status: draft
+A plugin's file-format slots are declared in the manifest (kind, extensions, label, options, needs_plugin_data), so the install review shows them before any of its code runs; a panel plugin's static `ui-provider.describe()` declarations are read at install time so the approval screen can list them without running any entry, though `describe()` is itself guest code.
+- status: checked
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc. How the host reads `describe()` without running an entry is not said.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], header comment (lines 8-10) and `ui-provider` (lines 405-406)
     > A plugin [...]
@@ -272,13 +260,16 @@ What a plugin offers is shown at install review before any of its code runs: fil
 
 ## package-folder-and-zip
 The template's build makes two things: the package folder `dist/<id>/` with `plugin.json`, `plugin.wasm`, `tests/` (and `assets/` when present), which `plugin check` and `plugin test` read, and `dist/<id>.zip`, the same without `tests/`, which is what is installed and released.
-- status: draft
+- status: checked
 - basis: The template's build script and README, first-hand for what it builds; that the installed zip must lack `tests/` is not said, only that the template leaves them out.
   - [[sources/alpdmr-plugin-template-8eda628]], scripts/build.sh, header comment and zip line
     > The zip holds the package without its tests.
     > [...] (cd "dist/$id" && zip -qr "../$id.zip" . -x 'tests/*')
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Build"
     > `dist/<id>.zip`: the same without `tests/`, the file you install and release.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
+    > solidcraft-cli plugin check dist/<id>
+    > solidcraft-cli plugin test dist/<id> --require-cases
 - conditions: Template at 8eda628.
 
 ## assets-folder-ships-in-zip
@@ -298,15 +289,6 @@ SolidCraft requires the paths inside a plugin zip to use `/`; Windows PowerShell
     > # writes `\` for files in folders, such as assets\icon.svg, so the zip is written here instead.
 - conditions: Template at 8eda628; Windows PowerShell 5.1.
 
-## install-from-preferences
-A plugin zip is installed in SolidCraft from Preferences › Plugins › Install plugin…; the confirmation shows what the plugin asks for, Install approves it, and its command appears in the Model tab at once.
-- status: checked
-- basis: The template author's README, second-hand on the app's behaviour.
-  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Install it"
-    > In SolidCraft, open **Preferences › Plugins**, choose **Install plugin…** and pick `dist/<id>.zip`.
-    > The confirmation shows what the plugin asks for, and **Install** approves it.
-- conditions: As the README states it at 8eda628 (SolidCraft 0.50.0-0.55.0).
-
 ## github-release-updates-need-matching-tag-and-repo
 SolidCraft offers a GitHub release as an update to a plugin only when the release's tag is the plugin's `version` (as `v<version>`) and it comes from the repository named in `plugin.json`'s `updates.github`.
 - status: checked
@@ -317,15 +299,6 @@ SolidCraft offers a GitHub release as an update to a plugin only when the releas
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Start your plugin", step 2
     > `updates.github`: your repository, as `owner/name`. SolidCraft looks for new releases there.
 - conditions: As the template states it at 8eda628 (SolidCraft 0.50.0-0.55.0).
-
-## updates-stable-only-sha256-checked
-SolidCraft offers only stable GitHub releases as plugin updates, and checks the downloaded zip against the sha256 digest GitHub lists for it.
-- status: checked
-- basis: The template author's README, second-hand on the app's behaviour; not observed.
-  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Release a new version"
-    > SolidCraft offers stable releases only, and checks the download against the sha256 digest GitHub
-    > lists for it.
-- conditions: As the README states it at 8eda628.
 
 ## release-zip-top-level
 Teardrop's release package is a zip with `plugin.json` and the component `.wasm` at its top level (no folder), named `<id>-<version>.zip`; test cases are not in it.
@@ -376,11 +349,13 @@ Gridfinity's release zip holds one top folder named by the plugin id (`gridfinit
 - conditions: Gridfinity 1.7.6, 2026-12-17. The icons are named in the manifest by `x-solidcraft-icon` (e.g. `i/bin.svg`). The host tests in `package/gridfinity/tests/` are left out of the zip on purpose (README, "Build": "The tests are left out of the zip.").
 
 ## manifest-version-is-the-only-version
-Only `plugin.json`'s `version` reaches the release (the zip name and the Workshop listing): Gridfinity's `Cargo.toml` says 1.7.1 while its manifest and listing say 1.7.6.
-- status: draft
+Gridfinity's `build.sh` names the release zip from `plugin.json`'s `version` alone, and `Cargo.toml`'s version (1.7.1) is used nowhere in packaging; `solidcraft-workshop.json` carries its own hand-written version and asset name (1.7.6, `gridfinity-1.7.6.zip`), which match the manifest but are not taken from it.
+- status: checked
 - basis: One community plugin's files, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/Cargo.toml` `[package]`; `plugin.json`; `solidcraft-workshop.json`
     > version = "1.7.1"
+  - [[sources/gridfinity-658edf9]], `build.sh`
+    > VERSION=$(python3 -c "import json;print(json.load(open('gridfinity/plugin.json'))['version'])")
 - conditions: Gridfinity 1.7.6 (commit 658edf9), 2026-12-17.
 
 ## workshop-listing-file
@@ -414,3 +389,12 @@ A plugin zip installs from the Plugins menu, from a script with `plugin.install`
   - [[sources/gridfinity-658edf9]], README.md, "Install"
     > `~/.local/share/solidcraft/plugins/` (Linux), `%LOCALAPPDATA%/SolidCraft/plugins` (Windows) or
 - conditions: SolidCraft 0.53.0 era, 2026-12-17.
+
+## approvals-replace-stored-grants
+The grants given in a `plugin.install` replace the plugin's stored set of grants, so grants of an earlier version do not survive an update.
+- status: checked
+- basis: The vendor's runtime reference, first-hand; one source. (Split from a claim merged into `grants-need-explicit-approve`.)
+  - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph on `plugin.install`
+    > Explicit approvals
+    > replace the stored set, so stale grants cannot survive an update.
+- conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
