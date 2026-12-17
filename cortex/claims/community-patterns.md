@@ -14,15 +14,21 @@ The official book recommends starting from the community-maintained template `Al
 - conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. The template's own version at that time is not stated.
 
 ## template-ci-check-test-release
-The community template's CI builds the plugin, runs `plugin check` and `plugin test --require-cases` on every push and pull request, and on a `v*` tag first checks that the tag equals `v` + `plugin.json`'s `version` and that `updates.github` names the repository, then publishes `<id>.zip` as a GitHub release.
+The community template's CI builds the plugin, runs `plugin check` and `plugin test --require-cases` on pull requests and on pushes to `main` and to `v*` tags, and on a `v*` tag first checks that the tag equals `v` + `plugin.json`'s `version` and that `updates.github` names the repository, then publishes `<id>.zip` as a GitHub release.
 - status: draft
 - basis: The template's own workflow, first-hand for what it is set up to do; we have not seen it run.
   - [[sources/alpdmr-plugin-template-8eda628]], .github/workflows/ci.yml, jobs `build` and `release`
+    > on:
+    >   push:
+    >     branches: [main]
+    >     tags: ['v*']
+    >   pull_request:
+    > [...]
     > run: ./solidcraft-cli plugin test "dist/$PLUGIN_ID" --require-cases
     > [...] if [ "$GITHUB_REF_NAME" != "v$version" ]; then
     > [...] if [ "$repo" != "$GITHUB_REPOSITORY" ]; then
     > [...] run: gh release create "$GITHUB_REF_NAME" "dist/$PLUGIN_ID.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
-- conditions: Template at 8eda628, GitHub Actions, solidcraft-cli 0.55.0.
+- conditions: Template at 8eda628, GitHub Actions, solidcraft-cli 0.55.0. The workflow's comment and the README say "every push"; its `on:` block limits pushes to `main` and `v*` tags.
 
 ## plugin-validates-and-defaults-in-code
 The template's code does not rely on the form's schema: for each field it falls back to the same default as `input_schema` when the field is missing or null, and refuses a value that is not a finite number above 0 with `invalid-input` naming the field.
@@ -79,9 +85,9 @@ Teardrop tells the wall of a hole from the outside of a boss by classifying a po
 - conditions: SolidCraft 0.53.0; only for a whole round wall, whose centroid lies on its axis. Captured 2026-12-17.
 
 ## fully-defined-sketches
-Teardrop leaves every sketch it makes fully defined (centre on the sketch origin, a diameter dimension, tangent constraints, angle dimensions to the sketch's x axis, horizontal flats with a distance dimension), checks `dof` after `sketch.solve`, and so leaves dimensions the user can edit in the timeline afterwards.
+Teardrop leaves every sketch it makes fully defined (centre on the sketch origin, a diameter dimension, tangent constraints, angle dimensions to the sketch's x axis, horizontal flats with a distance dimension), records `dof` from `sketch.solve` in its reply's `fully_defined`, and so leaves dimensions the user can edit in the timeline afterwards.
 - status: draft
-- basis: One community plugin's code and README, first-hand for what it builds; the editability is the author's statement.
+- basis: One community plugin's code and README. First-hand from the code: the diameter dimension, tangent constraints, angle dimensions, horizontal flats with their distance dimension, and `dof` read into `fully_defined` (the code does not act on it). The author's account, not shown by us: that the centre sits on the sketch origin (the code adds no constraint for it; its comment says the sketch ties a centre drawn there), that every sketch ends fully defined (also in test expectations we have not run), and that the dimensions can be edited afterwards.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `cut`; `README.md`, "How it works"
     > Each sketch is fully defined (no degree of freedom left) [...] The dimensions hold the numbers from the dialog. You can edit them in the sketch afterwards
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
@@ -95,15 +101,15 @@ Teardrop treats a `solid.extrude` reply whose `changed_bodies` is missing or emp
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
 ## invalid-input-names-the-pick
-Teardrop reports a user's mistake as `invalid_input` naming the field, down to the pick (`faces[i]`), with a sentence that says what to do instead, and uses `trap` only for a host reply it cannot use.
+Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pick one on the pick (`faces[i]`), mostly with a sentence that says what to do instead; it uses `trap` only for host replies it cannot use, but reports some unusable host replies (a face with no normal, centroid, bounding box or name) as `invalid_input` on the pick too.
 - status: draft
 - basis: One community plugin's code, first-hand; its refusal test cases match on words of the message.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`let field = format!("faces[{i}]")`), `invalid`, `run`, `first_curve`
     > PluginError::InvalidInput(FieldFailure { field: field.into(), reason: reason.to_string() })
-- conditions: craft:plugin@0.2.0. Captured 2026-12-17.
+- conditions: craft:plugin@0.2.0. Captured 2026-12-17. Not every message says what to do (e.g. "expected a number"), and the "cuts nothing" error names only `faces`.
 
 ## requested-limits-teardrop
-Teardrop asks in its manifest for 1,000,000,000 fuel, 32 MiB of memory and a 5,000 ms deadline for a run that may cut several holes, each with a classify walk and a sketch.
+Teardrop asks in its manifest for 1,000,000,000 fuel, 32 MiB of memory and a 5,000 ms deadline for a run that may cut several holes, each with a sketch: a new hole with extent "next" walks its axis with `inspect.classify_points`, and a converted hole makes one classify probe.
 - status: draft
 - basis: One community plugin's shipped manifest, first-hand for what it asks; whether these limits are needed or generous is not shown.
   - [[sources/teardrop-holes-314b7d0]], `package/plugin.json`, `runtime.limits`
@@ -232,9 +238,12 @@ To stay inside the per-run host-call and time limits at any size, Gridfinity bui
 - conditions: Gridfinity 1.7.6, 2026-12-17; the plate comment dates from before SolidCraft 0.51 changed how host time counts.
 
 ## new-parts-placed-on-free-spot
-Gridfinity places a new part on the free spot nearest the origin, clear of the bounding boxes `inspect.measure` reports for the bodies already in the design, unless a position is given.
+Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quick part) on the free spot nearest the origin, on the 42 mm grid, clear of the bounding boxes `inspect.measure` reports for the bodies already in the design, when its placement is Free spot and Position X and Y are left at 0.
 - status: draft
 - basis: One community plugin's code and README, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1716-1728 (in `build`)
     > // a new bin or plate goes on a free spot, clear of what is already there
-- conditions: Gridfinity 1.7.6, 2026-12-17.
+    > if replaces.is_none() && matches!(entry, "bin" | "baseplate") && wants_free_spot(&params).map_err(&invalid)? {
+  - [[sources/gridfinity-658edf9]], `package/gridfinity/plugin.json`, `placement` of `bin` and `baseplate`
+    > Free spot: with Position X and Y at 0, the bin goes on the free spot nearest the origin, on the 42 mm grid, clear of what is already in the
+- conditions: Gridfinity 1.7.6, 2026-12-17. Quick parts go beside everything instead, to the right, 10 mm apart (lib.rs, Quick button comment).

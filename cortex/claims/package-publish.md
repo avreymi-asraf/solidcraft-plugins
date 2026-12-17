@@ -74,7 +74,7 @@ A plugin package is a `.zip` holding one plugin, with `plugin.json` and its comp
 - conditions: Docs at 7830a1cc (v0.66.0). Absolute paths, `..`, symlinks and device entries are refused.
 
 ## install-runs-no-code
-Installing, enabling, reviewing or opening a plugin's dialog never runs plugin code, so a plugin's first code runs on its first call.
+Installing, reviewing, enabling or discovering a plugin never runs plugin code, and opening a command dialog runs none unless the entry has a dialog hook, which runs while its dialog is open and as fields change; so a plugin without dialog hooks first runs code on its first call.
 - status: draft
 - basis: Vendor reference, first-hand; stated in several sections.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
@@ -164,7 +164,7 @@ By default, approvals given to `solidcraft-cli` or headless MCP last only for th
 - conditions: Docs at 7830a1cc (v0.66.0). With `mcp`, both need `--headless`.
 
 ## install-not-in-batch
-`plugin.install` and `plugin.remove` must be sent as separate `engine.execute` requests: `engine.batch` and `engine.script` refuse them before any earlier step runs.
+On desktop, `plugin.install` and `plugin.remove` must be sent as separate `engine.execute` requests: `engine.batch` and `engine.script` refuse them before any earlier step runs.
 - status: draft
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Removing", after the command table
@@ -259,7 +259,7 @@ The approval hash identifies a package's exact content only; it is not a publish
 - conditions: SolidCraft commit 7830a1cc (v0.66.0).
 
 ## install-review-before-code-runs
-What a plugin offers is shown at install review before any of its code runs: file-format slots are declared in the manifest (kind, extensions, label, options, needs_plugin_data), and a panel plugin's static `ui-provider.describe()` declarations are read at install time so the approval screen can list them.
+A plugin's file-format slots are declared in the manifest (kind, extensions, label, options, needs_plugin_data), so the install review shows them before any of its code runs; a panel plugin's static `ui-provider.describe()` declarations are read at install time so the approval screen can list them without running any entry, though `describe()` is itself guest code.
 - status: draft
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc. How the host reads `describe()` without running an entry is not said.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], header comment (lines 8-10) and `ui-provider` (lines 405-406)
@@ -279,6 +279,9 @@ The template's build makes two things: the package folder `dist/<id>/` with `plu
     > [...] (cd "dist/$id" && zip -qr "../$id.zip" . -x 'tests/*')
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Build"
     > `dist/<id>.zip`: the same without `tests/`, the file you install and release.
+  - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
+    > solidcraft-cli plugin check dist/<id>
+    > solidcraft-cli plugin test dist/<id> --require-cases
 - conditions: Template at 8eda628.
 
 ## assets-folder-ships-in-zip
@@ -376,11 +379,13 @@ Gridfinity's release zip holds one top folder named by the plugin id (`gridfinit
 - conditions: Gridfinity 1.7.6, 2026-12-17. The icons are named in the manifest by `x-solidcraft-icon` (e.g. `i/bin.svg`). The host tests in `package/gridfinity/tests/` are left out of the zip on purpose (README, "Build": "The tests are left out of the zip.").
 
 ## manifest-version-is-the-only-version
-Only `plugin.json`'s `version` reaches the release (the zip name and the Workshop listing): Gridfinity's `Cargo.toml` says 1.7.1 while its manifest and listing say 1.7.6.
+Gridfinity's `build.sh` names the release zip from `plugin.json`'s `version` alone, and `Cargo.toml`'s version (1.7.1) is used nowhere in packaging; `solidcraft-workshop.json` carries its own hand-written version and asset name (1.7.6, `gridfinity-1.7.6.zip`), which match the manifest but are not taken from it.
 - status: draft
 - basis: One community plugin's files, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/Cargo.toml` `[package]`; `plugin.json`; `solidcraft-workshop.json`
     > version = "1.7.1"
+  - [[sources/gridfinity-658edf9]], `build.sh`
+    > VERSION=$(python3 -c "import json;print(json.load(open('gridfinity/plugin.json'))['version'])")
 - conditions: Gridfinity 1.7.6 (commit 658edf9), 2026-12-17.
 
 ## workshop-listing-file

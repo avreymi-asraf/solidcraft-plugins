@@ -48,7 +48,7 @@ Field conditions have no expression language: each is one of `{"field", "eq"}`, 
 - conditions: Docs at 7830a1cc (v0.66.0). `x-solidcraft-when` on `oneOf` options and `x-solidcraft-defaults` use the same conditions.
 
 ## dialog-hook-setup
-Computed defaults or choices need `dialog@0.1` in `capabilities`, `"dialog_hook": true` on the entry, and an exported `dialog-provider.update-fields(entry, values)` (world `command-dialog-plugin` for commands), and the hook may only patch `visible`, `enabled`, `choices`, `default`, `value` and `hint` of declared fields.
+For a command entry (or an importer entry that uses the general patches), computed defaults or choices through a dialog hook need `dialog@0.1` in `capabilities`, `"dialog_hook": true` on the entry, and an exported `dialog-provider.update-fields(entry, values)` (world `command-dialog-plugin` for commands), and the hook may only patch `visible`, `enabled`, `choices`, `default`, `value` and `hint` of declared fields.
 - status: draft
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
@@ -57,7 +57,7 @@ Computed defaults or choices need `dialog@0.1` in `capabilities`, `"dialog_hook"
     > update-fields: func(entry: string, values: string) -> result<string, plugin-error>;
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
     > Only `visible`, `enabled`, `choices`, `default`, `value` and `hint` are accepted.
-- conditions: Docs at 7830a1cc (v0.66.0). A malformed reply is ignored whole.
+- conditions: Docs at 7830a1cc (v0.66.0). A malformed reply is ignored whole. Importers have a second way without `dialog_hook`: the file-aware hook (`dialog@0.1` beside `formats@0.2`, world `importer-dialog-plugin`, `dialog-provider.update-fields(entry, context)`), whose replies may change `title`, `description`, `default` and `enum` or `oneOf` (section "File-aware importer forms").
 
 ## dialog-hook-runs-for-scripts-too
 An entry's dialog hook also runs once before every scripted, `plugin.run` or MCP call of that entry, read-only and within at most 10,000,000 fuel and 250 ms; an exhausted budget fails the call with `exhausted` and the entry does not run.
@@ -72,14 +72,14 @@ An entry's dialog hook also runs once before every scripted, `plugin.run` or MCP
 - conditions: Docs at 7830a1cc (v0.66.0). The hook cannot save storage; a dialog hook may run again whenever fields change.
 
 ## selection-field-annotation
-A field that takes viewport picks is an array with `"x-solidcraft-selection": {"version": 1, "accept": [...]}` and no other keyword; any other array field (except the reserved names `bodies`, `body_ids`, `selection`, `target`, `targets`) leaves the dialog's Run button off.
+A field that takes viewport picks is an array with `"x-solidcraft-selection": {"version": 1, "accept": [...]}`, an annotation with exactly those two keys; an unknown version or category, a keyword such as `uniqueItems` or a detailed `items` schema on the property, or any other array field (except the reserved names `bodies`, `body_ids`, `selection`, `target`, `targets`) leaves the dialog's Run button off.
 - status: draft
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Selection fields", "What it takes"
     > An unknown version or category, or any other keyword on the property (`uniqueItems`, a detailed `items` schema), leaves Run off with the note to run the entry from the agent or the CLI.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Selection fields", "Reserved lists"
     > Without the annotation, `bodies` and `body_ids` take bodies and send their names (`items` may be `{"type": "string"}`), and `selection`, `target` and `targets` take edges, faces and bodies as references. Any other array still leaves Run off.
-- conditions: Docs at 7830a1cc (v0.66.0). Accepted categories: `profile`, `edge`, `face`, `body`, `sketch_point`, `sketch_curve`; `minItems`/`maxItems` are the counts Run checks.
+- conditions: Docs at 7830a1cc (v0.66.0). Accepted categories: `profile`, `edge`, `face`, `body`, `sketch_point`, `sketch_curve`; `minItems`/`maxItems` are the counts Run checks. The doc's own example property also carries `title`, `description` and `minItems`/`maxItems`, so not every other keyword turns Run off; the source names only `uniqueItems` and a detailed `items` schema as examples of ones that do.
 
 ## dialog-only-for-settings
 `"x-solidcraft-dialog": false` on the root `input_schema` makes a button run the entry without a dialog, but only for a command entry whose schema has no properties and no dialog hook; on any other entry it changes nothing.
@@ -122,13 +122,17 @@ Fields shared by several entries can be defined once under a top-level `$defs` i
 - conditions: Docs at 7830a1cc (v0.66.0). Only local names are followed; the 128 KiB cap applies to `plugin.json` as written.
 
 ## icon-svg-subset
-An entry or option icon (`x-solidcraft-icon`) must be an SVG inside the package that passes SolidCraft's icon subset: `viewBox="0 0 64 64"`, absolute paths, only the icon palette's role colours or `currentColor`, no text, raster, `<use>` or styles; a refused icon is left out and the generic icon shows.
+An entry or option icon (`x-solidcraft-icon`) must be an SVG inside the package that passes SolidCraft's icon subset: `viewBox="0 0 64 64"`, absolute paths, only the icon palette's role colours or `currentColor`, no text, raster, `<use>` or styles; a refused image is left out, so an entry shows the generic plugin icon and a `oneOf` dropdown whose options do not all have a valid picture shows the titles alone.
 - status: draft
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
     > `viewBox="0 0 64 64"`; absolute `M L C Q A Z` paths, circles, groups with a clip or opacity, masks and clip paths. Every colour is one of the icon palette's role colours (`crates/color/inputs/palette.toml`, the `source` values) or `currentColor`
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
     > Text, raster images, `<use>`, links, scripts, styles and any other element or colour are refused.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
+    > Without one the entry has the generic plugin icon.
+    > [...] Pictures show when every option of the choice names one that passed the check below; otherwise the dropdown shows the titles alone.
+    > [...] A refused or missing image is logged and left out, and the entry works as before.
 - conditions: Docs at 7830a1cc (v0.66.0). At most 64 KiB per file, 64 images per package; `plugin.check` reports invalid images; images are not in the approval hash.
 
 ## agent-only-entries
@@ -150,7 +154,7 @@ Slots place entries in only a few host places: a `menu` slot adds a host menu it
 - conditions: Docs at 7830a1cc (v0.66.0). `ribbon_groups` puts several entries behind one button; entries named only by a panel are left out of the Plugins menu and group.
 
 ## plugin-entries-are-strict-mcp-tools
-Every enabled plugin's command entry is an MCP and assistant tool named `<plugin>.<entry>` whose arguments are checked strictly against the entry's input schema, with object schemas closed unless they allow `additionalProperties`, and nothing runs when the arguments don't fit.
+Every installed, enabled plugin's command entry is an MCP and assistant tool named `<plugin>.<entry>`, and MCP tool arguments are checked strictly against the entry's declared schema, with object schemas closed unless they allow `additionalProperties` or use unsupported schema keywords; nothing runs when the arguments don't fit.
 - status: draft
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugins as tools for agents", "Named tools" and "Strict arguments"
