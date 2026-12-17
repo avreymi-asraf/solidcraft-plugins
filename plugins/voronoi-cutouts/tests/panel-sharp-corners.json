@@ -1,0 +1,10 @@
+{
+  "entry": "panel",
+  "description": "Rounding 0 leaves the holes' corners sharp: no sketch.fillet call, plain polygons.",
+  "params": {"rounding": 0, "seed": 7, "cells": 25},
+  "expect": {
+    "reply": {"result": {"holes": 25, "volume_mm3": 11462.252}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 11462.252}},
+    "tolerance": 0.0001
+  }
+}

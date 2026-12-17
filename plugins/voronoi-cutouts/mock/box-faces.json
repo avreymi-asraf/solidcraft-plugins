@@ -1,0 +1,10 @@
+{
+  "model.faces": {
+    "body": "Body1",
+    "faces": [
+      {"index": 0, "name": "Bottom", "exact": true, "area": 6000, "centroid": [50, 30, 0], "plane_normal": [0, 0, -1], "point": [50, 30, 0], "surface_type": "plane"},
+      {"index": 4, "name": "Top", "exact": true, "area": 6000, "centroid": [50, 30, 10], "plane_normal": [0, 0, 1], "point": [50, 30, 10], "surface_type": "plane"},
+      {"index": 2, "name": "Front", "exact": true, "area": 1000, "centroid": [50, 0, 5], "plane_normal": [0, -1, 0], "point": [50, 0, 5], "surface_type": "plane"}
+    ]
+  }
+}

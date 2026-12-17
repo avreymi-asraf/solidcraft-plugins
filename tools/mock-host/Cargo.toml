@@ -1,0 +1,12 @@
+[package]
+name = "mock-host"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Runs a SolidCraft command plugin outside SolidCraft, answers its commands with canned replies, and records them."
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
+wasmtime = { version = "48.0.8", default-features = false, features = ["component-model", "cranelift", "runtime", "std"] }
