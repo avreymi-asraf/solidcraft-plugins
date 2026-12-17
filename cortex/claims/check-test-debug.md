@@ -7,7 +7,7 @@ How a plugin is checked, tested and debugged: `solidcraft-cli plugin check`, `pl
 
 ## plugin-check-gives-fix-and-exit-code
 `plugin check` prints each problem with how to fix it, exits with an error when there is one, and with `--json` prints the same as data (the reply of the `plugin.check` command, which MCP clients can also call).
-- status: draft
+- status: checked
 - basis: The vendor's own tutorial, first-hand, with an example error and its fix line; the community template's README says the same of the fix lines, second-hand on the CLI's behaviour and without output. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 6: check it"
     > Each problem comes with how to fix it, and the command exits with an error when there is one
@@ -74,7 +74,7 @@ A test case's `grants` default to everything the manifest asks for, as Install a
 
 ## test-the-folder-not-the-zip
 `plugin test` given a `.zip` runs only the cases in the `tests/` folder inside that `.zip`, and a release `.zip` leaves `tests/` out, so tests are run on the package folder.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the reference states what a `.zip`'s cases are, the tutorial adds that its release `.zip` leaves them out and draws the advice. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 7: test it", last paragraph
     > the `.zip` from Step 8 leaves them out, so test the folder.
@@ -126,7 +126,7 @@ A Rust plugin's panic shows up only as a `trap` unless the plugin logs it, so th
 
 ## plugin-check-static
 `solidcraft-cli plugin check <folder|plugin.zip>` (command `plugin.check`) validates a package without running it, through the installer's reader and limits, the manifest, permissions, limits and the component against its world and the app's WIT version, and reports each problem with its severity, field and fix.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, written by the same maintainers (the reference and the tutorial), so one line of evidence stated twice; the tutorial adds that these are the checks made at install and run. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", first bullet
     > `plugin.check` (`solidcraft-cli plugin check <folder|plugin.zip>`) checks a package without running it, through the code Install and a call use: the installer's reader and limits, the manifest, the permissions (`net` is refused), the limits against the app's ceilings, and the component against its world
@@ -148,7 +148,7 @@ A Rust plugin's panic shows up only as a `trap` unless the plugin logs it, so th
 
 ## require-cases-in-ci
 `plugin test` runs an entry with no case once with its defaults when it needs nothing else and otherwise reports it as skipped, and only with `--require-cases` does a skipped entry fail the run, which the docs recommend for CI.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, by the same maintainers, so one line of evidence; the community template's README and CI comment say the same from the outside (one author, second-hand on the CLI), and its CI runs the flag. The book's panel example shows entries that refuse their defaults and so need their own cases. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", second bullet
     > An entry with no case runs once with its defaults when it needs nothing else, and is reported as skipped otherwise. It exits with an error when a case fails, and with `--require-cases` also when an entry is skipped, in a folder or a `.zip` alike: use it in CI so an untested entry fails the run.
@@ -211,7 +211,7 @@ Before repeated CLI or headless runs, `solidcraft-cli plugin precompile <plugin>
 
 ## inspect-before-run
 Running a plugin is two steps: `plugin.inspect` returns the manifest and content hash without instantiating the component, and `plugin.run` takes that exact hash, an exported entry name and JSON parameters.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", steps 2 and 3
     > `plugin.inspect` reads bounded bytes through the caller's existing file scope and returns
@@ -228,7 +228,7 @@ Running a plugin is two steps: `plugin.inspect` returns the manifest and content
 
 ## inspect-reports-limit-fit
 `plugin.inspect` reports whether a package's requested limits fit the current host ceilings (`within_host_limits`, with an optional `limits_error`), so an over-budget request shows before any run.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, by the same maintainers: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Approve the package's actual request"
     > Its reply
@@ -262,7 +262,7 @@ In the CLI, `--debug` prints the run's consumed fuel, remaining fuel and fuel li
 
 ## cli-plugin-limits-file
 A headless CLI or `mcp --headless` process takes raised host ceilings from a JSON file passed with `--plugin-limits` (keys `max_fuel`, `max_memory_mib`, `max_host_calls`, `max_deadline_ms`); `--connect` and non-headless `mcp` refuse the flag because the desktop owns those preferences, set in Preferences > Plugins.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, first-hand, by the same maintainers, each with example commands: the runtime reference, and the plugin test guide, which describes an experimental branch test build. Not observed by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Change the host ceilings without rebuilding"
     > solidcraft-cli --plugin-limits plugin-limits.json run inspect-plugin.json --results
@@ -439,7 +439,7 @@ For headless use, the template's CI downloads `solidcraft-cli` from the `tangenc
 
 ## test-case-file-format
 Community plugins' `plugin test` cases are JSON files in the package's `tests/` folder, each naming an `entry` and its `params` (the template adds a `description`; Teardrop adds a `design` file from the same folder), with an `expect` that holds either a `reply` and a `model` (`body_count`, `total.volume_mm3`, and in Teardrop `bodies[].center_of_mass`) or an `error` kind and a `message`.
-- status: draft
+- status: checked
 - basis: The test files of two community plugins by different authors, first-hand as files: the template's two cases and Teardrop's. Neither was run by us, so which keys the runner requires is not shown; that the CLI accepts these keys rests on each project's own CI or routine.
   - [[sources/alpdmr-plugin-template-8eda628]], tests/default-block.json
     > "reply": {"result": {"block": [40, 20, 10]}},
@@ -503,7 +503,7 @@ The designs Teardrop's tests run on are small saved design files in `tests/` (fo
 
 ## refusal-test-cases
 A Teardrop test case can expect a refusal: `"expect": {"error": "invalid_input", "message": "<words>"}`, where the words are part of the plugin's message (e.g. "boss", "straight up or down").
-- status: draft
+- status: checked
 - basis: One community plugin's test files compared by us with its code's messages, first-hand; that `message` matches a part of the text was our reading of the cases, since the code's messages are longer than the expected words, and the vendor's tutorial states it as the field's meaning at a later version. Not run by us.
   - [[sources/teardrop-holes-314b7d0]], `tests/vertical-refused.json`, `tests/convert-boss-refused.json`; `lib.rs`, `sketch_axes`, `convert`
     > "error": "invalid_input", "message": "straight up or down"

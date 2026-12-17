@@ -30,7 +30,7 @@ An importer's result opens as a new, unsaved design, together with a loss report
 
 ## plugin-ships-no-ui-code
 A plugin ships no UI code: SolidCraft draws an entry's dialog from its `input_schema`, places entries from the `slots` in the manifest, and draws a panel from data the plugin sends.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the book and the plugin reference, which states it as the host's design. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph
     > It ships no UI code: SolidCraft draws its dialog from the input schema in the manifest.
@@ -60,7 +60,7 @@ An entry's `input_schema` is its dialog: SolidCraft draws one field per property
 
 ## wit-package-and-location
 The plugin contract is the WIT package `craft:plugin@0.2.0`, whose package declaration in `crates/craft-plugin/wit/plugin.wit` of SolidCraft's source is the plugin API's identifier, and a plugin crate copies that file into its own `wit` folder.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the book and the test guide. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 3: the interface"
     > Its package is `craft:plugin@0.2.0`
@@ -146,7 +146,7 @@ What an importer writes is a SolidCraft design file as SolidCraft saves it (`.sc
 
 ## importer-loss-report-shape
 An importer's `import-file` returns on success not the design but a JSON loss report, `{"summary": ..., "items": [...]}`, whose items each have `severity` (`info`, `degraded` or `dropped`), `title` (the kind of loss in the user's words), `subject`, `message` and a stable `code`; SolidCraft shows one line per title, worst first.
-- status: draft
+- status: checked
 - basis: The book (code and the paragraph after it) and the WIT's `importer` interface, first-hand; only the book gives the shape. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "An importer", paragraph after the code
     > `{"severity": "info|degraded|dropped", "title": "...", "subject": "...", "message": "...", "code": "..."}`
@@ -157,7 +157,7 @@ An importer's `import-file` returns on success not the design but a JSON loss re
 
 ## panel-is-command-plugin-with-ui
 A docked panel is part of a command plugin: the manifest adds `ui@0.1` beside `commands@0.2` and a `runtime.ui` block declaring the panels (`id`, `title`, dock `zones`, `layout`), and the component targets the `panel-plugin` world, which includes the whole `command-plugin` world and adds the `ui` import and the `ui-provider` export (describe, on-event, on-enter, on-exit) beside `entry`.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand: the book's Job List example, the plugin reference ("Docked panels") and the WIT itself (world `panel-plugin`). Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "A plugin with a panel", list "What is new beside a command plugin" and the paragraph before the code
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Docked panels"
@@ -169,7 +169,7 @@ A docked panel is part of a command plugin: the manifest adds `ui@0.1` beside `c
 
 ## panel-describe-must-match-manifest
 A panel plugin's `ui-provider.describe` must return the same panels as `runtime.ui` in `plugin.json`, and every run checks that the two agree.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the book (one parenthesis) and the plugin reference. Nothing run by us. What happens when the two disagree is not said.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "A plugin with a panel", paragraph before the code
     > whose `describe` returns the same panels as `runtime.ui` (every run checks that the two agree)
@@ -227,7 +227,7 @@ Because a panel click runs one of the plugin's entries as an ordinary command, a
 
 ## plugin-call-is-one-transaction
 A plugin call is one transaction: a successful call is one undo step, and a failed guest call rolls back its design edits and deletes its staged file writes.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the plugin reference and the book (overview and Limits). Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], introduction
     > One successful plugin call is one undo step; a failed guest call rolls back the transaction. Granted file writes are staged and published only after the guest succeeds and the app commits. A rollback deletes staged files without replacing their targets.
@@ -246,7 +246,7 @@ A plugin's `plugin.json` must list in `capabilities` each host API it uses (e.g.
 
 ## zero-x-minors-may-break
 While a capability or WIT version is 0.x, a new minor version may break the one before it, so a capability's major and minor must match a version the host serves.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the plugin reference and the WIT file's header comment, which adds that 0.2 added `plugin-error.unsupported`.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Versions"
     > While a version is 0.x, a minor version may break the one before it.
@@ -260,7 +260,7 @@ While a capability or WIT version is 0.x, a new minor version may break the one 
 
 ## wit-version-read-from-component
 The host serves the WIT version a component was built against, read from the component's own imports and exports: 0.1 plugins still run, and a component naming a version the host does not run, or two versions at once, is refused before any code runs.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the plugin reference and the WIT file's header comment. Nothing run by us. How long 0.1 stays supported is not said.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Versions", paragraph on `plugin-error.unsupported`
     > the host reads the WIT version from the component's own imports and exports, and serves the frozen 0.1 WIT (`crates/craft-plugin/wit-0.1/plugin.wit`) to those. A component that names a version the host does not run, or two versions at once, is refused before any of its code runs.
@@ -308,7 +308,7 @@ An entry declared `"effect": "read"` is refused edit commands and the `write-fil
 
 ## default-runtime-limits
 Unless the user raises the host ceilings, a manifest may ask for at most 128 MiB of memory (and never more than 4096) and 100,000,000,000 fuel, and a command entry's `deadline_ms` (default 5,000) may be at most 30,000 while an importer's or exporter's may be up to 10 minutes; a larger memory or fuel request is shown at install and runs only if approved for that exact package.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand and agreeing: the plugin reference ("Installing", "Long jobs", importer and exporter limits) and the book's limits table. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > When the plugin asks for more memory than the ceiling in **Preferences > Plugins** (128 MiB unless changed), or more fuel than **Max plugin fuel** (100,000,000,000 unless changed), the screen says how much it asks for and what the default limit is.
@@ -333,7 +333,7 @@ A command plugin may ask for at most 1 MiB of stack (`stack_kib`), while an impo
 
 ## long-command-as-job
 A command entry that may run longer than its deadline must declare `"job": true`, which gives it a fixed ten minutes of guest time, at least 1,048,576 host calls, and no Preview box; the cancellable progress row is not special to jobs, since every plugin run started from a dialog or by an agent gets one.
-- status: draft
+- status: checked
 - basis: The plugin reference, first-hand; Gridfinity's manifest declares a job, and its author's README and a code comment describe the same behaviour (ten minutes, progress, cancel, no 256-call cap, no preview) from SolidCraft 0.48 on. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Long jobs"
     > A job runs for up to ten minutes, a fixed limit.
@@ -363,7 +363,7 @@ A cancelled run may be stopped by the host between any two host calls before it 
 
 ## importer-world-has-no-commands
 An importer component implements `importer-plugin`: it exports `importer.import-file(entry, file, options)`, reads its input only through `source` and writes the new design only through `design` (at most 1 MiB per call), and imports neither `commands` nor `files`, so it cannot edit the open design.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the plugin reference, the WIT itself and the book. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Importers", "The world"
     > The component implements `importer-plugin`: it exports `importer.import-file(entry, file, options)` and imports `source` (the file, read in chunks of at most 1 MiB), `design` (where it writes a SolidCraft design file), `log`, `control` and `clock`. It has no `commands` import
@@ -376,7 +376,7 @@ An importer component implements `importer-plugin`: it exports `importer.import-
 
 ## importer-sibling-files-need-input-folder
 An importer reads files other than the one being imported (e.g. an assembly's parts) by a path relative to that file's folder, and only with the `input_folder` permission approved for that exact package; without it only the file itself (path `""`) is readable.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the plugin reference, the WIT's `source` interface and the book. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Importers", "Assemblies"
     > Any other path is relative to that file's folder (an assembly's parts) and needs the `input_folder` permission.
@@ -401,7 +401,7 @@ A user-started import runs with no fuel, time or host-call limit and with 4 GiB 
 
 ## exporter-returns-bytes-only
 An exporter (`exporter-plugin`) returns the whole file as bytes (at most 256 MiB) from `formats-provider.export-file(slot, options)`, and SolidCraft writes them where the user chose only when the whole call succeeds; the plugin reaches no file itself: it reads the design only through read-only commands its manifest lists, and may ask for no folder, command group or `input_folder`.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the plugin reference, the WIT itself and the book (a few sentences, no example). Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Exporters", "The world"
     > it exports `formats-provider.export-file(slot, options)`, which returns the file's bytes (at most 256 MiB), and imports `commands`, `log`, `control` and `clock`. `commands.run` runs only the commands the manifest lists, only those that read the design (`effect: read`) and reach no file or other design; a manifest that lists another is refused when it is read.
@@ -426,7 +426,7 @@ An exporter slot may declare `"needs_plugin_data": true`, but exporters do not y
 
 ## unsupported-vs-invalid-input
 From WIT 0.2 a plugin should return `plugin-error.unsupported(reason)`, worded for the user, for input that is valid but that it does not handle (a file with no solids, a newer version of its format, an option it does not offer), and `invalid-input` only for broken input, because the user then reads "does not support" instead of an invalid-input message.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the plugin reference (with the texts the user sees), the WIT's `plugin-error` comment and the book (twice). Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Versions", paragraph on 0.2's error
     > 0.2 added one error, `plugin-error.unsupported(string)`: the input is valid, but this plugin does not handle it, such as a file with no solids or a newer version of its format. Use it instead of `invalid-input`, which means the input is broken
@@ -441,7 +441,7 @@ From WIT 0.2 a plugin should return `plugin-error.unsupported(reason)`, worded f
 
 ## user-storage-budget
 Per-user settings (`user-storage@0.1`) hold at most 128 keys of 1 to 128 bytes and 64 KiB of compact JSON per plugin, are written only by a non-read entry, are not part of the design or its undo history, and a commit that races another run fails with `user_storage_conflict`, after which the whole plugin call must be retried.
-- status: draft
+- status: checked
 - basis: The plugin reference and the WIT's `user-storage` interface, first-hand and agreeing; the conflict and retry are in the plugin reference only. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Per-user settings (`user-storage@0.1`)"
     > Each plugin can keep at most **128 keys** and **65,536 bytes (64 KiB)** for the entire compact JSON object
@@ -457,7 +457,7 @@ Per-user settings (`user-storage@0.1`) hold at most 128 keys of 1 to 128 bytes a
 
 ## design-storage-setup
 To keep data in a design, a command plugin declares `storage@0.1`, a `runtime.data_format` number, and each `storage.*` command it calls in `runtime.commands`; writes are accepted only from its own run and are part of that run's undo step.
-- status: draft
+- status: checked
 - basis: The plugin reference and the book's Job List example, first-hand and agreeing. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Design storage (`storage@0.1`)"
     > A command plugin keeps its own data there with the `storage@0.1` capability and a data format number. Its manifest lists the `storage.*` commands it calls, like any other command
@@ -489,7 +489,7 @@ A `design.changed` listener must name a declared entry with `"effect": "read"`, 
 
 ## panel-data-by-slash-paths
 A panel's data is set cell by cell with `ui.set-data` on slash paths (e.g. `/jobs/0/name`) holding typed scalars, stored always in millimetres and degrees and shown by the host in the user's units; no JSON arrays cross the UI interface, and a failing entry's updates are discarded.
-- status: draft
+- status: checked
 - basis: The plugin reference and the WIT, first-hand and agreeing. Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Docked panels"
     > Values are typed scalars, with lengths in mm and angles in degrees. Slash paths identify cells; no JSON arrays cross the UI WIT interface.
@@ -510,7 +510,7 @@ Panels built from the UI kit's own controls (`"ui_version": 2`, a `controls` wid
 
 ## component-not-core-module
 A SolidCraft plugin's code must be a WebAssembly component, not a core `.wasm` module, and an import the host does not support fails instantiation; the host never falls back to starting another process.
-- status: draft
+- status: checked
 - basis: The runtime reference and the test guide (with its troubleshooting entry "Component compilation failed"), first-hand, as statements of the host's behaviour; not an observed run.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", last paragraph
     > The component must be a WebAssembly **component**, not an ordinary core `.wasm` module, DLL,
@@ -526,7 +526,7 @@ A SolidCraft plugin's code must be a WebAssembly component, not a core `.wasm` m
 
 ## no-wasi-no-network
 The host links no WASI and no network: a plugin gets no filesystem, network or process imports, a component that imports sockets, HTTP or fetch is refused before instantiation even if it never calls them, and `net` in `runtime.permissions` is refused.
-- status: draft
+- status: checked
 - basis: Four vendor documents at one commit, first-hand and agreeing: the runtime reference (three places), the plugin reference, the test guide (which describes a branch test build) and the book (with the error `plugin check` prints). One vendor's account; nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Boundary and lifecycle", step 4
     > No WASI is linked. Reserved
@@ -554,7 +554,7 @@ The host links no WASI and no network: a plugin gets no filesystem, network or p
 
 ## manifest-id-equals-folder
 A plugin `id` is 1 to 64 lowercase letters, digits and hyphens with no leading or trailing hyphen, and it must equal the name of the package folder.
-- status: draft
+- status: checked
 - basis: The runtime reference and the book, first-hand, agree; the community template's README repeats the format, second-hand. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", first paragraph
     > IDs are 1..64
@@ -573,7 +573,7 @@ A plugin `id` is 1 to 64 lowercase letters, digits and hyphens with no leading o
 
 ## manifest-strict-fields
 The manifest is parsed strictly: unknown fields and control characters are refused, the whole manifest is capped at 16 KiB, and name, version and description are capped at 80, 32 and 240 characters.
-- status: draft
+- status: checked
 - basis: The runtime reference and the book, first-hand, agree on the caps; the refusal of unknown fields and control characters is in the runtime reference only. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", first paragraph
     > Names are at most 80 characters; versions at most 32; descriptions at most 240. Control
@@ -584,7 +584,7 @@ The manifest is parsed strictly: unknown fields and control characters are refus
 
 ## runtime-block-fields
 An executable package declares a `runtime` block with `module` (one lowercase `.wasm` file at the package root), `entries` (1 to 32, each with `name`, `effect` read or edit, and `input_schema`), `commands`, and optional `limits` and `permissions`; a package without `runtime` is metadata-only.
-- status: draft
+- status: checked
 - basis: The runtime reference's field table and the book's manifest table, first-hand and agreeing. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", table of `runtime` fields
     > | `module` | One lowercase `.wasm` file name within the package; no directories |
@@ -618,7 +618,7 @@ At commit 7830a1cc the WIT package is `craft:plugin@0.2.0` (capability `commands
 
 ## commands-listed-exactly
 A plugin may call only the command ids its manifest lists in `runtime.commands`: at most 128 exact ids from the app's MCP catalog, with no wildcards or aliases; a call to any other command is refused at run time with `permission_denied: command ... is not granted`.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the runtime reference, the book (field table and troubleshooting) and the test guide; the community template's author repeats the rule in a code comment and the README, second-hand. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", table row `commands`
     > At most 128 exact command ids from the app's MCP catalog
@@ -644,7 +644,7 @@ A plugin may call only the command ids its manifest lists in `runtime.commands`:
 
 ## sensitive-command-groups
 Commands that reach past the open design are in four groups (`file`: save, export, import, libraries; `doc`: open, create or switch designs; `app`: settings, the window; `plugin`: other plugins); a manifest that lists such a command without requesting its group in `runtime.permissions.command_groups` is refused when read, and at run time the group must also have been granted by the user.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the runtime reference, the plugin reference and the book. Nothing run by us. The test guide says the same and adds that its test build has no grant UI (see `command-groups-need-user-grant`).
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", first paragraph and the paragraph after the table
     > each group is refused unless the manifest asks for it in `permissions.command_groups` **and**
@@ -659,7 +659,7 @@ Commands that reach past the open design are in four groups (`file`: save, expor
 
 ## read-entry-read-commands-only
 An entry declared with `effect: read` can call only commands that the app catalog marks as read, so it cannot run an edit command.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the runtime reference and the test guide. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", end of the paragraph on slots
     > A read entry can call only commands marked read in the app catalog.
@@ -671,7 +671,7 @@ An entry declared with `effect: read` can call only commands that the app catalo
 
 ## refusal-poisons-transaction
 A refused host call (a missing permission, an exceeded call count), a trap, an invalid result or an exhausted budget discards the run's whole transaction, even when the guest catches the error and returns success.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the runtime reference (three places), the test guide and the book (Limits and the troubleshooting table). Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph after the table
     > A refused
@@ -733,7 +733,7 @@ A plugin computes outside the kernel and emits ordinary native commands or valid
 
 ## model-mesh-size-limits
 `model.mesh`, a general read-only input boundary, returns a body's evaluated mesh and refuses meshes over 8192 vertices or 16384 triangles (after merging shared corners); a smaller mesh can still exceed the host-result JSON byte limit (1 MiB per the budgets table) and be refused.
-- status: draft
+- status: checked
 - basis: The runtime reference and the test guide, first-hand and agreeing on the caps. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Per-design plugin data", paragraph on `model.mesh`
     > The command refuses more than 8192 vertices or 16384 triangles after that, naming the counts. A plugin's host-call result must
@@ -748,7 +748,7 @@ A plugin computes outside the kernel and emits ordinary native commands or valid
 
 ## empty-file-scope-by-default
 Commands a plugin runs have no file access by default: ungrouped commands run under an empty file scope, and file access comes only from folders the manifest requests and the user approves, so declaring a folder name grants nothing.
-- status: draft
+- status: checked
 - basis: The runtime reference (several places) and the test guide, first-hand and agreeing. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph after the table
     > Ungrouped commands run under an empty file scope, so even a feature that names
@@ -763,7 +763,7 @@ Commands a plugin runs have no file access by default: ungrouped commands run un
 
 ## grant-path-syntax
 In the parameters of a plugin's `file` or `doc` command, a string `grant:<name>/<path>` names a file in the folder the manifest calls `<name>` in `runtime.permissions.files`, and the host replaces it with the absolute path before the command runs, so the plugin never needs that path.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the runtime reference and the plugin reference. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph after the table
     > In such a command's parameters, any string `grant:<name>/<path>` names a file in the folder granted as `<name>`. The host replaces it with that file's absolute path before the command runs
@@ -783,7 +783,7 @@ Reading a file that does not exist through `files.read-file` returns `invalid-in
 
 ## file-writes-staged-until-commit
 Plugin file writes go to temporary sibling files and replace their targets only after the guest succeeds and the app transaction commits; a trap or refusal leaves targets untouched, but publishing several files is not atomic.
-- status: draft
+- status: checked
 - basis: Two vendor documents at one commit, first-hand: the runtime reference and the book (one sentence). Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", paragraph on `files.read-file`
     > Writes use temporary sibling files,
@@ -797,7 +797,7 @@ Plugin file writes go to temporary sibling files and replace their targets only 
 
 ## clock-fixed-without-permission
 Without the `clock` permission (`"clock": true` in `runtime.permissions`), a plugin's `clock` interface still links but returns a fixed epoch instead of the wall time; the book calls it 0.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit say it, first-hand on the host's intended behaviour: the runtime reference, the test guide (which describes a branch test build) and the book. One vendor's account, not independent observations. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", paragraph on `files.read-file`
     > `clock.now`
@@ -811,7 +811,7 @@ Without the `clock` permission (`"clock": true` in `runtime.permissions`), a plu
 
 ## slots-where-entries-appear
 Every installed entry appears in the Model tab's Plugins group and Plugins menu regardless of its slots; a declared `slots` item draws only under the File or Help menu or an existing Design ribbon tab (names matched ignoring case), and other names draw nothing.
-- status: draft
+- status: checked
 - basis: The runtime reference, first-hand, with the book saying the same more briefly; the community template's README repeats the Plugins-group part, second-hand. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Manifest", paragraph on slots
     > SolidCraft matches File and Help menu names ignoring case; other menu names draw no
@@ -827,7 +827,7 @@ Every installed entry appears in the Model tab's Plugins group and Plugins menu 
 
 ## consent-hash-covers-exact-bytes
 `plugin.run` runs only with the exact content hash `plugin.inspect` returned, which covers the exact manifest and component bytes, so any change to either, even whitespace in the manifest or its declared limits, requires a fresh inspect.
-- status: draft
+- status: checked
 - basis: The runtime reference, first-hand, two sections; Gridfinity's README and example scripts use the same inspect-then-run step. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Consent and identity", first paragraph
     > `plugin.inspect` returns SHA-256 of a domain tag, the manifest byte length, exact manifest bytes,
@@ -842,7 +842,7 @@ Every installed entry appears in the Model tab's Plugins group and Plugins menu 
 
 ## default-invocation-budget
 A plugin that omits `runtime.limits` gets 10,000,000 fuel, 64 MiB of memory, 256 host calls and a 5000 ms guest deadline, however high the host ceilings are; a `limits` object, when present, must give `fuel`, `memory_mib` and `deadline_ms`.
-- status: draft
+- status: checked
 - basis: The runtime reference (two sections) and the test guide (two places), first-hand and agreeing. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Approve the package's actual request", first paragraph
     > Omitting that object requests 10 million fuel, 64 MiB, 256 host calls and 5000 ms, even under
@@ -862,7 +862,7 @@ A plugin that omits `runtime.limits` gets 10,000,000 fuel, 64 MiB of memory, 256
 
 ## host-ceilings-user-only
 A package can request more than the defaults, but it runs only if the user's host ceilings allow it (default ceilings 100,000,000,000 fuel, 128 MiB, 256 host calls, 30 s for commands); only the user can raise them, in Preferences or a CLI `--plugin-limits` file, never a package or a design.
-- status: draft
+- status: checked
 - basis: The runtime reference and the test guide, first-hand and agreeing on the figures; that only the user raises ceilings is in the runtime reference. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Budgets and limits", table
     > | Guest fuel per invocation | 10,000,000; user host ceiling defaults to 100,000,000,000 |
@@ -880,7 +880,7 @@ A package can request more than the defaults, but it runs only if the user's hos
 
 ## host-call-ceiling-equals-default
 Host calls are the one budget whose default host ceiling (256) equals the default request, so a package that declares more than 256 `host_calls` cannot run anywhere until the user raises `max_host_calls`, while fuel, memory and deadline have headroom above their defaults.
-- status: draft
+- status: checked
 - basis: The runtime reference (table and worked example) and the book (table and its own 300-command example), first-hand and agreeing; the comparison across budgets is read by us from the tables. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Budgets and limits", table
     > | Host engine calls | 256 per invocation; user host ceiling defaults to 256 |
@@ -896,7 +896,7 @@ Host calls are the one budget whose default host ceiling (256) equals the defaul
 
 ## deadline-counts-guest-time-only
 The guest deadline counts only the time the guest's own code runs (instantiation included); time inside native host commands does not count, so a long native operation does not need a larger deadline.
-- status: draft
+- status: checked
 - basis: Three vendor documents at one commit, first-hand and agreeing: the runtime reference, the book and the test guide. Nothing run by us.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Approve the package's actual request", paragraph on fuel and epoch checks
     > Time spent inside native host work does not consume the guest compute
@@ -1018,7 +1018,7 @@ Each manifest capability selects a world to build against: `commands@0.2` the `c
 
 ## command-plugin-imports-and-export
 The `command-plugin` world imports forms, commands, user-storage, design-state, log, control, files, clock and storage, and exports one function, `entry.execute(entry, params)`, which receives the manifest entry's name and its parameters as a JSON string and returns JSON or a `plugin-error`.
-- status: draft
+- status: checked
 - basis: The WIT itself, first-hand, with the book's summary of the same world; the community template implements that one `execute` function from its own copy of the WIT. Nothing run by us.
   - [[sources/solidcraft-plugin-wit-7830a1cc]], interface `entry` and world `command-plugin` (lines 141-144, 198-209)
     > execute: func(entry: string, params: json) -> result<json, plugin-error>;

@@ -22,7 +22,7 @@ The official Rust route needs three tools: Rust with the `wasm32-unknown-unknown
 
 ## build-wasm32-unknown-unknown-not-wasi
 A plugin must be built for `wasm32-unknown-unknown`, not a WASI target, because SolidCraft links no WASI and refuses a component that imports any WASI interface, including one pulled in by a `std` feature that needs it.
-- status: draft
+- status: checked
 - basis: Two vendor documents at the same commit, both first-hand on the host's rule but from one vendor, so one line of evidence: the tutorial's build step and its troubleshooting table, which quotes the `plugin check` error; and the plugin reference's importer section, backed by `plugin check`'s "no WASI or network import" rule for every kind. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 5: build it"
     > Build for `wasm32-unknown-unknown`, not a WASI target: SolidCraft links no WASI, so a component that imports any is refused.
@@ -178,7 +178,7 @@ According to the test guide at 7830a1cc, the SolidCraft repository supplies the 
 
 ## rust-core-module-then-wasm-tools-component
 Three community Rust plugins, the template, Teardrop Holes and Gridfinity, all build in the same two steps: `cargo build --release --target wasm32-unknown-unknown` makes a core WebAssembly module, and `wasm-tools component new` wraps it into the component that ships, with no `cargo component`, no WASI target and no adapter.
-- status: draft
+- status: checked
 - basis: Three separate authors' own build scripts or READMEs, each first-hand for its own method; they agree with each other and with the vendor's tutorial. We have run none of them.
   - [[sources/alpdmr-plugin-template-8eda628]], scripts/build.sh
     > cargo build --release --target wasm32-unknown-unknown

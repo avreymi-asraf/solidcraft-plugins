@@ -17,7 +17,7 @@ A plugin's release `.zip` holds `plugin.json`, the component and any required as
 
 ## install-ui-shows-requests
 A person installs a plugin in **Preferences › Plugins › Install plugin…** by picking the `.zip`; a confirmation screen shows what the plugin asks for, **Install** approves it, and its entries appear at once.
-- status: draft
+- status: checked
 - basis: The vendor's own tutorial, first-hand; the community template's README says the same, second-hand on the app's behaviour. Neither was run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 8: install it"
     > The confirmation screen shows what the plugin asks for; **Install** approves it.
@@ -52,7 +52,7 @@ For updates through GitHub, the manifest sets `updates.github` to `owner/name`, 
 
 ## release-asset-sha256-digest
 SolidCraft verifies a plugin update download with the SHA-256 digest GitHub lists for the release asset, so the asset must have one.
-- status: draft
+- status: checked
 - basis: The vendor's own tutorial, first-hand, one step; the community template's README says the same, second-hand on the app's behaviour, and adds that only stable releases are offered. Nothing run by us; when GitHub lists such a digest is not explained.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Check every push and publish releases", step 4
     > Verify the release asset has a SHA-256 digest listed by GitHub. SolidCraft uses this digest to verify downloads.
@@ -81,7 +81,7 @@ A plugin package is a `.zip` holding one plugin, with `plugin.json` and its comp
 
 ## install-runs-no-code
 Installing, reviewing, enabling or discovering a plugin never runs plugin code, and opening a command dialog runs none unless the entry has a dialog hook, which runs while its dialog is open and as fields change; so a plugin without dialog hooks first runs code on its first call.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand; stated in several sections.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Installation never runs plugin code.
@@ -93,7 +93,7 @@ Installing, reviewing, enabling or discovering a plugin never runs plugin code, 
 
 ## grants-need-explicit-approve
 A plugin gets no command groups, folders, extra fuel or extra memory unless `approve` is given at install (or Install is pressed in the review dialog); a package copied into the plugins folder by hand starts with no grants.
-- status: draft
+- status: checked
 - basis: Two vendor references at one commit, first-hand: `docs/plugins.md` (in "Installing", repeated in "Headless use") and the runtime reference (two sections). Nothing run by us.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Omitting `approve` grants no groups, folders, fuel or memory, including when replacing a plugin.
@@ -126,7 +126,7 @@ In `plugin.install`'s `approve` object, `memory_mib` and `fuel` must each be omi
 
 ## dry-run-review-hashes
 `plugin.install` with `"dry_run": true` validates and describes a package without installing it and returns an `approval` hash (manifest and component) and an `archive` hash (whole zip) to pass back when installing the reviewed package.
-- status: draft
+- status: checked
 - basis: Two vendor references at one commit, first-hand: `docs/plugins.md` names both hashes; the runtime reference says the same of the dry run's validation and of writing nothing, without naming the hashes.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Installing"
     > Set `"dry_run": true` to check and describe the zip, including approval validation, without writing files or grants. The response includes an `approval` hash of the exact manifest and component.
@@ -175,7 +175,7 @@ Arbitrary plugin metadata belongs in the top-level `extensions` object, whose un
 
 ## headless-approvals-per-run
 By default, approvals given to `solidcraft-cli` or headless MCP last only for that run; `--keep-plugin-approvals` makes them shared with the desktop app, and `--plugins-dir DIR` gives a CI job its own plugins and approvals.
-- status: draft
+- status: checked
 - basis: Two vendor references at one commit, first-hand: `docs/plugins.md` and the runtime reference.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Headless use"
     > By default the approvals given in a run last for that run only. With `--keep-plugin-approvals` they use the same approvals as the desktop app
@@ -392,7 +392,7 @@ A plugin zip installs from the Plugins menu, from a script with `plugin.install`
 
 ## approvals-replace-stored-grants
 The grants given in a `plugin.install` replace the plugin's stored set of grants, so grants of an earlier version do not survive an update.
-- status: draft
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source. (Split from a claim merged into `grants-need-explicit-approve`.)
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Command and data surface", paragraph on `plugin.install`
     > Explicit approvals
