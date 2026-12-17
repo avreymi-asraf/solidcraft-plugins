@@ -1,0 +1,383 @@
+[
+ {
+  "id": "panel-cells-1-border-0-sharp",
+  "entry": "panel",
+  "params": {
+   "cells": 1,
+   "border": 0,
+   "rounding": 0
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "With one cell and no border the only hole is exactly the plate outline (cells() in voronoi.rs clips to the window with no wall margin), so the through-all cut removes the whole plate after panel() has already built it (lib.rs 91-111): expect a kernel error after the plate exists, or an empty/missing body, instead of a clear refusal up front."
+ },
+ {
+  "id": "panel-border-0-default",
+  "entry": "panel",
+  "params": {
+   "border": 0
+  },
+  "setup": "",
+  "class": "must-work",
+  "why": "Border 0 is allowed by the schema, but outer holes then lie exactly on the plate's edges (window = plate, no wall at the window edge in cells()), giving coincident edges and zero-width slivers at rounded corners; the cut may fail in the kernel or split the plate into several bodies while the reply names only created_bodies[0]."
+ },
+ {
+  "id": "panel-1000x1-border0-slots",
+  "entry": "panel",
+  "params": {
+   "width": 1000,
+   "height": 1,
+   "border": 0,
+   "cells": 200,
+   "wall": 0.1,
+   "rounding": 0
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "Each hole spans the full 1 mm height (no border, no edge wall), so the cut chops the strip into ~200 separate bodies; the plugin reports one body and a volume as if it were one plate."
+ },
+ {
+  "id": "panel-no-hole-fits-wall-huge",
+  "entry": "panel",
+  "params": {
+   "wall": 50
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "A 50 mm wall on 40 cells of a 108 x 68 window leaves no hole, yet panel() skips the cut when holes is empty (lib.rs 107) and silently returns a plain plate with holes: 0, while cut refuses the same case at lib.rs 163-164."
+ },
+ {
+  "id": "panel-rounding-bigger-than-holes",
+  "entry": "panel",
+  "params": {
+   "rounding": 20
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "No 20 mm fillet fits a ~15 mm cell, fit_rounding() returns None for all, and panel again builds a plain unpatterned plate with success instead of saying no hole fits."
+ },
+ {
+  "id": "panel-many-cells-tiny-plate",
+  "entry": "panel",
+  "params": {
+   "width": 1,
+   "height": 1,
+   "border": 0,
+   "cells": 200,
+   "wall": 0.1,
+   "rounding": 0
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "200 cells in 1 mm^2 are each below MIN_HOLE_AREA (0.5 mm^2), so zero holes: the plugin builds a 1 x 1 plate with no pattern and reports success."
+ },
+ {
+  "id": "panel-200-cells-relax-20-rounding-overshoot",
+  "entry": "panel",
+  "params": {
+   "cells": 200,
+   "relax": 20,
+   "border": 1
+  },
+  "setup": "",
+  "class": "must-work",
+  "why": "With small cells fit_rounding() keeps 3 sides and extends them, so the sharp outlines reach ~16 mm past the window (measured natively) and cross neighbouring holes' lines and the plate edge before sketch.fillet trims them; the host's sketch/fillet may choke on crossing curves even though the final fillets fit."
+ },
+ {
+  "id": "panel-rounding-tiny",
+  "entry": "panel",
+  "params": {
+   "rounding": 0.001
+  },
+  "setup": "",
+  "class": "must-work",
+  "why": "A 1 micron fillet is legal (minimum 0) but may be below the host's modelling tolerance; sketch.fillet could fail mid-run after the plate was already extruded, leaving a half-built design unless the plugin treats tiny radii as sharp."
+ },
+ {
+  "id": "panel-thickness-below-schema-min",
+  "entry": "panel",
+  "params": {
+   "thickness": 0.001
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "Schema minimum is 0.1 but positive() (lib.rs 259) accepts anything above 0, so if the host doesn't enforce the schema a 1 micron plate goes to the kernel."
+ },
+ {
+  "id": "panel-plate-1e9",
+  "entry": "panel",
+  "params": {
+   "width": 1000000000.0,
+   "height": 1000000000.0
+  },
+  "setup": "",
+  "class": "out-of-scope",
+  "why": "At 1e9 mm the absolute tolerances in fit_rounding (1e-7 at voronoi.rs 231) and drop_degenerate are below float resolution; natively the holes report 100.4 % open (more than the plate), so the volume is wrong; acceptable to fail, but not to corrupt the design."
+ },
+ {
+  "id": "panel-cells-non-integer",
+  "entry": "panel",
+  "params": {
+   "cells": 12.5
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "Integer field given a fraction; pattern() must refuse under `cells` (fract check at lib.rs 229) rather than truncating to 12."
+ },
+ {
+  "id": "panel-cells-as-float-integer",
+  "entry": "panel",
+  "params": {
+   "cells": 40.0,
+   "relax": 3.0,
+   "seed": 7.0
+  },
+  "setup": "",
+  "class": "must-work",
+  "why": "An agent sending 40.0 means 40; number() reads it as f64 and accepts whole floats, which must keep working."
+ },
+ {
+  "id": "panel-negative-seed",
+  "entry": "panel",
+  "params": {
+   "seed": -1
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "Negative seed must be refused under `seed` instead of wrapping when cast to u64."
+ },
+ {
+  "id": "panel-huge-seed-collides",
+  "entry": "panel",
+  "params": {
+   "seed": 1e+30
+  },
+  "setup": "",
+  "class": "out-of-scope",
+  "why": "`seed as u64` (lib.rs 244) saturates, so every seed from 2^64 up, and 1e30, gives the same pattern as 18446744073709551615, and seeds above 2^53 collapse in pairs through f64; 'change the seed for another pattern' silently fails."
+ },
+ {
+  "id": "panel-string-expressions",
+  "entry": "panel",
+  "params": {
+   "width": "50 mm",
+   "height": "w/2",
+   "cells": "1e2"
+  },
+  "setup": "",
+  "class": "must-refuse-clearly",
+  "why": "If the host passes expressions through as strings, number() returns 'expected a number' under the first field (width); acceptable only if the message names the field and nothing is built; if the host evaluates expressions it must arrive as a number."
+ },
+ {
+  "id": "panel-misnamed-and-extra-fields",
+  "entry": "panel",
+  "params": {
+   "count": 10,
+   "diameter": 5,
+   "face": [
+    {
+     "type": "face",
+     "body": "Body1",
+     "point": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "setup": "",
+  "class": "must-work",
+  "why": "Unknown fields are ignored, so an agent that wrote `count` instead of `cells` silently gets 40 cells; must not crash, ideally warn about unknown fields."
+ },
+ {
+  "id": "panel-many-times-same-design",
+  "entry": "panel",
+  "params": {
+   "seed": 1
+  },
+  "setup": "Run this same panel 10 times in one design (all at the origin, all overlapping), then once more with a design that already has a body 'Body1' and a sketch named 'Voronoi panel outline'.",
+  "class": "must-work",
+  "why": "Unnamed features avoid name clashes (0.1.2 fix), but each new plate overlaps the previous ones; the plate extrude has no explicit operation, so if the host default ever joins touching bodies the cut would hit merged bodies; each run must add exactly one body."
+ },
+ {
+  "id": "panel-undo-redo",
+  "entry": "panel",
+  "params": {},
+  "setup": "Run panel, then Undo once, then Redo.",
+  "class": "must-work",
+  "why": "One run issues ~45+ commands (two sketches, ~40 lines, fillet, two extrudes); one Undo must remove the whole panel, not leave the outline sketch or the unpatterned plate."
+ },
+ {
+  "id": "cut-face-without-point",
+  "entry": "cut",
+  "params": {
+   "face": [
+    {
+     "type": "face",
+     "body": "Body1",
+     "index": 4
+    }
+   ]
+  },
+  "setup": "tests/block.json (100 x 60 x 10 block); face picked from the tree or by an agent: body and index only, no point.",
+  "class": "must-work",
+  "why": "cut() refuses with 'the pick has no point on the face' (lib.rs 128) even though model.faces gives the face's centroid; selecting a face from the tree or a script is a normal way to pick, so the pattern should centre on the face."
+ },
+ {
+  "id": "cut-point-on-plane-outside-face",
+  "entry": "cut",
+  "params": {
+   "face": [
+    {
+     "type": "face",
+     "body": "Body1",
+     "point": [
+      500,
+      30,
+      10
+     ]
+    }
+   ]
+  },
+  "setup": "tests/block.json; TOP_FACE plane but the point lies 400 mm beyond the block (script or stale pick).",
+  "class": "must-refuse-clearly",
+  "why": "The off-face check (lib.rs 143-152) measures distance to the face's infinite plane only, so a point far outside the face passes; the cut then hits nothing (host error or a silent no-op reported as N holes cut)."
+ },
+ {
+  "id": "cut-small-face-big-window",
+  "entry": "cut",
+  "params": {
+   "face": "SMALL_FACE"
+  },
+  "setup": "tests/block.json; SMALL_FACE = the 100 x 10 front face (normal -Y), clicked at its centre; default 60 x 40 window.",
+  "class": "must-refuse-clearly",
+  "why": "Nothing compares the window with the face (the face's area/bounds from model.faces are ignored), so a 40 mm tall pattern is cut through-all across a 10 mm face, slicing open slots through the top and bottom and likely splitting the block into several bodies; must refuse or clip to the face."
+ },
+ {
+  "id": "cut-curved-face",
+  "entry": "cut",
+  "params": {
+   "face": "CURVED_FACE"
+  },
+  "setup": "A cylinder body (e.g. diameter 40, height 30); CURVED_FACE = its side, picked with index and point near the top rim.",
+  "class": "must-refuse-clearly",
+  "why": "With an index the null plane_normal gives 'pick a flat face' (lib.rs 148), but a pick without index uses the nearest planar face (lib.rs 143) and, within 0.5 mm of the top cap's plane, silently cuts the top cap instead of refusing."
+ },
+ {
+  "id": "cut-face-already-cut",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "seed": 2
+  },
+  "setup": "tests/block.json already cut once by cut-top-face (seed 4, 80 x 40) at the same point; TOP_FACE picked again at [50,30,10] without index.",
+  "class": "out-of-scope",
+  "why": "The new pattern overlaps the old holes, leaving walls thinner than `wall` and loose islands that may become separate bodies; without an index, min_by over many hole wall planes still picks the top face; must not crash or leave a half-made sketch."
+ },
+ {
+  "id": "cut-twice-same-seed-same-point",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "width": 80,
+   "height": 40,
+   "cells": 30,
+   "seed": 4
+  },
+  "setup": "tests/block.json already cut by exactly these params at [50,30,10] (repeat run, e.g. an agent retrying).",
+  "class": "must-work",
+  "why": "Second run cuts identical holes into air; solid.extrude may error 'removes nothing' and the plugin passes it up as a host error, or reports 29 holes as if it cut something; must be a no-op or a clear message."
+ },
+ {
+  "id": "cut-stale-face-index",
+  "entry": "cut",
+  "params": {
+   "face": [
+    {
+     "type": "face",
+     "body": "Body1",
+     "index": 4,
+     "point": [
+      50,
+      30,
+      10
+     ]
+    }
+   ]
+  },
+  "setup": "tests/block.json after an earlier cut changed the face numbering (index 4 now names a hole wall or no face).",
+  "class": "must-refuse-clearly",
+  "why": "The index wins over the point (lib.rs 141-142): if index 4 now names a hole wall, the point is off it by more than 0.5 mm and is refused as 'off the face', with a misleading message; if it still names a flat face it may cut there."
+ },
+ {
+  "id": "cut-depth-greater-than-body",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "extent": "depth",
+   "depth": 500
+  },
+  "setup": "tests/block.json (10 mm thick).",
+  "class": "must-work",
+  "why": "A pocket deeper than the body is the same as through-all; the host's extrude must not fail because the distance exits the body."
+ },
+ {
+  "id": "cut-extent-depth-no-depth",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "extent": "depth"
+  },
+  "setup": "tests/block.json.",
+  "class": "must-work",
+  "why": "Depth hidden until extent is 'depth', so a script omits it; positive() falls back to 3 mm (lib.rs 132), which must give 3 mm pockets."
+ },
+ {
+  "id": "cut-extent-not-a-string",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "extent": 3
+  },
+  "setup": "tests/block.json.",
+  "class": "must-refuse-clearly",
+  "why": "An agent reading 'Extent' as a length passes 3; `v[\"extent\"].as_str().unwrap_or(\"all\")` (lib.rs 130) treats any non-string as 'all' and cuts straight through instead of refusing."
+ },
+ {
+  "id": "cut-strip-window-cells-1-relax-20",
+  "entry": "cut",
+  "params": {
+   "face": "TOP_FACE",
+   "width": 1000,
+   "height": 1,
+   "cells": 1,
+   "relax": 20,
+   "rounding": 0,
+   "wall": 0.1
+  },
+  "setup": "tests/block.json; also open the Voronoi Cutout dialog with these values to run the dialog hook.",
+  "class": "must-work",
+  "why": "Grid::ring (voronoi.rs 169-183) scans (2r+1)^2 squares per ring and a lone cell never shrinks, so the cost grows as (W/H)^1.5 per pass: natively 1.0M ring steps vs 7.4K for the default; the hook keeps relax at 20 for cells=1 (lib.rs 72), so this likely exceeds the 10M-instruction dialog budget (and 10000 x 1 costs 5.5M steps even at relax 3)."
+ },
+ {
+  "id": "cut-body-gone",
+  "entry": "cut",
+  "params": {
+   "face": [
+    {
+     "type": "face",
+     "body": "Body9",
+     "point": [
+      50,
+      30,
+      10
+     ]
+    }
+   ]
+  },
+  "setup": "tests/block.json (no Body9; e.g. the pick came from before an undo).",
+  "class": "must-refuse-clearly",
+  "why": "model.faces fails and its host error is passed up as-is through `?` (lib.rs 138); the message should say under `face` that the body no longer exists."
+ }
+]

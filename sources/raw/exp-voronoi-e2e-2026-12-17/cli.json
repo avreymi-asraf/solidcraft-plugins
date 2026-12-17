@@ -1,0 +1,2193 @@
+[
+ {
+  "ms": 1812,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6787340,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.483
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1610.476
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 183.389
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 13184.511,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-defaults",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 626,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 12,
+     "open_area_mm2": 1003.505,
+     "open_percent": 40.14,
+     "volume_mm3": 4489.486
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 2581393,
+     "fuel_limit": 2000000000,
+     "host_calls": 20,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.594
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 561.894
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 48.675
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 4489.486,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-small-honeycomb",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1028,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 60,
+     "open_area_mm2": 5664.404,
+     "open_percent": 59.004,
+     "volume_mm3": 11806.787
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4415108,
+     "fuel_limit": 2000000000,
+     "host_calls": 67,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.727
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 972.026
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 37.746
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 11806.787,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-wild-sharp",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1068,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 25,
+     "open_area_mm2": 3843.432,
+     "open_percent": 32.029,
+     "volume_mm3": 97878.811
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 3968807,
+     "fuel_limit": 2000000000,
+     "host_calls": 33,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.699
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 950.319
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 100.888
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 97878.811,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-thick-wide-border",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 23043,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 200,
+     "open_area_mm2": 40094.235,
+     "open_percent": 66.824,
+     "volume_mm3": 59717.294
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 37351265,
+     "fuel_limit": 2000000000,
+     "host_calls": 210,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 7
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.618
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 21656.232
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1304.194
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 59717.294,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-max-cells",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 266,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 1,
+     "open_area_mm2": 7342.069,
+     "open_percent": 76.48,
+     "volume_mm3": 6773.794
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 297539,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.649
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 247.68
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 4.28
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 6773.794,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-one-cell",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1146,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 24,
+     "open_area_mm2": 1521.616,
+     "open_percent": 63.401
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4095259,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.78
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 989.137
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 135.21
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 44783.838,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-defaults-top",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 870,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 20,
+     "open_area_mm2": 1907.054,
+     "open_percent": 68.109
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 3292742,
+     "fuel_limit": 2000000000,
+     "host_calls": 25,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.348
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 752.202
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 96.141
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 52371.783,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-depth-pockets",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 5243,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 80,
+     "open_area_mm2": 3317.487,
+     "open_percent": 73.722
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 14200818,
+     "fuel_limit": 2000000000,
+     "host_calls": 85,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1507328,
+     "running_ms": 3
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.145
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 4662.442
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 541.403
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 26825.134,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-dense-rounded",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 3224,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body2",
+     "holes": 40,
+     "open_area_mm2": 5221.675,
+     "open_percent": 54.392,
+     "volume_mm3": 13134.975
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6868621,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 1002.687
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 158.906
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 1790.097
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 235.568
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 44783.838,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 2,
+   "volume": 57918.814,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-then-panel",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 236,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 1,
+     "open_area_mm2": 9600.0,
+     "open_percent": 100.0,
+     "volume_mm3": 0.0
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 221190,
+     "fuel_limit": 2000000000,
+     "host_calls": 8,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.746
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 223.063
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 0.047
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-cells-1-border-0-sharp",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 2165,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 7162.466,
+     "open_percent": 74.609,
+     "volume_mm3": 7312.603
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6979414,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.612
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 2136.451
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 0.45
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 7312.603,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "why": "bodies added 5, expected 1",
+  "id": "panel-border-0",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 4185,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 200,
+     "open_area_mm2": 980.1,
+     "open_percent": 98.01,
+     "volume_mm3": 59.7
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 17029024,
+     "fuel_limit": 2000000000,
+     "host_calls": 207,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 5
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.634
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 4126.915
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1.342
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 199,
+   "volume": 59.7,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-strip-1000x1",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 219,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 0,
+     "open_area_mm2": -0.0,
+     "open_percent": -0.0,
+     "volume_mm3": 28800.0
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1880378,
+     "fuel_limit": 2000000000,
+     "host_calls": 4,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.612
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 205.397
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1.002
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 28800.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-wall-50",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 239,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 0,
+     "open_area_mm2": -0.0,
+     "open_percent": -0.0,
+     "volume_mm3": 28800.0
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 2239744,
+     "fuel_limit": 2000000000,
+     "host_calls": 4,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.62
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 216.951
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 4.656
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 28800.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-rounding-20",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 235,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 0,
+     "open_area_mm2": -0.0,
+     "open_percent": -0.0,
+     "volume_mm3": 3.0
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 11389463,
+     "fuel_limit": 2000000000,
+     "host_calls": 4,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.601
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 219.7
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1.094
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 3.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-200-cells-1mm2",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 16154,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 198,
+     "open_area_mm2": 3882.853,
+     "open_percent": 40.446,
+     "volume_mm3": 17151.441
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 75960680,
+     "fuel_limit": 2000000000,
+     "host_calls": 207,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 12
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.654
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 14898.707
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1179.968
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 17151.441,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-200-relax-20",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 2010,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 5272.05,
+     "open_percent": 54.917,
+     "volume_mm3": 12983.85
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6897134,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.669
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1657.273
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 327.251
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 12983.85,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-rounding-0.001",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 11,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.668
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1.066
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be at least 0.1",
+  "id": "panel-thickness-0.001",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 71380,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.633
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 71366.601
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: command solid.extrude failed: body `Body1`: the operation failed: SMLib extrude: SMLib's check refuses the result: invalid B-rep record: flat arrays",
+  "id": "panel-1e9",
+  "entry": "panel",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "ms": 11,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.675
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 0.987
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type integer",
+  "id": "panel-cells-12.5",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1952,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 5209.805,
+     "open_percent": 54.269,
+     "volume_mm3": 13170.586
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6889560,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.601
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1671.885
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 251.714
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 13170.586,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-cells-40.0",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 9,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.611
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 0.94
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be at least 0",
+  "id": "panel-seed-negative",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1898,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 5205.642,
+     "open_percent": 54.225,
+     "volume_mm3": 13183.074
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6818572,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.651
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1709.358
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 166.562
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 13183.074,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-seed-1e30",
+  "entry": "panel",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "ms": 10,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.632
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1.038
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type integer",
+  "id": "panel-string-expressions",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 10,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.566
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 0.947
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: is not an input of this entry",
+  "id": "panel-wrong-fields",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 16140,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6787964,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body2",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6769939,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "body": "Body3",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6770204,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body4",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6770057,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body5",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6787462,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "body": "Body6",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6783985,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body7",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6772965,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body8",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6789379,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "body": "Body9",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6783279,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "body": "Body10",
+     "holes": 40,
+     "open_area_mm2": 5205.163,
+     "open_percent": 54.22,
+     "volume_mm3": 13184.511
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6774328,
+     "fuel_limit": 2000000000,
+     "host_calls": 48,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.588
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1691.893
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 1352.111
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 1405.049
+   },
+   {
+    "command": "plugin.run",
+    "index": 4,
+    "ms": 1385.469
+   },
+   {
+    "command": "plugin.run",
+    "index": 5,
+    "ms": 1407.685
+   },
+   {
+    "command": "plugin.run",
+    "index": 6,
+    "ms": 1406.602
+   },
+   {
+    "command": "plugin.run",
+    "index": 7,
+    "ms": 1453.897
+   },
+   {
+    "command": "plugin.run",
+    "index": 8,
+    "ms": 1491.638
+   },
+   {
+    "command": "plugin.run",
+    "index": 9,
+    "ms": 1462.726
+   },
+   {
+    "command": "plugin.run",
+    "index": 10,
+    "ms": 1491.23
+   },
+   {
+    "command": "inspect.measure",
+    "index": 11,
+    "ms": 1492.747
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 10,
+   "volume": 131845.11,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "panel-10-times",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 233,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.147
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 214.307
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the pick has no point on the face",
+  "id": "cut-face-index-no-point",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 504,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 24,
+     "open_area_mm2": 1521.616,
+     "open_percent": 63.401
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4095635,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.068
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 484.53
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 0.101
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-point-outside-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 733,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 24,
+     "open_area_mm2": 1521.616,
+     "open_percent": 63.401
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4094667,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.056
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 679.177
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 33.905
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 38108.063,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-small-side-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 237,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "solid.cylinder",
+    "index": 0,
+    "ms": 10.143
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 5.157
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 209.695
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 37699.112,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 37699.112,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the picked point is -15.000 mm off the face; pick it again",
+  "id": "cut-curved-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 3046,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 5,
+     "holes": 24,
+     "open_area_mm2": 1517.568,
+     "open_percent": 63.232
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 12564408,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 1082.181
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 118.438
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 1818.284
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 0.498
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 39858.444,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 6,
+   "volume": 34158.059,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-face-already-cut",
+  "entry": "cut",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "ms": 2758,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 29,
+     "open_area_mm2": 2014.156,
+     "open_percent": 62.942
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4795904,
+     "fuel_limit": 2000000000,
+     "host_calls": 34,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 5,
+     "holes": 29,
+     "open_area_mm2": 2014.156,
+     "open_percent": 62.942
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 13289596,
+     "fuel_limit": 2000000000,
+     "host_calls": 34,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1638400,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.938
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1096.974
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 1519.141
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 114.899
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 39858.444,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-twice-same",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1106,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 24,
+     "open_area_mm2": 1521.616,
+     "open_percent": 63.401
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4099009,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.008
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 963.034
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 120.701
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 44783.838,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-depth-500",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 932,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "feature": 3,
+     "holes": 24,
+     "open_area_mm2": 1521.616,
+     "open_percent": 63.401
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4098653,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.772
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 803.684
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 108.785
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 55435.151,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "cut-depth-missing",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 14,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.765
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1.019
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type string",
+  "id": "cut-extent-3",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 122,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.694
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 106.937
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: This plugin used all 10,000,000 fuel allowed. It asks for 2,000,000,000. Raise Preferences \u203a Plugins \u203a Max plugin fuel, or approve its request when you install it.",
+  "id": "cut-strip-1-cell-relax-20",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 209,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.896
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 189.866
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: command model.faces failed: invalid parameters for `model.faces`: no body `Body9`",
+  "id": "cut-body-gone",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 119,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.859
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 103.136
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: is required",
+  "id": "cut-no-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ }
+]

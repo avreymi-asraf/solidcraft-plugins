@@ -1,0 +1,41 @@
+pass  panel-defaults                               must-work            ok         1599 ms fuel     6787613 calls   48  
+pass  panel-small-honeycomb                        must-work            ok          621 ms fuel     2581747 calls   20  
+pass  panel-wild-sharp                             must-work            ok         1060 ms fuel     4414679 calls   67  
+pass  panel-thick-wide-border                      must-work            ok         1308 ms fuel     3968807 calls   33  
+pass  panel-max-cells                              must-work            ok        20023 ms fuel    37302577 calls  210  
+pass  panel-one-cell                               must-work            ok          330 ms fuel      297461 calls    9  
+pass  cut-defaults-top                             must-work            ok          977 ms fuel     4095259 calls   29  
+pass  cut-depth-pockets                            must-work            ok          867 ms fuel     3292742 calls   25  
+pass  cut-dense-rounded                            must-work            ok         4221 ms fuel    14201091 calls   85  
+pass  cut-then-panel                               must-work            ok         1604 ms fuel     6868793 calls   48  
+FAIL  panel-cells-1-border-0-sharp                 must-refuse-clearly  ok          315 ms fuel      221497 calls    8  
+FAIL  panel-border-0                               must-work            ok         2273 ms fuel     6979024 calls   48  bodies added 5, expected 1
+FAIL  panel-strip-1000x1                           must-refuse-clearly  ok         4407 ms fuel    17029024 calls  207  
+FAIL  panel-wall-50                                must-refuse-clearly  ok          322 ms fuel     1880339 calls    4  
+FAIL  panel-rounding-20                            must-refuse-clearly  ok          322 ms fuel     2239354 calls    4  
+FAIL  panel-200-cells-1mm2                         must-refuse-clearly  ok          319 ms fuel    11389463 calls    4  
+pass  panel-200-relax-20                           must-work            ok        16287 ms fuel    75960641 calls  207  
+pass  panel-rounding-0.001                         must-work            ok         1863 ms fuel     6897482 calls   48  
+pass  panel-thickness-0.001                        must-refuse-clearly  refused      75 ms fuel           - calls    -  Voronoi Cutouts: must be at least 0.1
+pass  panel-1e9                                    out-of-scope         refused   74615 ms fuel           - calls    -  Voronoi Cutouts: command solid.extrude failed: body `Body1`: the operation failed: SMLib e
+pass  panel-cells-12.5                             must-refuse-clearly  refused      80 ms fuel           - calls    -  Voronoi Cutouts: must be of type integer
+pass  panel-cells-40.0                             must-work            ok         1919 ms fuel     6889479 calls   48  
+pass  panel-seed-negative                          must-refuse-clearly  refused      81 ms fuel           - calls    -  Voronoi Cutouts: must be at least 0
+pass  panel-seed-1e30                              out-of-scope         ok         1877 ms fuel     6818575 calls   48  
+pass  panel-string-expressions                     must-refuse-clearly  refused      77 ms fuel           - calls    -  Voronoi Cutouts: must be of type integer
+pass  panel-wrong-fields                           must-refuse-clearly  refused      78 ms fuel           - calls    -  Voronoi Cutouts: is not an input of this entry
+pass  panel-10-times                               must-work            ok        16313 ms fuel     6775155 calls   48  
+FAIL  cut-face-index-no-point                      must-work            refused     273 ms fuel           - calls    -  Voronoi Cutouts: the pick has no point on the face
+FAIL  cut-point-outside-face                       must-refuse-clearly  ok          505 ms fuel     4096058 calls   29  
+FAIL  cut-small-side-face                          must-refuse-clearly  ok          824 ms fuel     4094667 calls   29  
+pass  cut-curved-face                              must-refuse-clearly  refused     302 ms fuel           - calls    -  Voronoi Cutouts: the picked point is -15.000 mm off the face; pick it again
+pass  cut-face-already-cut                         out-of-scope         ok         2231 ms fuel    12564583 calls   29  
+pass  cut-twice-same                               must-work            ok         3238 ms fuel    13289708 calls   34  
+pass  cut-depth-500                                must-work            ok         1167 ms fuel     4098731 calls   29  
+pass  cut-depth-missing                            must-work            ok         1113 ms fuel     4098970 calls   29  
+pass  cut-extent-3                                 must-refuse-clearly  refused      78 ms fuel           - calls    -  Voronoi Cutouts: must be of type string
+FAIL  cut-strip-1-cell-relax-20                    must-work            refused     160 ms fuel           - calls    -  Voronoi Cutouts: This plugin used all 10,000,000 fuel allowed. It asks for 2,000,000,000. 
+pass  cut-body-gone                                must-refuse-clearly  refused     309 ms fuel           - calls    -  Voronoi Cutouts: command model.faces failed: invalid parameters for `model.faces`: no body
+pass  cut-no-face                                  must-refuse-clearly  refused     196 ms fuel           - calls    -  Voronoi Cutouts: is required
+
+29 passed, 10 failed: panel-cells-1-border-0-sharp, panel-border-0, panel-strip-1000x1, panel-wall-50, panel-rounding-20, panel-200-cells-1mm2, cut-face-index-no-point, cut-point-outside-face, cut-small-side-face, cut-strip-1-cell-relax-20

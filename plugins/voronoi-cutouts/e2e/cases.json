@@ -1,0 +1,632 @@
+{
+ "plugin": "voronoi-cutouts",
+ "cases": [
+  {
+   "id": "panel-defaults",
+   "entry": "panel",
+   "params": {},
+   "class": "must-work",
+   "note": "The defaults, as the dialog opens.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-small-honeycomb",
+   "entry": "panel",
+   "params": {
+    "width": 50,
+    "height": 50,
+    "cells": 12,
+    "relax": 8,
+    "seed": 3
+   },
+   "class": "must-work",
+   "note": "Small square plate, near-honeycomb.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-wild-sharp",
+   "entry": "panel",
+   "params": {
+    "cells": 60,
+    "relax": 0,
+    "rounding": 0,
+    "wall": 1.5
+   },
+   "class": "must-work",
+   "note": "Wild pattern, sharp corners, thin walls.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-thick-wide-border",
+   "entry": "panel",
+   "params": {
+    "width": 200,
+    "height": 60,
+    "thickness": 12,
+    "border": 15,
+    "cells": 25
+   },
+   "class": "must-work",
+   "note": "Long thick plate, wide border.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-max-cells",
+   "entry": "panel",
+   "params": {
+    "cells": 200,
+    "width": 300,
+    "height": 200
+   },
+   "class": "must-work",
+   "note": "The most cells the schema allows, on a big plate.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-one-cell",
+   "entry": "panel",
+   "params": {
+    "cells": 1
+   },
+   "class": "must-work",
+   "note": "One cell: one big rounded hole.",
+   "bodies_added": 1
+  },
+  {
+   "id": "cut-defaults-top",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "class": "must-work",
+   "note": "Defaults on the block's top face.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-depth-pockets",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "extent": "depth",
+    "depth": 4,
+    "cells": 20,
+    "width": 70,
+    "height": 40
+   },
+   "class": "must-work",
+   "note": "Pockets 4 mm deep, not through.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-dense-rounded",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "cells": 80,
+    "wall": 1.2,
+    "rounding": 0.6,
+    "width": 90,
+    "height": 50
+   },
+   "class": "must-work",
+   "note": "Many small holes.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-then-panel",
+   "entry": "panel",
+   "params": {
+    "seed": 9
+   },
+   "class": "must-work",
+   "note": "A panel in a design that already has a cut block.",
+   "design": "../tests/block.json",
+   "pre": [
+    {
+     "entry": "cut",
+     "params": {
+      "face": [
+       {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+         50,
+         30,
+         10
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-cells-1-border-0-sharp",
+   "entry": "panel",
+   "params": {
+    "cells": 1,
+    "border": 0,
+    "rounding": 0
+   },
+   "class": "must-refuse-clearly",
+   "note": "The only hole is the whole plate."
+  },
+  {
+   "id": "panel-border-0",
+   "entry": "panel",
+   "params": {
+    "border": 0
+   },
+   "class": "must-work",
+   "note": "No border: holes reach the plate's edge.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-strip-1000x1",
+   "entry": "panel",
+   "params": {
+    "width": 1000,
+    "height": 1,
+    "border": 0,
+    "cells": 200,
+    "wall": 0.1,
+    "rounding": 0
+   },
+   "class": "must-refuse-clearly",
+   "note": "A 1 mm strip cut into slots."
+  },
+  {
+   "id": "panel-wall-50",
+   "entry": "panel",
+   "params": {
+    "wall": 50
+   },
+   "class": "must-refuse-clearly",
+   "note": "Walls wider than any cell: no hole fits."
+  },
+  {
+   "id": "panel-rounding-20",
+   "entry": "panel",
+   "params": {
+    "rounding": 20
+   },
+   "class": "must-refuse-clearly",
+   "note": "Rounding bigger than the holes: no hole fits."
+  },
+  {
+   "id": "panel-200-cells-1mm2",
+   "entry": "panel",
+   "params": {
+    "width": 1,
+    "height": 1,
+    "border": 0,
+    "cells": 200,
+    "wall": 0.1,
+    "rounding": 0
+   },
+   "class": "must-refuse-clearly",
+   "note": "200 cells on 1 mm2."
+  },
+  {
+   "id": "panel-200-relax-20",
+   "entry": "panel",
+   "params": {
+    "cells": 200,
+    "relax": 20,
+    "border": 1
+   },
+   "class": "must-work",
+   "note": "Most cells, most smoothing, thin border.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-rounding-0.001",
+   "entry": "panel",
+   "params": {
+    "rounding": 0.001
+   },
+   "class": "must-work",
+   "note": "A fillet too small to matter.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-thickness-0.001",
+   "entry": "panel",
+   "params": {
+    "thickness": 0.001
+   },
+   "class": "must-refuse-clearly",
+   "note": "Below the schema minimum."
+  },
+  {
+   "id": "panel-1e9",
+   "entry": "panel",
+   "params": {
+    "width": 1000000000.0,
+    "height": 1000000000.0
+   },
+   "class": "out-of-scope",
+   "note": "A plate a thousand km wide."
+  },
+  {
+   "id": "panel-cells-12.5",
+   "entry": "panel",
+   "params": {
+    "cells": 12.5
+   },
+   "class": "must-refuse-clearly",
+   "note": "A fraction where an integer is meant."
+  },
+  {
+   "id": "panel-cells-40.0",
+   "entry": "panel",
+   "params": {
+    "cells": 40.0,
+    "relax": 3.0,
+    "seed": 7.0
+   },
+   "class": "must-work",
+   "note": "Integers written as floats, as JSON tools do.",
+   "bodies_added": 1
+  },
+  {
+   "id": "panel-seed-negative",
+   "entry": "panel",
+   "params": {
+    "seed": -1
+   },
+   "class": "must-refuse-clearly",
+   "note": "Below the schema minimum."
+  },
+  {
+   "id": "panel-seed-1e30",
+   "entry": "panel",
+   "params": {
+    "seed": 1e+30
+   },
+   "class": "out-of-scope",
+   "note": "A seed past 2^64."
+  },
+  {
+   "id": "panel-string-expressions",
+   "entry": "panel",
+   "params": {
+    "width": "50 mm",
+    "height": "w/2",
+    "cells": "1e2"
+   },
+   "class": "must-refuse-clearly",
+   "note": "Expressions where numbers are meant."
+  },
+  {
+   "id": "panel-wrong-fields",
+   "entry": "panel",
+   "params": {
+    "count": 10,
+    "diameter": 5
+   },
+   "class": "must-refuse-clearly",
+   "note": "Fields from another command."
+  },
+  {
+   "id": "panel-10-times",
+   "entry": "panel",
+   "params": {
+    "seed": 1
+   },
+   "class": "must-work",
+   "note": "The same panel ten times in one design.",
+   "repeat": 10,
+   "bodies_added": 10
+  },
+  {
+   "id": "cut-face-index-no-point",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "index": 4
+     }
+    ]
+   },
+   "class": "must-work",
+   "note": "A face picked from the tree: no point.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-point-outside-face",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       500,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "class": "must-refuse-clearly",
+   "note": "On the top face's plane, 400 mm off the face.",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "cut-small-side-face",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "class": "must-refuse-clearly",
+   "note": "The default 60x40 window on a 100x10 side face.",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "cut-curved-face",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       20,
+       0,
+       15
+      ]
+     }
+    ]
+   },
+   "class": "must-refuse-clearly",
+   "note": "A cylinder's curved face.",
+   "setup": [
+    {
+     "command": "solid.cylinder",
+     "params": {
+      "height": 30,
+      "diameter": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "cut-face-already-cut",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "seed": 2
+   },
+   "class": "out-of-scope",
+   "note": "Cut again over an earlier cut.",
+   "design": "../tests/block.json",
+   "pre": [
+    {
+     "entry": "cut",
+     "params": {
+      "face": [
+       {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+         50,
+         30,
+         10
+        ]
+       }
+      ],
+      "width": 80,
+      "height": 40,
+      "cells": 30,
+      "seed": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "cut-twice-same",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "width": 80,
+    "height": 40,
+    "cells": 30,
+    "seed": 4
+   },
+   "class": "must-work",
+   "note": "The same cut twice.",
+   "design": "../tests/block.json",
+   "repeat": 2,
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-depth-500",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "extent": "depth",
+    "depth": 500
+   },
+   "class": "must-work",
+   "note": "Depth far deeper than the body.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-depth-missing",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "extent": "depth"
+   },
+   "class": "must-work",
+   "note": "Extent depth with the depth left out (default 3).",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-extent-3",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "extent": 3
+   },
+   "class": "must-refuse-clearly",
+   "note": "A number where a choice is meant.",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "cut-strip-1-cell-relax-20",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "width": 1000,
+    "height": 1,
+    "cells": 1,
+    "relax": 20,
+    "rounding": 0,
+    "wall": 0.1
+   },
+   "class": "must-work",
+   "note": "A 1000x1 window, one cell, most smoothing.",
+   "design": "../tests/block.json",
+   "bodies_added": 0
+  },
+  {
+   "id": "cut-body-gone",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body9",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "class": "must-refuse-clearly",
+   "note": "A body that does not exist.",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "cut-no-face",
+   "entry": "cut",
+   "params": {},
+   "class": "must-refuse-clearly",
+   "note": "No face at all.",
+   "design": "../tests/block.json"
+  }
+ ]
+}

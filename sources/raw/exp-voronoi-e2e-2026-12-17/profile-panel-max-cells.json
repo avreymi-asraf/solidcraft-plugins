@@ -1,0 +1,75 @@
+[
+ {
+  "ms": 21601,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "holes": 200,
+     "open_area_mm2": 40094.235,
+     "open_percent": 66.824,
+     "volume_mm3": 59717.294
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 37302850,
+     "fuel_limit": 2000000000,
+     "host_calls": 210,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 7
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.531,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.531,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 20348.618,
+    "profile": {
+     "boolean_ms": 10194.98,
+     "other_ms": 10153.638,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 1177.142,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1177.142,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 59717.294,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 21574.8 ms wall, 5155 spans (0 not kept for the trace)\nself time by category: solidcore 14560.0 ms (61.8%), command 3145.1 ms (13.3%), sketch 2657.3 ms (11.3%), doc 2165.2 ms (9.2%), feature 613.5 ms (2.6%), kernel 423.8 ms (1.8%)\n    self ms    total ms    count     max ms  span\n   9743.407    9743.407        1   9743.407  solidcore SmApiBoolean\n   2776.138    5150.278        3   2248.036  command sketch.fillet\n   2363.692    2363.692      206   1073.715  sketch solve\n   2165.129   17204.035      209  14349.801  doc evaluate\n   1801.077    1801.077        2   1799.112  solidcore check\n   1145.715    1145.715        1   1145.715  solidcore mass_properties\n   1058.068    1058.068      603      7.655  solidcore smlib_extrude\n    527.092   12295.147        2  12291.580  feature ExtrudeFeature\n    287.001     287.001      206     21.091  sketch profiles\n    266.742     266.742      202    122.590  solidcore FlatFromBrep\n    266.607     538.549      202    249.546  kernel smlib_to_native_ordered\n    244.874     244.874        3    122.896  solidcore BrepFromFlat\n    221.201   20348.607        1  20348.607  command plugin.run\n    137.722     610.414      201      7.525  command sketch.line\n    120.998     120.998        8    110.605  solidcore smlib_history_tag\n    114.643     114.643        2    114.462  solidcore SmApiBrepCopy\n     86.401    2743.759      206   1098.738  feature Sketch\n     55.992   10194.981        1  10194.981  kernel boolean\n     53.145    1406.681      201     10.059  kernel extrude_whole_sides\n     45.920      45.920        3     30.346  solidcore bounds\n     16.990      16.990      202     11.577  kernel body_from_smlib_record\n     15.654    1176.899        1   1176.899  kernel measure\n     14.238     181.905        3    166.317  kernel exact_bounds\n     13.355      13.355        3      8.928  solidcore smlib_history_read\n      9.232   14365.442        2  14358.836  command solid.extrude\n      5.498       5.498      206      0.115  sketch ends\n      3.522       3.522      202      1.363  solidcore sweep_definition::definitions\n      1.678       1.678      202      1.271  solidcore blend_definition::definitions\n      0.804     556.344      202    261.211  kernel body_from_smlib_ordered\n      0.662       0.662      206      0.266  sketch clone\n(12 more span names)\n",
+  "id": "panel-max-cells",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ }
+]
