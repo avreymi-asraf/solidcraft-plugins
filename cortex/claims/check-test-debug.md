@@ -302,13 +302,14 @@ A component's first call is compiled with Wasmtime's baseline compiler Winch, an
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17. Fuel and epoch interruption are the same under both compilers, so fuel figures do not depend on it.
 
 ## execution-native-only
-Plugins execute only in a native SolidCraft build on x86-64 or AArch64 with the engine's `plugins` feature; other architectures and the browser build keep inspection and metadata but refuse execution.
-- status: draft
+Plugins execute only in a native SolidCraft build on x86-64 or AArch64 with the engine's `plugins` feature: other native architectures keep the plugin commands but report no execution host, the browser build publishes the command descriptions but refuses execution, and a build with the feature off keeps metadata, inspection and the mesh query.
+- status: checked
 - basis: The vendor's runtime reference, first-hand; one source.
   - [[sources/solidcraft-plugin-runtime-7830a1cc]], "Platforms and validation"
     > Native execution on x86-64 or AArch64 requires the engine's `plugins` Cargo feature.
     > Other native architectures retain the commands but report that no execution host is available. The browser build publishes the
-    > same command descriptions but refuses execution without a native host.
+    > same command descriptions but refuses execution without a native host. Turning off this feature
+    > keeps metadata, inspection and the general mesh query available while excluding Wasmtime.
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
 
 ## inspect-reads-without-executing
@@ -464,8 +465,8 @@ For headless use, the template's CI downloads `solidcraft-cli` from the `tangenc
 - conditions: solidcraft-cli 0.55.0 (CI) / SolidCraft 0.50.0 or later (README); template at 8eda628.
 
 ## plugin-test-runs-cases-on-real-design
-`solidcraft-cli plugin test <package folder>` runs every case in the package's `tests/` against a real SolidCraft design, and an entry with no case runs once with its form's defaults.
-- status: draft
+`solidcraft-cli plugin test <package folder>` runs every case in the package's `tests/` against a real SolidCraft design, and an entry with no case runs once with its form's defaults when they are enough.
+- status: checked
 - basis: The template author's README, second-hand on the CLI's behaviour; not observed.
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Check and test"
     > `plugin test` runs every
@@ -486,8 +487,8 @@ With `--require-cases`, `plugin test` fails an entry that has neither a test cas
 - conditions: solidcraft-cli 0.55.0 in CI; template at 8eda628.
 
 ## test-case-file-format
-A `plugin test` case is one JSON file in `tests/` naming an `entry`, a `description`, its `params`, and under `expect` either a `reply` and a `model` (such as `body_count` and `total.volume_mm3`) or an `error` code and its `message`.
-- status: draft
+The template's two `plugin test` cases are JSON files in `tests/`, each naming an `entry`, a `description` and its `params`: one expects a `reply` and a `model` (`body_count`, `total.volume_mm3`), the other an `error` code and its `message`.
+- status: checked
 - basis: The template's two test cases, first-hand as files; that the CLI accepts exactly these keys rests on the template's CI, which we have not seen pass.
   - [[sources/alpdmr-plugin-template-8eda628]], tests/default-block.json
     > "reply": {"result": {"block": [40, 20, 10]}},
@@ -495,7 +496,7 @@ A `plugin test` case is one JSON file in `tests/` naming an `entry`, a `descript
   - [[sources/alpdmr-plugin-template-8eda628]], tests/negative-length.json
     > "error": "invalid_input",
     > "message": "must be a number above 0"
-- conditions: Template at 8eda628, solidcraft-cli 0.55.0.
+- conditions: Template at 8eda628, solidcraft-cli 0.55.0. Two examples only: they do not show which other keys or combinations the format allows.
 
 ## test-reply-wraps-result
 In a test case, the expected `reply` puts the JSON that `execute` returns under a `result` key: the template's entry returns `{"block": [...]}` and its case expects `{"result": {"block": [...]}}`.
@@ -564,29 +565,29 @@ A Teardrop test case can expect a refusal: `"expect": {"error": "invalid_input",
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
 ## partial-reply-expectations
-Teardrop's test cases list only some of the reply's keys under `expect.reply.result` (e.g. each item of `features` with only `kind` and `diameter`, where the plugin also returns `sketch`, `feature`, `dof` and `length`).
-- status: draft
+Teardrop's test cases list only some of the reply's keys under `expect.reply.result`: in `convert-all-both-walls-picked.json` the result leaves out `diameter`, the first `features` item lists only `kind` and `diameter` (the code also returns `sketch`, `feature`, `dof` and `length`), and the second only `kind` (the code also returns `note`).
+- status: checked
 - basis: One community plugin's test files compared by us with what its code returns; first-hand. That the runner matches subsets follows only if these cases pass, which we have not run.
   - [[sources/teardrop-holes-314b7d0]], `tests/convert-all-both-walls-picked.json`; `lib.rs`, `cut` and `convert`
-    > "kind": "converted", "diameter": 6
+    > "kind": "converted", "diameter": 6 [...] "kind": "covered"
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
 ## expectations-from-geometry
-Teardrop's expected volumes and centres of mass are worked out from the profile's geometry in a Python script (`src/expected.py`), not taken from a run of the plugin, so a test cannot pass by recording whatever the plugin did.
-- status: draft
-- basis: The author's README and the script, first-hand; the second half of the sentence is the consequence of the first.
+Teardrop's README says the expected volumes (and some centres of mass) of all its cases are worked out from the profile's geometry in `src/expected.py`, not taken from a run; the script itself computes them only for the 40 x 20 x 20 mm block design (three cases and their centres of mass), so only for those cases is it shown that a test cannot pass by recording whatever the plugin did.
+- status: checked
+- basis: The author's README for all cases (the author's account); the script, first-hand, for the block cases only, and `teardrop-through.json` matches it; the hollow, holed and boss cases rest on the README alone. The last part of the sentence is our inference from the script.
   - [[sources/teardrop-holes-314b7d0]], `README.md`, "Build and test"; `source/src/expected.py`
     > Each case checks the resulting volume, and some the centre of mass, against values worked out from the profile's geometry in `src/expected.py`, not taken from a run.
 - conditions: 25 cases on four test designs, Teardrop 1.1.0. Captured 2026-12-17.
 
 ## host-tests-as-json-cases-in-package
-Gridfinity keeps host tests as JSON files in `package/<id>/tests/`, each naming an `entry`, its `params`, optionally a `design` file to start from, and an `expect` of either the model (body count, total volume, tolerance) or an error (kind and message), and runs them with `solidcraft-cli plugin test package/<id>`.
+Gridfinity keeps host tests as JSON files in `package/<id>/tests/`, each naming an `entry`, its `params`, optionally a `design` file to start from, and an `expect` of either the model (body count, total volume) with a `tolerance` beside it and optionally a `reply`, or an error (kind and message), and runs them with `solidcraft-cli plugin test package/<id>`.
 - status: draft
 - basis: One community plugin's README and its test files, first-hand for its own use; we did not run them.
   - [[sources/gridfinity-658edf9]], README.md, "Build", last paragraph
     > `solidcraft-cli plugin test package/gridfinity` runs each one on the real host and checks the body count and volume.
   - [[sources/gridfinity-658edf9]], `package/gridfinity/tests/bin-3x2x6.json`, `edit-height.json` (with `"design": "one-bin.sc"`), `edit-unknown-body.json` (expects `"error": "invalid_input"`)
-- conditions: Test cases for SolidCraft 0.46.2 and later, per the README; 32 cases at Gridfinity 1.7.6, 2026-12-17.
+- conditions: Test cases for SolidCraft 0.46.2 and later, per the README; 36 JSON cases in the snapshot's `package/gridfinity/tests` at Gridfinity 1.7.6 (5 stored in the extract), 2026-12-17.
 
 ## panel-events-tested-as-entries
 A panel event is tested on the host like any entry: Gridfinity's test for its Settings form calls the `settings-change` entry with the event as `params` (`panel`, `event`, `path`, `row`, `value`).
@@ -597,11 +598,13 @@ A panel event is tested on the host like any entry: Gridfinity's test for its Se
 - conditions: Gridfinity 1.7.6 on SolidCraft 0.53.0, 2026-12-17.
 
 ## manifest-ui-generated-and-checked-by-test
-Gridfinity generates its panel and workspace declarations in Rust, prints them with `cargo run --example panel_ui` for `plugin.json`'s `runtime.ui`, and a unit test fails when the manifest's `runtime.ui` or entries differ from the code.
-- status: draft
+Gridfinity generates its panel and workspace declarations in Rust, prints them with `cargo run --example panel_ui` for `plugin.json`'s `runtime.ui`, and a unit test fails when the manifest's `runtime.ui` differs from the code or one of the panel's entries is missing from the manifest or has another effect; other entries, and form entries' schemas, are not checked.
+- status: checked
 - basis: One community plugin's example and test, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/examples/panel_ui.rs`; `plugin/src/panel.rs` lines 287-296 (`manifest_has_the_panel`)
     > assert_eq!(m["runtime"]["ui"], declarations());
+    > [...] for (entry, effect) in super::entries() {
+    >     assert!(entries.iter().any(|e| e["name"] == entry && e["effect"] == effect), "{entry}");
 - conditions: Gridfinity 1.7.6, 2026-12-17. The same declarations are returned by the `describe` export (lib.rs `impl UiGuest`), so manifest and component agree by construction.
 
 ## plan-printed-as-script-for-debugging
@@ -613,13 +616,19 @@ Gridfinity can print the host commands an entry would run, as a SolidCraft comma
 - conditions: Gridfinity 1.7.6, 2026-12-17. Symbolic steps (`@pattern`, `@created`) stay unresolved in the printed script.
 
 ## volumes-checked-against-reference-generator
-Gridfinity's expected shapes were checked by comparing the volumes the host reports for plugin runs with those of a separate Python generator that writes the same command scripts, and by measuring STL exports.
-- status: draft
+Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin runs match those of a separate reference generator (`gen/gridfinity.py`, which writes SolidCraft command scripts), that two shapes were compared from their STL exports instead, and that every shape was checked by measuring cross-sections of its STL export.
+- status: checked
 - basis: The author's README and their recorded volumes file; first-hand by the author, not repeated by us.
   - [[sources/gridfinity-658edf9]], README.md, "Layout"
     > `gen/gridfinity.py` the reference generator (writes SolidCraft command scripts; `gen/reference/`
+    > holds its output); `gen/volumes.json` the volumes SolidCraft measured for the plugin's shapes,
+    > which match the generator's
   - [[sources/gridfinity-658edf9]], `gen/volumes.json`, `note`
-- conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17.
+    > every shape here measured the same as 0.4.0 / gen/gridfinity.py to within 1e-6 mm3. half-4x4 and half-open-4x2 were compared from their STL exports instead.
+  - [[sources/gridfinity-658edf9]], README.md, paragraph after the half-cells picture
+    > Every shape was checked by exporting STL from SolidCraft and
+    > measuring its cross-sections.
+- conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17. Nothing says the generator writes the same command scripts as the plugin.
 
 ## mock-host-runs-plugins-without-solidcraft
 A small wasmtime 48 host (`tools/mock-host`) can run a command plugin's component outside SolidCraft: it answers `commands::run` with mock replies (canned ones from a `--replies` file), counts the commands run, the host calls and the fuel used, and runs the `tests/*.json` cases as pass/fail without checking `expect.model`.

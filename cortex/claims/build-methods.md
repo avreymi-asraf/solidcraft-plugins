@@ -72,12 +72,13 @@ The official layout keeps the package folder (`<id>/` with `plugin.json`, the bu
 - conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
 
 ## official-examples-in-source-tree
-The book's example plugins live in SolidCraft's source under `docs/book/plugin-examples` and are rebuilt against the current WIT with every change to it (`cargo xtask plugin-examples`).
-- status: draft
+The book's first two example plugins, Plate Maker (a command) and Box Importer (an importer), live in SolidCraft's source under `docs/book/plugin-examples` and are rebuilt against the current WIT with every change to it (`cargo xtask plugin-examples`).
+- status: checked
 - basis: The vendor's own statement about its own CI. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph
-    > are built against the current WIT with every change to it (`cargo xtask plugin-examples`)
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+    > Both examples are in SolidCraft's source, in `docs/book/plugin-examples`, and are built against
+    > the current WIT with every change to it (`cargo xtask plugin-examples`)
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. "Both examples" is written before the third, Job List (a panel), is introduced; the book does not say whether it is in that folder too.
 
 ## design-json-from-cli-script
 To see the JSON an importer must write for a design, build that design with a command script and save it as JSON: `solidcraft-cli run box.json --save design.json`, where the script is `{"commands": [{"command": ..., "params": {...}}]}`.
