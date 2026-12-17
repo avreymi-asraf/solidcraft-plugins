@@ -341,6 +341,13 @@ Gridfinity's release build sets `RUSTFLAGS="--remap-path-prefix=$HOME=~"`, so th
     > RUSTFLAGS="--remap-path-prefix=$HOME=~" ~/.cargo/bin/cargo build --release --target wasm32-unknown-unknown
 - conditions: Gridfinity 1.7.6, 2026-12-17.
 
+## build-needs-pinned-toolchain-target
+A plugin build under a Rust toolchain without the `wasm32-unknown-unknown` target fails with `error[E0463]` (can't find crate for `core`/`std`) on the first dependency; selecting a toolchain that has it (here `RUSTUP_TOOLCHAIN=1.99.1`) fixes it.
+- status: draft
+- basis: Our own experiment, first-hand.
+  - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
+- conditions: sandbox where `stable` had only the host target and 1.99.1 (installed by SolidCraft's rust-toolchain.toml) had wasm32. 2026-12-17.
+
 ## component-imports-only-used-interfaces
 A Rust component built with wit-bindgen 0.63 against a full world (`command-plugin`, `command-dialog-plugin`) imports only the interfaces the code calls: two built plugins that call only `commands::run` (one with a dialog hook) import just `types` and `commands`. Whether SolidCraft then asks for fewer grants is not tested.
 - status: draft
