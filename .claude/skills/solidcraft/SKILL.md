@@ -16,6 +16,7 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 3. **Ship to the PC**: copy the `.zip` to `/mnt/project-files/plugins/`, then `device_commit_files` to `C:\Users\avrahamas\code\solidcraft-plugins\`.
 4. **Install** in the app: Preferences › Plugins › Install plugin…, or `plugin.install` through MCP when it is allowed that folder.
 5. **Run** the entry through MCP: `call_command` with id `<plugin-id>.<entry>`. Look at the result with the MCP `screenshot`.
+6. **Test it in the UI. This step is required.** Click it as a user would, from its ribbon slot: its dialog, preview and result. A plugin that passes check, test and an MCP run can still be broken in the UI. See [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
 
 ## Toolchain
 
@@ -29,10 +30,10 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 
 ## The app on the owner's PC
 
-The details are in [references/using-solidcraft.md](references/using-solidcraft.md). The essentials:
+The details are in [references/using-solidcraft.md](references/using-solidcraft.md), and how to test a plugin there is in [references/testing.md](references/testing.md). The essentials:
 
 - The owner's Windows PC runs SolidCraft with a local MCP server named `solidcraft`, reachable as `mcp__remote-devices__solidcraft__*` once the thread is connected to the device. Its tools are `find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `screenshot`, `skill_reference` and others. It is bridged to the running app, so what it does shows in the open design.
-- **Prefer MCP over clicking.** It is faster and exact, and it reports fuel, memory and host-call usage. Use computer use for what MCP can't do: the install review, plugin dialogs and how things look.
+- **Prefer MCP over clicking.** It is faster and exact, and it reports fuel, memory and host-call usage. Use computer use for what MCP can't do: the install review, plugin dialogs and how things look. Every plugin still gets a UI test (step 6), because MCP skips the ribbon and the dialog.
 - **The MCP server only reads its own folders** (its recovery and scratch folders). For any other path, `plugin.check`, `plugin.inspect`, `plugin.install` and a screenshot `path` are refused until the owner adds `--allow-path <dir>` to the server's args in the Claude desktop config.
 - **Computer use stops while the PC is locked.** When a click reports `Lockapp` in front, ask the owner to unlock the PC.
 

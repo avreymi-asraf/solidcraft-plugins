@@ -31,7 +31,7 @@ Observed 2026-12-17: SolidCraft v0.66.0 on the owner's Windows PC, driven throug
 ## Where a plugin shows up
 
 - **Ribbon placement:** an entry's ribbon slot names a tab. If v0.66.0 doesn't recognise the name, the review says "Ribbon: Plugins (unrecognized tabs appear under Plugins)". The entries then land in a "Plugins" group at the end of the Model tab, under the ribbon group's label shortened to fit ("Voro…") with a dropdown chevron.
-- **Clicking that ribbon button opened nothing:** no menu and no dialog. It showed a pressed state and that was all. Not yet explained, so run entries through MCP until it is understood.
+- **Clicking that ribbon button opened nothing:** no menu and no dialog. It showed a pressed state and that was all. It failed the same way for the owner by hand, so it is a real UI failure, not a computer-use quirk. The MCP run of the same entry worked. That's why every plugin gets a UI test (references/testing.md).
 - **Command search** ("S", or Search commands at the top right) does not list plugin entries.
 - **In the timeline,** a plugin's run appears as ordinary features (sketches, extrudes, cuts) with the names the plugin gave them. It is one undo step.
 
