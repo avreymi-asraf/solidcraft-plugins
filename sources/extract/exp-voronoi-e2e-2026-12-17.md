@@ -83,3 +83,13 @@ All 10 failures were fixed in the plugin, and the e2e cases rerun through the CL
 - Face indexes differ between the mock (index 4 = top) and the real CLI on `tests/block.json` (0 = `F1:+z` top, 4 = `F1:+x`, a 60x10 side). The case cut-face-index-no-point used 4 and now uses 0; on 4 the 60x40 window is rightly refused.
 - Reclassified with the plugin's owner's reasoning: panel-cells-1-border-0-sharp and panel-strip-1000x1 now make one valid body (a frame, a ladder), so they are must-work; cut-strip-1-cell-relax-20 (a 1000 mm window on a 100 mm face) is must-refuse, and cut-strip-in-face-relax-20 (90x1) keeps the fuel check (665k fuel, was over 10M).
 - Grid::ring visited the whole (2r+1)^2 block per ring and skipped the out-of-grid squares one by one: quadratic on a one-row grid. It now visits only in-grid squares.
+
+### 0.1.3 through MCP and the UI (cloud app v0.67.0, Linux, same day)
+
+- **Agent with MCP**: `e2e.py mcp`, bridged to the cloud app with `--plugin-path` to the installed folder. 40 pass, 0 fail, with the same verdicts as the CLI.
+- **UI**: the three problems that only the UI showed are gone.
+  - *Wall 50*: the dialog shows the red line "Preview: … no hole fits: …" and no preview. The same text is the hint under Cells. Make panel stays enabled, because a hook can't turn it off. Pressing it shows "The plugin did not run: … no hole fits …", and the design is unchanged.
+  - *Border 0*: the preview shows an intact rim. Make panel gives one closed body (8609.2 mm³).
+  - *Cutout near the edge* (a 100×60×10 box, top face picked near its left edge): "the 60 × 40 mm window reaches past the face's edge …", with no preview. A pick on a curved fillet face gives "pick a flat face". A pick on a flat hole wall is refused as past the edge.
+  - *Normal cut* (top face picked in the middle): the preview shows 24 holes. Cut pattern gives one closed body (46790.4 mm³).
+- Screenshots are in `/mnt/project-files/screenshots/voronoi-0.1.3-*.png`.
