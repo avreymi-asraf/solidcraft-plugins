@@ -17,12 +17,15 @@ The community codebases take care that a bad input is caught with a message the 
 
 **Warn before Run (Gridfinity).** Gridfinity's `bin` form uses a dialog hook to put a computed hint under a field: the bin's outside size, or the reason these settings cannot be made ([[claims/community-patterns#dialog-hook-hint-shows-derived-result]]). Its author dates hints under fields to SolidCraft 0.52. The user learns of the problem while filling in the form, before running.
 
+## What reaches an agent
+Our run of the Workshop's plugins over headless MCP (solidcraft-cli 0.67.0) adds the agent's side. The host refused arguments that did not fit the schema before the plugin ran: unknown keys, wrong types and missing required ones. Its message names the fault ([[claims/dialogs-and-inputs#mcp-argument-errors-name-the-fix]]). Numeric bounds were not tried, so that part of the open question stays. A plugin's own refusal lost the field it named: "`<field>` is required" arrived as "<Plugin>: is required" ([[claims/dialogs-and-inputs#invalid-input-field-name-lost-over-mcp]]). The refusals that helped most said in words what to pick or do. Two plugins put every missing step in one message ([[claims/community-patterns#refusal-lists-next-steps]]). Others asked for a click in the panel, which an agent cannot give ([[claims/community-patterns#panel-selection-refusals]]). Our reasoning from these: write the reason so that it still makes sense if the field's name is dropped ("pick the body to cast"), and say what to pass, not what to click.
+
 ## Why it matters, and when a refusal is not right
 The vendor's docs (v0.66.0) say a failed guest call rolls back its design edits, and the book that a failure changes nothing ([[claims/plugin-contract#plugin-call-is-one-transaction]]). We read a plugin's own `invalid_input` return as such a failed call, so a refusal is safe for the design; the docs' list of refusals that discard a run even when the guest catches them (refused host calls, traps, invalid results, exhausted budgets; [[claims/plugin-contract#refusal-poisons-transaction]]) does not name it. What these plugins add is a refusal the user can act on. The exception is a panel. By Gridfinity's account, an entry run from a panel that returns an error has its changes undone, so its Layout entries report failure in a panel text field and return success ([[claims/plugin-contract#panel-error-undoes-the-run]]). That reflects one author's understanding of the host at 0.53 and has not been checked.
 
 ## Where it stops holding
 - The template's expectation concerns `plugin test` (solidcraft-cli 0.55.0). The app's form may behave differently. Gridfinity's README says the host checks script settings against the form ([[claims/plugin-contract#script-params-validated-against-schema]]). The two need not conflict, but together they leave the question open.
-- `invalid-input-names-the-pick` is still a draft.
+- `invalid-input-names-the-pick` is still a draft, and so are the agent-side claims from the MCP run (one call each, 2026-12-17).
 
 ## Open
 - [[questions/is-input-schema-enforced-before-execute]]: which paths into `execute` apply the schema, and which reach the plugin unchecked?

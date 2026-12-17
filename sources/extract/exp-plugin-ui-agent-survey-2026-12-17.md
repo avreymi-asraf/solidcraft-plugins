@@ -7,7 +7,7 @@ captured: 2026-12-17
 location: "sources/raw/exp-plugin-ui-agent-survey-2026-12-17/ (scripts, run logs, survey data); Workshop API https://workshop.solidcraft.io/api/items?kind=plugin; deck https://claude.ai/artifact/PQEYFo1RqXFinY3BeLNGxo"
 version: "Workshop snapshot 2026-12-17 (78 plugins, versions in workshop-plugins.tsv); solidcraft-cli 0.67.0 built from tangency-labs/solidcraft (Linux x86_64); upstream source read at 5581b2c2; desktop SolidCraft 0.66.0 on the owner's Windows PC (attempted only)"
 read: full
-route: experiment
+route: written here
 licence: "our record; plugin outputs quoted from community plugins under their own licences"
 ---
 # Experiment: how Workshop plugins present themselves to people and to agents (2026-12-17)
@@ -18,6 +18,8 @@ licence: "our record; plugin outputs quoted from community plugins under their o
 **Where it got its information:** First-hand: scripts we wrote and ran (raw folder), their printed output copied by the scripts into files, and those files quoted below. Plugin behaviour is the plugins' own; the host behaviour is solidcraft-cli 0.67.0. Numbers in item 2 and 3 are the printed output of `survey.py` and `report.py`, run on the saved manifests and tool list.
 
 **Limits:** One run per call; no repeat timing. The sweep calls each tool with `{}` only, so "ok" means "something ran with defaults", not "did the right thing". 16 importer/exporter tools were not called (they need a file path); 61 long-job entries were skipped by the sweep (a few were run by hand). Error categories in item 7 are our grouping, by reading each message. Token estimate is characters / 4.
+
+**Left out:** The Text cuts each reply at 500 characters (the sweep's refusals at 200) and quotes only the sweep's refusals; the successful sweep replies, the full tool list and the saved manifests are in the raw folder (`runs/09-sweep.jsonl`, `survey.json`, `scores.json`), not here. `scores.json` and `score.py` (a per-plugin scoring of the manifests) are not quoted, and nothing was drawn from them. Not drawn into claims: the Ball Chain Lab regression entries shipped as tools, the long-job timings, and the McMaster-Carr helper app message.
 
 ## Text
 1. Setup. Workshop list fetched with curl from `https://workshop.solidcraft.io/api/items?kind=plugin&limit=60` and `cursor=nextCursor` pages (Python urllib got HTTP 403; curl worked). For each item, `/api/items/at/plugin/<owner>/<slug>` gave versions with the package download URL and SHA-256; all 78 packages downloaded and their SHA-256 matched. `plugin.install` over MCP needed a `.zip` with `plugin.json` at the zip root and at most 256 entries, so packages that nest plugin.json in a folder were re-zipped (`tools/install_all.py`); SolidParts was installed from its original zip (256 files). Installed into one plugins folder with every requested grant approved, then driven with `solidcraft-cli --plugins-dir D --keep-plugin-approvals mcp --headless --structured --allow-path /home/user/research` over stdio JSON-RPC (`tools/mcpc.py`).

@@ -251,9 +251,11 @@ Gridfinity places a new bin or base plate (not a drawer plate, an edit or a Quic
 ## feature-names-must-be-unique
 A plugin must not give its sketches or features fixed `name`s: SolidCraft refuses a feature name the design already has ("another feature is called `...`"), so the entry fails, preview included, the second time it runs in a design. Leave names out (SolidCraft numbers them) or make them unique.
 - status: draft
-- basis: Our own experiment in the app, first-hand, and the owner's report of the same failure.
+- basis: Two of our own experiments, first-hand, with two plugins: our Voronoi plugin in the app (with the owner's report of the same failure), and a community plugin, SKADIS Board Generator, whose `fit-coupon` failed with the same refusal over headless MCP after the plugin's earlier entries had run in the same design. The second shows the host's refusal again; that it was the plugin's own earlier feature that held the name is our reading of the sweep's order.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 12
-- conditions: SolidCraft v0.66.0, Windows, 2026-12-17.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep (`skadis-board.fit-coupon`; `file.new` only before each plugin)
+    > skadis-board.fit-coupon | "SKADIS Board Generator: command sketch.create failed: another feature is called `SKADIS profile`"
+- conditions: SolidCraft v0.66.0, Windows, and solidcraft-cli 0.67.0, Linux; 2026-12-17.
 
 ## ribbon-group-button-opened-nothing
 In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdown) opened neither its menu nor a dialog when clicked; one button per entry (no `ribbon_groups`) opened each dialog at once.
@@ -268,3 +270,89 @@ In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdow
 - basis: Our own experiment, first-hand: CLI results and UI results for the same builds.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 10, 11 and 12
 - conditions: solidcraft-cli 0.67.0 and SolidCraft v0.66.0, 2026-12-17.
+
+## form-reopening-edit-blocks-agents
+OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and that left an agent over MCP no way to change the gear: their edit entries failed with `interactive_required`, and OmiGears' `spur` takes no argument that names an existing gear (`record` was refused as unknown).
+- status: draft
+- basis: Our own experiment, first-hand: the calls in order and their replies, and the edit entry's schema.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
+    > "First Gear Maker: interactive_required: opening first-gear-maker.spur requires the app form; call the entry with params instead"
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Edit entry schemas (`omigears.edit`)
+    > "The gear to change: pick its body or one of its faces, and its own form opens with the inputs it was made with"
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. The agent could still make a new gear with other values; changing the one in the design was what failed. First Gear Maker's `edit-gear` schema has no properties at all, so it can only work from the app's current selection (item 6, Edit entry schemas).
+
+## gridfinity-edit-works-for-agents
+Gridfinity 1.7.6's `edit` entry, which takes the part as a pick plus only the fields to change, let an agent change a bin it had made in one call: `{"bin": [<body>], "cells_x": 2}` turned the 1x1x3 bin into a 2x1x3 one.
+- status: draft
+- basis: Our own experiment, first-hand: the call and its reply.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
+    > {"err": false, "result": {"body": "Gridfinity bin 2x1x3 (83.5 x 41.5 x 25.1 mm)", "commands": 43}
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. How Gridfinity's edit works inside is in `edit-entry-rebuilds-from-stored-settings` and `keep-sentinels-in-edit-form`.
+
+## panel-selection-refusals
+Entries that act on what is selected in the plugin's own panel refused an agent's call with no arguments by asking for a click or a selection there: Machinability's and Moldability's `show` ("click a finding in the panel first"), five Nomenclature entries ("select one or more parts in the table first", in French) and SendCutSend's `pick` and `use` ("select a material in the SendCutSend table first").
+- status: draft
+- basis: Our own experiment, first-hand: the refusals word for word. Only `{}` was tried; whether an agent could pass the panel row as an argument was not tested.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
+    > machinability.show | "Machinability: click a finding in the panel first"
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
+    > nomenclature.toggle | "Nomenclature: sélectionnez d'abord une ou plusieurs pièces dans le tableau"
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
+    > sendcutsend.use | "SendCutSend: select a material in the SendCutSend table first"
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, Workshop versions of 2026-12-17. TopOpt's `create-body` similarly names a panel button ("click 3. Optimize first") rather than its tool.
+
+## refusal-lists-next-steps
+Two analysis plugins answered an agent's premature or stale call with every missing step in one message: TopOpt 0.13.0's `optimize`, called before setup, listed the three setup steps still missing, and Go/No-Go 0.5.2 reported a requirement on a body that did not exist with the entry that removes it and the bodies that do exist.
+- status: draft
+- basis: Our own experiment, first-hand: the two replies.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, TopOpt first attempt
+    > "TopOpt: not ready yet: choose the design body; add at least one support; add at least one load"
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 5
+    > "pending: no body named Lid yet. If it was renamed or deleted, update or remove this requirement (remove-requirements). Bodies: Plate"
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. Go/No-Go's message is part of a successful `check` result, not a refusal.
+
+## check-result-headline-status-counts
+Go/No-Go 0.5.2's `check` returns, beside its details, a one-sentence `headline`, a `status` word (`review`) and counts of requirements by outcome (passed, failed, skipped, restating sizes, unparsed, unsupported), so an agent can decide from a few keys.
+- status: draft
+- basis: Our own experiment, first-hand: the reply.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 5
+    > "headline": "Requirements 4/5 passed, 1 skipped (3 of them restate sizes); no advisories; coverage assertions only (not run: section area, snap fits).",
+    > "status": "review",
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17, after `set-requirements` and `set-intent`.
+
+## fix-reports-gone-kept-new
+Machinability 0.2.2's findings carry rule ids, severities and row numbers, and its `fix-finding` takes a finding's number and an action and replies with the findings that went, those kept, those new, and the new rating, so an agent sees the effect of a fix without another call.
+- status: draft
+- basis: Our own experiment, first-hand: `rate` and `fix-finding` replies (cut at 500 characters in the record).
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Machinability
+    > --- machinability.fix-finding {"action": "through", "finding": 2}
+    > {"err": false, "result": {"action": "through", "applied": true, "finding": 2, "gone": [{"rule_id": "MACH-HOLE-FLAT-BOTTOM",
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. Its `fix-all` refused as unsupported when the part had no finding of the kind it fixes.
+
+## catalogue-flow-by-ids
+SolidParts 1.0.6 let an agent go from a text search to a placed, resized part in five calls, each taking ids the one before returned: `search` (part id), `sizes` (size id), `describe`, `insert` (component number), and `configure` on that component with a changed `Length`.
+- status: draft
+- basis: Our own experiment, first-hand: the calls and replies.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, SolidParts (runs/07-solidparts.txt)
+    > --- solidparts.configure {"component": 1, "changes": {"Length": "35 mm"}} 7.2s
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. One guess at an argument's shape failed (`solidparts.match` wanted `filters` as an object, the agent sent a list).
+
+## most-entries-run-with-no-arguments
+Called once each with `{}`, 179 of the 305 non-job command tools of the 78 Workshop plugins ran; the plugin refused 73 and the schema 53. Generators typically made a default part and replied with its body name and key dimensions.
+- status: draft
+- basis: Our own sweep, first-hand; "ran" means something ran with defaults, not that it did the right thing.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 3
+    > sweep calls 366 Counter({'ok': 179, 'error': 73, 'skipped-job': 61, 'schema': 53})
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Generators with no arguments
+    > "body": "Gridfinity bin 1x1x3 (41.5 x 41.5 x 25.1 mm)"
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, a new design before each plugin, Workshop versions of 2026-12-17. Importer and exporter tools were not called.
+
+## mcp-plus-failed-command-rolls-back
+MCP Plus 0.1.1's README says a failing script returns ok with `error: true` and keeps the steps before the error, but a script whose host command failed came back as a plugin error, and the box it had made before failing was gone from the design.
+- status: draft
+- basis: Our own experiment, first-hand, against the plugin's README as quoted in the record. That the failed host command is what turned it into a plugin error is our reading, in line with the vendor's rule that a refused host call discards the run ([[claims/plugin-contract#refusal-poisons-transaction]]).
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 4, MCP Plus README line and "run fails after a step", "design after"
+    > "A failing script returns ok with `error: true`, so the steps before the error stay (a plugin error would roll the whole run back)."
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 4, same run
+    > "result": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`"
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. A script error that is not a failed host command (a Python exception) was not tried.

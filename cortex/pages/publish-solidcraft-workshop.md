@@ -9,6 +9,9 @@ aliases: [Workshop, solidcraft-workshop.json, Workshop listing, publishing a plu
 ## In short
 Two community plugins, Teardrop 1.1.0 and Gridfinity 1.7.6, publish to the Workshop with a `solidcraft-workshop.json` at the root of their repository. The two files have the same shape, which is the best evidence the cortex has of what a listing looks like as of 2026-12-17; it shows what two authors wrote, not which fields the Workshop requires or accepts. The cortex holds **no vendor document on the Workshop**: which fields it requires, what it checks, and what its `permissions` mean are unknown ([[questions/publish-what-does-the-workshop-check]]). Everything here is what two authors wrote, read by us; neither listing was seen being accepted or refused.
 
+## What the Workshop serves
+The other side of a listing is what the Workshop gives out. On 2026-12-17 it had a JSON API that listed its 78 plugins in pages and gave each version's package download URL and SHA-256; all 78 packages we downloaded matched their hash ([[claims/package-publish#workshop-api-gives-packages-and-hashes]], our own run). So an agent can fetch and check a Workshop plugin without the app. The cortex has no vendor document on this API either, so it may change.
+
 ## The listing file
 Both files carry ([[claims/package-publish#workshop-json-fields]], [[claims/package-publish#workshop-listing-file]]):
 

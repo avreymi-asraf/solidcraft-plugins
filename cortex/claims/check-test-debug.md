@@ -635,3 +635,19 @@ In a real `plugin test` run, one `sketch.fillet` call with a `points` list round
 - basis: Our own experiment, first-hand.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
 - conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), Linux x86_64, 2026-12-17.
+
+## mcp-error-carries-last-log-lines
+Over MCP, the error text of a failed plugin run ends with the last lines the plugin logged, so an agent gets the plugin's own log without asking for it: FDM Threads' `diagnostics` refusal went on with "The last lines the plugin logged before it stopped:" and a `warn:` line.
+- status: draft
+- basis: Our own experiment, first-hand, one plugin; the vendor's book describes the same for the app ([[claims/check-test-debug#failure-shows-last-three-log-lines]]).
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
+    > fdm90-threads.diagnostics | "FDM Threads: select the inside of a hole (or the outside of a shaft) first\nThe last lines the plugin logged before it stopped:\nwarn: selection:
+- conditions: solidcraft-cli 0.67.0 over headless MCP, FDM Threads 2.9.3, 2026-12-17. The record cuts the text at 200 characters, so how many lines follow is not shown.
+
+## computer-use-clicks-ignored-by-app
+In one session driving the desktop app through computer use, keyboard input reached SolidCraft 0.66.0 (Ctrl+, opened Preferences, S opened command search) but no injected mouse click had any effect, in Preferences or the main window, slow move, press and release included.
+- status: draft
+- basis: Our own experiment, first-hand, one session on one machine; the cause was not found. An earlier session on the same app did click ribbon buttons ([[claims/community-patterns#ribbon-group-button-opened-nothing]]), so this is not shown to hold always.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 9
+    > but no injected mouse click had any effect, in Preferences or the main window, including slow move/press/release sequences.
+- conditions: SolidCraft 0.66.0 on the owner's Windows PC, computer use, 2026-12-17 about 09:20-09:35 UTC; the session ended when the PC locked.

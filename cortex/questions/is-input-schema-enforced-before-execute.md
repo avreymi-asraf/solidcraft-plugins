@@ -13,6 +13,7 @@ Every community plugin in the cortex validates its inputs in its own code. Wheth
 - [[claims/check-test-debug#schema-minimum-not-enforced-before-execute]] — the template's test expects a length of -5, below `minimum` 0.1, to reach the plugin's code under `plugin test` (solidcraft-cli 0.55.0); an inference from a test case, not observed.
 - [[claims/plugin-contract#script-params-validated-against-schema]] — Gridfinity's README: script settings are checked against the forms (SolidCraft 0.53 era); does not say by whom.
 - [[claims/dialogs-and-inputs#plugin-entries-are-strict-mcp-tools]] — over MCP, arguments are checked strictly against the declared schema at 7830a1cc, and nothing runs when they don't fit; whether "strict" covers numeric bounds is not said.
+- [[claims/dialogs-and-inputs#mcp-argument-errors-name-the-fix]] — observed on solidcraft-cli 0.67.0 over headless MCP (2026-12-17): unknown arguments, wrong types and missing required arguments are refused before the plugin runs; `minimum` and other bounds were not tried.
 - [[claims/community-patterns#plugin-validates-and-defaults-in-code]] — the template defaults and validates every field in code either way.
 
 ## What would answer it

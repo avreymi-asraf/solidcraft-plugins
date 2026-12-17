@@ -398,3 +398,27 @@ The grants given in a `plugin.install` replace the plugin's stored set of grants
     > Explicit approvals
     > replace the stored set, so stale grants cannot survive an update.
 - conditions: SolidCraft commit 7830a1cc (v0.66.0); doc captured 2026-12-17.
+
+## install-from-command-search-has-no-picker
+In SolidCraft 0.66.0, running "Install Plugin" from command search runs `plugin.install` with no parameters and shows the error "provide exactly one of path or url" instead of asking for a file; the Preferences search for "plugin" shows the buttons "Install plugin…" and "Install from URL…".
+- status: draft
+- basis: Our own experiment, first-hand, by keyboard in the app.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 9
+    > Running "Install Plugin" from command search ran `plugin.install` with no parameters and showed the error toast "provide exactly one of path or url".
+- conditions: SolidCraft 0.66.0, Windows, 2026-12-17. Whether the Preferences buttons open a file picker was not seen (no click reached the app).
+
+## mcp-install-zip-root-reported
+Our survey's record states that `plugin.install` over headless MCP needed a `.zip` with `plugin.json` at the zip's root and at most 256 entries, and so re-zipped the Workshop packages that nest `plugin.json` in a folder.
+- status: draft
+- basis: The experimenter's account in our own record. The install script re-zipped every package before installing it, and the record quotes no refusal of a nested zip, so the need was stated, not shown by a refused install. It goes against the vendor reference's "at the top or inside one top-level folder" ([[claims/package-publish#zip-layout-and-limits]]).
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 1
+    > `plugin.install` over MCP needed a `.zip` with `plugin.json` at the zip root and at most 256 entries, so packages that nest plugin.json in a folder were re-zipped
+- conditions: solidcraft-cli 0.67.0, `mcp --headless`, Linux, 2026-12-17. SolidParts installed from its original zip of 256 files.
+
+## workshop-api-gives-packages-and-hashes
+The SolidCraft Workshop has a JSON API: `https://workshop.solidcraft.io/api/items?kind=plugin` lists plugins in pages (`limit`, then `cursor=nextCursor`), and `/api/items/at/plugin/<owner>/<slug>` gives each version with its package download URL and SHA-256; all 78 packages downloaded on 2026-12-17 matched their SHA-256.
+- status: draft
+- basis: Our own experiment, first-hand; the API is not documented in any source the cortex holds.
+  - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 1
+    > For each item, `/api/items/at/plugin/<owner>/<slug>` gave versions with the package download URL and SHA-256; all 78 packages downloaded and their SHA-256 matched.
+- conditions: 2026-12-17, 78 plugins listed. Python's urllib got HTTP 403 where curl worked.
