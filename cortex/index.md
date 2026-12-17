@@ -28,6 +28,7 @@
 
 ## Patterns from community plugins
 - Claims: [[claims/community-patterns]]: what community plugins and templates do
+- Claims: [[claims/community-patterns]]
 
 ## Open questions
 - [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin?
