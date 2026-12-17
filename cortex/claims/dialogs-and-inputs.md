@@ -1,0 +1,160 @@
+---
+type: claims
+---
+# Dialogs and input schemas
+
+How an entry's `input_schema` becomes its dialog, its agent-tool arguments and its preview: the `x-solidcraft-*` annotations, conditions, dialog hooks, selection and folder fields.
+
+## dialog-field-order-default
+By default an entry's dialog shows required fields in `required` order and then optional fields alphabetically; the manifest's property order is used only when the root `input_schema` sets `"x-solidcraft-field-order": "declared"`.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Integration APIs", paragraph on field order
+    > dialog fields show required fields in `required` array order, then optional fields alphabetically. To use the order of `input_schema.properties` in the manifest, set `"x-solidcraft-field-order": "declared"` on the root `input_schema` object.
+- conditions: Docs at 7830a1cc (v0.66.0). Section headings (`x-solidcraft-section`) follow field order, so they are meant to be used with `declared`.
+
+## oneof-for-labelled-choices
+A string field with `enum` becomes a dropdown showing the raw values; to show words while the plugin still receives the value, list options as `oneOf` items of `{"const": value, "title": shown}`.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Integration APIs", paragraph on dropdowns
+    > With `enum` the dropdown shows the values themselves; to show words instead, list the options as `oneOf`, each `{"const": value, "title": shown}`
+- conditions: Docs at 7830a1cc (v0.66.0).
+
+## mm-unit-is-a-length-field
+A number field with `"unit": "mm"` is drawn as a length in the design's units and accepts typed arithmetic and units such as `1/4 in`, while the plugin still receives millimetres.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Headings, folding sections, units and help links"
+    > A number field whose `unit` is `"mm"` (without `x-solidcraft-unit-from`) is a length, drawn as the built-in tools draw theirs: in the design's units, and it takes typed arithmetic and units (`2*3`, `1/4 in`). The plugin still gets millimetres.
+- conditions: Docs at 7830a1cc (v0.66.0).
+
+## visible-when-removes-key
+A field hidden by a false `x-solidcraft-visible-when` is omitted from the parameters the plugin receives, even when a program supplied it, and is not required; a false `x-solidcraft-enabled-when` greys the field but still sends its value.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Conditional fields, choices and defaults"
+    > A false `x-solidcraft-visible-when` hides the row and omits its key from Run and live preview, including when a program supplies that hidden key. A hidden property is not required. A false `x-solidcraft-enabled-when` leaves the row visible and greyed; its value is kept and sent.
+- conditions: Docs at 7830a1cc (v0.66.0).
+
+## conditions-have-five-forms
+Field conditions have no expression language: each is one of `{"field", "eq"}`, `{"field", "in"}`, `{"all": [...]}`, `{"any": [...]}` or `{"not": ...}` over sibling scalar properties, and a malformed condition, non-scalar controller or dependency cycle refuses the plugin at load.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Conditional fields, choices and defaults"
+    > Conditions have exactly one of these forms, with no expression parser:
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Conditional fields, choices and defaults"
+    > Missing properties, non-scalar controllers, values outside a controller's type, enum, `oneOf` or bounds, malformed conditions and dependency cycles are rejected when loading the plugin.
+- conditions: Docs at 7830a1cc (v0.66.0). `x-solidcraft-when` on `oneOf` options and `x-solidcraft-defaults` use the same conditions.
+
+## dialog-hook-setup
+Computed defaults or choices need `dialog@0.1` in `capabilities`, `"dialog_hook": true` on the entry, and an exported `dialog-provider.update-fields(entry, values)` (world `command-dialog-plugin` for commands), and the hook may only patch `visible`, `enabled`, `choices`, `default`, `value` and `hint` of declared fields.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > For computed defaults or lookups, add `"dialog@0.1"` to `capabilities` and `"dialog_hook": true` to the individual entry. Export the additive `dialog-provider` interface:
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > update-fields: func(entry: string, values: string) -> result<string, plugin-error>;
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > Only `visible`, `enabled`, `choices`, `default`, `value` and `hint` are accepted.
+- conditions: Docs at 7830a1cc (v0.66.0). A malformed reply is ignored whole.
+
+## dialog-hook-runs-for-scripts-too
+An entry's dialog hook also runs once before every scripted, `plugin.run` or MCP call of that entry, read-only and within at most 10,000,000 fuel and 250 ms; an exhausted budget fails the call with `exhausted` and the entry does not run.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > Scripts, `plugin.run` and namespaced MCP plugin tools call the same hook once before executing the entry.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > Its independent budgets are at most 10,000,000 fuel, 16 MiB memory and 250 ms
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
+    > An exhausted time/fuel budget returns a typed `exhausted` error, and the entry does not run.
+- conditions: Docs at 7830a1cc (v0.66.0). The hook cannot save storage; a dialog hook may run again whenever fields change.
+
+## selection-field-annotation
+A field that takes viewport picks is an array with `"x-solidcraft-selection": {"version": 1, "accept": [...]}` and no other keyword; any other array field (except the reserved names `bodies`, `body_ids`, `selection`, `target`, `targets`) leaves the dialog's Run button off.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Selection fields", "What it takes"
+    > An unknown version or category, or any other keyword on the property (`uniqueItems`, a detailed `items` schema), leaves Run off with the note to run the entry from the agent or the CLI.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Selection fields", "Reserved lists"
+    > Without the annotation, `bodies` and `body_ids` take bodies and send their names (`items` may be `{"type": "string"}`), and `selection`, `target` and `targets` take edges, faces and bodies as references. Any other array still leaves Run off.
+- conditions: Docs at 7830a1cc (v0.66.0). Accepted categories: `profile`, `edge`, `face`, `body`, `sketch_point`, `sketch_curve`; `minItems`/`maxItems` are the counts Run checks.
+
+## dialog-only-for-settings
+`"x-solidcraft-dialog": false` on the root `input_schema` makes a button run the entry without a dialog, but only for a command entry whose schema has no properties and no dialog hook; on any other entry it changes nothing.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Buttons that run without a dialog"
+    > It applies only to a command entry whose `input_schema` has no properties (and nothing the dialog cannot draw) and no dialog hook.
+- conditions: Docs at 7830a1cc (v0.66.0).
+
+## preview-runs-without-grants
+In a plugin dialog, an edit entry is previewed by default on a scratch copy without any of the plugin's folder or command-group grants, so an entry that needs a file can opt out with `"x-solidcraft-preview": false` or detect the preview with the `plugin.preview` command.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Preview"
+    > The run has none of the plugin's folder or command-group grants, so it reads and writes no file and reaches nothing past the design.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Preview"
+    > the command `plugin.preview` answers `{"preview": true}` there and `{"preview": false}` in a run whose result is kept. List it in `runtime.commands` like any other command; it needs no command group.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Preview"
+    > It sets `"x-solidcraft-preview": false` on its root `input_schema`
+- conditions: Docs at 7830a1cc (v0.66.0). Preview reruns after ~300 ms of unchanged inputs; read entries, jobs and importers are not previewed.
+
+## read-folder-for-one-run
+A dialog can grant read access to a user-chosen folder for one run with a top-level string field `"format": "directory"` plus `"x-solidcraft-grant": "read"`, read through the `folders` interface (capability `folders@0.1`, world `command-with-folders` or `importer-with-folders`) using the property key as the grant name.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Folder fields and read access for one run"
+    > Add `"x-solidcraft-grant": "read"` to ask for read access to a selected directory and its subdirectories for this entry invocation:
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Folder fields and read access for one run"
+    > To read these folders, add `"folders@0.1"` to `capabilities` alongside `commands@0.2` or `formats@0.2`. Build against the additive `command-with-folders` or `importer-with-folders` world in `craft:plugin@0.2.0`.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Folder fields and read access for one run"
+    > `grant` is the annotated **property key**, such as `"library"`
+- conditions: Docs at 7830a1cc (v0.66.0). Scripts, CLI and MCP gain no permission from such a field: the path must already be covered by an install-time read approval.
+
+## shared-defs
+Fields shared by several entries can be defined once under a top-level `$defs` in the manifest and referenced with `{"$ref": "#/$defs/<name>"}`, with keys beside the `$ref` overriding the definition's.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Shared field definitions"
+    > The `$defs` can sit at the top of the manifest, where every entry can use it, or in one entry's `input_schema`, where it wins over a top-level definition of the same name. Keys beside a `$ref` replace the definition's own
+- conditions: Docs at 7830a1cc (v0.66.0). Only local names are followed; the 128 KiB cap applies to `plugin.json` as written.
+
+## icon-svg-subset
+An entry or option icon (`x-solidcraft-icon`) must be an SVG inside the package that passes SolidCraft's icon subset: `viewBox="0 0 64 64"`, absolute paths, only the icon palette's role colours or `currentColor`, no text, raster, `<use>` or styles; a refused icon is left out and the generic icon shows.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
+    > `viewBox="0 0 64 64"`; absolute `M L C Q A Z` paths, circles, groups with a clip or opacity, masks and clip paths. Every colour is one of the icon palette's role colours (`crates/color/inputs/palette.toml`, the `source` values) or `currentColor`
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Icons and pictures"
+    > Text, raster images, `<use>`, links, scripts, styles and any other element or colour are refused.
+- conditions: Docs at 7830a1cc (v0.66.0). At most 64 KiB per file, 64 images per package; `plugin.check` reports invalid images; images are not in the approval hash.
+
+## agent-only-entries
+An entry meant only for agents and scripts can set `"host_ui": false` to stay out of the Plugins group and menu, and it must then declare no `slots` and be in no `ribbon_groups`, or the manifest is invalid.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Entries for agents and scripts"
+    > Because the entry has no host item, it declares no `slots` and is not in a [`ribbon_groups`](#grouping-ribbon-buttons); the manifest is invalid otherwise.
+- conditions: Docs at 7830a1cc (v0.66.0). Older releases refuse the field; set `min_host_version`.
+
+## menu-slots-limited
+Slots place entries in only a few host places: a `menu` slot adds a host menu item only when named `File` or `Help`, and a `ribbon` slot adds a button only for a Design tab other than Model; any other slot name adds nothing beyond the entry's default place in the Plugins menu and the Model tab's Plugins group.
+- status: draft
+- basis: Vendor reference, first-hand; the placement table.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Menu and ribbon entries", placement table
+    > | Any other `menu` name | No host menu item; the entry remains in the Plugins menu |
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Menu and ribbon entries", placement table
+    > | `ribbon` named for a Design ribbon tab other than Model | A group named for the plugin in that tab |
+- conditions: Docs at 7830a1cc (v0.66.0). `ribbon_groups` puts several entries behind one button; entries named only by a panel are left out of the Plugins menu and group.
+
+## plugin-entries-are-strict-mcp-tools
+Every enabled plugin's command entry is an MCP and assistant tool named `<plugin>.<entry>` whose arguments are checked strictly against the entry's input schema, with object schemas closed unless they allow `additionalProperties`, and nothing runs when the arguments don't fit.
+- status: draft
+- basis: Vendor reference, first-hand.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugins as tools for agents", "Named tools" and "Strict arguments"
+    > A command entry is the tool `<plugin>.<entry>`, with its input schema as the tool's arguments.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugins as tools for agents", "Strict arguments"
+    > Object schemas accept only declared fields unless they allow others with `additionalProperties` or use unsupported schema keywords. Composition options do not implicitly close objects. Nothing runs when the arguments don't fit.
+- conditions: Docs at 7830a1cc (v0.66.0). Existing `<plugin>.<entry>` engine calls still pass inputs through unchanged; in the assistant chat each plugin tool call asks for approval every time.
