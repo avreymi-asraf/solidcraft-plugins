@@ -6,9 +6,9 @@ type: claims
 What the host draws for a plugin and what the plugin still chooses: words and case, placement, panel emphasis, icons (the SVG the host accepts, how it draws it, the app's icon style).
 
 ## host-draws-all-plugin-ui
-A plugin supplies no drawing: the host draws its dialogs, panels, buttons, menus, panel headers and plugin badge with its own widgets and theme, the same widgets as any docked panel.
+The host supplies all drawing, theme colours, plugin badges and panel headers for a plugin, and draws plugin panels with the same widgets as any docked panel.
 - status: draft
-- basis: Vendor reference and the vendor's design note, both first-hand and from the same maintainers (not independent).
+- basis: Vendor reference and the vendor's design note, both first-hand and from the same maintainers (not independent); the design note is a proposal, part prototype, not shipped behaviour.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Plugin workspaces", paragraph after the example
     > The host supplies all drawing, theme colours, plugin badges and panel headers, and draws the panels with the same widgets as any docked panel.
   - [[sources/solidcraft-plugin-ui-design-641e72b7]], "The model"
@@ -16,42 +16,42 @@ A plugin supplies no drawing: the host draws its dialogs, panels, buttons, menus
 - conditions: Docs at 7830a1cc (v0.66.0); design note at main 641e72b7 (2026-12-17).
 
 ## no-styling-hooks
-Plugin UI has no styling hooks: no colours, sizes, fonts, margins, padding, alignment or classes; the only visual choices are semantic ones such as a button's `normal`/`primary` tone and a label's `note`/`hint`/`heading` role.
+The design for UI version 2 plugin panels has no styling hooks (no colours, sizes, fonts, margins, padding, alignment or classes); the only visual choices are semantic: a button's `normal`/`primary` tone, a label's `note`/`hint`/`heading` role, and colour roles such as `accent` or `warn`.
 - status: draft
-- basis: The vendor's design note for UI version 2 panels, first-hand; the generated control reference carries the same tone and role choices.
+- basis: The vendor's design note for UI version 2 panels, first-hand; one source, a proposal with a prototype, not a description of a shipped host.
   - [[sources/solidcraft-plugin-ui-design-641e72b7]], "The model"
     > **No styling hooks of any kind.** No colours, sizes, fonts, margins, padding, alignment, classes or custom drawing. The only choices are the semantic ones the kit itself offers: a button is `normal` or `primary`, a label's `role` is `note`, `hint` or `heading`, a colour is a role (`accent`, `warn`, `series-3`).
   - [[sources/solidcraft-plugin-ui-design-641e72b7]], "Where the vocabulary comes from"
     > The xtask also refuses a prop named like styling (`color`, `colour`, `size`,
-- conditions: Main 641e72b7 (2026-12-17). The `controls` panel (UI version 2) is a preview; v1 layouts have no styling fields either.
+- conditions: Main 641e72b7 (2026-12-17). The `controls` panel (UI version 2) is a preview.
 
 ## plugin-text-not-translated
-The host never runs a plugin's labels through its own message catalogues, so plugin text is shown exactly as the plugin wrote it, in one language.
+In the plugin UI design, the host never runs a plugin's labels through its own message catalogues, and plugin text is never a link.
 - status: draft
-- basis: The vendor's design note, first-hand; one source.
+- basis: The vendor's design note (a proposal), first-hand; one source.
   - [[sources/solidcraft-plugin-ui-design-641e72b7]], "The model"
     > **Plugin text stays the plugin's.** The host never runs plugin labels through its own message catalogues, and text is never a link.
 - conditions: Main 641e72b7 (2026-12-17).
 
 ## app-case-rule
 In SolidCraft's own English UI, command labels (menus, toolbar, command palette, shortcut list) are in Title Case and all other text (buttons, links, settings, rows, headings, tooltips) is in sentence case.
-- status: draft
+- status: checked
 - basis: The vendor's localization doc, first-hand; one source. It states the app's convention, not a rule for plugins.
   - [[sources/solidcraft-localization-641e72b7]], "Case"
     > are in title case: "Home View", "Center of Mass". All other English text is in sentence case:
 - conditions: Main 641e72b7 (2026-12-17).
 
 ## buttons-never-differ-only-by-case
-SolidCraft never puts two buttons on one page whose labels differ only by letter case.
+SolidCraft's localization rule says two buttons on one page must not differ only by letter case; they get different words.
 - status: draft
-- basis: The vendor's localization doc, first-hand; one source.
+- basis: The vendor's localization doc, first-hand; one source. A writing rule, not an observation of the app.
   - [[sources/solidcraft-localization-641e72b7]], "Case"
     > on one page never differ only by case; give them different words.
 - conditions: Main 641e72b7 (2026-12-17).
 
 ## plugins-menu-adds-ellipsis
 The Plugins menu appends an ellipsis character (`…`) to the title of each plugin entry row itself, so a label that already ends in an ellipsis shows two.
-- status: draft
+- status: checked
 - basis: The host's source, read by us; first-hand, one line. Not run.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/ui-egui/src/plugin_menu.rs` line 1283
     > let mut item = Item::action(&format!("entry:{p}:{e}"), &format!("{}…", command_title(plugin, entry)), icon);
@@ -59,7 +59,7 @@ The Plugins menu appends an ellipsis character (`…`) to the title of each plug
 
 ## icon-viewbox-checked-in-svg-tag
 The host refuses a plugin image whose opening `<svg>` tag lacks `viewBox="0 0 64 64"`, with the reason that the app's icons have that view box.
-- status: draft
+- status: checked
 - basis: The host's source, first-hand.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/craft-plugin/src/images.rs`, `source`
     > return Err("its <svg> needs viewBox=\"0 0 64 64\", as the app's icons have".into());
@@ -67,7 +67,7 @@ The host refuses a plugin image whose opening `<svg>` tag lacks `viewBox="0 0 64
 
 ## icon-default-fill-none
 In the host's icon parser, a `path` or `circle` with no `fill` attribute is unfilled (fill `none`), unlike a browser, which fills it black.
-- status: draft
+- status: checked
 - basis: The host's shared icon parser, read by us; first-hand. The browser default is general SVG knowledge.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/icon-svg/src/lib.rs`, node construction
     > self.parse_paint(t.get("fill").or(Some("none")), in_mask)?
@@ -75,7 +75,7 @@ In the host's icon parser, a `path` or `circle` with no `fill` attribute is unfi
 
 ## icon-group-paint-not-inherited
 The host's icon parser reads only `clip-path` and `opacity` on a `<g>`; `fill`, `stroke` and stroke attributes on a group are not passed to its children.
-- status: draft
+- status: checked
 - basis: The host's shared icon parser, read by us; first-hand. Shown by what the `g` branch reads; there is no inheritance code in the excerpt.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/icon-svg/src/lib.rs`, the `("g", false)` branch
     > stack.push(Frame::Group { clip, opacity, items: Vec::new() });
@@ -83,7 +83,7 @@ The host's icon parser reads only `clip-path` and `opacity` on a `<g>`; `fill`, 
 
 ## icon-stroke-width-defaults-to-1
 In the host's icon parser a stroke with no `stroke-width` is drawn 1 unit wide on the 64-unit grid, thinner than any of the app's stroke weights.
-- status: draft
+- status: checked
 - basis: The host's shared icon parser, first-hand; the weights come from the palette file.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/icon-svg/src/lib.rs`, node construction
     > width: t.get("stroke-width").and_then(|w| w.parse().ok()).unwrap_or(1.0),
@@ -92,7 +92,7 @@ In the host's icon parser a stroke with no `stroke-width` is drawn 1 unit wide o
 - conditions: Main 641e72b7 (2026-12-17).
 
 ## icon-dashed-nonblue-becomes-guide
-The host draws a dashed or dotted stroke in the guide colour unless its paint is an `active-*` blue role (or a knockout or mask paint).
+The host draws a visible dashed or dotted stroke (`currentColor` or a non-blue role) in the guide colour; strokes in an `active-*` blue role, the `gap` knockout, and strokes inside a mask keep their paint.
 - status: draft
 - basis: The host's shared icon parser, first-hand.
   - [[sources/solidcraft-icon-host-code-641e72b7]], `crates/icon-svg/src/lib.rs`, node construction
@@ -101,7 +101,7 @@ The host draws a dashed or dotted stroke in the guide colour unless its paint is
 
 ## ink-and-line-share-a-hex
 The `ink` and `line` icon roles have the same source hex `#34465b`; the host maps that hex to the first role, `ink`, whose dark-theme value is near-black `#1f2021`, so line art on the background must use `currentColor` (the `line` role, `#dbe4ee` in dark) to stay visible.
-- status: draft
+- status: checked
 - basis: The palette file and the parser, first-hand; the conclusion is our reading of the two together (the check builds roles in palette order and takes the first matching hex). Not observed in the app.
   - [[sources/solidcraft-icon-palette-641e72b7]], `[roles.ink]` and `[roles.line]`
     > [roles.ink]        # outlines and details drawn over a face
@@ -113,7 +113,7 @@ The `ink` and `line` icon roles have the same source hex `#34465b`; the host map
 
 ## icon-categories
 SolidCraft's icon style has fixed categories with their own shape language: solid/modelling features (one isometric volume, grey reference, blue result), construction/analysis, sketch/constraints, documents/utilities (grey fill, dark outline, restrained blue cue), application bar/navigation (monochrome `currentColor`, no filled faces) and workspaces.
-- status: draft
+- status: checked
 - basis: The app's binding icon specification, first-hand; one source.
   - [[sources/solidcraft-icon-style-guide-641e72b7]], "First choose the category", table
     > | Solid / modelling feature | One substantial isometric volume; grey reference geometry, blue change/result |
@@ -123,7 +123,7 @@ SolidCraft's icon style has fixed categories with their own shape language: soli
 
 ## icon-stroke-weights
 The app's icons use three stroke weights on the 64-unit grid, geometry outline 2.55, action 4.25 and navigation 5.6 (parameters 4.2), always with round caps and round joins.
-- status: draft
+- status: checked
 - basis: The icon specification and the palette file, first-hand, same maintainers.
   - [[sources/solidcraft-icon-style-guide-641e72b7]], "Exact common measurements"
     > Geometry outline: **2.55**; action / Sketch stroke: **4.25**; navigation: **5.6**.
@@ -133,7 +133,7 @@ The app's icons use three stroke weights on the 64-unit grid, geometry outline 2
 
 ## icon-isometric-shading
 App icons draw solids in a fixed isometric projection with no perspective, shading faces top passive-1, left passive-2, right passive-3, and never swap them.
-- status: draft
+- status: checked
 - basis: The icon specification, first-hand; one source.
   - [[sources/solidcraft-icon-style-guide-641e72b7]], "Canonical grey cube"
     > Default passive fills are **top P1, left P2, right P3**. Never swap
@@ -141,7 +141,7 @@ App icons draw solids in a fixed isometric projection with no perspective, shadi
 
 ## icon-detail-limits
 App icons carry no ornamental layers, shadows, gradients, text, bitmaps or micro-hatching, and a "new" cue is a blue circle with a background-punched plus.
-- status: draft
+- status: checked
 - basis: The icon specification, first-hand; one source.
   - [[sources/solidcraft-icon-style-guide-641e72b7]], "Exact common measurements"
     > No ornamental layers, shadows, gradients, text, bitmap inserts or micro-hatching.
@@ -150,7 +150,7 @@ App icons carry no ornamental layers, shadows, gradients, text, bitmaps or micro
 - conditions: Main 641e72b7 (2026-12-17).
 
 ## accents-come-from-ids-not-svg
-Workspace accent colours (orange Surface, green Sketch, red constraints, yellow Mesh) are applied by the app through icon ids and aliases at draw time; the SVG itself always uses the blue source roles and is never recoloured.
+In the app's icon rules, workspace accent colours (orange Surface, green Sketch, red constraints, yellow Mesh) are resolved at draw time through palette.toml, aliases and icon-accent entries keyed by icon id; authors must never recolour an SVG for an accent, and the accented parts keep the `active-*` blue source roles.
 - status: draft
 - basis: The icon specification, first-hand; one source.
   - [[sources/solidcraft-icon-style-guide-641e72b7]], "Colour and semantic roles"
@@ -158,7 +158,7 @@ Workspace accent colours (orange Surface, green Sketch, red constraints, yellow 
 - conditions: Main 641e72b7 (2026-12-17). Whether a plugin icon can receive an accent is not stated; nothing in the plugin docs offers one.
 
 ## mirror-accepts-app-and-community-icons
-A Python mirror of the host's icon checks (design-language/check_icons.py) accepted all 583 app icon masters and every icon in the seven community packages in this repo; the only findings were style ones: Gridfinity's icons use 1.16 to 1.88 strokes and Airfoil Sketch's carry `width`/`height` on `<svg>`.
+A Python mirror of the host's icon checks (design-language/check_icons.py) refused none of the 583 app icon masters (33 had style findings) and none of the 10 icons in the four community packages here that ship icons; in those packages the only findings were style ones: Gridfinity's icons use 1.16 to 1.88 strokes and Airfoil Sketch's carry `width`/`height` on `<svg>`.
 - status: draft
 - basis: Our own run, observed; one run. The mirror is ours and not the host itself; `solidcraft-cli plugin check` was not available.
   - [[sources/experiment-check-icons-2026-12-17]], run log

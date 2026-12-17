@@ -198,7 +198,7 @@ From the app's binding icon style guide (`crates/look/icons/STYLE_GUIDE.md`):
 - [`check_icons.py`](check_icons.py) (Python 3.11+, standard library): mirrors the host's
   refusals (`error`) and flags the silent traps and style slips (`style`).
   `python3 check_icons.py path/to/package/icons`. Tested on all 583 app icon masters (0 refused)
-  and on every icon in the community packages in `../examples` (0 refused; Gridfinity's use
+  and on the 10 icons in the community packages in `../examples` (0 refused; Gridfinity's use
   1.2-1.9 hairlines, Airfoil Sketch's carry `width`/`height`).
 - [`icon-starters/`](icon-starters/): three starters drawn to these rules, to copy and edit:
   `solid-create.svg` (canonical cube + "new" badge), `utility-document.svg`, `flat-list.svg`
