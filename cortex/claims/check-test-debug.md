@@ -571,7 +571,11 @@ Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin r
     > holds its output); `gen/volumes.json` the volumes SolidCraft measured for the plugin's shapes,
     > which match the generator's
   - [[sources/gridfinity-658edf9]], `gen/volumes.json`, `note`
-- conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17.
+    > every shape here measured the same as 0.4.0 / gen/gridfinity.py to within 1e-6 mm3. half-4x4 and half-open-4x2 were compared from their STL exports instead.
+  - [[sources/gridfinity-658edf9]], README.md, paragraph after the half-cells picture
+    > Every shape was checked by exporting STL from SolidCraft and
+    > measuring its cross-sections.
+- conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17. Nothing says the generator writes the same command scripts as the plugin.
 
 ## command-entry-label-refused
 `plugin check` refuses a command entry that has a `label` key, with an error that names the `extensions` field: "only an import or export slot claims file extensions and has a label"; only importer and exporter entries take `label` and `extensions`.
@@ -602,8 +606,3 @@ The SolidCraft MCP server reads plugin packages only inside its allowed folders 
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
     > outside the folders this agent may use (...); allow another folder with `--allow-path DIR`
 - conditions: SolidCraft v0.66.0 on Windows, MCP server as configured in the Claude desktop app, 2026-12-17.
-    > every shape here measured the same as 0.4.0 / gen/gridfinity.py to within 1e-6 mm3. half-4x4 and half-open-4x2 were compared from their STL exports instead.
-  - [[sources/gridfinity-658edf9]], README.md, paragraph after the half-cells picture
-    > Every shape was checked by exporting STL from SolidCraft and
-    > measuring its cross-sections.
-- conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17. Nothing says the generator writes the same command scripts as the plugin.
