@@ -80,3 +80,4 @@ Testing and publishing:
 - [[questions/test-failing-default-run]]: does a failing default run of an uncased entry count as a failure or a skip?
 - [[questions/publish-release-tag-vs-manifest-version]]: must a release tag equal the packaged `version` for an update to be offered?
 - [[questions/publish-what-does-the-workshop-check]]: what the Workshop requires of `solidcraft-workshop.json`, what it checks, and what its `permissions` mean
+- [[questions/publish-update-offer-host-version-gate]]: is an installed plugin offered an update whose `min_host_version` its host does not meet?
