@@ -43,3 +43,6 @@ The common thread, as we read it: inputs and replies are checked against the mod
 - [[pages/pattern-validate-inputs-and-refuse-clearly]]: how these refusals reach the user.
 - [[pages/pattern-results-that-fit-the-design]]: the fully defined sketches Teardrop leaves behind.
 - [[pages/pattern-staying-inside-budgets]]: the classify walk's cost in host calls.
+- [[pages/entry-forms-from-input-schemas]] — the selection fields picks come from.
+- [[pages/commands-effects-and-transactions]] — the face-pick shape and `model.faces` reply as read from the same code.
+- [[pages/dialog-hooks-and-live-preview]] — Teardrop's hook reads the picked face to fill a field.

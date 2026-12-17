@@ -29,3 +29,6 @@ Teardrop's manifest asks for 1,000,000,000 fuel, 32 MiB of memory and a 5,000 ms
 - [[pages/pattern-plan-as-data-then-run]]: the plan is where the number of commands can be seen before the run.
 - [[pages/pattern-robust-geometry-from-picks]]: the classify walk, a probe paid for in host calls.
 - [[pages/pattern-panel-built-on-entries]]: why the panel refreshes through an entry.
+- [[pages/budgets-and-limits]] — the vendor's figures and rules at v0.66.0. That page's docs say `cancelled()` is free and `progress` is not, so of Gridfinity's every-16 tactic only the progress half is still needed (reasoning from both pages).
+- [[pages/dialog-hooks-and-live-preview]] — the preview run that the cheaper build is for.
+- [[pages/check-running-plugins-headless]] — where the host calls and fuel a run actually uses could be measured.

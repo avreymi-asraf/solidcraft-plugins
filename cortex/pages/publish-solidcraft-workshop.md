@@ -40,3 +40,4 @@ What a skill can say today (reasoning): write the listing in the shape both plug
 ## Related
 - [[pages/install-approval-and-grants]] — what a user actually approves, which the Workshop's `permissions` do not mirror.
 - [[pages/package-layout-and-zip]] — the asset the listing points at.
+- [[pages/permissions-and-grants]] — what the manifest's permissions are, which the Workshop's `permissions` list does not mirror.

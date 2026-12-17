@@ -30,3 +30,5 @@ Its reply also says whether the requested limits fit the current host ceilings (
 - [[pages/test-plugin-test]] — what runs after the check.
 - [[pages/check-running-plugins-headless]] — inspect and run from a CLI script.
 - [[pages/debug-errors-budgets-and-failures]] — what the limit fields mean when they do not fit.
+- [[pages/install-approval-and-grants]] — the same content hash seen at install: the dry run, `approve`, and why a rebuild must be reinstalled.
+- [[pages/plugin-manifest]] — the strict manifest rules most `plugin check` findings come from.

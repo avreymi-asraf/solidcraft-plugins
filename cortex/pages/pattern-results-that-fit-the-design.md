@@ -28,3 +28,4 @@ As we read it, the two authors share an aim: the user should be able to keep wor
 ## Related
 - [[pages/pattern-edit-part-from-stored-settings]]: edits that the host's own tools cannot make.
 - [[pages/pattern-robust-geometry-from-picks]]: the rest of Teardrop's practice.
+- [[pages/commands-effects-and-transactions]] — what the host promises a run leaves: native features, no replay, unstable names for duplicate bodies.

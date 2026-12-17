@@ -50,3 +50,6 @@ Gridfinity uses `plugin.preview` for a different reason: speed rather than permi
 ## Related
 - [[pages/entry-forms-from-input-schemas]]: the static form the hook patches.
 - [[pages/entry-placement-and-agent-use]]: the scripted and MCP calls the hook also runs for.
+- [[pages/pattern-edit-part-from-stored-settings]] — an edit form that a hook fills from the picked part. Whether "keep the part's value" belongs in the hook or in the entry depends on what a hook's `value` patch does to a value already set, which is open.
+- [[pages/pattern-staying-inside-budgets]] — a cheaper build when `plugin.preview` says the run is a preview.
+- [[pages/pattern-robust-geometry-from-picks]] — Teardrop's hook reads the model to fill a diameter from the pick.

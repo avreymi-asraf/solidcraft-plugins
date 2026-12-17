@@ -39,3 +39,6 @@ For a command plugin that will be released on GitHub, the template saves writing
 - [[pages/method-rust-wit-bindgen-wasm-tools]] — the route the template packages.
 - [[pages/build-wit-copy-and-versions]] — vendored WIT and host versions.
 - [[pages/build-methods-compared]]
+- [[pages/pattern-testable-layout-and-ci]] — the template's CI (check, test, release from a tag) as one of three community routines.
+- [[pages/publish-host-version-gates]] — the template's `min_host_version` 0.50.0 beside its 0.55.0 WIT, against Gridfinity's one release per host range.
+- [[pages/publish-github-releases-and-updates]] — the release its CI publishes on a `v*` tag.

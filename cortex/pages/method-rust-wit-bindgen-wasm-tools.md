@@ -58,3 +58,6 @@ The book says its Plate Maker and Box Importer examples live in SolidCraft's sou
 - [[pages/method-community-template]] — this route, packaged with scripts and CI.
 - [[pages/build-wit-copy-and-versions]] — which WIT to copy, and what a mismatch does.
 - [[pages/build-methods-compared]] — this route against the others.
+- [[pages/permissions-and-grants]] — the no-WASI rule behind the build target.
+- [[pages/debug-errors-budgets-and-failures]] — the panic hook the tutorial installs, and what a trap looks like without it.
+- [[pages/pattern-testable-layout-and-ci]] — a `cdylib` + `rlib` crate whose planning code is tested natively.

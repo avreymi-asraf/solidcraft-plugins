@@ -24,8 +24,10 @@ The community use is to keep each part's settings in the design so an edit entry
 At most 128 keys and 64 KiB of compact JSON per plugin, written only by a non-read entry, outside the design and its undo history; a commit racing another run fails with `user_storage_conflict` and the whole call must be retried ([[claims/plugin-contract#user-storage-budget]]). A settings-only entry must therefore be `edit`, though it leaves the design unchanged ([[claims/plugin-contract#read-entry-cannot-write]]).
 
 ## Where the docs differ
-The test guide at the same commit says persistent guest storage is not implemented and that nothing writes a design's plugin data yet ([[claims/plugin-contract#not-implemented-at-7830a1cc]], [[claims/plugin-contract#plugin-data-kept-in-design]]), while the plugin reference and the book describe `storage@0.1` writing it, and Gridfinity used it on 0.53.0. The test guide's "persistent guest storage" may mean guest memory kept between runs, which every other source also rules out ([[claims/plugin-contract#no-state-between-runs]]); its "nothing writes it yet" cannot be read that way. See [[questions/does-the-test-guide-describe-an-older-host]].
+The test guide at the same commit says persistent guest storage is not implemented and that nothing writes a design's plugin data yet ([[claims/plugin-contract#not-implemented-at-7830a1cc]], [[claims/plugin-contract#plugin-data-kept-in-design]]), while the plugin reference and the book describe `storage@0.1` writing it, and Gridfinity used it on 0.53.0. The test guide's "persistent guest storage" may mean guest memory kept between runs, which every other source also rules out ([[claims/plugin-contract#no-state-between-runs]]); its "nothing writes it yet" cannot be read that way. See [[questions/test-guide-describes-which-build]].
 
 ## Related
 - [[pages/panels-and-workspaces]]: panels rebuild their data from storage.
 - [[pages/commands-effects-and-transactions]]: storage writes share the run's transaction.
+- [[pages/pattern-edit-part-from-stored-settings]] — design storage used to remember how each part was made, so it can be edited.
+- [[pages/pattern-panel-built-on-entries]] — design storage as the source a panel is rebuilt from, and panel settings kept in the design rather than in user settings.

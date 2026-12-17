@@ -21,3 +21,6 @@ Some of this design follows from what the host offered at 0.53, by the author's 
 ## Related
 - [[pages/pattern-edit-part-from-stored-settings]]: the stored items the panel lists.
 - [[pages/pattern-staying-inside-budgets]]: the listener fuel limit.
+- [[pages/panels-and-workspaces]] — the vendor's account of panels at v0.66.0, which lifts some of the 0.53 limits this design works around (`forms.open`). Heavy overlap on those limits.
+- [[pages/plugin-data-and-storage]] — design storage, the panel's source of data.
+- [[pages/entry-placement-and-agent-use]] — entries that open no form, and are agent tools too.

@@ -30,3 +30,6 @@ The vendor's tutorial (v0.66.0) says a failed run keeps nothing ([[claims/plugin
 ## Related
 - [[pages/pattern-robust-geometry-from-picks]]: where Teardrop's pick refusals come from.
 - [[pages/pattern-testable-layout-and-ci]]: refusal cases in the test suite.
+- [[pages/entry-forms-from-input-schemas]] — what the schema does for the form, and why it is not a validator for the plugin.
+- [[pages/entry-placement-and-agent-use]] — MCP's strict argument check, the one path documented to check.
+- [[pages/test-case-format]] — `expect.error` cases for each refusal.

@@ -32,8 +32,11 @@ A workspace's enter and exit hooks are `read` command entries named in its `work
 A different, smaller world: `screen-plugin` imports only `log` and `source` and returns RGBA frames from `tick`, at most 60 a second, paused while hidden; Escape is kept by the host ([[claims/plugin-contract#screen-world-imports-only-log-source]], [[claims/plugin-contract#screen-tick-rate-and-escape]]). It is the one runtime kind that sends pixels. The cortex has no example of one.
 
 ## Where the docs differ
-The test guide at the same commit lists custom panels as not implemented ([[claims/plugin-contract#not-implemented-at-7830a1cc]]), against the book, the plugin reference and the WIT, which describe them in detail ([[questions/does-the-test-guide-describe-an-older-host]]).
+The test guide at the same commit lists custom panels as not implemented ([[claims/plugin-contract#not-implemented-at-7830a1cc]]), against the book, the plugin reference and the WIT, which describe them in detail ([[questions/test-guide-describes-which-build]]).
 
 ## Related
 - [[pages/plugin-data-and-storage]]: where a panel's data lives between runs.
 - [[pages/commands-effects-and-transactions]]: what a button's run may do.
+- [[pages/pattern-panel-built-on-entries]] — the one community panel, Gridfinity's, built as this page describes. The two overlap heavily on Gridfinity's 0.53 limits (picked row, opening forms, errors in a field).
+- [[pages/test-case-format]] — a panel event is tested as ordinary entry `params`, since a button only runs an entry.
+- [[pages/entry-placement-and-agent-use]] — entries run from a panel open no form, and the same entries are agent tools.

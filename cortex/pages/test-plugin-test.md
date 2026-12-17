@@ -21,7 +21,7 @@ The case files themselves are on [[pages/test-case-format]].
 ## What it does not cover
 Reasoning from what the docs say it runs: `plugin test` exercises one entry per case on a fresh session. It does not exercise what the vendor's own acceptance test for its example adds around a run — undo, redo, save and reopen ([[claims/check-test-debug#vendor-acceptance-test-shape]]) — nor the desktop's own route of sending `plugin.run` ([[claims/check-test-debug#desktop-needs-standalone-plugin-run]]). Where a plugin's correctness depends on those, a headless script is the tool ([[pages/check-running-plugins-headless]]).
 
-The template's negative-length case suggests that `plugin test` passes parameters outside the schema's `minimum` to the plugin unchanged, so a plugin must validate its own inputs; this is an inference from what the test expects ([[claims/check-test-debug#schema-minimum-not-enforced-before-execute]]), open in [[questions/test-schema-enforced-before-execute]].
+The template's negative-length case suggests that `plugin test` passes parameters outside the schema's `minimum` to the plugin unchanged, so a plugin must validate its own inputs; this is an inference from what the test expects ([[claims/check-test-debug#schema-minimum-not-enforced-before-execute]]), open in [[questions/is-input-schema-enforced-before-execute]].
 
 ## Where it stops holding
 - The process description is the vendor's at 7830a1cc; the community READMEs describe it from the outside. Nothing has been run by us.
@@ -32,3 +32,6 @@ The template's negative-length case suggests that `plugin test` passes parameter
 - [[pages/test-case-format]] — what a case says.
 - [[pages/test-patterns-from-community-plugins]] — how working plugins use it.
 - [[pages/debug-errors-budgets-and-failures]] — reading a failed case.
+- [[pages/package-layout-and-zip]] — the runner reads the package folder with its `tests/`, which the release zip leaves out.
+- [[pages/pattern-testable-layout-and-ci]] — `plugin check` and `plugin test --require-cases` wired into CI by the template.
+- [[pages/importers-and-exporters]] — importer and exporter cases run through `file.import` and `file.export`.

@@ -37,3 +37,7 @@ Limits on counts (32 entries, 128 commands, 16 KiB) are from 7830a1cc. The manif
 ## Related
 - [[pages/plugin-kinds-and-worlds]]: which capabilities make which kind.
 - [[pages/permissions-and-grants]], [[pages/budgets-and-limits]]: the `permissions` and `limits` fields in detail.
+- [[pages/package-layout-and-zip]] — where `plugin.json` sits in the folder and the zip.
+- [[pages/publish-host-version-gates]] — every manifest field newer than a host is a version floor; the strict parsing on this page is the reason.
+- [[pages/entry-placement-and-agent-use]] — slots and agent use in more detail; this page's "Where entries appear" overlaps it.
+- [[pages/check-package-before-running]] — `plugin check` is where a manifest mistake shows up first.

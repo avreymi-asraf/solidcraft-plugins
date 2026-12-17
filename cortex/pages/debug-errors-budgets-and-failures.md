@@ -44,3 +44,6 @@ An importer can stage its own result and run a read-only command on it in a priv
 - [[pages/test-case-format]] — the same kinds as `expect.error`.
 - [[pages/check-running-plugins-headless]] — the CLI flags used above.
 - [[pages/check-package-before-running]] — limits caught before a run.
+- [[pages/budgets-and-limits]] — the budgets themselves, their defaults and ceilings. The two overlap on `over_ceiling` against `exhausted` and on reading usage.
+- [[pages/commands-effects-and-transactions]] — why a failed run keeps nothing: the one-transaction rule.
+- [[pages/pattern-staying-inside-budgets]] — what to change in the plugin when a budget is the cause.

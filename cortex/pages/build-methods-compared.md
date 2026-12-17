@@ -34,3 +34,5 @@ The reasoning: the Rust route's advantage is not that Rust is better suited, but
 
 ## Related
 - [[pages/build-wit-copy-and-versions]] — the version questions every route shares.
+- [[pages/plugin-kinds-and-worlds]] — which kind needs a component at all; theme and shader plugins do not.
+- [[pages/pattern-testable-layout-and-ci]] — how the community arranges a Rust build for tests and CI, which any method will need beside it.

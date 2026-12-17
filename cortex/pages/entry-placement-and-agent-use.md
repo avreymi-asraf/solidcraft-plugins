@@ -44,3 +44,5 @@ Consequences for whoever writes the schema (our reasoning from these claims):
 ## Related
 - [[pages/entry-forms-from-input-schemas]]: the schema that is both form and tool arguments.
 - [[pages/dialog-hooks-and-live-preview]]: the code that runs before an agent's call.
+- [[pages/pattern-validate-inputs-and-refuse-clearly]] — MCP is the one path documented to check arguments strictly; the form and scripts are where a plugin's own checks matter most (reasoning from both pages, pending the open question there).
+- [[pages/pattern-panel-built-on-entries]] — panel entries with empty schemas and no slots, which open no form.

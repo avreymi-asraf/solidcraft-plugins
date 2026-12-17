@@ -41,3 +41,5 @@ All vendor statements are of commit 7830a1cc (v0.66.0); the community plugins we
 ## Related
 - [[pages/plugin-manifest]]: where the kind is declared.
 - [[pages/capabilities-and-wit-versions]]: which version of each capability to name.
+- [[pages/build-methods-compared]] — theme and shader plugins need none of the build methods there, which is why that comparison has no page for them.
+- [[pages/build-wit-copy-and-versions]] — the worlds as they are found in the WIT file, and why the list should be read from the WIT, not the book.

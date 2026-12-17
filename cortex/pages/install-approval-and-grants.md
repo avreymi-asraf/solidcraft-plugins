@@ -47,3 +47,6 @@ Everything above is from the docs at 7830a1cc (v0.66.0), unless a community plug
 - [[pages/package-layout-and-zip]] — what the zip must hold to pass review.
 - [[pages/publish-github-releases-and-updates]] — updates install a new zip, with its own approval.
 - [[pages/publish-solidcraft-workshop]] — the Workshop's `permissions` list, which does not name the same things as `approve`.
+- [[pages/permissions-and-grants]] — what can be asked for, and what no plugin gets. The two overlap on grants against consent to run.
+- [[pages/check-package-before-running]] — `plugin.inspect` and the approval hash a run needs.
+- [[pages/budgets-and-limits]] — fuel and memory above the host ceiling are among what an install approves.

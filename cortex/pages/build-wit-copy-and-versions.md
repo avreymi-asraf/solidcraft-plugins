@@ -36,3 +36,6 @@ The community's answer to the uncertainty is to release per host version: Gridfi
 ## Related
 - [[pages/method-rust-wit-bindgen-wasm-tools]] — step 3 binds to this copy.
 - [[pages/method-community-template]] — ships a 0.55.0 copy.
+- [[pages/capabilities-and-wit-versions]] — the host's side of the same check: how it reads the capability and the component's WIT version. The two pages overlap on what a mismatch does; this one is the builder's view, that one the contract's.
+- [[pages/publish-host-version-gates]] — copying a newer WIT and raising `min_host_version` is one step seen from two ends: the build decides which interfaces are imported, the manifest floor decides which hosts are told to refuse. A skill should teach them together.
+- [[pages/plugin-kinds-and-worlds]] — the kinds the worlds in this WIT belong to, and when to compose a world of one's own.

@@ -47,3 +47,5 @@ The limits and layout rules are from the docs at 7830a1cc (v0.66.0). The communi
 - [[pages/install-approval-and-grants]] — what happens to the zip once it is installed.
 - [[pages/publish-github-releases-and-updates]] — the zip as a release asset.
 - [[pages/publish-solidcraft-workshop]] — the zip as the Workshop's `package` file.
+- [[pages/test-plugin-test]] — what reads the folder with its `tests/`.
+- [[pages/plugin-manifest]] — the `plugin.json` at the package root.

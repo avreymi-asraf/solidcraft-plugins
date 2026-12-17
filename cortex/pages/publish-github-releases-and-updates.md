@@ -41,3 +41,5 @@ The host's rules are from the docs at 7830a1cc (v0.66.0) and apply from SolidCra
 ## Related
 - [[pages/package-layout-and-zip]] — what goes in the asset.
 - [[pages/publish-solidcraft-workshop]] — the Workshop lists the same release asset as its package.
+- [[pages/pattern-testable-layout-and-ci]] — the template's CI refuses a tag other than `v` + version before releasing, i.e. it enforces the stricter reading of the open tag question.
+- [[pages/method-community-template]] — the release workflow it ships.

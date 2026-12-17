@@ -35,9 +35,12 @@ A panel event is tested like any entry: Gridfinity calls its `settings-change` e
 ## Where it stops holding
 - The field table is the tutorial's at 7830a1cc; the community cases show a subset in use on 0.53–0.55. Keys beyond those seen, and which are required, are the tutorial's word only.
 - Two inferences above (the `invalid_input` mapping and the `result` wrapper from the template) are readings of code against cases; the tutorial states the wrapper directly.
-- Whether input-schema bounds are enforced before the plugin sees the parameters is open: [[questions/test-schema-enforced-before-execute]].
+- Whether input-schema bounds are enforced before the plugin sees the parameters is open: [[questions/is-input-schema-enforced-before-execute]].
 
 ## Related
 - [[pages/test-plugin-test]] — the runner.
 - [[pages/test-patterns-from-community-plugins]] — how to choose the expected values.
 - [[pages/debug-errors-budgets-and-failures]] — the error kinds in a real run.
+- [[pages/pattern-testable-layout-and-ci]] — where cases sit in a repository and how CI runs them.
+- [[pages/pattern-validate-inputs-and-refuse-clearly]] — the refusals that `expect.error` cases test.
+- [[pages/panels-and-workspaces]] — panel events, tested here as entry params.

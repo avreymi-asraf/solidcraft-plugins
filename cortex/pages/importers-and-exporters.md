@@ -31,3 +31,4 @@ The two worlds are built so that neither kind can touch what it does not need: t
 ## Related
 - [[pages/plugin-kinds-and-worlds]]: the kinds side by side.
 - [[pages/budgets-and-limits]]: why importers escape the usual budgets.
+- [[pages/test-case-format]] — an importer's cases give a `file` instead of a `design` and expect `file.import`'s reply.

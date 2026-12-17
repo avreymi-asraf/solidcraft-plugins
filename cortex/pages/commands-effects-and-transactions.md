@@ -44,3 +44,8 @@ Each entry is a tool for agents: `<plugin id>.<entry>` in the assistant chat and
 ## Related
 - [[pages/budgets-and-limits]]: the budget a run must stay within.
 - [[pages/permissions-and-grants]]: what a run may reach beyond the design.
+- [[pages/pattern-plan-as-data-then-run]] — because commands are JSON data and the same as `solidcraft-cli exec`, a plugin can build its run as a plain list of commands, test it without the host and print it as a CLI script.
+- [[pages/pattern-results-that-fit-the-design]] — a run leaves only native features and no replay, so making its result editable and tidy is the plugin's own work; that page shows how two authors do it.
+- [[pages/pattern-edit-part-from-stored-settings]] — the community answer to "no replay of plugin code": store the settings and rebuild.
+- [[pages/check-running-plugins-headless]] — `solidcraft-cli exec` and scripts, the way to learn a command's reply before calling it from a plugin.
+- [[pages/pattern-robust-geometry-from-picks]] — what one author learned about face picks and `inspect.classify_points` from the command surface described here.

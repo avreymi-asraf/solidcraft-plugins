@@ -31,3 +31,6 @@ The capability version and the host version are different numbers: the template 
 
 ## Related
 - [[pages/plugin-kinds-and-worlds]]: the map from capability to world ([[claims/plugin-contract#capability-to-world-map]]).
+- [[pages/build-wit-copy-and-versions]] — the builder's side: which WIT file to copy and what `plugin check` says about a copy from another release.
+- [[pages/publish-host-version-gates]] — the manifest's other version gate, `min_host_version`, and one release per host range.
+- [[pages/method-typescript-jco]] — the only shown JavaScript guest imports the 0.1 interfaces, one of the passages this page reads as left over from 0.1; a JS build would have to choose 0.2 on this page's reading.

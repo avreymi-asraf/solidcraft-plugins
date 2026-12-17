@@ -51,3 +51,6 @@ The form enforces the schema only when a person fills it in. Scripts and agents 
 - [[pages/dialog-hooks-and-live-preview]]: what can change a form while it is open, and how its preview runs.
 - [[pages/entry-placement-and-agent-use]]: where the form opens from, when no form opens at all, and the same schema as an agent tool's arguments.
 - [[claims/plugin-contract#forms-open-another-entry-form]]: with `forms@0.1`, one entry can open another entry's form already filled in. An `"additionalProperties": true` schema lets hidden values such as an id come back when the user applies the form.
+- [[pages/pattern-validate-inputs-and-refuse-clearly]] — why every community plugin validates in code although the schema states bounds; this page's "not a validator" section is the contract side of it.
+- [[pages/pattern-robust-geometry-from-picks]] — what one plugin does with the picks a selection field delivers.
+- [[pages/pattern-edit-part-from-stored-settings]] — a form prefilled from stored settings, with keep-sentinels.

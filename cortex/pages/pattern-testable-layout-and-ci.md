@@ -30,3 +30,8 @@ On a `v*` tag, the template first checks that the tag is `v` + the manifest's `v
 ## Related
 - [[pages/pattern-plan-as-data-then-run]]: the host-free core.
 - [[pages/pattern-validate-inputs-and-refuse-clearly]]: refusal cases in the suite.
+- [[pages/test-plugin-test]] — the runner this CI calls, and what it does not cover.
+- [[pages/test-case-format]] — the case files the CI runs.
+- [[pages/test-patterns-from-community-plugins]] — the same plugins' tests, by what they check. Heavy overlap; see that page.
+- [[pages/publish-github-releases-and-updates]] — the release the CI makes, and the vendor's update rule it guards.
+- [[pages/method-community-template]] — the template this CI comes with.

@@ -36,3 +36,6 @@ A desktop control client must send `plugin.run` as one standalone `engine.execut
 - [[pages/check-package-before-running]] — the inspect step.
 - [[pages/debug-errors-budgets-and-failures]] — budgets and what a failure shows.
 - [[pages/test-plugin-test]] — the runner that wraps this flow.
+- [[pages/commands-effects-and-transactions]] — `solidcraft-cli exec`, the same commands a plugin calls.
+- [[pages/pattern-staying-inside-budgets]] — no host-call or fuel use has been measured for any plugin; a headless run reading `usage` is where it could be (reasoning from both pages).
+- [[pages/pattern-plan-as-data-then-run]] — a plugin whose plan can be printed as a CLI script can be checked this way without the plugin.

@@ -29,3 +29,6 @@ That is all the cortex holds. **No build is recorded anywhere**: not in the vend
 ## Related
 - [[pages/method-rust-wit-bindgen-wasm-tools]] — the route with working code behind it.
 - [[pages/build-methods-compared]]
+- [[pages/permissions-and-grants]] — the rule the five WASI switches have to satisfy: any WASI or network import is refused, even unused.
+- [[pages/budgets-and-limits]] — the default fuel, memory and component size a JavaScript engine would have to fit.
+- [[pages/capabilities-and-wit-versions]] — the shown JS guest names 0.1 interfaces; that page reads 0.2 as the version to target.

@@ -35,3 +35,7 @@ The rule is from the docs at 7830a1cc (v0.66.0). Gridfinity's release list and t
 ## Related
 - [[pages/publish-github-releases-and-updates]] — `updates` is one of the fields with a floor.
 - [[pages/publish-solidcraft-workshop]] — the Workshop's own name for the floor.
+- [[pages/capabilities-and-wit-versions]] — the capability and WIT versions, the other numbers that decide which hosts run a plugin.
+- [[pages/build-wit-copy-and-versions]] — copying a newer WIT goes with raising `min_host_version`.
+- [[pages/plugin-manifest]] — the strict parsing that makes every new field a floor.
+- [[pages/method-community-template]] — a template that spans 0.50.0 to 0.55.0, the opposite practice to one release per host range.

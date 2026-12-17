@@ -27,3 +27,6 @@ Teardrop (1.1.0, SolidCraft 0.53.0) does not split its code this way. Each comma
 - [[pages/pattern-edit-part-from-stored-settings]]: the edit entry that relies on checking the plan first.
 - [[pages/pattern-staying-inside-budgets]]: the runner also counts host calls against the budget.
 - [[pages/pattern-testable-layout-and-ci]]: the rest of how these repositories are arranged for testing.
+- [[pages/commands-effects-and-transactions]] — commands as JSON data, which is what makes a plan of commands possible.
+- [[pages/check-running-plugins-headless]] — a printed plan is a CLI script, run the way that page describes.
+- [[pages/test-patterns-from-community-plugins]] — the printed plan as a debugging tool.

@@ -29,3 +29,7 @@ For smaller changes, Gridfinity also adds user parameters that can be changed wi
 ## Related
 - [[pages/pattern-plan-as-data-then-run]]: what makes "check before delete" possible.
 - [[pages/pattern-panel-built-on-entries]]: the panel that lists the stored parts.
+- [[pages/plugin-data-and-storage]] — design storage, where the settings are kept.
+- [[pages/dialog-hooks-and-live-preview]] — the hook that fills the edit form from the pick; what its `value` patch does to a set value is open.
+- [[pages/entry-forms-from-input-schemas]] — the form being prefilled.
+- [[pages/commands-effects-and-transactions]] — no replay of plugin code, the reason this pattern exists.

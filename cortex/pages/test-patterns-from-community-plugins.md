@@ -18,7 +18,7 @@ The vendor's own acceptance test for its example also checks a known volume (600
 
 ## Refusals and partial replies
 - A case per refusal: `"expect": {"error": "invalid_input", "message": "<a few words>"}` in Teardrop, matching part of the message ([[claims/check-test-debug#refusal-test-cases]]); the template does the same for a negative length ([[claims/check-test-debug#test-case-file-format]]).
-- The plugin validates its own inputs. The template expects a length below the schema's `minimum` to reach its code and be refused there ([[claims/check-test-debug#schema-minimum-not-enforced-before-execute]], [[claims/community-patterns#plugin-validates-and-defaults-in-code]]); see [[questions/test-schema-enforced-before-execute]].
+- The plugin validates its own inputs. The template expects a length below the schema's `minimum` to reach its code and be refused there ([[claims/check-test-debug#schema-minimum-not-enforced-before-execute]], [[claims/community-patterns#plugin-validates-and-defaults-in-code]]); see [[questions/is-input-schema-enforced-before-execute]].
 - Teardrop lists only the reply keys that matter, so a case does not break when the plugin returns more ([[claims/check-test-debug#partial-reply-expectations]]).
 
 ## Panels and manifests
@@ -35,3 +35,6 @@ Three plugins, each first-hand for its own practice; they show these patterns wo
 - [[pages/test-case-format]] — the format these cases use.
 - [[pages/test-plugin-test]] — the runner.
 - [[pages/check-running-plugins-headless]] — for checks beyond one entry.
+- [[pages/pattern-testable-layout-and-ci]] — the same three plugins' testing seen as repository layout and CI. The two pages overlap heavily on expectations from geometry, the check-then-test routine and the generated-UI test.
+- [[pages/pattern-validate-inputs-and-refuse-clearly]] — the validation the refusal cases test.
+- [[pages/pattern-plan-as-data-then-run]] — the printed plan Gridfinity uses for debugging is its plan-as-data design.
