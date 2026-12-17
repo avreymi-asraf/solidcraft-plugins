@@ -620,3 +620,33 @@ Gridfinity's expected shapes were checked by comparing the volumes the host repo
     > `gen/gridfinity.py` the reference generator (writes SolidCraft command scripts; `gen/reference/`
   - [[sources/gridfinity-658edf9]], `gen/volumes.json`, `note`
 - conditions: Volumes recorded on SolidCraft 0.41.0, per the note; Gridfinity 1.7.6, 2026-12-17.
+
+## command-entry-label-refused
+`plugin check` refuses a command entry that has a `label` key, with an error that names the `extensions` field: "only an import or export slot claims file extensions and has a label"; only importer and exporter entries take `label` and `extensions`.
+- status: draft
+- basis: Our own experiment, first-hand, plus the host source it points to.
+  - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
+    > error   runtime.entries.panel.extensions: only an import or export slot claims file extensions and has a label
+- conditions: solidcraft-cli 0.67.0 built from 641e72b7; the same check is at v0.66.0. 2026-12-17.
+
+## cli-builds-from-source
+`solidcraft-cli` can be built from the public upstream source with `cargo build -p solidcraft-cli`; the tree is all Rust, the pinned toolchain installs itself, and the plate-maker example then passes `plugin check` and `plugin test --require-cases`.
+- status: draft
+- basis: Our own experiment, first-hand.
+  - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Routes to a CLI in the sandbox" and "Building and testing the official plate-maker example"
+- conditions: upstream 641e72b7 (0.67.0), Rust 1.99.1, Linux x86_64, 4 cores and 15 GB RAM: about 35 minutes with `-j3`; default parallelism ran out of memory. 2026-12-17.
+
+## pypi-wheel-downloads-cli-from-github
+The `solidcraft` package on PyPI is pure Python and downloads `solidcraft-cli` from GitHub releases on first use, so it does not help where GitHub release downloads are blocked.
+- status: draft
+- basis: Our own experiment, first-hand: the wheel's file list and `solidcraft/_download.py`.
+  - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Routes to a CLI in the sandbox"
+- conditions: solidcraft 0.66.0 on PyPI, 2026-12-17.
+
+## mcp-server-file-scope
+The SolidCraft MCP server reads plugin packages only inside its allowed folders (the open design's folder, folders it opened or saved designs in, its recovery and scratch folders, and each `--allow-path DIR`), so `plugin.check` or `plugin.install` on any other folder is refused until the server is started with `--allow-path`.
+- status: draft
+- basis: Our own experiment, first-hand, agreeing with the vendor's MCP doc.
+  - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
+    > outside the folders this agent may use (...); allow another folder with `--allow-path DIR`
+- conditions: SolidCraft v0.66.0 on Windows, MCP server as configured in the Claude desktop app, 2026-12-17.
