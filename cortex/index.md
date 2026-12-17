@@ -4,6 +4,15 @@
 
 ## Plugin kinds and contract
 - Claims: [[claims/plugin-contract]]: plugin kinds, capabilities and WIT worlds, manifest fields, entry effects, permissions, limits, storage, importers and exporters, panels
+- [[pages/plugin-kinds-and-worlds]]: which kinds exist (command, panel, importer, exporter, screen, theme, shader), their worlds, and when each is the right one
+- [[pages/plugin-manifest]]: `plugin.json` field by field: identity, capabilities, the `runtime` block, entries and slots
+- [[pages/capabilities-and-wit-versions]]: how the host checks capability and WIT versions, what 0.2 changed, which version to name
+- [[pages/commands-effects-and-transactions]]: `commands.run`, the allow-list, read and edit entries, the one-transaction rule, what a run leaves, runs from agents
+- [[pages/permissions-and-grants]]: no network or WASI, command groups, folders and `grant:` paths, clock, consent hash
+- [[pages/budgets-and-limits]]: fuel, memory, deadline and host calls, requests against ceilings, jobs, cancelling
+- [[pages/importers-and-exporters]]: the importer and exporter worlds, design output, loss reports, limits
+- [[pages/panels-and-workspaces]]: docked panels, buttons and forms, listeners, workspaces, screens
+- [[pages/plugin-data-and-storage]]: design storage and per-user settings
 - Claims: [[claims/dialogs-and-inputs]]: input schemas and dialogs, `x-solidcraft-*` annotations, conditions, dialog hooks, selection and folder fields, preview, placement, entries as agent tools
 
 ## Build methods and toolchains
@@ -19,4 +28,6 @@
 - Claims: [[claims/community-patterns]]: what working community plugins and the template do that the docs do not say
 
 ## Open questions
-- [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin?
+- [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin? (narrowed: the docs point to 0.2; an experiment remains)
+- [[questions/does-the-test-guide-describe-an-older-host]]: no grant UI, no panels, no storage in the test guide, against the other docs of the same commit
+- [[questions/do-control-calls-count-against-host-calls]]: do progress and cancel checks spend the 256 host calls?
