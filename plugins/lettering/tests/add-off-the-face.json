@@ -1,0 +1,24 @@
+{
+ "entry": "add",
+ "description": "Words that would run past the face's edge are refused before anything is raised, naming Size.",
+ "design": "block.json",
+ "params": {
+  "text": "Far too long for this",
+  "size": 9,
+  "place": [
+   {
+    "type": "face",
+    "body": "Body1",
+    "point": [
+     80,
+     30,
+     10
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "run off the face"
+ }
+}

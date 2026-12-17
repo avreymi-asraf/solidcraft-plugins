@@ -1,0 +1,2508 @@
+{
+ "plugin": "lettering",
+ "cases": [
+  {
+   "id": "irr-size-at-minimum",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "Tiny",
+    "size": 0.01,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "size 0.01 (the schema minimum) is accepted by settings.rs, but such small outlines may fall under the kernel's tolerance and fail in sketch.text or the extrude.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-size-just-below-minimum",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Tiny",
+    "size": 0.0099,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "Just below the schema minimum: the host refuses before the plugin, and the CLI may drop the field's name so the message cannot say which field.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-arc-radius-huge-negative",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "Nearly straight",
+    "line": "arc",
+    "radius": -1000000000.0,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "layout::arc puts the guide's centre 1e9 mm away; the arc's coordinates may exceed what sketch.arc.center_point takes, failing with SolidCraft's text.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-line-length-tiny",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Line",
+    "show_line": true,
+    "line_length": 1e-09,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "line_length only has to be >= 0; a 1e-9 mm strip collapses when draw_band tidies its corners to 1e-6, so sketch.line gets coincident points.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-size-nan-string",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "NaN",
+    "size": "NaN",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "A NaN-like string where a number is meant: refused by the host's type check; the question is whether the message names the field.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-edit-called-like-add",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "params": {
+    "text": "Hi",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "size": 5
+   },
+   "note": "An add-shaped call sent to edit, with no lettering: the required field is missing.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-add-with-extra-fields",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "volume": "up",
+   "params": {
+    "lettering": "Lettering 1",
+    "colour": "red",
+    "text": "Extra",
+    "size": 4,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       75,
+       12,
+       10
+      ]
+     }
+    ]
+   },
+   "reply": {
+    "lettering": "Lettering 2"
+   },
+   "note": "Edit's `lettering` field and an unknown field given to add: they must be ignored, and a new Lettering 2 made, not Lettering 1 changed.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-place-empty",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "params": {
+    "lettering": "Lettering 1",
+    "text": "Changed",
+    "place": []
+   },
+   "reply": {
+    "settings": {
+     "text": "Changed"
+    }
+   },
+   "note": "Edit's Move to says 'leave empty to keep'; Settings::read merges [] over the saved place (only null is skipped), so read_pick refuses it.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-text-blank-tabs-newlines",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "\t\n \r\n\t",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "Only tabs, newlines and a CR: read_text turns tabs and CR into spaces before the blank check.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-text-one-combined-letter-circle",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "é",
+    "line": "circle",
+    "radius": 15,
+    "size": 5,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "A single letter made of a base and a combining accent, round a circle: shaping and the tiny text on a long guide.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-text-500-flat",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscin\nLorem ipsum dolor sit amet, consectetur adipiscinX",
+    "size": 1.2,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "Exactly MAX_LETTERS (500) on ten lines: sketch.inspect returns every outline point, which may exceed fuel, memory or the 15 s deadline.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-text-emoji",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Hi 😀",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "An emoji in the built-in font: fonts::advice gives Script::Other advice (a Noto Sans font), which has no emoji either.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-text-bidi-digits-arc",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "(שלום) 3.14 abc",
+    "line": "arc",
+    "radius": 40,
+    "size": 5,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       25,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "Hebrew in parentheses with a decimal and Latin, on an arc: bidi reordering, mirrored brackets and the arc's letter spacing.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-text-quotes-backslash",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "It's \"x\" C:\\t\\ ''",
+    "size": 5,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "reply": {
+    "settings": {
+     "text": "It's \"x\" C:\\t\\ ''"
+    }
+   },
+   "note": "ensure_text quotes the words with doubled apostrophes; quotes and backslashes must reach the text parameter unchanged.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-repeat-3",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "repeat": 3,
+   "params": {
+    "lettering": "Lettering 1",
+    "text": "Again",
+    "direction": 10
+   },
+   "reply": {
+    "settings": {
+     "text": "Again",
+     "direction": 10
+    }
+   },
+   "note": "The same edit three times: roll back, delete the folder, rebuild, roll to the end, each time on the rebuilt features.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-param-renamed",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "setup": [
+    {
+     "command": "parameters.rename",
+     "params": {
+      "name": "Lettering1_text",
+      "new_name": "Words"
+     }
+    },
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "Words",
+      "expression": "'Hello'"
+     }
+    }
+   ],
+   "params": {
+    "lettering": "Lettering 1",
+    "direction": 90
+   },
+   "reply": {
+    "settings": {
+     "text": "Hello"
+    }
+   },
+   "note": "current_settings looks the words up by the old parameter name only; after a rename it falls back to the record and adds a new Lettering1_text.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-folder-holds-body",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       0,
+       0,
+       30
+      ],
+      "length": 10,
+      "width": 10,
+      "height": 10,
+      "name": "Box2"
+     }
+    },
+    {
+     "command": "timeline.move_to_group",
+     "params": {
+      "features": [
+       "Box2"
+      ],
+      "group": 4
+     }
+    }
+   ],
+   "params": {
+    "lettering": "Lettering 1",
+    "direction": 90
+   },
+   "note": "edit_lettering deletes the whole 'Lettering 1' folder (timeline.delete groups), so a feature the user moved into it is deleted too.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-sketch-reused",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "setup": [
+    {
+     "command": "solid.extrude",
+     "params": {
+      "sketch": "Lettering 1 sketch",
+      "operation": "new",
+      "distance": 2,
+      "start_offset": 20,
+      "name": "Stamp"
+     }
+    }
+   ],
+   "params": {
+    "lettering": "Lettering 1",
+    "direction": 90
+   },
+   "note": "A user feature built on the lettering's sketch is taken along when edit deletes the sketch.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-body-renamed",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "setup": [
+    {
+     "command": "body.rename",
+     "params": {
+      "body": "Body1",
+      "name": "Plate"
+     }
+    }
+   ],
+   "params": {
+    "lettering": "Lettering 1",
+    "direction": 90
+   },
+   "note": "The saved place names body 'Body1'; Face::find refuses a body name that is gone instead of finding the face by its point.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edit-after-height-change",
+   "entry": "edit",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/lettered.sc",
+   "setup": [
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "d3",
+      "expression": "15 mm"
+     }
+    }
+   ],
+   "params": {
+    "lettering": "Lettering 1",
+    "direction": 90
+   },
+   "note": "The sketch follows the top face to z=15, but the saved point stays at z=10, which is now inside the part, so Face::find fails.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-add-feature-named-lettering-1",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "setup": [
+    {
+     "command": "timeline.rename",
+     "params": {
+      "feature": "Box1",
+      "name": "Lettering 1"
+     }
+    }
+   ],
+   "params": {
+    "text": "Named",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "next_number checks sketch/relief/plane features and folders, not a feature named 'Lettering 1'; the folder name may then clash.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-point-in-air-cylinder",
+   "entry": "add",
+   "setup": [
+    {
+     "command": "solid.cylinder",
+     "params": {
+      "radius": 20,
+      "height": 60
+     }
+    }
+   ],
+   "params": {
+    "text": "Air",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       0,
+       -20,
+       100
+      ]
+     }
+    ]
+   },
+   "note": "Face::find falls back to the nearest round face by distance to its infinite surface, so a point 40 mm above the cylinder counts as on it.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-face-index-no-point-wall",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "volume": "up",
+   "params": {
+    "text": "Wall",
+    "size": 5,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "index": 3
+     }
+    ]
+   },
+   "note": "A face by index with no point: middle() picks the centroid of the front wall.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-edge-perpendicular",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Edge",
+    "line": "edge",
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       10,
+       10,
+       10
+      ]
+     }
+    ],
+    "edge": [
+     {
+      "type": "edge",
+      "body": "Body1",
+      "point": [
+       0,
+       0,
+       5
+      ]
+     }
+    ]
+   },
+   "note": "A vertical edge projects onto the top face as a point; sketch.project may fail with SolidCraft's text before the plugin's own check.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-fillet-face-too-small",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "setup": [
+    {
+     "command": "solid.fillet",
+     "params": {
+      "edges": [
+       [
+        50,
+        0,
+        10
+       ]
+      ],
+      "radius": 2
+     }
+    }
+   ],
+   "params": {
+    "text": "FILLET",
+    "size": 6,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       0.585786,
+       9.414214
+      ]
+     }
+    ]
+   },
+   "note": "A 3 mm wide fillet is a round face: check_fit runs only on flat faces, so words larger than it go straight to solid.emboss.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-circle-radius-smaller-than-letters",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Text",
+    "line": "circle",
+    "radius": 0.1,
+    "size": 6,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "room() only checks letters inside the circle; 6 mm letters standing outside a 0.1 mm circle wrap round a guide shorter than the words.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-gap-larger-than-face",
+   "entry": "add",
+   "design": "/home/user/solidcraft-plugins/plugins/lettering/tests/block.json",
+   "params": {
+    "text": "Gap",
+    "line": "edge",
+    "gap": 100,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       10,
+       10
+      ]
+     }
+    ],
+    "edge": [
+     {
+      "type": "edge",
+      "body": "Body1",
+      "point": [
+       50,
+       0,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "gap has no upper bound; the words land 100 mm from the edge and check_fit blames Size for an Edge line, never Gap.",
+   "class": "must-refuse-clearly"
+  },
+  {
+   "id": "irr-narrow-strip",
+   "entry": "add",
+   "volume": "up",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "length": 200,
+      "width": 4,
+      "height": 10
+     }
+    }
+   ],
+   "params": {
+    "text": "A LONG LABEL ON A NARROW STRIP",
+    "size": 2.5,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       100,
+       2,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "A 200 x 4 mm face: capitals 2.5 mm tall fit, but the fit check samples points and the extrude runs on a sliver.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-many-bodies-point-only",
+   "entry": "add",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       0,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       3,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       6,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       9,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       12,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       15,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       18,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       21,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       24,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       27,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       30,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       33,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       36,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       39,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       42,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       45,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       48,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       51,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       54,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       57,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       60,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       63,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       66,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       69,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       72,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       75,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       78,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       81,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       84,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       87,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       90,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       93,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       96,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       99,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       102,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       105,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       108,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       111,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       114,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       117,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       120,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       123,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       126,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       129,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       132,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       135,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       138,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       141,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       144,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       147,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       150,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       153,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       156,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       159,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       162,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       165,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       168,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       171,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       174,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       177,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       180,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       183,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       186,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       189,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       192,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       195,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       198,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       201,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       204,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       207,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       210,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       213,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       216,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       219,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       222,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       225,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       228,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       231,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       234,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       237,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       240,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       243,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       246,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       249,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       252,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       255,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       258,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       261,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       264,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       267,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       270,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       273,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       276,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       279,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       282,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       285,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       288,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       291,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       294,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       297,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       300,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       303,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       306,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       309,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       312,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       315,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       318,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       321,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       324,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       327,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       330,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       333,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       336,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       339,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       342,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       345,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       348,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       351,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       354,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       357,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       360,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       363,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       366,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       369,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       372,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       375,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       378,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       381,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       384,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       387,
+       0,
+       0
+      ],
+      "length": 2,
+      "width": 2,
+      "height": 2
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       0,
+       50,
+       0
+      ],
+      "length": 60,
+      "width": 30,
+      "height": 10
+     }
+    }
+   ],
+   "volume": "up",
+   "params": {
+    "text": "KEY",
+    "place": [
+     {
+      "point": [
+       30,
+       65,
+       10
+      ]
+     }
+    ]
+   },
+   "note": "A point alone makes Face::find call model.faces and classify_points on every body before the right one: 131 bodies exceed the 256 host calls.",
+   "class": "must-work",
+   "bodies_added": 0
+  },
+  {
+   "id": "irr-cut-hollow-box",
+   "entry": "add",
+   "volume": "down",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "length": 100,
+      "width": 60,
+      "height": 40
+     }
+    },
+    {
+     "command": "solid.box",
+     "params": {
+      "corner": [
+       2,
+       2,
+       2
+      ],
+      "length": 96,
+      "width": 56,
+      "height": 36,
+      "operation": "cut"
+     }
+    }
+   ],
+   "params": {
+    "text": "OPEN",
+    "relief": "cut",
+    "size": 12,
+    "place": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       0,
+       20
+      ]
+     }
+    ]
+   },
+   "note": "Cut through is through_all from the front wall, so on a hollow part it also cuts the back wall.",
+   "class": "must-work",
+   "bodies_added": 0
+  }
+ ]
+}

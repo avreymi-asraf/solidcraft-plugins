@@ -1,0 +1,36 @@
+{
+ "entry": "add",
+ "description": "A second lettering on a face that already has one: numbered Lettering 2. On a flat face it is an extrude, because an emboss there fails after a first emboss of turned words (SolidCraft 0.67).",
+ "design": "lettered.sc",
+ "params": {
+  "text": "second",
+  "relief": "recessed",
+  "direction": 30,
+  "place": [
+   {
+    "type": "face",
+    "body": "Body1",
+    "point": [
+     75,
+     15,
+     10
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 2",
+    "body": "Body1"
+   }
+  },
+  "model": {
+   "body_count": 1,
+   "total": {
+    "volume_mm3": 60002.584
+   }
+  },
+  "tolerance": 0.0001
+ }
+}

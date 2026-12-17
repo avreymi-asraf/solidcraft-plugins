@@ -1,0 +1,14 @@
+{
+ "entry": "add",
+ "description": "Words that would run into a lettering already raised on the face are refused clearly (not with a SolidCraft parameter error).",
+ "design": "lettered.sc",
+ "params": {
+  "text": "OVER",
+  "size": 10,
+  "place": [{"type": "face", "body": "Body1", "point": [50, 24, 10]}]
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "under something raised on it"
+ }
+}

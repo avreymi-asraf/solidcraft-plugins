@@ -4,7 +4,8 @@
 #   ui.sh click X Y          left click at screen pixel X,Y (the screen is 1600x1000)
 #   ui.sh dclick X Y         double click
 #   ui.sh key KEY...         key presses, xdotool names: Return Tab Escape ctrl+a BackSpace 6 0
-#   ui.sh type TEXT          type text into the focused field
+#   ui.sh type TEXT          type text into the focused field (Latin letters only)
+#   ui.sh paste TEXT         paste text into the focused field: Hebrew, Arabic, any language
 #   ui.sh shot FILE [WxH+X+Y]  screenshot (whole screen, or a crop) after a repaint
 #   ui.sh wait SECONDS       wait, then repaint
 #   ui.sh pickfile PATH      answer an open file dialog (zenity) with PATH
@@ -31,10 +32,13 @@ case "$cmd" in
   pickfile)
           for _ in $(seq 20); do z=$(xdotool search --class zenity 2>/dev/null | tail -1 || true); [[ -n "$z" ]] && break; sleep 0.5; done
           [[ -n "${z:-}" ]] || { echo "no file dialog open" >&2; exit 1; }
-          xdotool windowfocus --sync "$z"; xdotool key ctrl+l; sleep 0.5
-          xdotool type --delay 30 "$1"; sleep 0.5; xdotool key Return; sleep 1
+          # Type the whole path at once: typed slowly, GTK autocompletes each folder as it is
+          # typed and ends up appending "/" to the file's path.
+          xdotool windowfocus --sync "$z"; xdotool key ctrl+l; sleep 0.5; xdotool key ctrl+a
+          xdotool type --delay 0 "$1"; sleep 0.5; xdotool key Return; sleep 1
           # GTK opens the folder on the first Return when the path is new to it; a second one accepts.
           xdotool search --class zenity >/dev/null 2>&1 && { xdotool windowfocus --sync "$z" 2>/dev/null; xdotool key Return; } || true ;;
+  paste)  focus; printf '%s' "$*" | xclip -selection clipboard; xdotool key ctrl+v ;;
   shot)   repaint
           if [[ -n "${2:-}" ]]; then import -window root -crop "$2" "$1"; else import -window root "$1"; fi ;;
   *) echo "unknown command $cmd" >&2; exit 2 ;;

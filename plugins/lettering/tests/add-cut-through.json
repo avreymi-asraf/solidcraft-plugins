@@ -1,0 +1,36 @@
+{
+ "entry": "add",
+ "description": "Words cut right through the block: the insides of O, B and 8 go too, so the part stays one body with no loose pieces.",
+ "design": "block.json",
+ "params": {
+  "text": "OBO 8",
+  "relief": "cut",
+  "size": 14,
+  "place": [
+   {
+    "type": "face",
+    "body": "Body1",
+    "point": [
+     50,
+     30,
+     10
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "body": "Body1"
+   }
+  },
+  "model": {
+   "body_count": 1,
+   "total": {
+    "volume_mm3": 54269.071
+   }
+  },
+  "tolerance": 0.0001
+ }
+}

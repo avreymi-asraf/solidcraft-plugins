@@ -1,0 +1,39 @@
+{
+ "entry": "add",
+ "description": "Words hanging inside a drawn ring: the ring raises as a ring, not a disc (SolidCraft's own `all` profiles would fill its middle).",
+ "design": "block.json",
+ "params": {
+  "text": "HANGING",
+  "line": "circle",
+  "radius": 22,
+  "letters": "below",
+  "show_line": true,
+  "size": 5,
+  "place": [
+   {
+    "type": "face",
+    "body": "Body1",
+    "point": [
+     50,
+     30,
+     10
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "body": "Body1"
+   }
+  },
+  "model": {
+   "body_count": 1,
+   "total": {
+    "volume_mm3": 60193.416
+   }
+  },
+  "tolerance": 0.0001
+ }
+}

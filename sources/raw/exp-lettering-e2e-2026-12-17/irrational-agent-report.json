@@ -1,0 +1,3208 @@
+[
+ {
+  "ms": 900,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "0.015 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 0.01,
+      "style": "regular",
+      "text": "Tiny"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 5258475,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 56.959
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 728.285
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 27.194
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "why": "volume changed by 0.000 mm\u00b3, expected it to go up",
+  "id": "irr-size-at-minimum",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 20,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.127
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 3.129
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: must be at least 0.01",
+  "id": "irr-size-just-below-minimum",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 150,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.134
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 130.083
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: command sketch.arc.center_point failed: invalid parameters for `sketch.arc.center_point`: a point must be [x, y], a point id like \"l1.end\", or {at, ref}",
+  "id": "irr-arc-radius-huge-negative",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 154,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.203
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 132.635
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: command sketch.line failed: invalid parameters for `sketch.line`: zero-length line",
+  "id": "irr-line-length-tiny",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 19,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.276
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 2.584
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: must be of type number",
+  "id": "irr-size-nan-string",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 435,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 7,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "7.5 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 5.0,
+      "style": "regular",
+      "text": "Hi"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 2752474,
+     "fuel_limit": 4000000000,
+     "host_calls": 21,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 59.87
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 327.869
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 3.124
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60011.156,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-edit-called-like-add",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 108,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 62.157
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 3.148
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: is not an input of this entry",
+  "id": "irr-add-with-extra-fields",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 318,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 58.293
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 223.62
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: pick a face",
+  "id": "irr-edit-place-empty",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 143,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.074
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 123.633
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: type the words to put on the part",
+  "id": "irr-text-blank-tabs-newlines",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 290,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "7.5 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "circle",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 15.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 5.0,
+      "style": "regular",
+      "text": "e\u0301"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 3246658,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.422
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 249.168
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 17.352
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60006.982,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-text-one-combined-letter-circle",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1055,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.395
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1021.75
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: plugin limit exceeded: command result size (1048576 bytes): sketch.inspect returned 4701598 bytes",
+  "id": "irr-text-500-flat",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 150,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.999
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 129.962
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: Liberation Sans has no letters for '\ud83d\ude00': choose an installed font that has them in Font (a font made for those letters, such as a Noto Sans font)",
+  "id": "irr-text-emoji",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1189,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "7.5 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "arc",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         25.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 40.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 5.0,
+      "style": "regular",
+      "text": "(\u05e9\u05dc\u05d5\u05dd) 3.14 abc"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 18200761,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1900544,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.162
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 1045.989
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 119.134
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60072.762,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-text-bidi-digits-arc",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 654,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "7.5 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 5.0,
+      "style": "regular",
+      "text": "It's \"x\" C:\\t\\ ''"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 11930235,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.984
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 568.523
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 59.64
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60041.958,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-text-quotes-backslash",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 2058,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 7,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 10.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Again"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 11099872,
+     "fuel_limit": 4000000000,
+     "host_calls": 20,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 10,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 10.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Again"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 11080473,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 13,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 10.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Again"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 11081605,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 58.763
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 775.452
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 573.883
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 526.425
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 71.724
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60045.078,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-edit-repeat-3",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1096,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 7,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 90.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Edit me"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 10590143,
+     "fuel_limit": 4000000000,
+     "host_calls": 20,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "parameters.rename",
+    "index": 0,
+    "ms": 1.845
+   },
+   {
+    "command": "parameters.change",
+    "index": 1,
+    "ms": 241.145
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 35.003
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 727.319
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 53.758
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60039.54,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "why": "the reply does not hold {\"settings\": {\"text\": \"Hello\"}}",
+  "id": "irr-edit-param-renamed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 1017,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 8,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 90.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Edit me"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 10684639,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.box",
+    "index": 0,
+    "ms": 10.79
+   },
+   {
+    "command": "timeline.move_to_group",
+    "index": 1,
+    "ms": 0.484
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 65.27
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 840.839
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 58.932
+   }
+  ],
+  "before": {
+   "bodies": 2,
+   "volume": 61054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "why": "bodies added -1, expected 0",
+  "id": "irr-edit-folder-holds-body",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 1146,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 8,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 90.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Edit me"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 10657659,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.extrude",
+    "index": 0,
+    "ms": 171.971
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 136.364
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 735.327
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 61.996
+   }
+  ],
+  "before": {
+   "bodies": 8,
+   "volume": 60162.53,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "why": "bodies added -7, expected 0",
+  "id": "irr-edit-sketch-reused",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 771,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "body.rename",
+    "index": 0,
+    "ms": 434.069
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 51.923
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 225.632
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60054.177,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: there is no body named `Body1` in the design: pick the face again",
+  "id": "irr-edit-body-renamed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 736,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "parameters.change",
+    "index": 0,
+    "ms": 425.9
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 57.203
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 212.559
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 90054.177,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 90054.177,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: [50, 30, 10] is not on a face of Body1: pick the face again, or give a point on it",
+  "id": "irr-edit-after-height-change",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 746,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Named"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 11777511,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "timeline.rename",
+    "index": 0,
+    "ms": 0.169
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 2.096
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 661.811
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 64.025
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60055.224,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-add-feature-named-lettering-1",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 158,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "solid.cylinder",
+    "index": 0,
+    "ms": 16.607
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 6.117
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 124.621
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 75398.224,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 75398.224,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: command construct.plane.tangent failed: no face at [0, -20, 100]",
+  "id": "irr-point-in-air-cylinder",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 403,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "7.5 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "index": 3,
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 5.0,
+      "style": "regular",
+      "text": "Wall"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 6313350,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.873
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 360.418
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 24.298
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60025.396,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-face-index-no-point-wall",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 146,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.871
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 127.888
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: that edge or curve is already the face's border here, or lies edge-on to the face: pick another",
+  "id": "irr-edge-perpendicular",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 438,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 plane",
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 6,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         0.585786,
+         9.414214
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "FILLET"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 3378389,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 0
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.fillet",
+    "index": 0,
+    "ms": 30.543
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 3.005
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 378.844
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 0.655
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 59914.159,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 59967.055,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-fillet-face-too-small",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 360,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "9 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "circle",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         30.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 0.1,
+      "relief": "raised",
+      "show_line": false,
+      "size": 6.0,
+      "style": "regular",
+      "text": "Text"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 5351084,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.04
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 313.198
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 25.165
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60028.592,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-circle-radius-smaller-than-letters",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 163,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 3.211
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 144.403
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: the words run off the face (148 of 148 points checked lie past its edge, over a hole or under something raised on it): make the words smaller (Size) or shorter, or click another spot along the edge",
+  "id": "irr-gap-larger-than-face",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1923,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 4,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "3.75 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "depth": "Lettering1_depth",
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         100.0,
+         2.0,
+         10.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "raised",
+      "show_line": false,
+      "size": 2.5,
+      "style": "regular",
+      "text": "A LONG LABEL ON A NARROW STRIP"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 26101449,
+     "fuel_limit": 4000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2359296,
+     "running_ms": 3
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.box",
+    "index": 0,
+    "ms": 8.307
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 1.197
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 1738.07
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 142.818
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 8047.545,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-narrow-strip",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 1429,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "solid.box",
+    "index": 0,
+    "ms": 12.782
+   },
+   {
+    "command": "solid.box",
+    "index": 1,
+    "ms": 7.128
+   },
+   {
+    "command": "solid.box",
+    "index": 2,
+    "ms": 6.641
+   },
+   {
+    "command": "solid.box",
+    "index": 3,
+    "ms": 8.368
+   },
+   {
+    "command": "solid.box",
+    "index": 4,
+    "ms": 7.563
+   },
+   {
+    "command": "solid.box",
+    "index": 5,
+    "ms": 6.815
+   },
+   {
+    "command": "solid.box",
+    "index": 6,
+    "ms": 7.32
+   },
+   {
+    "command": "solid.box",
+    "index": 7,
+    "ms": 6.393
+   },
+   {
+    "command": "solid.box",
+    "index": 8,
+    "ms": 8.209
+   },
+   {
+    "command": "solid.box",
+    "index": 9,
+    "ms": 7.031
+   },
+   {
+    "command": "solid.box",
+    "index": 10,
+    "ms": 6.909
+   },
+   {
+    "command": "solid.box",
+    "index": 11,
+    "ms": 6.836
+   },
+   {
+    "command": "solid.box",
+    "index": 12,
+    "ms": 6.464
+   },
+   {
+    "command": "solid.box",
+    "index": 13,
+    "ms": 6.015
+   },
+   {
+    "command": "solid.box",
+    "index": 14,
+    "ms": 5.879
+   },
+   {
+    "command": "solid.box",
+    "index": 15,
+    "ms": 5.908
+   },
+   {
+    "command": "solid.box",
+    "index": 16,
+    "ms": 5.655
+   },
+   {
+    "command": "solid.box",
+    "index": 17,
+    "ms": 5.685
+   },
+   {
+    "command": "solid.box",
+    "index": 18,
+    "ms": 6.678
+   },
+   {
+    "command": "solid.box",
+    "index": 19,
+    "ms": 5.934
+   },
+   {
+    "command": "solid.box",
+    "index": 20,
+    "ms": 6.012
+   },
+   {
+    "command": "solid.box",
+    "index": 21,
+    "ms": 6.174
+   },
+   {
+    "command": "solid.box",
+    "index": 22,
+    "ms": 8.838
+   },
+   {
+    "command": "solid.box",
+    "index": 23,
+    "ms": 9.943
+   },
+   {
+    "command": "solid.box",
+    "index": 24,
+    "ms": 7.205
+   },
+   {
+    "command": "solid.box",
+    "index": 25,
+    "ms": 7.319
+   },
+   {
+    "command": "solid.box",
+    "index": 26,
+    "ms": 7.744
+   },
+   {
+    "command": "solid.box",
+    "index": 27,
+    "ms": 7.001
+   },
+   {
+    "command": "solid.box",
+    "index": 28,
+    "ms": 8.131
+   },
+   {
+    "command": "solid.box",
+    "index": 29,
+    "ms": 8.252
+   },
+   {
+    "command": "solid.box",
+    "index": 30,
+    "ms": 7.06
+   },
+   {
+    "command": "solid.box",
+    "index": 31,
+    "ms": 7.639
+   },
+   {
+    "command": "solid.box",
+    "index": 32,
+    "ms": 7.041
+   },
+   {
+    "command": "solid.box",
+    "index": 33,
+    "ms": 7.78
+   },
+   {
+    "command": "solid.box",
+    "index": 34,
+    "ms": 6.355
+   },
+   {
+    "command": "solid.box",
+    "index": 35,
+    "ms": 8.858
+   },
+   {
+    "command": "solid.box",
+    "index": 36,
+    "ms": 7.963
+   },
+   {
+    "command": "solid.box",
+    "index": 37,
+    "ms": 9.213
+   },
+   {
+    "command": "solid.box",
+    "index": 38,
+    "ms": 7.405
+   },
+   {
+    "command": "solid.box",
+    "index": 39,
+    "ms": 6.198
+   },
+   {
+    "command": "solid.box",
+    "index": 40,
+    "ms": 5.773
+   },
+   {
+    "command": "solid.box",
+    "index": 41,
+    "ms": 7.556
+   },
+   {
+    "command": "solid.box",
+    "index": 42,
+    "ms": 6.97
+   },
+   {
+    "command": "solid.box",
+    "index": 43,
+    "ms": 5.857
+   },
+   {
+    "command": "solid.box",
+    "index": 44,
+    "ms": 5.874
+   },
+   {
+    "command": "solid.box",
+    "index": 45,
+    "ms": 8.219
+   },
+   {
+    "command": "solid.box",
+    "index": 46,
+    "ms": 6.414
+   },
+   {
+    "command": "solid.box",
+    "index": 47,
+    "ms": 7.347
+   },
+   {
+    "command": "solid.box",
+    "index": 48,
+    "ms": 6.289
+   },
+   {
+    "command": "solid.box",
+    "index": 49,
+    "ms": 8.675
+   },
+   {
+    "command": "solid.box",
+    "index": 50,
+    "ms": 6.984
+   },
+   {
+    "command": "solid.box",
+    "index": 51,
+    "ms": 6.826
+   },
+   {
+    "command": "solid.box",
+    "index": 52,
+    "ms": 10.095
+   },
+   {
+    "command": "solid.box",
+    "index": 53,
+    "ms": 6.417
+   },
+   {
+    "command": "solid.box",
+    "index": 54,
+    "ms": 5.029
+   },
+   {
+    "command": "solid.box",
+    "index": 55,
+    "ms": 5.476
+   },
+   {
+    "command": "solid.box",
+    "index": 56,
+    "ms": 6.808
+   },
+   {
+    "command": "solid.box",
+    "index": 57,
+    "ms": 5.435
+   },
+   {
+    "command": "solid.box",
+    "index": 58,
+    "ms": 5.963
+   },
+   {
+    "command": "solid.box",
+    "index": 59,
+    "ms": 5.639
+   },
+   {
+    "command": "solid.box",
+    "index": 60,
+    "ms": 5.676
+   },
+   {
+    "command": "solid.box",
+    "index": 61,
+    "ms": 6.336
+   },
+   {
+    "command": "solid.box",
+    "index": 62,
+    "ms": 6.134
+   },
+   {
+    "command": "solid.box",
+    "index": 63,
+    "ms": 6.918
+   },
+   {
+    "command": "solid.box",
+    "index": 64,
+    "ms": 8.123
+   },
+   {
+    "command": "solid.box",
+    "index": 65,
+    "ms": 5.991
+   },
+   {
+    "command": "solid.box",
+    "index": 66,
+    "ms": 6.671
+   },
+   {
+    "command": "solid.box",
+    "index": 67,
+    "ms": 5.731
+   },
+   {
+    "command": "solid.box",
+    "index": 68,
+    "ms": 5.535
+   },
+   {
+    "command": "solid.box",
+    "index": 69,
+    "ms": 5.786
+   },
+   {
+    "command": "solid.box",
+    "index": 70,
+    "ms": 7.42
+   },
+   {
+    "command": "solid.box",
+    "index": 71,
+    "ms": 5.638
+   },
+   {
+    "command": "solid.box",
+    "index": 72,
+    "ms": 6.162
+   },
+   {
+    "command": "solid.box",
+    "index": 73,
+    "ms": 5.81
+   },
+   {
+    "command": "solid.box",
+    "index": 74,
+    "ms": 5.874
+   },
+   {
+    "command": "solid.box",
+    "index": 75,
+    "ms": 6.165
+   },
+   {
+    "command": "solid.box",
+    "index": 76,
+    "ms": 7.427
+   },
+   {
+    "command": "solid.box",
+    "index": 77,
+    "ms": 5.821
+   },
+   {
+    "command": "solid.box",
+    "index": 78,
+    "ms": 6.318
+   },
+   {
+    "command": "solid.box",
+    "index": 79,
+    "ms": 5.898
+   },
+   {
+    "command": "solid.box",
+    "index": 80,
+    "ms": 5.959
+   },
+   {
+    "command": "solid.box",
+    "index": 81,
+    "ms": 5.932
+   },
+   {
+    "command": "solid.box",
+    "index": 82,
+    "ms": 9.254
+   },
+   {
+    "command": "solid.box",
+    "index": 83,
+    "ms": 7.966
+   },
+   {
+    "command": "solid.box",
+    "index": 84,
+    "ms": 7.909
+   },
+   {
+    "command": "solid.box",
+    "index": 85,
+    "ms": 9.583
+   },
+   {
+    "command": "solid.box",
+    "index": 86,
+    "ms": 8.731
+   },
+   {
+    "command": "solid.box",
+    "index": 87,
+    "ms": 6.822
+   },
+   {
+    "command": "solid.box",
+    "index": 88,
+    "ms": 5.452
+   },
+   {
+    "command": "solid.box",
+    "index": 89,
+    "ms": 5.898
+   },
+   {
+    "command": "solid.box",
+    "index": 90,
+    "ms": 6.773
+   },
+   {
+    "command": "solid.box",
+    "index": 91,
+    "ms": 5.672
+   },
+   {
+    "command": "solid.box",
+    "index": 92,
+    "ms": 5.693
+   },
+   {
+    "command": "solid.box",
+    "index": 93,
+    "ms": 5.773
+   },
+   {
+    "command": "solid.box",
+    "index": 94,
+    "ms": 5.486
+   },
+   {
+    "command": "solid.box",
+    "index": 95,
+    "ms": 5.773
+   },
+   {
+    "command": "solid.box",
+    "index": 96,
+    "ms": 7.212
+   },
+   {
+    "command": "solid.box",
+    "index": 97,
+    "ms": 5.891
+   },
+   {
+    "command": "solid.box",
+    "index": 98,
+    "ms": 5.869
+   },
+   {
+    "command": "solid.box",
+    "index": 99,
+    "ms": 5.586
+   },
+   {
+    "command": "solid.box",
+    "index": 100,
+    "ms": 7.325
+   },
+   {
+    "command": "solid.box",
+    "index": 101,
+    "ms": 5.772
+   },
+   {
+    "command": "solid.box",
+    "index": 102,
+    "ms": 5.67
+   },
+   {
+    "command": "solid.box",
+    "index": 103,
+    "ms": 5.796
+   },
+   {
+    "command": "solid.box",
+    "index": 104,
+    "ms": 6.002
+   },
+   {
+    "command": "solid.box",
+    "index": 105,
+    "ms": 5.792
+   },
+   {
+    "command": "solid.box",
+    "index": 106,
+    "ms": 5.779
+   },
+   {
+    "command": "solid.box",
+    "index": 107,
+    "ms": 5.92
+   },
+   {
+    "command": "solid.box",
+    "index": 108,
+    "ms": 5.789
+   },
+   {
+    "command": "solid.box",
+    "index": 109,
+    "ms": 6.993
+   },
+   {
+    "command": "solid.box",
+    "index": 110,
+    "ms": 5.927
+   },
+   {
+    "command": "solid.box",
+    "index": 111,
+    "ms": 5.77
+   },
+   {
+    "command": "solid.box",
+    "index": 112,
+    "ms": 6.889
+   },
+   {
+    "command": "solid.box",
+    "index": 113,
+    "ms": 5.707
+   },
+   {
+    "command": "solid.box",
+    "index": 114,
+    "ms": 8.288
+   },
+   {
+    "command": "solid.box",
+    "index": 115,
+    "ms": 6.993
+   },
+   {
+    "command": "solid.box",
+    "index": 116,
+    "ms": 8.354
+   },
+   {
+    "command": "solid.box",
+    "index": 117,
+    "ms": 7.178
+   },
+   {
+    "command": "solid.box",
+    "index": 118,
+    "ms": 6.74
+   },
+   {
+    "command": "solid.box",
+    "index": 119,
+    "ms": 7.724
+   },
+   {
+    "command": "solid.box",
+    "index": 120,
+    "ms": 8.2
+   },
+   {
+    "command": "solid.box",
+    "index": 121,
+    "ms": 8.077
+   },
+   {
+    "command": "solid.box",
+    "index": 122,
+    "ms": 9.044
+   },
+   {
+    "command": "solid.box",
+    "index": 123,
+    "ms": 8.944
+   },
+   {
+    "command": "solid.box",
+    "index": 124,
+    "ms": 9.05
+   },
+   {
+    "command": "solid.box",
+    "index": 125,
+    "ms": 9.675
+   },
+   {
+    "command": "solid.box",
+    "index": 126,
+    "ms": 9.201
+   },
+   {
+    "command": "solid.box",
+    "index": 127,
+    "ms": 9.07
+   },
+   {
+    "command": "solid.box",
+    "index": 128,
+    "ms": 10.616
+   },
+   {
+    "command": "solid.box",
+    "index": 129,
+    "ms": 10.207
+   },
+   {
+    "command": "solid.box",
+    "index": 130,
+    "ms": 11.287
+   },
+   {
+    "command": "inspect.measure",
+    "index": 131,
+    "ms": 37.899
+   },
+   {
+    "command": "plugin.run",
+    "index": 132,
+    "ms": 414.096
+   }
+  ],
+  "before": {
+   "bodies": 131,
+   "volume": 19040.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 131,
+   "volume": 19040.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Lettering: it used all 256 host calls it asks for and was stopped. Ask its author to raise runtime.limits.host_calls; if needed, raise Max plugin host calls in Preferences \u203a Plugins (in solidcraft-cli, max_host_calls in the --plugin-limits file).",
+  "id": "irr-many-bodies-point-only",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "FAIL"
+ },
+ {
+  "ms": 492,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "features": [
+      "Lettering 1 sketch",
+      "Lettering 1 relief"
+     ],
+     "folder": 5,
+     "font": "Liberation Sans",
+     "lettering": "Lettering 1",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the words; the lettering follows",
+       "params": {
+        "expression": "'New words'",
+        "name": "Lettering1_text"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes the size of the letters",
+       "params": {
+        "expression": "18 mm",
+        "name": "Lettering1_size"
+       }
+      },
+      {
+       "command": "lettering.edit",
+       "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit",
+       "params": {
+        "lettering": "Lettering 1",
+        "line": "circle",
+        "radius": 30
+       }
+      }
+     ],
+     "parameters": {
+      "size": "Lettering1_size",
+      "text": "Lettering1_text"
+     },
+     "settings": {
+      "depth": 1.0,
+      "direction": 0.0,
+      "font": "Liberation Sans",
+      "gap": 1.0,
+      "letters": "above",
+      "line": "straight",
+      "line_length": 0.0,
+      "line_width": 1.0,
+      "place": [
+       {
+        "body": "Body1",
+        "point": [
+         50.0,
+         0.0,
+         20.0
+        ],
+        "type": "face"
+       }
+      ],
+      "position": 90.0,
+      "radius": 30.0,
+      "relief": "cut",
+      "show_line": false,
+      "size": 12.0,
+      "style": "regular",
+      "text": "OPEN"
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 5933344,
+     "fuel_limit": 4000000000,
+     "host_calls": 18,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 1
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.box",
+    "index": 0,
+    "ms": 8.413
+   },
+   {
+    "command": "solid.box",
+    "index": 1,
+    "ms": 15.036
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 0.316
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 411.997
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 38.98
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 46464.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 1,
+   "volume": 45298.307,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "id": "irr-cut-hollow-box",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ }
+]

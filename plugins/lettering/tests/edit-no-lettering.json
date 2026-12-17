@@ -1,0 +1,13 @@
+{
+ "entry": "edit",
+ "description": "Edit Lettering in a design with none: refused, saying so.",
+ "design": "block.json",
+ "params": {
+  "lettering": "Lettering 1",
+  "text": "x"
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "no lettering yet"
+ }
+}

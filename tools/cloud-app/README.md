@@ -62,4 +62,8 @@ On Linux the file dialog is zenity (start.sh installs it); without it the button
   `--allow-path /tmp/schome/.local/share/solidcraft/plugins` (start.sh creates it).
 - **Version:** this is 0.67.0 (upstream main); the owner's PC runs 0.66.0. The plugin WIT is the
   same, but GUI behaviour can differ (the 0.66 install button ignored clicks; 0.67 here didn't).
+- **A path typed slowly into the file dialog gets mangled:** GTK autocompletes each folder as it
+  is typed and appends "/" to the file's path. `ui.sh pickfile` types the whole path at once.
+- **`xdotool type` can't type Hebrew, Arabic or other non-Latin text** ("Invalid multi-byte
+  sequence"). `ui.sh paste TEXT` puts it on the clipboard with xclip and pastes it with ctrl+v.
 - Coordinates above are for the default 1600x1000 layout; take a screenshot before trusting them.

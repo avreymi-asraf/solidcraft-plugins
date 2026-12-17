@@ -1,0 +1,49 @@
+//! The Edit Lettering dialog: lists the design's letterings and fills every field with the
+//! chosen one's settings, the words, size and depth as the Parameters table has them now. The
+//! hook only reads; Add Lettering needs none, its preview shows the result itself.
+
+use crate::craft::plugin::types::PluginError;
+use crate::store::{self, Design, Names};
+use serde_json::{Map, Value, json};
+
+/// The fields the hook fills from a saved lettering. The picks (`place`, `edge`) stay empty:
+/// left empty, the lettering keeps its face and edge.
+const FIELDS: [&str; 15] =
+    ["text", "size", "font", "style", "relief", "depth", "line", "direction", "radius", "position", "letters", "gap", "show_line", "line_width", "line_length"];
+
+pub fn update(entry: &str, values: &Value) -> Result<Value, PluginError> {
+    if entry != "edit" {
+        return Ok(json!({}));
+    }
+    let saved = store::letterings()?;
+    let params = store::parameters()?;
+    let design = Design::read()?;
+    let mut choices = Vec::new();
+    let mut live = Vec::new();
+    for (n, record) in store::sorted(&saved) {
+        let names = Names::new(n).with_parameters(&params);
+        if !design.has(&names.relief) {
+            continue;
+        }
+        let settings = store::current_settings(&names, record, &params);
+        let words = settings["text"].as_str().unwrap_or("").replace('\n', " ");
+        let words: String = if words.chars().count() > 40 { words.chars().take(39).chain(['…']).collect() } else { words };
+        choices.push(json!({"const": names.group, "title": format!("{} · {}", names.group, words)}));
+        live.push((names, settings));
+    }
+    let Some(last) = live.last() else {
+        return Ok(json!({"lettering": {"hint": "This design has no lettering yet: add one with the Lettering button first."}}));
+    };
+    let wanted = store::number_of(&values["lettering"]);
+    let (names, settings) = live.iter().find(|(names, _)| Some(names.n) == wanted).unwrap_or(last);
+    let mut reply = Map::new();
+    reply.insert("lettering".into(), json!({"choices": choices, "default": names.group}));
+    for key in FIELDS {
+        if let Some(v) = settings.get(key)
+            && !v.is_null()
+        {
+            reply.insert(key.into(), json!({"default": v}));
+        }
+    }
+    Ok(Value::Object(reply))
+}

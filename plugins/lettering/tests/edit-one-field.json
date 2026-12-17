@@ -1,0 +1,21 @@
+{
+ "entry": "edit",
+ "description": "Edit only the direction, without restating the line: the words turn to read upward and the rest stays as it was.",
+ "design": "lettered.sc",
+ "params": {
+  "lettering": "Lettering 1",
+  "direction": 90
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "settings": {"line": "straight", "direction": 90, "text": "Edit me", "relief": "raised"}
+   }
+  },
+  "model": {
+   "body_count": 1
+  },
+  "tolerance": 0.0001
+ }
+}
