@@ -623,7 +623,7 @@ A `design.changed` listener must name a declared entry with `"effect": "read"`, 
     > at most 1,000,000 fuel, 16 MiB memory, 512 KiB stack and 100 ms execution time
 - conditions: Requires `design@0.1` beside `commands@0.2`; docs at 7830a1cc (v0.66.0).
 
-## panel-describe-must-match-manifest
+## panel-describe-must-match-manifest-2
 A docked-panel plugin declares `ui@0.1` beside `commands@0.2` and `runtime.ui`, targets the `panel-plugin` world, and its `ui-provider.describe` must return the same declarations as the manifest.
 - status: draft
 - basis: Vendor reference, first-hand.
@@ -1049,7 +1049,7 @@ A plugin has no ambient file access: a named files permission works only togethe
     > matching app-approved folders; the guest has no ambient file access.
 - conditions: SolidCraft commit 7830a1cc (v0.66.0).
 
-## clock-fixed-without-permission
+## clock-fixed-without-permission-2
 Without the optional clock permission, a plugin's clock returns a fixed epoch rather than wall time.
 - status: draft
 - basis: One vendor document (the plugin test guide), first-hand on the host it documents but describing an experimental branch test build; not observed by us.
@@ -1229,7 +1229,7 @@ A plugin reaches the app's features through one function, `commands.run(command,
     > run: func(command: string, args: json) -> result<json, plugin-error>;
 - conditions: commit 7830a1cc. Which commands exist is not in this file.
 
-## importer-world-has-no-commands
+## importer-world-has-no-commands-2
 The `importer-plugin` world imports no `commands` and no `files`: an importer reads its input only through `source` and writes its result only through `design.write`, as SolidCraft design-file bytes, at most 1 MiB per call.
 - status: draft
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.
@@ -1246,7 +1246,7 @@ An importer's export `importer.import-file(entry, file, options)` returns, on su
     > result is the loss report: what could not be carried over, as JSON.
 - conditions: commit 7830a1cc. The loss report's schema is not in this file.
 
-## importer-sibling-files-need-input-folder
+## importer-sibling-files-need-input-folder-2
 An importer reads the file being imported with `source.read("", offset, len)` in chunks of at most 1 MiB; reading any other file (an assembly's parts) uses a path relative to that file's folder and needs the `input_folder` permission, and `source.resolve` finds a file whose name matches ignoring case.
 - status: draft
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.
@@ -1348,7 +1348,7 @@ The `folders@0.1` capability gives read-only access, chunked by offset and lengt
     > There is no write operation.
 - conditions: commit 7830a1cc.
 
-## unsupported-vs-invalid-input
+## unsupported-vs-invalid-input-2
 `plugin-error.unsupported(text)` is for input that is valid but that this plugin does not handle (a file with no solids, a newer file version, an unconverted feature, an option value it does not offer), with the text in the user's words; `invalid-input` is for input that is broken.
 - status: draft
 - basis: One source, first-hand: the WIT contract itself, read at commit 7830a1cc.

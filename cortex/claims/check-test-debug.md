@@ -539,7 +539,7 @@ Teardrop's README checks the built plugin folder with `solidcraft-cli plugin che
     > solidcraft-cli plugin check teardrop-holes solidcraft-cli plugin test teardrop-holes --require-cases
 - conditions: SolidCraft 0.53.0. Captured 2026-12-17.
 
-## test-case-file-format
+## test-case-file-format-2
 A Teardrop test case is a JSON file in the plugin folder's `tests/` with `entry`, `design` (the file name of a design in the same folder), `params` (picks given as `{"type": "face", "body", "point"}`, with or without `index`) and `expect`, which holds `reply.result` and `model` checks (`body_count`, `total.volume_mm3`, `bodies[].center_of_mass`).
 - status: draft
 - basis: One community plugin's test files, first-hand; we have not run them, so not shown which keys the runner requires.
