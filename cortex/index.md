@@ -18,5 +18,9 @@
 ## Patterns from community plugins
 - Claims: [[claims/community-patterns]]: what working community plugins and the template do that the docs do not say
 
+## Look and feel
+- Page: [[pages/plugin-design-language]]: how a plugin looks and reads like part of SolidCraft (words, placement, icons); the guide is `design-language/README.md`
+- Claims: [[claims/design-language]]: what the host draws, no styling hooks, case and wording, the host's icon parser, the app's icon style
+
 ## Open questions
 - [[questions/which-commands-capability-to-declare]]: target `commands@0.1` or `commands@0.2` in a new plugin?
