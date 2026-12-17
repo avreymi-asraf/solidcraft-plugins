@@ -22,13 +22,17 @@ The official Rust route needs three tools: Rust with the `wasm32-unknown-unknown
 
 ## build-wasm32-unknown-unknown-not-wasi
 A plugin must be built for `wasm32-unknown-unknown`, not a WASI target, because SolidCraft links no WASI and refuses a component that imports any WASI interface, including one pulled in by a `std` feature that needs it.
-- status: checked
-- basis: The vendor's own tutorial, first-hand, in the build step and the troubleshooting table, which quotes the `plugin check` error. Nothing run by us.
+- status: draft
+- basis: Two vendor documents at the same commit, both first-hand on the host's rule but from one vendor, so one line of evidence: the tutorial's build step and its troubleshooting table, which quotes the `plugin check` error; and the plugin reference's importer section, backed by `plugin check`'s "no WASI or network import" rule for every kind. Nothing run by us.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 5: build it"
     > Build for `wasm32-unknown-unknown`, not a WASI target: SolidCraft links no WASI, so a component that imports any is refused.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "When something goes wrong", row "component imports instance `wasi:...`"
     > The crate was built for a WASI target, or uses something in `std` that needs it.
-- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Importers", "Limits"
+    > Build it for `wasm32-unknown-unknown` and wrap it with `wasm-tools component new`: the host links no WASI, so a component that imports any is refused.
+  - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", first bullet
+    > with no WASI or network import
+- conditions: SolidCraft v0.66.0, commit 7830a1cc, docs captured 2026-12-17. The plugin reference writes the build instruction in its importer section; that it applies to every kind follows from `plugin check`'s rule and the tutorial, not from that section.
 
 ## wasm-tools-component-new-required
 The `cargo build` output is a core WebAssembly module, which must be turned into a component with `wasm-tools component new <module> -o <package>/<id>.wasm`; without that step `plugin check` reports "this is a core WebAssembly module, not a component".
@@ -87,16 +91,6 @@ To see the JSON an importer must write for a design, build that design with a co
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "An importer", paragraph before the code
     > `solidcraft-cli run box.json --save design.json`
 - conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
-
-## wasm32-unknown-unknown-no-wasi
-A plugin component is built for `wasm32-unknown-unknown` and wrapped with `wasm-tools component new`, because the host links no WASI and refuses a component that imports any.
-- status: checked
-- basis: Vendor reference, first-hand; stated in the importer section, and `plugin check` checks every kind for "no WASI or network import".
-  - [[sources/solidcraft-plugins-md-7830a1cc]], "Importers", "Limits"
-    > Build it for `wasm32-unknown-unknown` and wrap it with `wasm-tools component new`: the host links no WASI, so a component that imports any is refused.
-  - [[sources/solidcraft-plugins-md-7830a1cc]], "Checking and testing a plugin", first bullet
-    > with no WASI or network import
-- conditions: Docs at 7830a1cc (v0.66.0). The build instruction is written in the importer section; that it applies to every kind is supported by `plugin check`'s rule, not said outright.
 
 ## wit-locations
 The plugin WIT lives in the SolidCraft repository: `craft:plugin@0.2.0` with its worlds in `crates/craft-plugin/wit/plugin.wit`, the frozen 0.1 in `crates/craft-plugin/wit-0.1/plugin.wit`, and the additive `craft:host@0.1.0` (capabilities, limits) in `crates/craft-plugin/wit-host/plugin.wit`.
@@ -183,15 +177,20 @@ According to the test guide at 7830a1cc, the SolidCraft repository supplies the 
 - conditions: SolidCraft commit 7830a1cc (v0.66.0), as stated in this guide.
 
 ## rust-core-module-then-wasm-tools-component
-The community Rust template builds a plugin in two steps: `cargo build --release --target wasm32-unknown-unknown` makes a core WebAssembly module, and `wasm-tools component new` turns it into the component `plugin.wasm` that ships.
-- status: checked
-- basis: The template's own build scripts, first-hand for what it does; we have not run them.
+Three community Rust plugins, the template, Teardrop Holes and Gridfinity, all build in the same two steps: `cargo build --release --target wasm32-unknown-unknown` makes a core WebAssembly module, and `wasm-tools component new` wraps it into the component that ships, with no `cargo component`, no WASI target and no adapter.
+- status: draft
+- basis: Three separate authors' own build scripts or READMEs, each first-hand for its own method; they agree with each other and with the vendor's tutorial. We have run none of them.
   - [[sources/alpdmr-plugin-template-8eda628]], scripts/build.sh
     > cargo build --release --target wasm32-unknown-unknown
     > [...] wasm-tools component new target/wasm32-unknown-unknown/release/plugin.wasm -o "dist/$id/plugin.wasm"
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "What you need"
     > `wasm-tools`, which turns the built WebAssembly module into a component
-- conditions: Template at 8eda628: Rust stable, wit-bindgen 0.63, wasm-tools 1.263.0 in CI; no `cargo component`, no WASI target.
+  - [[sources/teardrop-holes-314b7d0]], `README.md`, section "Build and test"
+    > cargo build --release --target wasm32-unknown-unknown
+    > wasm-tools component new target/wasm32-unknown-unknown/release/teardrop_holes_src.wasm -o ../teardrop-holes/teardrop-holes.wasm
+  - [[sources/gridfinity-658edf9]], `build.sh` lines 6-7; README.md, "Build"
+    > ~/.cargo/bin/wasm-tools component new target/wasm32-unknown-unknown/release/gridfinity.wasm -o ../package/gridfinity/plugin.wasm
+- conditions: Template at 8eda628 (Rust stable, wit-bindgen 0.63, wasm-tools 1.263.0 in CI, WIT from SolidCraft 0.55.0); Teardrop Holes at 314b7d0 (wit-bindgen 0.63, edition 2024, WIT from SolidCraft 0.53.0); Gridfinity 1.7.6 at 658edf9 (host 0.53.0, toolchain versions not stated; shipped `plugin.wasm` 785,789 bytes). Captured 2026-12-17.
 
 ## rust-bindings-from-vendored-wit
 The template generates its Rust bindings with `wit_bindgen::generate!` from a copy of SolidCraft's `plugin.wit` kept in the repository's `wit/` folder, for the world `command-plugin`, and that copy is not to be edited.
@@ -286,15 +285,6 @@ A copy of the template made on Windows into a new Git repository loses `scripts/
     >    workflow then fails with "Permission denied": run `git update-index --chmod=+x scripts/build.sh`
 - conditions: Template at 8eda628, GitHub Actions running `scripts/build.sh` directly.
 
-## rust-core-wasm-then-component-new
-Teardrop is built as a core module for `wasm32-unknown-unknown` with `cargo build --release`, then wrapped into a component with `wasm-tools component new`; its README names no WASI target and no adapter.
-- status: checked
-- basis: The plugin author's build instructions in the README, first-hand for this author's method; we have not run the build.
-  - [[sources/teardrop-holes-314b7d0]], `README.md`, section "Build and test"
-    > cargo build --release --target wasm32-unknown-unknown
-    > wasm-tools component new target/wasm32-unknown-unknown/release/teardrop_holes_src.wasm -o ../teardrop-holes/teardrop-holes.wasm
-- conditions: wit-bindgen 0.63, Rust edition 2024, craft:plugin@0.2.0 from SolidCraft 0.53.0. Captured 2026-12-17.
-
 ## cargo-crate-shape
 Teardrop's crate is a `cdylib` with only `wit-bindgen` and `serde_json` as dependencies, an empty `[workspace]` table so it builds apart from any workspace around it, and a release profile tuned for size (`opt-level = "s"`, `lto`, `strip`); the shipped component is 155,990 bytes.
 - status: checked
@@ -318,14 +308,6 @@ Teardrop treats params, dialog values and every host command's arguments and rep
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `run`
     > let reply = commands::run(command, &args.to_string())?;
 - conditions: craft:plugin@0.2.0 (`run: func(command: string, args: json)`, json being a string). Captured 2026-12-17.
-
-## rust-core-module-wrapped-with-wasm-tools
-Gridfinity builds its component by compiling a core module for `wasm32-unknown-unknown` with cargo and then wrapping it with `wasm-tools component new`, with no cargo-component and no WASI target.
-- status: checked
-- basis: One community plugin's build script and README, first-hand for its own build; not built by us.
-  - [[sources/gridfinity-658edf9]], `build.sh` lines 6-7; README.md, "Build"
-    > ~/.cargo/bin/wasm-tools component new target/wasm32-unknown-unknown/release/gridfinity.wasm -o ../package/gridfinity/plugin.wasm
-- conditions: Gridfinity 1.7.6 (commit 658edf9), host 0.53.0, captured 2026-12-17. Toolchain versions are not stated. The resulting `plugin.wasm` in the released package is 785,789 bytes.
 
 ## wit-bindgen-without-default-features
 Gridfinity binds the host with `wit-bindgen` 0.63 with default features off and only `macros` and `realloc` on, with `serde_json` as its only other dependency.
