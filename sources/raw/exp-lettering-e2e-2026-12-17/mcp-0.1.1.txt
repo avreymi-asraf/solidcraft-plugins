@@ -1,0 +1,117 @@
+pass  add-defaults                                 must-work            ok          493 ms fuel     5293049 calls   19  
+pass  add-recessed-30deg                           must-work            ok          898 ms fuel    11359390 calls   19  
+pass  add-upside-down                              must-work            ok          929 ms fuel    12399733 calls   19  
+pass  add-upward                                   must-work            ok          441 ms fuel     3699135 calls   19  
+pass  add-downward                                 must-work            ok          616 ms fuel     6940208 calls   19  
+pass  add-arc-arch                                 must-work            ok         1321 ms fuel    17399613 calls   19  
+pass  add-arc-smile                                must-work            ok         1415 ms fuel    17804327 calls   19  
+pass  add-arc-tilted                               must-work            ok         1125 ms fuel    14659310 calls   19  
+pass  add-circle-top-outside                       must-work            ok         1107 ms fuel    13826075 calls   19  
+pass  add-circle-top-inside                        must-work            ok          826 ms fuel     9117702 calls   19  
+pass  add-circle-bottom                            must-work            ok         1586 ms fuel    19587469 calls   19  
+pass  add-circle-bottom-outside                    must-work            ok          769 ms fuel    10062596 calls   19  
+pass  add-circle-right                             must-work            ok          996 ms fuel     8785265 calls   19  
+pass  add-ring                                     must-work            ok          621 ms fuel     9935209 calls   22  
+pass  add-ring-inside                              must-work            ok          759 ms fuel    13769706 calls   22  
+pass  add-underline                                must-work            ok         1212 ms fuel    26020542 calls   21  
+pass  add-overline                                 must-work            ok         1694 ms fuel    37476243 calls   21  
+pass  add-line-fixed-length                        must-work            ok          854 ms fuel    16635498 calls   21  
+pass  add-arc-with-line                            must-work            ok          838 ms fuel    18695240 calls   24  
+pass  add-edge-front                               must-work            ok         1663 ms fuel    20387922 calls   21  
+pass  add-edge-back                                must-work            ok         1120 ms fuel    13907161 calls   21  
+pass  add-edge-left                                must-work            ok         1103 ms fuel    14800350 calls   21  
+pass  add-edge-wall                                must-work            ok         1451 ms fuel    17506632 calls   21  
+pass  add-edge-rim                                 must-work            ok          971 ms fuel    13301346 calls   21  
+pass  add-edge-rim-outside                         must-work            ok          836 ms fuel    11442214 calls   21  
+pass  add-cut-through                              must-work            ok         2159 ms fuel    10266073 calls   18  
+pass  add-cut-underline                            must-work            ok         1769 ms fuel     6077203 calls   19  
+pass  add-deep-raised                              must-work            ok          526 ms fuel     5401168 calls   19  
+pass  add-wall-front                               must-work            ok          847 ms fuel    12309999 calls   19  
+pass  add-wall-back                                must-work            ok          956 ms fuel    13801967 calls   19  
+pass  add-wall-left                                must-work            ok          538 ms fuel     5740891 calls   19  
+pass  add-bottom                                   must-work            ok         1310 ms fuel    17646943 calls   19  
+pass  add-cylinder                                 must-work            ok          575 ms fuel     7561088 calls   19  
+pass  add-cylinder-upward-recessed                 must-work            ok          566 ms fuel     6974799 calls   19  
+pass  add-cylinder-arc                             must-work            ok          546 ms fuel     9123464 calls   19  
+pass  add-cone                                     must-work            ok         2366 ms fuel     6131129 calls   19  
+pass  add-sphere                                   must-work            ok         7667 ms fuel     6695127 calls   19  
+pass  add-point-only                               must-work            ok         1205 ms fuel    12350391 calls   19  
+pass  add-hebrew                                   must-work            ok          755 ms fuel     8618208 calls   19  
+pass  add-mixed                                    must-work            ok         1033 ms fuel    13451351 calls   19  
+pass  add-arabic                                   must-work            ok         1283 ms fuel    17015727 calls   19  
+pass  add-chinese                                  must-work            ok         1107 ms fuel    15182673 calls   19  
+pass  add-hebrew-circle                            must-work            ok          599 ms fuel     8758391 calls   19  
+pass  add-two-lines                                must-work            ok         1446 ms fuel    21312505 calls   19  
+pass  add-bold                                     must-work            ok         1058 ms fuel    15180186 calls   19  
+pass  add-second                                   must-work            ok         1426 ms fuel    20638042 calls   19  
+pass  add-two-runs                                 must-work            ok          767 ms fuel    12294358 calls   19  
+pass  add-twice-same-spot                          out-of-scope         refused     721 ms fuel     7586662 calls   19  Lettering: [25, 15, 10] is not on a face of Body1: pick the face again, or give a point on
+pass  edit-text                                    must-work            ok         1326 ms fuel    18285067 calls   21  
+pass  edit-to-circle                               must-work            ok          836 ms fuel    10863859 calls   21  
+pass  edit-move                                    must-work            ok          945 ms fuel    10598946 calls   21  
+pass  edit-to-cut                                  must-work            ok         2773 ms fuel    10686728 calls   21  
+pass  edit-after-param-change                      must-work            ok         1535 ms fuel    19317112 calls   20  
+pass  edit-with-later-feature                      must-work            ok         2480 ms fuel    16432419 calls   21  
+pass  add-letter-spacing                           must-work            ok         1112 ms fuel    15059816 calls   19  
+pass  add-letter-spacing-closer-hebrew             must-work            ok         1182 ms fuel    17799789 calls   19  
+pass  add-letter-spacing-on-circle                 must-work            ok          698 ms fuel    10598709 calls   19  
+pass  refuse-letter-spacing-overlap                must-refuse-clearly  refused     210 ms fuel           - calls    -  Lettering: must be at least -3 mm, half the Size: any closer and the letters run into each
+pass  edit-only-letter-spacing                     must-work            ok          865 ms fuel    10676623 calls   20  
+pass  refuse-no-place                              must-refuse-clearly  refused     100 ms fuel           - calls    -  Lettering: is required
+pass  refuse-empty-text                            must-refuse-clearly  refused     232 ms fuel           - calls    -  Lettering: type the words to put on the part
+pass  refuse-off-the-face                          must-refuse-clearly  refused     306 ms fuel           - calls    -  Lettering: the words run off the face (92 of 256 points checked lie past its edge, over a 
+pass  refuse-missing-letters                       must-refuse-clearly  refused     225 ms fuel           - calls    -  Lettering: Liberation Sans has no letters for '你', '好': choose an installed font that has 
+pass  refuse-unknown-font                          must-refuse-clearly  refused     205 ms fuel           - calls    -  Lettering: command sketch.text failed: invalid parameters for `sketch.text`: invalid value
+pass  refuse-bold-built-in                         must-refuse-clearly  refused      92 ms fuel           - calls    -  Lettering: is not an available choice
+pass  refuse-cut-round                             must-refuse-clearly  refused     191 ms fuel           - calls    -  Lettering: Cut through works on flat faces: on a round face choose Raised or Recessed
+pass  refuse-tight-circle                          must-refuse-clearly  refused     219 ms fuel           - calls    -  Lettering: the curve is too tight for 6 mm letters on its inside: make the radius larger (
+pass  refuse-edge-missing                          must-refuse-clearly  refused      88 ms fuel           - calls    -  Lettering: is required
+pass  refuse-point-off-body                        must-refuse-clearly  refused     187 ms fuel           - calls    -  Lettering: [50, 30, 30] is not on a face of Body1: pick the face again, or give a point on
+pass  refuse-unknown-body                          must-refuse-clearly  refused     221 ms fuel           - calls    -  Lettering: there is no body named `Body9` in the design: pick the face again
+pass  refuse-too-deep                              must-refuse-clearly  refused     653 ms fuel           - calls    -  Lettering: the letters go right through the part at this depth and leave loose pieces: mak
+pass  refuse-too-long                              must-refuse-clearly  refused     122 ms fuel           - calls    -  Lettering: is too long
+pass  refuse-ring-cut                              must-refuse-clearly  refused     266 ms fuel           - calls    -  Lettering: the words run off the face (20 of 20 points checked lie past its edge, over a h
+pass  refuse-into-other-lettering                  must-refuse-clearly  refused     303 ms fuel           - calls    -  Lettering: the words run off the face (5 of 86 points checked lie past its edge, over a ho
+pass  add-along-edge-beside-lettering              must-work            ok          921 ms fuel    12172231 calls   20  
+pass  edit-none                                    must-refuse-clearly  refused     324 ms fuel           - calls    -  Lettering: there is no Lettering 1; the design has no lettering yet: add one first
+pass  edit-unknown                                 must-refuse-clearly  refused     225 ms fuel           - calls    -  Lettering: `lettering` is outside the dialog hook's available choices
+pass  edit-deleted                                 must-refuse-clearly  refused     279 ms fuel           - calls    -  Lettering: Lettering 1 is no longer in the design: its features were deleted or renamed. A
+pass  edit-only-direction                          must-work            ok          917 ms fuel    10703481 calls   20  
+pass  edit-only-draw-the-line                      must-work            ok          907 ms fuel    17381371 calls   22  
+pass  edit-only-line-width                         must-work            ok          799 ms fuel    17381458 calls   22  
+pass  edit-only-depth                              must-work            ok          849 ms fuel    10688153 calls   21  
+pass  edit-only-radius-on-circle                   must-work            ok          770 ms fuel    10837076 calls   19  
+pass  edit-only-letters-on-circle                  must-work            ok          796 ms fuel    10855241 calls   19  
+pass  edit-only-position-on-circle                 must-work            ok          839 ms fuel    10858192 calls   19  
+pass  irr-size-at-minimum                          must-work            ok          479 ms fuel     5331709 calls   19  
+pass  irr-size-just-below-minimum                  must-refuse-clearly  refused     102 ms fuel           - calls    -  Lettering: must be at least 0.01
+pass  irr-arc-radius-huge-negative                 must-refuse-clearly  refused     190 ms fuel           - calls    -  Lettering: must be at most 10 m either way; for words that hardly bend, choose Straight
+pass  irr-line-length-tiny                         must-refuse-clearly  refused     207 ms fuel           - calls    -  Lettering: must be 0 (as long as the words), or between 0.01 mm and 100 m
+pass  irr-size-nan-string                          must-refuse-clearly  refused      78 ms fuel           - calls    -  Lettering: must be of type number
+pass  irr-edit-called-like-add                     must-work            ok          429 ms fuel     2865598 calls   22  
+pass  irr-add-with-extra-fields                    must-refuse-clearly  refused     117 ms fuel           - calls    -  Lettering: is not an input of this entry
+pass  irr-edit-place-empty                         must-work            ok         1429 ms fuel    16491636 calls   21  
+pass  irr-text-blank-tabs-newlines                 must-refuse-clearly  refused     205 ms fuel           - calls    -  Lettering: type the words to put on the part
+pass  irr-text-one-combined-letter-circle          must-work            ok          418 ms fuel     3319383 calls   19  
+pass  irr-text-500-flat                            must-refuse-clearly  refused     102 ms fuel           - calls    -  Lettering: is too long
+pass  irr-text-emoji                               must-refuse-clearly  refused     196 ms fuel           - calls    -  Lettering: Liberation Sans has no letters for '😀': choose an installed font that has them 
+pass  irr-text-bidi-digits-arc                     must-work            ok         1338 ms fuel    18541405 calls   19  
+pass  irr-text-quotes-backslash                    must-work            ok          758 ms fuel    12004440 calls   19  
+pass  irr-edit-repeat-3                            must-work            ok         2329 ms fuel    11220257 calls   19  
+pass  irr-edit-param-renamed                       must-work            ok          586 ms fuel     6057251 calls   20  
+pass  irr-edit-folder-holds-body                   must-work            ok          656 ms fuel    10846565 calls   20  
+pass  irr-edit-sketch-reused                       must-refuse-clearly  refused     325 ms fuel           - calls    -  Lettering: Edit builds Lettering 1 again, and that would delete Stamp too: it is built on 
+pass  irr-edit-body-renamed                        must-work            ok          625 ms fuel    10713071 calls   20  
+pass  irr-edit-after-height-change                 must-work            ok          780 ms fuel    10703667 calls   20  
+pass  irr-add-feature-named-lettering-1            must-work            ok          816 ms fuel    11869586 calls   19  
+pass  irr-point-in-air-cylinder                    must-refuse-clearly  refused     205 ms fuel           - calls    -  Lettering: [0, -20, 100] is not on a face of Body1: pick the face again, or give a point o
+pass  irr-face-index-no-point-wall                 must-work            ok          600 ms fuel     6391441 calls   19  
+pass  irr-edge-perpendicular                       must-refuse-clearly  refused     218 ms fuel           - calls    -  Lettering: that edge or curve is already the face's border here, or lies edge-on to the fa
+pass  irr-fillet-face-too-small                    out-of-scope         ok          615 ms fuel     3439238 calls   19  
+pass  irr-circle-radius-smaller-than-letters       must-refuse-clearly  refused     222 ms fuel           - calls    -  Lettering: the words are longer than the circle they follow, so they would run all the way
+pass  irr-gap-larger-than-face                     must-refuse-clearly  refused     256 ms fuel           - calls    -  Lettering: the words run off the face (148 of 148 points checked lie past its edge, over a
+pass  irr-narrow-strip                             must-work            ok         1838 ms fuel    26198101 calls   19  
+pass  irr-many-bodies-point-only                   must-work            ok          330 ms fuel    21276498 calls  149  
+pass  irr-cut-hollow-box                           must-work            ok          910 ms fuel     6003481 calls   18  
+
+115 passed, 0 failed

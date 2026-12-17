@@ -8,8 +8,9 @@ use serde_json::{Map, Value, json};
 
 /// The fields the hook fills from a saved lettering. The picks (`place`, `edge`) stay empty:
 /// left empty, the lettering keeps its face and edge.
-const FIELDS: [&str; 15] =
-    ["text", "size", "font", "style", "relief", "depth", "line", "direction", "radius", "position", "letters", "gap", "show_line", "line_width", "line_length"];
+const FIELDS: [&str; 16] = [
+    "text", "size", "letter_spacing", "font", "style", "relief", "depth", "line", "direction", "radius", "position", "letters", "gap", "show_line", "line_width", "line_length",
+];
 
 pub fn update(entry: &str, values: &Value) -> Result<Value, PluginError> {
     if entry != "edit" {
@@ -38,6 +39,13 @@ pub fn update(entry: &str, values: &Value) -> Result<Value, PluginError> {
     let (names, settings) = live.iter().find(|(names, _)| Some(names.n) == wanted).unwrap_or(last);
     let mut reply = Map::new();
     reply.insert("lettering".into(), json!({"choices": choices, "default": names.group}));
+    // SolidCraft fills the first pick field with the face selected when the dialog opens, so
+    // Move to can start filled. A hint under it says what that does; the preview shows it. (A
+    // `value` that empties it would also undo every spot the person clicks: the hook is called
+    // with the same values either way.)
+    if values["place"].as_array().is_some_and(|a| !a.is_empty()) {
+        reply.insert("place".into(), json!({"hint": "The words move to this spot. Clear it to keep them where they are."}));
+    }
     for key in FIELDS {
         if let Some(v) = settings.get(key)
             && !v.is_null()

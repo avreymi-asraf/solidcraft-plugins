@@ -241,7 +241,7 @@ impl Made {
             json!({"command": "parameters.change", "params": {"name": self.parameters["text"], "expression": "'New words'"}, "does": "changes the words; the lettering follows"}),
             json!({"command": "parameters.change", "params": {"name": self.parameters["size"], "expression": format!("{} mm", round6(s.size * 1.5))}, "does": "changes the size of the letters"}),
         ];
-        next.push(json!({"command": "lettering.edit", "params": {"lettering": self.name, "line": "circle", "radius": 30}, "does": "changes anything else (line, side, relief, face, font); as a script: plugin.run with entry edit"}));
+        next.push(json!({"command": "lettering.edit", "params": {"lettering": self.name, "line": "circle", "radius": 30}, "does": "changes anything else (place, line, side, relief, spacing, font). MCP: call_command id `lettering.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params"}));
         json!({
             "lettering": self.name,
             "body": self.body,
@@ -622,7 +622,7 @@ fn words(names: &Names, s: &Settings, guide: &str, layout: &Layout, spot: &Spot)
             "bold": s.style.bold(),
             "italic": s.style.italic(),
             "reverse": layout.reverse,
-            "letter_spacing": if layout.spacing > 1e-4 { json!(format!("{:.4} * {}", layout.spacing, names.size)) } else { json!(0) },
+            "letter_spacing": letter_spacing(layout.spacing, s.spacing, &names.size),
         }),
     )?;
     let link = reply["link"].as_str().ok_or_else(|| PluginError::Trap(format!("sketch.text gave no link: {reply}")))?.to_string();
@@ -643,6 +643,20 @@ fn words(names: &Names, s: &Settings, guide: &str, layout: &Layout, spot: &Spot)
         ));
     }
     Ok((link, warnings))
+}
+
+/// The extra room between letters, as SolidCraft's `letter_spacing` takes it: what a curve needs
+/// (`auto`, in letter sizes, so it follows the Size parameter) plus what the person asked for, in mm.
+fn letter_spacing(auto: f64, extra: f64, size: &str) -> Value {
+    let auto = (auto > 1e-4).then(|| format!("{auto:.4} * {size}"));
+    let extra = (extra.abs() > 1e-9).then(|| round6(extra));
+    match (auto, extra) {
+        (Some(a), Some(e)) if e < 0.0 => json!(format!("{a} - {}", -e)),
+        (Some(a), Some(e)) => json!(format!("{a} + {e}")),
+        (Some(a), None) => json!(a),
+        (None, Some(e)) => json!(e),
+        (None, None) => json!(0),
+    }
 }
 
 /// Draws the shown line: a strip under straight words, a curved strip under arched words, a

@@ -213,6 +213,10 @@ pub fn current_settings(names: &Names, record: &Value, params: &[Value]) -> Valu
     if !settings.is_object() {
         settings = json!({});
     }
+    // Saved before Letter spacing existed (0.1.0): none.
+    if settings.get("letter_spacing").is_none() {
+        settings["letter_spacing"] = json!(0);
+    }
     if let Some(p) = find(params, &names.text)
         && let Some(t) = p["text"].as_str()
     {

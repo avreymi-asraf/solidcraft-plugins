@@ -197,9 +197,12 @@ def mcp_measure(mcp):
 
 
 def contains(have, want):
-    """Whether `have` holds every key and value of `want`: objects key by key, numbers within 1e-6."""
+    """Whether `have` holds every key and value of `want`: objects key by key, lists item by item
+    (same length), numbers within 1e-6."""
     if isinstance(want, dict):
         return isinstance(have, dict) and all(k in have and contains(have[k], v) for k, v in want.items())
+    if isinstance(want, list):
+        return isinstance(have, list) and len(have) == len(want) and all(contains(h, w) for h, w in zip(have, want))
     if isinstance(want, (int, float)) and not isinstance(want, bool) and isinstance(have, (int, float)):
         return abs(have - want) <= 1e-6
     return have == want
