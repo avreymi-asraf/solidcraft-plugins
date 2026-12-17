@@ -18,13 +18,13 @@ A plugin keeps nothing in memory between runs: every invocation is a fresh insta
 - **Size.** The main document at most 16 MiB, read in parts, since a command result is at most 1 MiB ([[claims/plugin-contract#design-storage-setup]]).
 - **Not yet read by exporters** ([[claims/plugin-contract#exporter-gets-no-plugin-data]]).
 
-The community use is to keep each part's settings in the design so an edit entry can rebuild it ([[claims/community-patterns#per-part-settings-kept-in-design-storage]], [[claims/community-patterns#plugin-settings-in-design-storage]]): the stand-in for the custom feature types the host does not offer ([[claims/plugin-contract#plugin-emits-native-features-only]]).
+The community use is to keep each part's settings in the design so an edit entry can rebuild it ([[claims/community-patterns#per-part-settings-kept-in-design-storage]], [[claims/community-patterns#plugin-settings-in-design-storage]]): the stand-in for persistent custom feature types, which the host's initial plugin boundary does not promise ([[claims/plugin-contract#plugin-emits-native-features-only]]).
 
 ## User settings
 At most 128 keys and 64 KiB of compact JSON per plugin, written only by a non-read entry, outside the design and its undo history; a commit racing another run fails with `user_storage_conflict` and the whole call must be retried ([[claims/plugin-contract#user-storage-budget]]). A settings-only entry must therefore be `edit`, though it leaves the design unchanged ([[claims/plugin-contract#read-entry-cannot-write]]).
 
 ## Where the docs differ
-The test guide at the same commit says persistent guest storage is not implemented and that nothing writes a design's plugin data yet ([[claims/plugin-contract#not-implemented-at-7830a1cc]], [[claims/plugin-contract#plugin-data-kept-in-design]]), while the plugin reference and the book describe `storage@0.1` writing it, and Gridfinity used it on 0.53.0. The test guide's "persistent guest storage" may mean guest memory kept between runs, which every other source also rules out ([[claims/plugin-contract#no-state-between-runs]]); its "nothing writes it yet" cannot be read that way. See [[questions/test-guide-describes-which-build]].
+The test guide at the same commit says persistent guest storage is not implemented and that nothing writes a design's plugin data yet ([[claims/plugin-contract#not-implemented-at-7830a1cc]], [[claims/plugin-contract#plugin-data-kept-in-design]]), while the plugin reference and the book describe `storage@0.1` writing it, and Gridfinity used it on 0.53.0. The test guide's "persistent guest storage" may mean guest memory kept between runs, which the runtime reference also rules out ([[claims/plugin-contract#no-state-between-runs]]); its "nothing writes it yet" cannot be read that way. See [[questions/test-guide-describes-which-build]].
 
 ## Related
 - [[pages/panels-and-workspaces]]: panels rebuild their data from storage.
