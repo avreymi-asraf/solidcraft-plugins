@@ -46,6 +46,21 @@ SCCLI=/path/to/solidcraft-cli tools/cloud-app/scmcp.py \
   -- --connect 127.0.0.1:7878 --token "$TOKEN" --allow-path /tmp/plug
 ```
 
+## Record what a plugin looks like in use
+
+`record.py` keeps frames while you drive the app and turns them into a GIF or a close-up still
+(the plugin-interfaces deck's recordings were made with it):
+
+```python
+import sys; sys.path.insert(0, 'tools/cloud-app'); from record import *
+rec('sprockets'); click(1316, 145); snap(1500)      # act, then keep a frame for 1.5 s
+gif('sprockets', crop=(0, 60, 1600, 870), width=960)  # -> /tmp/record/out/sprockets.gif
+```
+
+Wait out previews (8 to 20 s here) before `snap`, keep the pointer on the dialog header, and look
+at a fresh screenshot before each click. The GIF palette is built from all frames without
+dithering, so small coloured details (previews, the view cube, icons) survive.
+
 ## Install a plugin through the GUI
 
 Gear icon (1237,17) › Plugins (425,671) › Install plugin… › `ui.sh pickfile /path/plugin.zip`

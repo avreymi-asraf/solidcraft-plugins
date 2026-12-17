@@ -22,6 +22,8 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 
 Designing the entries themselves (names, descriptions, replies, refusals) so that both a person and an agent can use them is covered in [references/agent-friendly-ui.md](references/agent-friendly-ui.md).
 
+Making it look and speak like SolidCraft (words, placement, dialogs, panels, icons, option pictures) is covered in [design-language/README.md](../../../design-language/README.md): draw icons for modes to the app's rules and check them with `check_icons.py`, render pictures of things with SolidCraft itself (`design-language/kit/render_options.py`), and record the dialog in use with `tools/cloud-app/record.py` to judge it.
+
 ## Toolchain
 
 - **Getting the CLI.** GitHub release downloads and `gh api` are refused from the sandbox. The PyPI `solidcraft` wheel is pure Python and downloads the CLI from those same GitHub releases, so it doesn't help either. What works is building from source:
