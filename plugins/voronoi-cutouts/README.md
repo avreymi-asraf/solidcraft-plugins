@@ -46,9 +46,21 @@ Needs Rust with `wasm32-unknown-unknown` and `wasm-tools` (built with Rust 1.97,
 The mock host (`../../tools/mock-host`) runs the component with wasmtime, answers its commands with
 made-up replies and draws what it sketched; see its source header.
 
-Status (0.1.2, 2026-12-17): `plugin check` passes and `plugin test --require-cases` passes 6 of 6
+Status (0.1.3, 2026-12-17): `plugin check` passes and `plugin test --require-cases` passes 6 of 6
 on solidcraft-cli 0.67.0. Tested by hand in SolidCraft v0.66.0 on Windows: both ribbon buttons open
 their dialogs, the live preview and hint work, and three panels and a cutout in one design all
 finish. Two bugs only the UI showed are fixed: a `ribbon_groups` button that opened nothing (0.1.1),
 and fixed feature names that broke a second run in one design (0.1.2; `tests/panel-second-in-design.json`
 now guards it).
+
+0.1.3 fixes what the e2e cases (`e2e/cases.json`, run with `../../tools/e2e/e2e.py`) found; all 40
+pass through the CLI:
+- Holes keep half a wall clear of the window's edge, so a panel with no border stays in one piece.
+- A panel or cut where no hole fits is refused ("no hole fits: ..."), and the dialog's hint says so,
+  instead of making a plain plate and reporting success.
+- The cut checks the window against the face's outer edge (from `model.edges`): a point off the
+  face, or a window that reaches past the edge, is refused. Curved edges are checked as two chords;
+  holes already in the face are not checked.
+- A face picked with an index and no point gets the pattern at the face's centre.
+- The grid search visits only squares inside the grid, so a long thin window stays inside the
+  dialog hook's 10M fuel budget.

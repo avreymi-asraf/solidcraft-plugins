@@ -72,3 +72,14 @@ Host calls grow at one per cell. At 200 cells it's at 210 of the 256 allowed, so
 - **A must-work case needs a body count** (`bodies_added`). Without it, "the panel fell apart into 5 pieces" passed as ok.
 - **Isolate cases.** In MCP a leaked tab changed a result (15 bodies instead of 1), and the app's 32-tab limit stopped the run.
 - **Routes differ between versions.** 0.67 bridged MCP doesn't know `voronoi-cutouts.panel`, and neither does the CLI, so `plugin.run` is the one route that works in both.
+
+## Follow-up: fixes in Voronoi Cutouts 0.1.3 (same day)
+
+All 10 failures were fixed in the plugin, and the e2e cases rerun through the CLI (solidcraft-cli 0.67.0, Linux): 40 pass, 0 fail. `plugin test` 6/6 after updating three expected volumes (holes now keep half a wall from the window edge, so plates keep more material; hole counts unchanged).
+
+- Root cause of the split and vanished panels: holes were clipped to the window but not pulled back from its edge, so with border 0 they reached the plate's edge. Fix: the window edge is treated like a neighbour (gap/2).
+- 0-hole patterns are refused with "no hole fits", in the run and in the dialog hint. A dialog hook cannot turn Run off (only `visible`, `enabled`, `choices`, `default`, `value`, `hint` patches), so the hint and the run's refusal are the only signals.
+- `model.faces` gives no face boundary. The face's outer edge comes from `model.edges`: an edge's `name` is its two faces' names joined by `|`, with `start`, `mid`, `end` points; chained into loops, the largest is the outer edge.
+- Face indexes differ between the mock (index 4 = top) and the real CLI on `tests/block.json` (0 = `F1:+z` top, 4 = `F1:+x`, a 60x10 side). The case cut-face-index-no-point used 4 and now uses 0; on 4 the 60x40 window is rightly refused.
+- Reclassified with the plugin's owner's reasoning: panel-cells-1-border-0-sharp and panel-strip-1000x1 now make one valid body (a frame, a ladder), so they are must-work; cut-strip-1-cell-relax-20 (a 1000 mm window on a 100 mm face) is must-refuse, and cut-strip-in-face-relax-20 (90x1) keeps the fuel check (665k fuel, was over 10M).
+- Grid::ring visited the whole (2r+1)^2 block per ring and skipped the out-of-grid squares one by one: quadratic on a one-row grid. It now visits only in-grid squares.

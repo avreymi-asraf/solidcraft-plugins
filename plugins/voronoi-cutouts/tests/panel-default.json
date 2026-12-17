@@ -3,8 +3,8 @@
   "description": "The form's defaults: a 120 x 80 x 3 mm plate with 40 rounded holes. The volume is the plate's less the holes' exact rounded area times the thickness, as the plugin computes it.",
   "params": {},
   "expect": {
-    "reply": {"result": {"holes": 40, "volume_mm3": 13184.511}},
-    "model": {"body_count": 1, "total": {"volume_mm3": 13184.511}},
+    "reply": {"result": {"holes": 40, "volume_mm3": 14286.001}},
+    "model": {"body_count": 1, "total": {"volume_mm3": 14286.001}},
     "tolerance": 0.0001
   }
 }

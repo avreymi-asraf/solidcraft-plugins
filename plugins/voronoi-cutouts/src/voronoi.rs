@@ -76,14 +76,19 @@ pub fn relaxed(seeds: &[P], width: f64, height: f64) -> Vec<P> {
 }
 
 /// Each seed's Voronoi cell within the window, pulled back `gap / 2` from each neighbour so two
-/// neighbouring holes are `gap` apart. A cell that vanishes is an empty list.
+/// neighbouring holes are `gap` apart, and `gap / 2` from the window's edge, so a hole never
+/// reaches the edge (a panel with no border stays in one piece). A cell that vanishes is an
+/// empty list.
 ///
 /// Seeds are bucketed in a grid of about one seed per square, and each cell is cut by the seeds
 /// in rings of squares around its own, nearest rings first, until a ring is too far away to cut
 /// it any more. That keeps the work linear in the number of seeds, which matters because the
 /// dialog hook that previews the pattern has a budget of 10 million instructions.
 pub fn cells(seeds: &[P], width: f64, height: f64, gap: f64) -> Vec<Vec<P>> {
-    let (hw, hh) = (width / 2.0, height / 2.0);
+    let (hw, hh) = ((width - gap) / 2.0, (height - gap) / 2.0);
+    if hw <= 0.0 || hh <= 0.0 {
+        return vec![Vec::new(); seeds.len()];
+    }
     let window = vec![[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
     let grid = Grid::new(seeds, width, height);
     seeds
@@ -165,19 +170,27 @@ impl Grid {
         (i, j)
     }
 
-    /// The seeds in the squares exactly `ring` squares (Chebyshev) from square (ci, cj).
+    /// The seeds in the squares exactly `ring` squares (Chebyshev) from square (ci, cj). Only the
+    /// squares inside the grid are visited, so a long thin window (one row of many squares) costs
+    /// a few squares per ring, not the whole (2·ring + 1)² block.
     fn ring(&self, ci: usize, cj: usize, ring: usize, out: &mut Vec<usize>) {
-        let r = ring as i64;
-        for dj in -r..=r {
-            for di in -r..=r {
-                if di.abs() != r && dj.abs() != r {
-                    continue;
-                }
-                let (i, j) = (ci as i64 + di, cj as i64 + dj);
-                if i < 0 || j < 0 || i >= self.cols as i64 || j >= self.rows as i64 {
-                    continue;
-                }
-                out.extend_from_slice(&self.buckets[j as usize * self.cols + i as usize]);
+        let (ci, cj, r) = (ci as i64, cj as i64, ring as i64);
+        let (cols, rows) = (self.cols as i64, self.rows as i64);
+        let mut take = |i: i64, j: i64| out.extend_from_slice(&self.buckets[(j * cols + i) as usize]);
+        if r == 0 {
+            take(ci, cj);
+            return;
+        }
+        let (i0, i1) = ((ci - r).max(0), (ci + r).min(cols - 1));
+        for j in [cj - r, cj + r] {
+            if (0..rows).contains(&j) {
+                (i0..=i1).for_each(|i| take(i, j));
+            }
+        }
+        let (j0, j1) = ((cj - r + 1).max(0), (cj + r - 1).min(rows - 1));
+        for i in [ci - r, ci + r] {
+            if (0..cols).contains(&i) {
+                (j0..=j1).for_each(|j| take(i, j));
             }
         }
     }
@@ -366,7 +379,9 @@ mod tests {
         // (convex polygons: checked on their corner points against the other's edges).
         for h in &a {
             let core = inset(&h.points, p.rounding).unwrap();
-            assert!(core.iter().all(|q| q[0].abs() <= 50.0 - p.rounding + 1e-6 && q[1].abs() <= 30.0 - p.rounding + 1e-6));
+            // Half a wall clear of the window's edge.
+            let (x, y) = (50.0 - p.wall / 2.0 - p.rounding, 30.0 - p.wall / 2.0 - p.rounding);
+            assert!(core.iter().all(|q| q[0].abs() <= x + 1e-6 && q[1].abs() <= y + 1e-6));
             assert!(area(&h.points) > 0.0, "counter-clockwise");
         }
         for (i, h) in a.iter().enumerate() {
@@ -406,11 +421,14 @@ mod tests {
 
     #[test]
     fn grid_search_gives_the_same_cells_as_checking_every_seed() {
-        for (n, seed) in [(1, 1), (2, 3), (17, 5), (150, 9)] {
-            let seeds = scatter(90.0, 40.0, n, seed);
-            let fast = cells(&seeds, 90.0, 40.0, 2.0);
+        // The last two are long strips: one row of many grid squares.
+        for (w, h, n, seed) in [(90.0, 40.0, 1, 1), (90.0, 40.0, 2, 3), (90.0, 40.0, 17, 5), (90.0, 40.0, 150, 9), (1000.0, 4.0, 1, 2), (1000.0, 4.0, 200, 4)] {
+            let seeds = scatter(w, h, n, seed);
+            let fast = cells(&seeds, w, h, 2.0);
+            // The window less half the gap all round.
+            let (x, y) = (w / 2.0 - 1.0, h / 2.0 - 1.0);
             for (i, cell) in fast.iter().enumerate() {
-                let mut slow = vec![[-45.0, -20.0], [45.0, -20.0], [45.0, 20.0], [-45.0, 20.0]];
+                let mut slow = vec![[-x, -y], [x, -y], [x, y], [-x, y]];
                 for (j, &o) in seeds.iter().enumerate() {
                     if j != i && slow.len() >= 3 {
                         let s = seeds[i];
