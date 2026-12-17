@@ -529,7 +529,7 @@ Teardrop's README says the expected volumes (and some centres of mass) of all it
 
 ## host-tests-as-json-cases-in-package
 Gridfinity keeps host tests as JSON files in `package/<id>/tests/`, each naming an `entry`, its `params`, optionally a `design` file to start from, and an `expect` of either the model (body count and/or total volume, with a `tolerance` in some cases) and optionally a `reply`, or an error (kind and message), and runs them with `solidcraft-cli plugin test package/<id>`.
-- status: draft
+- status: checked
 - basis: One community plugin's README and its test files, first-hand for its own use; we did not run them.
   - [[sources/gridfinity-658edf9]], README.md, "Build", last paragraph
     > `solidcraft-cli plugin test package/gridfinity` runs each one on the real host and checks the body count and volume.
@@ -588,7 +588,7 @@ Gridfinity's author reports that the volumes SolidCraft 0.41.0 gave for plugin r
 
 ## cli-builds-from-source
 `solidcraft-cli` can be built from the public upstream source with `cargo build -p solidcraft-cli`; the tree is all Rust, the pinned toolchain installs itself, and the plate-maker example then passes `plugin check` and `plugin test --require-cases`.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Routes to a CLI in the sandbox" and "Building and testing the official plate-maker example"
 - conditions: upstream 641e72b7 (0.67.0), Rust 1.99.1, Linux x86_64, 4 cores and 15 GB RAM: about 35 minutes (34m59s) with `-j3`; a build at default parallelism, run beside `cargo install wasm-tools`, was killed (SIGKILL). 2026-12-17.
@@ -603,7 +603,7 @@ The `solidcraft` package on PyPI is pure Python and downloads `solidcraft-cli` f
 ## mcp-server-file-scope
 The SolidCraft MCP server reads plugin packages only inside its allowed folders (the open design's folder, folders it opened or saved designs in, its recovery and scratch folders, and each `--allow-path DIR`), so `plugin.check` on another folder was refused, with the allowed folders listed and `--allow-path DIR` named as the way to add one.
 - status: draft
-- basis: Our own experiment, first-hand for `plugin.check`; the folder list and that `plugin.install` is scoped the same way come from the vendor's MCP doc as summarised in the record, not from a run.
+- basis: Our own experiment, first-hand for `plugin.check`; the folder list comes from the vendor's MCP doc as summarised in the record. How `plugin.install` is scoped is not in this source.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
     > allow another folder with `--allow-path DIR`
 - conditions: SolidCraft v0.66.0 on Windows, MCP server as configured in the Claude desktop app, 2026-12-17.
@@ -631,14 +631,14 @@ Drawing what a geometry plugin sketched (the mock host's SVG) caught a bug unit 
 
 ## fillet-batch-and-exact-volumes-confirmed
 In a real `plugin test` run, one `sketch.fillet` call rounded the 240 corners of a 40-hole panel, and the volumes the plugin computed by its own arithmetic for exact fillets matched SolidCraft's measured volumes within 1e-4.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text item 10
 - conditions: solidcraft-cli 0.67.0 (upstream 641e72b7), Linux x86_64, 2026-12-17.
 
 ## mcp-error-carries-last-log-lines
 Over MCP, the error text of at least one failed plugin run carried the last lines the plugin logged, so the agent got the plugin's own log without asking for it: FDM Threads' `diagnostics` refusal went on with "The last lines the plugin logged before it stopped:" and a `warn:` line.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand, one plugin; the vendor's book describes the same for the app ([[claims/check-test-debug#failure-shows-last-three-log-lines]]).
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 7, sweep
     > fdm90-threads.diagnostics | "FDM Threads: select the inside of a hole (or the outside of a shaft) first\nThe last lines the plugin logged before it stopped:\nwarn: selection:

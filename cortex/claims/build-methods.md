@@ -343,14 +343,14 @@ Gridfinity's release build sets `RUSTFLAGS="--remap-path-prefix=$HOME=~"`, so th
 
 ## build-needs-pinned-toolchain-target
 A plugin build under a Rust toolchain without the `wasm32-unknown-unknown` target fails with `error[E0463]` (in our run, on crate `zmij`: no `wasm32-unknown-unknown` std); selecting a toolchain that has it (here `RUSTUP_TOOLCHAIN=1.99.1`) fixes it.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "Voronoi Cutouts"
 - conditions: sandbox where `stable` had only the host target and 1.99.1 (installed by SolidCraft's rust-toolchain.toml) had wasm32. 2026-12-17.
 
 ## component-imports-only-used-interfaces
 Two Rust components built for SolidCraft (the official plate-maker example and Voronoi Cutouts, `command-dialog-plugin`, wit-bindgen 0.63) each import only `types` and `commands`, plus their exports: the component imports only the interfaces the plugin uses, not the whole world. Whether SolidCraft then asks for fewer grants is not tested.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: `wasm-tools component wit` on two built components. Whether SolidCraft relies on this is not tested.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 1 and 3
 - conditions: wit-bindgen 0.63.0, wasm-tools 1.264.0, rustc 1.97.0, Linux x86_64, 2026-12-17.

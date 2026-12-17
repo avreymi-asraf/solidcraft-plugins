@@ -176,7 +176,7 @@ A dialog hook that recomputes a plugin's geometry to preview it can exceed the h
 
 ## mcp-argument-errors-name-the-fix
 Over MCP, a call whose arguments do not fit the entry's schema is refused before the plugin runs with a message that names the tool and the fault: an unknown argument together with the full list of the entry's arguments, a wrong type with the type expected (both seen as JSON-RPC error `-32602`), or a missing required argument by name (its error code not recorded).
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the replies as the CLI gave them, for several plugins.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 4, "bad arg strict" and "wrong type"
     > "message": "mcp-plus.run: unknown argument `extra`; its arguments are: code"
@@ -197,7 +197,7 @@ In the MCP tool list, a plugin tool's `description` is a fixed host preamble (th
 
 ## tool-descriptions-same-across-entries
 With the 78 Workshop plugins installed, 43 of the 72 plugins that had tools gave every one of their tools the same `description` apart from the entry's name (this count includes plugins with a single tool), so a plugin's tool description says nothing about the entry itself.
-- status: draft
+- status: checked
 - basis: Our own measurement over the saved tool list, first-hand (`report.py`, which removes the "Runs the entry `...`" phrase and compares).
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 3
     > plugins whose tool descriptions differ only in the entry name 43 of 72

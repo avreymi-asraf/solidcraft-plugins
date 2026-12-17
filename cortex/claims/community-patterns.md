@@ -102,7 +102,7 @@ Teardrop treats a `solid.extrude` reply whose `changed_bodies` is missing or emp
 
 ## invalid-input-names-the-pick
 Teardrop reports a user's mistake as `invalid_input` naming the field, a per-pick one on the pick (`faces[i]`), with a sentence that mostly says what is wrong and in a few cases what to do ("pick a face of a body", "pick it again"); it uses `trap` only for host replies it cannot use, but reports some unusable host replies (a face with no normal, centroid, bounding box or name) as `invalid_input` on the pick too.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand; its refusal test cases match on words of the message.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`let field = format!("faces[{i}]")`), `invalid`, `run`, `first_curve`
     > PluginError::InvalidInput(FieldFailure { field: field.into(), reason: reason.to_string() })
@@ -266,13 +266,13 @@ In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdow
 
 ## ui-test-finds-what-cli-tests-miss
 `plugin test` passed every case while the plugin failed in the app's UI twice: a ribbon group button that opened nothing, and fixed feature names that broke a second run in one design. Our conclusion, not the record's: test each plugin in the real UI too, including running each entry twice in one design.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: CLI results and UI results for the same builds.
   - [[sources/experiment-voronoi-cutouts-2026-12-17]], Text items 10, 11 and 12
 - conditions: solidcraft-cli 0.67.0 and SolidCraft v0.66.0, 2026-12-17.
 
 ## form-reopening-edit-blocks-agents
-OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and both edit entries failed over MCP with `interactive_required`; for OmiGears this left an agent no way to change the gear, since `spur` takes no argument that names an existing gear (`record` was refused as unknown). For First Gear Maker other routes were not checked.
+OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and both edit entries failed over MCP with `interactive_required`; for OmiGears neither the edit entry nor `spur`'s arguments gave the agent a way to change the existing gear (`spur` has no argument that names one; `record` was refused as unknown). Other OmiGears tools and First Gear Maker's other routes were not tried.
 - status: draft
 - basis: Our own experiment, first-hand: the calls in order and their replies, and the edit entry's schema.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
@@ -303,7 +303,7 @@ Entries that act on what is selected in the plugin's own panel refused an agent'
 
 ## refusal-lists-next-steps
 TopOpt 0.13.0's `optimize`, called by an agent before setup, refused with every missing setup step in one message (three); in the same spirit, Go/No-Go 0.5.2's `check` marked a requirement on a body not made yet as pending, naming the entry that removes it and the bodies that do exist.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand: the two replies.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, TopOpt first attempt
     > "TopOpt: not ready yet: choose the design body; add at least one support; add at least one load"
