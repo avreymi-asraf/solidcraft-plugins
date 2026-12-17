@@ -15,7 +15,7 @@ says it plainly: *"No styling hooks of any kind. No colours, sizes, fonts, margi
 alignment, classes or custom drawing."* The upstream generator even refuses a prop named `color`,
 `size`, `font`, `margin`, `padding`, `width`, `height`, `style` or `class`.
 
-So a plugin looks native for free, **or it looks foreign through the five things it does
+So a plugin looks native for free, **or it looks foreign through the things it does
 control**:
 
 | You control | Gets it right | Section |
@@ -24,7 +24,8 @@ control**:
 | Placement: which tab, group, menu, panel zone | Next to the built-in tools of the same kind | [Placement](#2-placement) |
 | Structure: dialog fields, sections, panel layout | The app's patterns: toolbar over a table, one primary action | [Dialogs](#3-dialogs) and [Panels](#4-panels-and-workspaces) |
 | Icons | The app's icon style, palette roles and weights | [Icons](#5-icons) |
-| Themes and shaders (only if that is the plugin) | Built-in theme format, readable contrast | [Themes and shaders](#6-themes-and-shaders) |
+| Option pictures and live views | Rendered by SolidCraft itself from the option's real result | [Option pictures](#6-option-pictures-and-live-views) |
+| Themes and shaders (only if that is the plugin) | Built-in theme format, readable contrast | [Themes and shaders](#7-themes-and-shaders) |
 
 ## 1. Words
 
@@ -58,6 +59,20 @@ Never write "Width (mm)". Use `x-solidcraft-unit-from` for a field whose unit is
 
 **Lengths of text.** Labels are one line and at most 80 characters (60 for a submit label). Keep
 ribbon labels to one or two words: the ribbon is dense.
+
+**Words seen in real use** (eight plugins recorded in the cloud app, 2026-12-17):
+
+| Keep | Avoid |
+|---|---|
+| A refusal that names the fix: "no hole fits: make the plate larger, or the wall or corner rounding smaller" (Voronoi Cutouts) | Raw JSON shown to a person: `{"filter":"Bendable","rows":56,...}` (SendCutSend's panel entry) |
+| One line under the field in trouble, warnings first: "⚠ Too steep: sides about N° (max M°). Less depth, or see below." (Curve Generator's code) | Internal codes: "finding 1 is MACH-UNDERCUT; this fix is for MACH-HOLE-FLAT-BOTTOM" (Machinability) |
+| Field help from the `description`, shown on hover (Sprockets) | A name left stale: the body became "Spur Gear m2 z14", History still says "z30 2" (First Gear Maker) |
+| A stale state said plainly: "The panel shows the rating of another open design: press Rate again to rate this one." (Machinability) | "Body is outside the values it allows." for an empty field; a preview that vanishes with no word (openGrid) |
+
+The rule behind both columns: say what happened and what to do, with the field's own name; never
+show codes, JSON or ids to a person; update every name you show after an edit; when something is
+slow or stale, say so on screen. A refusal is the same text for a person and for an agent, so
+these words serve both.
 
 ## 2. Placement
 
@@ -94,9 +109,18 @@ read like one:
   `"x-solidcraft-sections": "collapsible"`, fold advanced sections with
   `"x-solidcraft-section-open": false`.
 - Use the app's field kinds instead of inventing text conventions: a string `oneOf` for a choice
-  (with `x-solidcraft-icon` pictures when the options are visual), `x-solidcraft-selection` for
-  picking geometry, `x-solidcraft-font` for fonts, `x-solidcraft-visible-when` to hide fields that do
-  not apply.
+  (with an `x-solidcraft-icon` for a mode or an `x-solidcraft-image` for a thing, see
+  [Option pictures](#6-option-pictures-and-live-views)), `x-solidcraft-selection` for picking
+  geometry, `x-solidcraft-font` for fonts.
+- Show a field only when it applies: `x-solidcraft-visible-when` hides a field,
+  `x-solidcraft-when` on a `oneOf` option hides that option, `x-solidcraft-defaults` changes a
+  default when another field changes (Sprockets: the standard narrows the chain list; a square bore
+  hides Keyway). Prefer this to a long form folded into sections. These act in the dialog only: an
+  agent sees the whole schema, so its error for a hidden choice must still make sense.
+- Explain and calculate in the dialog that builds, not in a separate step: the dialog hook
+  (`update-fields`) suggests values as field defaults and writes one hint line per field, and the
+  preview shows the result as you choose. Curve Generator's `src/edit.rs` (`dialog_patch`) is a
+  good model.
 - Offer a **Preview** where the entry builds geometry, as built-in tools do.
 - `x-solidcraft-help` adds a "More about this field" link; use it instead of long hint text.
 - Leave the Run button as it is, or give it a short sentence-case verb phrase with
@@ -200,12 +224,46 @@ From the app's binding icon style guide (`crates/look/icons/STYLE_GUIDE.md`):
   `python3 check_icons.py path/to/package/icons`. Tested on all 583 app icon masters (0 refused)
   and on the 10 icons in the community packages in `../examples` (0 refused; Gridfinity's use
   1.2-1.9 hairlines, Airfoil Sketch's carry `width`/`height`).
+- [`kit/extent_icons.py`](kit/extent_icons.py): draws option icons from code, here the two
+  Extent modes of Voronoi Cutouts (an isometric slab in the passive greys, the opening's walls in
+  the active blues; Through all shows the background, Depth a pale floor). Both pass
+  `check_icons.py` and `plugin check` and were seen in the real dropdown
+  ([preview](kit/extent-preview.png)). Copy it for another pair of modes.
+- [`kit/preview_icons.js`](kit/preview_icons.js): any SVGs at 64/24/16 px on the light and dark
+  themes, with the dark palette swapped in, as a PNG (Playwright).
 - [`icon-starters/`](icon-starters/): three starters drawn to these rules, to copy and edit:
   `solid-create.svg` (canonical cube + "new" badge), `utility-document.svg`, `flat-list.svg`
   (toolbar glyph). [`preview.png`](icon-starters/preview.png) shows them beside the app's own
   `box`, `new` and `save` and two community icons, at 64/24/16 px in the light and dark themes.
 
-## 6. Themes and shaders
+## 6. Option pictures and live views
+
+A choice is shown in one of two ways, and the kind of choice decides which:
+
+- **A mode** (through or blind, inside or outside, left or right) gets an `x-solidcraft-icon` on
+  each `oneOf` option. The dropdown draws it at about 16 px, so it must read as a silhouette: one
+  base object and one cue, drawn to the icon rules above. Icons show only when **every** option
+  of the choice has one that passes.
+- **A thing** (an object, a profile, a pattern, a part) gets an `x-solidcraft-image`: a PNG or
+  JPEG, at most 1024 × 1024 and 512 KiB; the host keeps at most 512 px a side. With pictures on
+  every option the dropdown becomes a grid with search and a large picture of the highlighted
+  option (For Scale). `x-solidcraft-swatch` (≤ 256 px, 128 recommended) is for materials.
+
+**Make pictures with SolidCraft, never draw them.** A picture in another style is the quickest way
+to look foreign. Run the plugin's own entry once per option and let SolidCraft render the result:
+[`kit/render_options.py`](kit/render_options.py) does it with `solidcraft-cli snapshot
+--transparent --no-grid --no-axes --view iso --width 512 --height 512`. The picture is then the
+option's real result in the viewport's own look, and cannot drift from what the option makes.
+Use one camera for the whole set, at the angle that shows the shape (a profile from the side, a
+pattern from above). For Scale's shipped pictures turned out to be made this way, which is why its
+grid looks native; ours differed only by camera.
+
+**Teach inside the choosing step.** A picture tells what an option is; the live view tells what it
+does here. Keep both in the dialog that builds: the hint line and the preview update as each
+choice is made, so there is no separate Help or calculate step. When a preview is slow (8 to 20 s
+was common on the cloud app), say so: a blank viewport reads as broken.
+
+## 7. Themes and shaders
 
 Only if the plugin *is* a look.
 
@@ -230,6 +288,11 @@ Only if the plugin *is* a look.
 - [ ] Dialog fields in a deliberate order with working defaults; sections for long dialogs.
 - [ ] Panels: toolbar over table, one `primary` action at most, sensible `default_height`.
 - [ ] Every icon passes `check_icons.py` with no errors, looks right at 16 px in light and dark.
+- [ ] Fields appear only when they apply; hints and the preview update as values are chosen.
+- [ ] Modes have icons on every option or none; things have pictures rendered by SolidCraft from
+      the option's own result, one camera per set, transparent, 512 px.
+- [ ] No codes, JSON or ids in any text a person sees; names updated after an edit; refusals name
+      the field and the fix.
 - [ ] `solidcraft-cli plugin check` reports no missing or invalid images.
 
 ## Sources
@@ -241,3 +304,7 @@ Upstream `tangency-labs/solidcraft` at `641e72b7` (2026-12-17): `docs/design/plu
 `crates/ui-egui/src/plugin_menu.rs`, `crates/ui-kit/plugin-ui/controls.md`,
 `.agents/skills/solidcraft-ui/SKILL.md`, `.agents/skills/solidcraft-ui-text/SKILL.md`. Examples:
 `../examples/official/job-list`, `../examples/community/gridfinity`, `airfoil-sketch`.
+Option pictures and words: `docs/plugins.md` (option icons, `x-solidcraft-swatch`,
+`x-solidcraft-image`); Curve Generator's `src/edit.rs` (github.com/trentster/curve-generator);
+For Scale, Sprockets, openGrid, First Gear Maker, SendCutSend and Machinability from the Workshop,
+recorded in the cloud app (0.67) on 2026-12-17 with `../tools/cloud-app/record.py`.
