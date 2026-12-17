@@ -602,7 +602,7 @@ The `solidcraft` package on PyPI is pure Python and downloads `solidcraft-cli` f
 
 ## mcp-server-file-scope
 The SolidCraft MCP server reads plugin packages only inside its allowed folders (the open design's folder, folders it opened or saved designs in, its recovery and scratch folders, and each `--allow-path DIR`), so `plugin.check` on another folder was refused, with the allowed folders listed and `--allow-path DIR` named as the way to add one.
-- status: draft
+- status: checked
 - basis: Our own experiment, first-hand for `plugin.check`; the folder list comes from the vendor's MCP doc as summarised in the record. How `plugin.install` is scoped is not in this source.
   - [[sources/exp-obtain-cli-and-app-2026-12-17]], section "The SolidCraft app on the owner's Windows PC"
     > allow another folder with `--allow-path DIR`

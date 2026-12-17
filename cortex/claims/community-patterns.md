@@ -272,14 +272,14 @@ In SolidCraft v0.66.0 a `runtime.ribbon_groups` button ("Voro..." with a dropdow
 - conditions: solidcraft-cli 0.67.0 and SolidCraft v0.66.0, 2026-12-17.
 
 ## form-reopening-edit-blocks-agents
-OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and both edit entries failed over MCP with `interactive_required`; for OmiGears neither the edit entry nor `spur`'s arguments gave the agent a way to change the existing gear (`spur` has no argument that names one; `record` was refused as unknown). Other OmiGears tools and First Gear Maker's other routes were not tried.
+OmiGears 0.51.0 and First Gear Maker 0.2.0 let a user edit a gear they made by reopening its original form, and both edit entries failed over MCP with `interactive_required`; for OmiGears neither the edit entry nor `spur`'s arguments gave the agent a way to change the existing gear (`spur` has no argument that names one; `record` was refused as unknown). Every OmiGears and First Gear Maker tool was called once with `{}` in the sweep, but none was tried as a way to change the existing gear.
 - status: draft
 - basis: Our own experiment, first-hand: the calls in order and their replies, and the edit entry's schema.
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Editing what a plugin made (runs/08b-edit.txt)
     > "First Gear Maker: interactive_required: opening first-gear-maker.spur requires the app form; call the entry with params instead"
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 6, Edit entry schemas (`omigears.edit`)
     > "The gear to change: pick its body or one of its faces, and its own form opens with the inputs it was made with"
-- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. The agent could still make a new gear with other values; changing the one in the design was what failed. First Gear Maker's `edit-gear` schema has no properties at all, so it can only work from the app's current selection (item 6, Edit entry schemas).
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. The agent could still make a new gear with other values; changing the one in the design was what failed. First Gear Maker's `edit-gear` schema has no properties at all (item 6, Edit entry schemas), and it failed with `interactive_required` even with the gear selected (raw runs/08b-edit.txt reports "Selected in SolidCraft right now: 1 item(s)" before the call).
 
 ## gridfinity-edit-works-for-agents
 Gridfinity 1.7.6's `edit` entry, which takes the part as a pick plus only the fields to change, let an agent change a bin it had made in one call: `{"bin": [<body>], "cells_x": 2}` turned the 1x1x3 bin into a 2x1x3 one.
