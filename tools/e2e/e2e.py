@@ -22,6 +22,10 @@ cases.json: {"plugin": id, "cases": [{id, entry, params, class, design?, setup?,
 - repeat: run the entry that many times in one design;
 - bodies_added: how many bodies a must-work run should add (a panel 1, a cut 0), so a part
   that falls apart into pieces or vanishes fails;
+- volume: "up" or "down", which way a must-work run should change the volume, so a run that
+  reports success and changes nothing fails;
+- reply: values the last run's reply must hold (a subset, numbers within 1e-6), such as the
+  settings an edit kept and changed;
 - class: must-work | must-refuse-clearly | out-of-scope.
 
 Verdict per case:
@@ -31,6 +35,7 @@ Verdict per case:
 Each run's `usage` (fuel, host calls, memory, ms) is kept for profiling.
 """
 import json, os, subprocess, sys, tempfile, time
+from collections import defaultdict
 
 CLI = os.environ.get("SCCLI", "solidcraft-cli")
 
@@ -49,7 +54,8 @@ def cli_install(pkg_zip):
 
 
 def cli_case(case, base, approval, folder, profile):
-    approvals = {e: approval for e in ("panel", "cut")} if isinstance(approval, str) else approval
+    # One package approval covers every entry; a dict gives one per entry.
+    approvals = defaultdict(lambda: approval) if isinstance(approval, str) else approval
     approval = approvals[case["entry"]]
     steps = list(case.get("setup", []))
     for pre in case.get("pre", []):
@@ -190,6 +196,15 @@ def mcp_measure(mcp):
     return summary(data) or {"bodies": data.get("body_count"), "volume": None, "open_bodies": []}
 
 
+def contains(have, want):
+    """Whether `have` holds every key and value of `want`: objects key by key, numbers within 1e-6."""
+    if isinstance(want, dict):
+        return isinstance(have, dict) and all(k in have and contains(have[k], v) for k, v in want.items())
+    if isinstance(want, (int, float)) and not isinstance(want, bool) and isinstance(have, (int, float)):
+        return abs(have - want) <= 1e-6
+    return have == want
+
+
 def verdict(case, rec):
     o, cls = rec.get("outcome"), case["class"]
     broken = bool(rec.get("after") and rec["after"].get("open_bodies"))
@@ -201,6 +216,16 @@ def verdict(case, rec):
             if rec["after"]["bodies"] - rec["before"]["bodies"] != want:
                 rec["why"] = f"bodies added {rec['after']['bodies'] - rec['before']['bodies']}, expected {want}"
                 return "FAIL"
+        way = case.get("volume")
+        if way and o == "ok" and rec.get("before") and rec.get("after") and None not in (rec["before"]["volume"], rec["after"]["volume"]):
+            change = rec["after"]["volume"] - rec["before"]["volume"]
+            if (way == "up" and change <= 1e-6) or (way == "down" and change >= -1e-6):
+                rec["why"] = f"volume changed by {change:.3f} mm³, expected it to go {way}"
+                return "FAIL"
+        want_reply = case.get("reply")
+        if want_reply and o == "ok" and not contains((rec.get("runs") or [{}])[-1].get("result"), want_reply):
+            rec["why"] = f"the reply does not hold {json.dumps(want_reply, ensure_ascii=False)}"
+            return "FAIL"
         return "pass" if o == "ok" else "FAIL"
     if cls == "must-refuse-clearly":
         unchanged = rec.get("before") == rec.get("after")

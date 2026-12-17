@@ -1,0 +1,26 @@
+{
+ "entry": "edit",
+ "description": "Edit Lettering 1 from straight to round a circle: rebuilt in place, still one body.",
+ "design": "lettered.sc",
+ "params": {
+  "lettering": "Lettering 1",
+  "line": "circle",
+  "radius": 15,
+  "size": 4
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "body": "Body1"
+   }
+  },
+  "model": {
+   "body_count": 1,
+   "total": {
+    "volume_mm3": 60024.079
+   }
+  },
+  "tolerance": 0.0001
+ }
+}

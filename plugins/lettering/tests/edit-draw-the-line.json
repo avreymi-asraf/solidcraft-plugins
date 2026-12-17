@@ -1,0 +1,23 @@
+{
+ "entry": "edit",
+ "description": "Turn on Draw the line with only its own fields: an underline 2 mm wide appears under the words.",
+ "design": "lettered.sc",
+ "params": {
+  "lettering": "Lettering 1",
+  "show_line": true,
+  "line_width": 2,
+  "letters": "above"
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "settings": {"line": "straight", "show_line": true, "line_width": 2, "letters": "above"}
+   }
+  },
+  "model": {
+   "body_count": 1
+  },
+  "tolerance": 0.0001
+ }
+}

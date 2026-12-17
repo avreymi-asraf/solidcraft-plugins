@@ -1,0 +1,23 @@
+{
+ "entry": "add",
+ "description": "Chinese in the built-in font, which has no Chinese letters: refused with the letters and fonts that have them, not drawn as boxes.",
+ "design": "block.json",
+ "params": {
+  "text": "你好",
+  "place": [
+   {
+    "type": "face",
+    "body": "Body1",
+    "point": [
+     50,
+     30,
+     10
+    ]
+   }
+  ]
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "has no letters for"
+ }
+}
