@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "fdm-toolkit",
+  "name": "FDM Toolkit",
+  "kind": "plugin",
+  "version": "0.24.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "20+ design helpers for FDM 3D printing: heat-set inserts & bosses, nut pockets, preflight, orientation, tolerances, hinges, snap-fits & more.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "3d-printing",
+    "fdm",
+    "heat-set-insert",
+    "nut-pocket",
+    "print-orientation",
+    "overhang",
+    "preflight",
+    "tolerance",
+    "split",
+    "chamfer"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "fdm-toolkit-0.24.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/insert-boss.png",
+      "role": "image"
+    },
+    {
+      "path": "images/nut-pocket.png",
+      "role": "image"
+    },
+    {
+      "path": "images/nut-slot.png",
+      "role": "image"
+    },
+    {
+      "path": "images/heat-set-holes.png",
+      "role": "image"
+    },
+    {
+      "path": "images/tolerance-test.png",
+      "role": "image"
+    },
+    {
+      "path": "images/printable-edges.png",
+      "role": "image"
+    },
+    {
+      "path": "images/print-in-place-hinge.png",
+      "role": "image"
+    },
+    {
+      "path": "images/part-label.png",
+      "role": "image"
+    },
+    {
+      "path": "images/living-hinge.png",
+      "role": "image"
+    },
+    {
+      "path": "images/knurl.png",
+      "role": "image"
+    },
+    {
+      "path": "images/split-for-printer.png",
+      "role": "image"
+    },
+    {
+      "path": "images/lightweight-pattern.png",
+      "role": "image"
+    },
+    {
+      "path": "images/snap-fit.png",
+      "role": "image"
+    },
+    {
+      "path": "images/flexure.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cable-channel.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hose-barb.png",
+      "role": "image"
+    },
+    {
+      "path": "images/fit-pocket.png",
+      "role": "image"
+    }
+  ]
+}

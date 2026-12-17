@@ -1,0 +1,41 @@
+{
+  "entry": "teardrop",
+  "design": "holed.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          20,
+          39,
+          11
+        ]
+      }
+    ],
+    "shape": "teardrop",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 1,
+        "features": [
+          {
+            "diameter": 8,
+            "length": 2,
+            "kind": "converted"
+          }
+        ],
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 21233.699111843078
+      }
+    }
+  }
+}

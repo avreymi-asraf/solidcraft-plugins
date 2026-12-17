@@ -1,0 +1,42 @@
+{
+  "entry": "teardrop",
+  "design": "frontback.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "index": 11,
+        "point": [
+          20,
+          1.5,
+          17.01
+        ]
+      }
+    ],
+    "shape": "teardrop",
+    "extent": "next",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 1,
+        "features": [
+          {
+            "diameter": 6,
+            "kind": "converted"
+          }
+        ],
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 21137.38274876481
+      }
+    }
+  }
+}

@@ -1,0 +1,277 @@
+{
+ "id": "gridfinity",
+ "name": "Gridfinity",
+ "version": "1.7.6",
+ "description": "Gridfinity bins (hollow, eco or solid), baseplates, and drawer baseplates split to fit your printer or a picked drawer floor, on a full, half or custom grid. Edit bin changes a bin it made, showing its settings.",
+ "min_host_version": "0.53.0",
+ "updates": {"github": "tharje/gridfinity-solidcraft"},
+ "capabilities": ["commands@0.2", "dialog@0.1", "storage@0.1", "ui@0.1"],
+ "runtime": {
+  "module": "plugin.wasm",
+  "entries": [
+   {
+    "name": "bin",
+    "effect": "edit",
+    "dialog_hook": true,
+    "input_schema": {
+     "type": "object",
+     "x-solidcraft-field-order": "declared",
+     "properties": {
+      "grid": {"type": "string", "title": "Grid size", "description": "Full: 42 mm feet. Half: 21 mm feet, four fit in one baseplate pocket. Custom: your own cell size, set below (fits only other parts with the same size)", "enum": ["42 mm (full)", "21 mm (half)", "Custom (sizes below)"], "default": "42 mm (full)"},
+      "custom_size_x": {"type": "number", "title": "Custom cell X", "description": "Cell size along X, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "custom_size_y": {"type": "number", "title": "Custom cell Y", "description": "Cell size along Y, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "width": {"type": "integer", "title": "Width (cells)", "description": "Cells along X (42 mm, 21 mm on the half grid, or the custom size), up to 504 mm. A script may also give a half more (1.5, 2.5) on the 42 mm grid", "minimum": 1, "maximum": 24, "default": 1},
+      "half_width": {"type": "boolean", "title": "Plus a half cell across X", "description": "On the 42 mm grid: a row of half feet more, for a base plate's half cells (1.5, 2.5, ...). Not with leave out cells or a stackable lid", "default": false},
+      "depth": {"type": "integer", "title": "Depth (cells)", "description": "Cells along Y (42 mm, 21 mm on the half grid, or the custom size), up to 504 mm. A script may also give a half more (1.5, 2.5) on the 42 mm grid", "minimum": 1, "maximum": 24, "default": 1},
+      "half_depth": {"type": "boolean", "title": "Plus a half cell across Y", "description": "On the 42 mm grid: a row of half feet more, for a base plate's half cells (1.5, 2.5, ...). Not with leave out cells or a stackable lid", "default": false},
+      "height": {"type": "integer", "title": "Height (units)", "description": "Height units, 7 mm each", "minimum": 2, "maximum": 20, "default": 3},
+      "leave_out": {"type": "string", "title": "Leave out cells", "description": "Cells to leave out, for an L, T or other shape: column-row, counted from 1 at the front left, e.g. 3-2, 3-3. The walls, lip and lid follow the cells left; no filler", "maxLength": 400, "default": ""},
+      "inside": {"type": "string", "title": "Inside", "description": "Eco: 0.8 mm walls, hollow feet, less filament (no screw holes). Solid: filled, to cut your own shapes into", "enum": ["Hollow", "Eco (thin walls, hollow feet)", "Solid (for custom cutouts)"], "default": "Hollow"},
+      "inside_wall": {"type": "number", "title": "Wall thickness", "description": "Thicker or thinner walls, inward: the outside stays the same. 0.4 to 5 mm, 0 = standard (0.95, eco 0.8)", "minimum": 0, "maximum": 5, "default": 0, "unit": "mm"},
+      "inside_fill_height": {"type": "number", "title": "Fill height (solid)", "description": "Solid bins: where the fill stops, mm from the bottom of the bin. Above it the bin is hollow, so a bin stacked on top clears what sits in your cutout. 0 = filled to the top of the walls", "minimum": 0, "maximum": 140, "default": 0, "unit": "mm"},
+      "dividers_x": {"type": "integer", "title": "Dividers across X", "description": "Walls splitting the bin along X (hollow bins)", "minimum": 0, "maximum": 10, "default": 0},
+      "dividers_y": {"type": "integer", "title": "Dividers across Y", "description": "Walls splitting the bin along Y (hollow bins)", "minimum": 0, "maximum": 10, "default": 0},
+      "compartments": {"type": "string", "title": "Compartments (layout)", "description": "Compartments of their own sizes, drawn with letters a row at a time from the back, rows separated by /: AAB/CDB is a wide A and a tall B at the back, C and D in front. The same letter is one compartment, a rectangle. Leave Dividers at 0. Labels follow the compartments in reading order", "maxLength": 200, "default": ""},
+      "compartment_depths": {"type": "string", "title": "Compartment depths", "description": "Shallower compartments on a raised floor: a compartment and its depth in mm below the top of the inside, e.g. C 15, D 10 (letters from Compartments, or 1, 2, ... in reading order)", "maxLength": 200, "default": ""},
+      "inside_scoop": {"type": "string", "title": "Scoop", "description": "Rounded floor along the front wall of each compartment, so small parts slide out (hollow bins only). Auto sizes it to the bin; Custom uses Scoop radius. With a stacking lip the front wall is made flush with the lip, so it doesn't hang over the scoop", "enum": ["None", "Auto", "Custom"], "default": "None"},
+      "inside_scoop_radius": {"type": "number", "title": "Scoop radius", "description": "Radius of a Custom scoop", "minimum": 1, "maximum": 40, "default": 10, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_scoop", "eq": "Custom"}},
+      "inside_label_tab": {"type": "string", "title": "Label tab", "description": "A shelf along the back wall of each compartment, at the top, for a label (hollow bins only). For sticker: a plain tab, and with a stacking lip the back wall is made flush with it, so the lip doesn't hang over the sticker. Printed text: text on the tab, as its own body", "enum": ["None", "For sticker", "Printed text"], "default": "None"},
+      "inside_label_tab_width": {"type": "number", "title": "Label tab width", "description": "The label shelf's width, front to back: a little more than your label tape. At most half the compartment; in a low bin the tab stands on the floor", "minimum": 5, "maximum": 30, "default": 12, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["For sticker", "Printed text"]}},
+      "inside_label_text": {"type": "string", "title": "Label text (a; b; c)", "description": "Text on the label tab, as its own body so it can be printed in another filament. One label per compartment, separated by ; (back row first, left to right), e.g. M3x6; M3x8; Washers. Each label becomes a text parameter (Label_1, Label_2, ...): change it in Parameters to relabel. Hollow bins only", "maxLength": 200, "default": "", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "inside_label_icon": {"type": "string", "title": "Label icon", "description": "An icon before every label's text: a screw, nut, washer or insert. A label can name its own at the start, e.g. [nut] M3; [socket] M3x10; [washer] M3 (also [button], [countersunk], [grub], [wood], [bolt], [locknut], [square], [insert], [none])", "enum": ["None", "Socket head screw", "Button head screw", "Countersunk screw", "Grub screw", "Wood / self-tapping screw", "Hex bolt", "Hex nut", "Lock nut", "Square nut", "Washer", "Heat-set insert"], "default": "None", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "inside_label_text_size": {"type": "number", "title": "Label text size", "description": "Capital height of the label text. 0 = as big as fits on the tab", "minimum": 0, "maximum": 20, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "inside_label_text_style": {"type": "string", "title": "Label text style", "description": "Raised: the text stands up from the tab. Flush (inlaid): it is sunk into the tab, its top level with the tab, for a flat label in two colours. Engraved: cut into the tab as deep as Label text height, no text body, one colour. Outline: flush and one 0.2 mm layer deep, so the slicer prints it as the top layer in another colour (export 3MF: the label keeps its own colour)", "enum": ["Raised", "Flush (inlaid)", "Engraved (cut into the tab)", "Outline (one layer, multicolour)"], "default": "Raised", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "inside_label_text_font": {"type": "string", "title": "Label text font", "description": "An installed font, e.g. Arial, DejaVu Sans or Segoe UI. Empty = SolidCraft's built-in font. Sizes are fitted for the built-in one, so a wide font may need a smaller Label text size", "maxLength": 200, "default": "", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "inside_label_text_height": {"type": "number", "title": "Label text height", "description": "How far the label text stands up from the tab, or how deep it is sunk in (flush), e.g. one or two layers", "minimum": 0.1, "maximum": 3, "default": 0.4, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_label_tab", "eq": "Printed text"}},
+      "stacking_lip": {"type": "boolean", "title": "Stacking lip", "description": "Lip on top so bins stack", "default": true},
+      "lid": {"type": "string", "title": "Lid", "description": "A lid made beside the bin, to print plug down: it sits in the stacking lip. Stackable has a stacking lip on top, so another bin stands on it", "enum": ["None", "Flat", "Stackable"], "default": "None"},
+      "lid_fit": {"type": "number", "title": "Lid fit", "description": "Room between the lid's plug and the stacking lip on each side: less holds tighter (a stacked bin has 0.25)", "minimum": 0, "maximum": 0.5, "default": 0.15, "unit": "mm", "x-solidcraft-visible-when": {"not": {"field": "lid", "eq": "None"}}},
+      "clearance": {"type": "number", "title": "Clearance", "description": "Room the bin leaves on each side, to its neighbours and the base plate's pockets: more for a looser fit, less for a tighter one (the spec: 0.25)", "minimum": 0.05, "maximum": 0.5, "default": 0.25, "unit": "mm"},
+      "holes_magnet": {"type": "boolean", "title": "Magnet holes", "description": "Holes in every foot for 6 x 2 mm magnets, 6.5 x 2.4 mm unless you set their size", "default": false},
+      "magnet_diameter": {"type": "number", "title": "Magnet hole diameter", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 3.5 to 8 mm", "minimum": 3.5, "maximum": 8, "default": 6.5, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "magnet_depth": {"type": "number", "title": "Magnet hole depth", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 1 to 4 mm", "minimum": 1, "maximum": 4, "default": 2.4, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "holes_screw": {"type": "boolean", "title": "Screw holes", "description": "3 mm holes in every foot", "default": false},
+      "filler_left": {"type": "number", "title": "Filler left", "description": "Wall moved out on the left (-X), over a baseplate's filler. Flat bottom there, wide ones need support. 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_right": {"type": "number", "title": "Filler right", "description": "Wall moved out on the right (+X), over a baseplate's filler. Flat bottom there, wide ones need support. 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_front": {"type": "number", "title": "Filler front", "description": "Wall moved out on the front (-Y), over a baseplate's filler. Flat bottom there, wide ones need support. 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_back": {"type": "number", "title": "Filler back", "description": "Wall moved out on the back (+Y), over a baseplate's filler. Flat bottom there, wide ones need support. 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "joint_origins": {"type": "boolean", "title": "Joint origins", "description": "A joint origin at the bottom middle of each foot, to place the bin in a base plate's pocket with a joint. The part is always a component of its own", "default": false},
+      "placement": {"type": "string", "title": "Placement", "description": "Free spot: with Position X and Y at 0, the bin goes on the free spot nearest the origin, on the 42 mm grid, clear of what is already in the design. At the position: always at Position X and Y", "enum": ["Free spot", "At the position"], "default": "Free spot"},
+      "position_x": {"type": "number", "title": "Position X", "description": "Corner of the bin, filler included", "default": 0, "unit": "mm"},
+      "position_y": {"type": "number", "title": "Position Y", "description": "Corner of the bin, filler included", "default": 0, "unit": "mm"},
+      "title": {"type": "string", "title": "Body name", "description": "Leave empty for an automatic name with the real size, e.g. Gridfinity bin 2x1x3 (83.5 x 41.5 x 25.1 mm): less the 0.5 mm gap, with filler and stacking lip", "maxLength": 60}
+     },
+     "x-solidcraft-icon": "i/bin.svg"
+    },
+    "slots": [{"kind": "menu", "name": "Gridfinity bin"}, {"kind": "ribbon", "name": "Bin"}]
+   },
+   {
+    "name": "baseplate",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object",
+     "x-solidcraft-field-order": "declared",
+     "properties": {
+      "grid": {"type": "string", "title": "Grid size", "description": "Full: 42 mm pockets. Half: 21 mm pockets. Custom: your own cell size, set below (fits only other parts with the same size)", "enum": ["42 mm (full)", "21 mm (half)", "Custom (sizes below)"], "default": "42 mm (full)"},
+      "custom_size_x": {"type": "number", "title": "Custom cell X", "description": "Cell size along X, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "custom_size_y": {"type": "number", "title": "Custom cell Y", "description": "Cell size along Y, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "width": {"type": "integer", "title": "Width (cells)", "description": "Cells along X (42 mm, 21 mm on the half grid, or the custom size), up to 504 mm", "minimum": 1, "maximum": 24, "default": 3},
+      "depth": {"type": "integer", "title": "Depth (cells)", "description": "Cells along Y (42 mm, 21 mm on the half grid, or the custom size), up to 504 mm", "minimum": 1, "maximum": 24, "default": 3},
+      "bottom": {"type": "string", "title": "Bottom", "description": "Solid floor; skeletonized (the floor cut away but for pads round the magnet and screw holes, less plastic); or just the frame (lightest, no holes)", "enum": ["Solid", "Skeletonized (less plastic)", "Open (frame only)"], "default": "Solid"},
+      "holes_magnet": {"type": "boolean", "title": "Magnet holes", "description": "Holes in every pocket for 6 x 2 mm magnets, 6.5 x 2.4 mm unless you set their size (needs a solid bottom)", "default": false},
+      "magnet_diameter": {"type": "number", "title": "Magnet hole diameter", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 3.5 to 8 mm", "minimum": 3.5, "maximum": 8, "default": 6.5, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "magnet_depth": {"type": "number", "title": "Magnet hole depth", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 1 to 4 mm", "minimum": 1, "maximum": 4, "default": 2.4, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "holes_screw": {"type": "boolean", "title": "Screw holes", "description": "M3 holes through the floor where the magnets go, countersunk underneath, to screw bins down from below (needs a solid bottom)", "default": false},
+      "leftover": {"type": "string", "title": "Leftover space", "description": "Half cells: pockets half a cell wide and as long as the cells (21 x 42 mm), for half-width bins, where 21 mm or more is left over; the rest solid. Solid: all solid", "enum": ["Half cells", "Solid"], "default": "Half cells"},
+      "leave_out": {"type": "string", "title": "Leave out cells", "description": "Cells to leave empty, so the plate fits a space that isn't a rectangle: column-row, counted from 1 at the front left, e.g. 1-1, 3-2. In SolidCraft 0.48 the Gridfinity panel's Layout tab picks them in the model", "maxLength": 400, "default": ""},
+      "filler_left": {"type": "number", "title": "Filler left", "description": "Strip on the left (-X) side, to fill out a drawer (see Leftover space). 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_right": {"type": "number", "title": "Filler right", "description": "Strip on the right (+X) side, to fill out a drawer (see Leftover space). 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_front": {"type": "number", "title": "Filler front", "description": "Strip on the front (-Y) side, to fill out a drawer (see Leftover space). 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "filler_back": {"type": "number", "title": "Filler back", "description": "Strip on the back (+Y) side, to fill out a drawer (see Leftover space). 0 = none", "minimum": 0, "maximum": 200, "default": 0, "unit": "mm"},
+      "joint_origins": {"type": "boolean", "title": "Joint origins", "description": "A joint origin at the bottom middle of each pocket, so a bin's foot can be jointed into it. The part is always a component of its own", "default": false},
+      "placement": {"type": "string", "title": "Placement", "description": "Free spot: with Position X and Y at 0, the plate goes on the free spot nearest the origin, on the 42 mm grid, clear of what is already in the design. At the position: always at Position X and Y", "enum": ["Free spot", "At the position"], "default": "Free spot"},
+      "position_x": {"type": "number", "title": "Position X", "description": "Corner of the baseplate", "default": 0, "unit": "mm"},
+      "position_y": {"type": "number", "title": "Position Y", "description": "Corner of the baseplate", "default": 0, "unit": "mm"},
+      "title": {"type": "string", "title": "Body name", "description": "Leave empty for an automatic name", "maxLength": 60}
+     },
+     "x-solidcraft-icon": "i/baseplate.svg"
+    },
+    "slots": [{"kind": "menu", "name": "Gridfinity baseplate"}, {"kind": "ribbon", "name": "Base plate"}]
+   },
+   {
+    "name": "drawer",
+    "effect": "edit",
+    "job": true,
+    "input_schema": {
+     "type": "object",
+     "x-solidcraft-field-order": "declared",
+     "additionalProperties": true,
+     "properties": {
+      "floor": {"type": "array", "title": "Drawer floor", "description": "SolidCraft 0.44+: click the drawer's floor. The plate fills it up to the walls, less 0.5 mm, and sits on it with its pieces together. Overrides width, depth and position", "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+      "drawer_width": {"type": "number", "title": "Drawer width", "description": "Inside width of the drawer (along X)", "minimum": 15, "maximum": 1000, "default": 300, "unit": "mm"},
+      "drawer_depth": {"type": "number", "title": "Drawer depth", "description": "Inside depth of the drawer (along Y)", "minimum": 15, "maximum": 1000, "default": 300, "unit": "mm"},
+      "printer_x": {"type": "number", "title": "Printer bed X", "description": "Largest piece your printer can print along X", "minimum": 50, "maximum": 1000, "default": 256, "unit": "mm"},
+      "printer_y": {"type": "number", "title": "Printer bed Y", "description": "Largest piece your printer can print along Y", "minimum": 50, "maximum": 1000, "default": 256, "unit": "mm"},
+      "dovetails": {"type": "boolean", "title": "Dovetail tabs", "description": "Lock neighbouring pieces with dovetail tabs. Off: straight cuts along the grid, for printers that cannot print the tabs cleanly", "default": true},
+      "dovetail_fit": {"type": "number", "title": "Dovetail fit", "description": "Room round each tab in its socket, each side: more if the pieces are hard to push together, less if they sit loose", "minimum": 0.05, "maximum": 0.3, "default": 0.15, "unit": "mm"},
+      "grid": {"type": "string", "title": "Grid size", "description": "Full: 42 mm pockets. Half: 21 mm pockets. Custom: your own cell size, set below", "enum": ["42 mm (full)", "21 mm (half)", "Custom (sizes below)"], "default": "42 mm (full)"},
+      "custom_size_x": {"type": "number", "title": "Custom cell X", "description": "Cell size along X, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "custom_size_y": {"type": "number", "title": "Custom cell Y", "description": "Cell size along Y, only used when Grid size is Custom", "minimum": 15, "maximum": 100, "default": 42, "unit": "mm", "x-solidcraft-visible-when": {"field": "grid", "eq": "Custom (sizes below)"}},
+      "bottom": {"type": "string", "title": "Bottom", "description": "Solid floor; skeletonized (the floor cut away but for pads round the magnet and screw holes, less plastic); or just the frame (lightest, no holes)", "enum": ["Solid", "Skeletonized (less plastic)", "Open (frame only)"], "default": "Solid"},
+      "holes_magnet": {"type": "boolean", "title": "Magnet holes", "description": "Holes in every pocket for 6 x 2 mm magnets, 6.5 x 2.4 mm unless you set their size (needs a solid bottom)", "default": false},
+      "magnet_diameter": {"type": "number", "title": "Magnet hole diameter", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 3.5 to 8 mm", "minimum": 3.5, "maximum": 8, "default": 6.5, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "magnet_depth": {"type": "number", "title": "Magnet hole depth", "description": "Magnets sold as 6 x 2 mm often differ a little: measure yours and add some clearance. 1 to 4 mm", "minimum": 1, "maximum": 4, "default": 2.4, "unit": "mm", "x-solidcraft-visible-when": {"field": "holes_magnet", "eq": true}},
+      "holes_screw": {"type": "boolean", "title": "Screw holes", "description": "M3 holes through the floor where the magnets go, countersunk underneath, to screw bins down from below (needs a solid bottom)", "default": false},
+      "filler_x": {"type": "string", "title": "Filler along X", "description": "Where the space left over beside the cells goes", "enum": ["Even (both sides)", "Left", "Right"], "default": "Even (both sides)"},
+      "filler_y": {"type": "string", "title": "Filler along Y", "description": "Where the space left over in front of and behind the cells goes", "enum": ["Even (both sides)", "Front", "Back"], "default": "Even (both sides)"},
+      "leftover": {"type": "string", "title": "Leftover space", "description": "Half cells: a row of pockets half a cell wide and as long as the cells (21 x 42 mm), for half-width bins, where 21 mm or more is left over (on the side Filler names; for Even, right and back); the rest solid. Solid: all solid", "enum": ["Half cells", "Solid"], "default": "Half cells"},
+      "leave_out": {"type": "string", "title": "Leave out cells", "description": "Cells to leave empty, across the whole drawer: column-row, counted from 1 at the front left, e.g. 1-3, 4-1. With a picked Drawer floor that isn't a rectangle, the cells off the floor are left out by themselves", "maxLength": 400, "default": ""},
+      "joint_origins": {"type": "boolean", "title": "Joint origins", "description": "A joint origin at the bottom middle of each pocket, so a bin's foot can be jointed into it. Each piece is part of the drawer's component", "default": false},
+      "position_x": {"type": "number", "title": "Position X", "description": "Corner of the first piece", "default": 0, "unit": "mm"},
+      "position_y": {"type": "number", "title": "Position Y", "description": "Corner of the first piece", "default": 0, "unit": "mm"},
+      "title": {"type": "string", "title": "Body name", "description": "Leave empty for an automatic name", "maxLength": 60},
+      "piece": {"type": "integer", "title": "Piece (0 = all)", "description": "Build just one piece (numbered along X, then Y), for instance to make one again", "minimum": 0, "maximum": 99, "default": 0},
+      "layout_sheet": {"type": "boolean", "title": "Layout sheet", "description": "Also make a drawing (A3) of the pieces from above, each with its number and size, to lay them in the drawer in order. Open it in the Drawing workspace to print it or export it as SVG or PNG. Made when all pieces are built, or with the last piece when they are built one at a time", "default": true}
+     },
+     "x-solidcraft-icon": "i/drawer.svg"
+    },
+    "slots": [{"kind": "menu", "name": "Gridfinity drawer baseplate"}, {"kind": "ribbon", "name": "Drawer plate"}]
+   },
+   {
+    "name": "edit",
+    "effect": "edit",
+    "dialog_hook": true,
+    "input_schema": {
+     "type": "object",
+     "x-solidcraft-field-order": "declared",
+     "required": ["bin"],
+     "properties": {
+      "bin": {"type": "array", "title": "Bin", "description": "Click the bin to change. Its settings come from when it was made (Gridfinity 1.4 or later), with the height and label texts as they are now in Parameters", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["body"]}},
+      "cells_x": {"type": "number", "title": "Width (cells)", "description": "Cells along X. 0 keeps the bin's width", "minimum": 0, "multipleOf": 0.5, "maximum": 24, "default": 0},
+      "cells_y": {"type": "number", "title": "Depth (cells)", "description": "Cells along Y. 0 keeps the bin's depth", "minimum": 0, "multipleOf": 0.5, "maximum": 24, "default": 0},
+      "height": {"type": "integer", "title": "Height (units)", "description": "Height units, 7 mm each. 0 keeps the bin's height", "minimum": 0, "maximum": 20, "default": 0},
+      "leave_out": {"type": "string", "title": "Leave out cells", "description": "Cells to leave out, column-row from 1 at the front left, e.g. 3-2. Empty keeps the bin's, a single - leaves none out", "maxLength": 400, "default": ""},
+      "dividers_x": {"type": "integer", "title": "Dividers across X", "description": "-1 keeps the bin's dividers", "minimum": -1, "maximum": 10, "default": -1},
+      "dividers_y": {"type": "integer", "title": "Dividers across Y", "description": "-1 keeps the bin's dividers", "minimum": -1, "maximum": 10, "default": -1},
+      "compartments": {"type": "string", "title": "Compartments (layout)", "description": "Compartments drawn with letters, rows from the back separated by /, e.g. AAB/CDB. Empty keeps the bin's, a single - goes back to Dividers", "maxLength": 200, "default": ""},
+      "compartment_depths": {"type": "string", "title": "Compartment depths", "description": "Compartment depths, e.g. C 15, D 10. Empty keeps the bin's, a single - makes them all full depth", "maxLength": 200, "default": ""},
+      "inside": {"type": "string", "title": "Inside", "description": "Keep, or Hollow, Eco or Solid as on Gridfinity bin", "enum": ["Keep", "Hollow", "Eco (thin walls, hollow feet)", "Solid (for custom cutouts)"], "default": "Keep"},
+      "inside_scoop": {"type": "string", "title": "Scoop", "description": "Keep, or a rounded floor along the front wall of each compartment: None, Auto (sized to the bin) or Custom (Scoop radius)", "enum": ["Keep", "None", "Auto", "Custom"], "default": "Keep"},
+      "inside_scoop_radius": {"type": "number", "title": "Scoop radius", "description": "Radius of the Custom scoop. 0 = keep", "minimum": 0, "maximum": 40, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_scoop", "eq": "Custom"}},
+      "inside_label_tab": {"type": "string", "title": "Label tab", "description": "Keep, or a label shelf along the back wall of each compartment: None, For sticker (with a stacking lip the back wall is made flush with it) or Printed text", "enum": ["Keep", "None", "For sticker", "Printed text"], "default": "Keep"},
+      "inside_label_tab_width": {"type": "number", "title": "Label tab width", "description": "The label shelf's width, front to back. 0 = keep", "minimum": 0, "maximum": 30, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"not": {"field": "inside_label_tab", "eq": "None"}}},
+      "inside_label_text": {"type": "string", "title": "Label text (a; b; c)", "description": "New label texts, one per compartment separated by ;. Empty keeps the texts, a single - removes them", "maxLength": 400, "default": "", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "inside_label_icon": {"type": "string", "title": "Label icon", "description": "The icon before every label's text, or Keep", "enum": ["Keep", "None", "Socket head screw", "Button head screw", "Countersunk screw", "Grub screw", "Wood / self-tapping screw", "Hex bolt", "Hex nut", "Lock nut", "Square nut", "Washer", "Heat-set insert"], "default": "Keep", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "inside_label_text_style": {"type": "string", "title": "Label text style", "description": "Keep, or Raised (stands up from the tab) or Flush (inlaid: sunk into the tab, its top level with it, for a flat label in two colours)", "enum": ["Keep", "Raised", "Flush (inlaid)", "Engraved (cut into the tab)", "Outline (one layer, multicolour)"], "default": "Keep", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "inside_label_text_size": {"type": "number", "title": "Label text size", "description": "Capital height of the label text, 0 = as big as fits on the tab. -1 keeps the bin's size", "minimum": -1, "maximum": 20, "default": -1, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "inside_label_text_height": {"type": "number", "title": "Label text height", "description": "How far the text stands up from the tab, or how deep it is sunk in (flush). 0 keeps the bin's", "minimum": 0, "maximum": 3, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "inside_label_text_font": {"type": "string", "title": "Label text font", "description": "An installed font. Empty keeps the bin's font, a single - uses SolidCraft's built-in font", "maxLength": 200, "default": "", "x-solidcraft-visible-when": {"field": "inside_label_tab", "in": ["Keep", "Printed text"]}},
+      "holes_magnet": {"type": "string", "title": "Magnet holes", "description": "Keep, or magnet holes in every foot (Yes) or none (No)", "enum": ["Keep", "Yes", "No"], "default": "Keep"},
+      "magnet_diameter": {"type": "number", "title": "Magnet hole diameter", "description": "3.5 to 8 mm. 0 keeps the bin's", "minimum": 0, "maximum": 8, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"not": {"field": "holes_magnet", "eq": "No"}}},
+      "magnet_depth": {"type": "number", "title": "Magnet hole depth", "description": "1 to 4 mm. 0 keeps the bin's", "minimum": 0, "maximum": 4, "default": 0, "unit": "mm", "x-solidcraft-visible-when": {"not": {"field": "holes_magnet", "eq": "No"}}},
+      "holes_screw": {"type": "string", "title": "Screw holes", "description": "Keep, or 3 mm holes in every foot (Yes) or none (No)", "enum": ["Keep", "Yes", "No"], "default": "Keep"},
+      "stacking_lip": {"type": "string", "title": "Stacking lip", "description": "Keep, or the lip on top that the next bin stacks in (Yes) or none (No)", "enum": ["Keep", "Yes", "No"], "default": "Keep"}
+     },
+     "x-solidcraft-icon": "i/edit.svg"
+    },
+    "slots": [{"kind": "menu", "name": "Edit Gridfinity bin"}, {"kind": "ribbon", "name": "Edit bin"}]
+   },
+   {
+    "name": "panel",
+    "effect": "read",
+    "input_schema": {
+     "type": "object"
+    },
+    "slots": [{"kind": "menu", "name": "Gridfinity panel"}, {"kind": "ribbon", "name": "Panel"}]
+   },
+   {
+    "name": "panel-refresh",
+    "effect": "read",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "panel-select",
+    "effect": "read",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "panel-show",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "panel-delete",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "quick-bin-1x1",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "quick-bin-scoop",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "quick-bin-4",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "quick-bin-eco",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "quick-plate",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "layout-remove",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "layout-restore",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   },
+   {
+    "name": "settings-change",
+    "effect": "edit",
+    "input_schema": {
+     "type": "object"
+    }
+   }
+  ],
+  "commands": ["sketch.create", "sketch.rectangle.rounded", "sketch.circle.center", "sketch.finish", "solid.extrude", "solid.box", "sketch.line", "sketch.pattern.rectangular", "solid.move", "solid.pattern.rectangular", "solid.combine", "sketch.rectangle.two_point", "sketch.text", "parameters.add", "parameters.list", "model.body_features", "timeline.group", "model.faces", "model.edges", "inspect.measure", "storage.get", "storage.patch", "timeline.delete", "parameters.delete", "drawing.create", "drawing.view.base", "drawing.view.inspect", "drawing.note.add", "drawing.close", "plugin.preview", "sketch.fillet", "appearance.assign", "select.set", "body.print_faces", "component.create", "component.activate", "component.delete", "joint.origin", "sketch.point"],
+  "data_format": 1,
+  "limits": {"fuel": 2000000000, "memory_mib": 64, "deadline_ms": 30000},
+  "ui": {"panels": [{"id": "parts", "layout": {"nodes": [{"widget": {"tabs": [{"child": 1, "label": "Parts"}, {"child": 6, "label": "Quick"}, {"child": 13, "label": "Layout"}, {"child": 16, "label": "Settings"}]}}, {"widget": {"split": {"first": 5, "second": 4, "vertical": false}}}, {"widget": {"toolbar": [{"entry": "panel-refresh", "icon": null, "label": "Refresh"}, {"entry": "panel-show", "icon": null, "label": "Select in model"}, {"entry": "panel-delete", "icon": null, "label": "Delete part"}]}}, {"widget": {"table": {"bind": "/parts", "columns": [{"key": "name", "label": "Name", "unit": null}, {"key": "kind", "label": "Part", "unit": null}, {"key": "size", "label": "Size", "unit": null}, {"key": "height", "label": "Height", "unit": null}, {"key": "label", "label": "Label", "unit": null}], "on_edit": null, "on_select": "panel-select", "row_id": "id", "select": "single"}}}, {"widget": {"form": {"bind": "/details", "fields": [{"choices": [], "key": "part", "kind": "text", "label": "Part", "on_change": null}, {"choices": [], "key": "size", "kind": "text", "label": "Size", "on_change": null}, {"choices": [], "key": "height", "kind": "text", "label": "Height", "on_change": null}, {"choices": [], "key": "inside", "kind": "text", "label": "Inside", "on_change": null}, {"choices": [], "key": "compartments", "kind": "text", "label": "Compartments", "on_change": null}, {"choices": [], "key": "scoop", "kind": "text", "label": "Scoop", "on_change": null}, {"choices": [], "key": "label_tab", "kind": "text", "label": "Label tab", "on_change": null}, {"choices": [], "key": "label", "kind": "text", "label": "Label text", "on_change": null}, {"choices": [], "key": "holes", "kind": "text", "label": "Holes", "on_change": null}, {"choices": [], "key": "lip", "kind": "text", "label": "Stacking lip", "on_change": null}]}}}, {"widget": {"group": [2, 3]}}, {"widget": {"group": [7, 8, 9, 10, 11, 12]}}, {"widget": {"text": "One click makes the part beside what is already in the design. Change a bin afterwards with Edit bin."}}, {"widget": {"button": {"entry": "quick-bin-1x1", "icon": null, "label": "Bin 1 x 1 x 6"}}}, {"widget": {"button": {"entry": "quick-bin-scoop", "icon": null, "label": "Bin 2 x 1 x 6, scoop and sticker tab"}}}, {"widget": {"button": {"entry": "quick-bin-4", "icon": null, "label": "Bin 2 x 2 x 6, four compartments"}}}, {"widget": {"button": {"entry": "quick-bin-eco", "icon": null, "label": "Eco bin 3 x 1 x 3"}}}, {"widget": {"button": {"entry": "quick-plate", "icon": null, "label": "Base plate 4 x 4, magnet holes"}}}, {"widget": {"group": [14, 15]}}, {"widget": {"text": "Make a base plate that fits a space that isn't a rectangle: click Remove a cell, then a pocket of a base plate in the model, and it is made again without that cell. Restore all cells: click it, then the plate."}}, {"widget": {"form": {"bind": "/layout", "fields": [{"choices": [], "key": "remove", "kind": "selection", "label": "Remove a cell", "on_change": "layout-remove"}, {"choices": [], "key": "restore", "kind": "selection", "label": "Restore all cells", "on_change": "layout-restore"}, {"choices": [], "key": "status", "kind": "text", "label": "Result", "on_change": null}]}}}, {"widget": {"group": [17, 18]}}, {"widget": {"text": "For the parts the Quick tab makes, kept in this design."}}, {"widget": {"form": {"bind": "/settings", "fields": [{"choices": [], "key": "magnets", "kind": "toggle", "label": "Magnet holes", "on_change": "settings-change"}, {"choices": [], "key": "screws", "kind": "toggle", "label": "Screw holes", "on_change": "settings-change"}, {"choices": [], "key": "lip", "kind": "toggle", "label": "Stacking lip on bins", "on_change": "settings-change"}, {"choices": ["Hollow", "Eco (thin walls, hollow feet)"], "key": "inside", "kind": "choice", "label": "Bins", "on_change": "settings-change"}]}}}], "root": 0}, "title": "Gridfinity", "zones": ["bottom", "right"]}], "ui_version": 1, "workspaces": [{"applies_to": ["part", "assembly"], "builtin_panels": ["browser"], "icon": "pattern_rect", "id": "gridfinity", "name": "Gridfinity", "on_enter": null, "on_exit": null, "panels": [["bottom", ["parts"]]], "ribbon": [{"groups": [{"entries": ["bin", "baseplate", "drawer"], "name": "Make"}, {"entries": ["edit", "panel"], "name": "Change"}], "name": "Gridfinity"}]}]}
+ }
+}

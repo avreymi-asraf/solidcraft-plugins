@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/autodesk-core",
+    "crates/inventor-core",
+    "crates/fusion-core",
+    "crates/autodesk2sc-cli",
+    "crates/autodesk-plugin",
+]
+# the plugin is built for WebAssembly by tools/package-plugin.sh
+default-members = [
+    "crates/autodesk-core",
+    "crates/inventor-core",
+    "crates/fusion-core",
+    "crates/autodesk2sc-cli",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

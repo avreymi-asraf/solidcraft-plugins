@@ -1,0 +1,938 @@
+# Fusion to SolidCraft
+
+The conversion rules for Fusion designs. The goal is Inventor's: the timeline as editable
+history when it gives exactly the solids the file stores, otherwise those solids; first the
+solids alone. In force: the command line writes a file as a design of its exact solids
+("Writing a design"), the plugin opens a `.f3d` or `.f3z` as the same design
+("The plugin's loop"), and the check opens both ("Checking the opened design",
+"Checking the plugin"). A component whose design's timeline holds only sketches and
+the extrudes, fillets, chamfers, holes and Combines that are read comes in as that history when it gives the solids stored for it
+("History"); every other component as its exact solids. A rule is written here once
+[FORMAT.md](FORMAT.md) holds the bytes it needs.
+
+For measuring only: `autodesk2sc FILE --emit step -o DIR` writes, for each design of the file
+(one in a `.f3d`, several in a `.f3z`: their files carry the design's number in front), the
+closed bodies of each blob that holds bodies of the design as one STEP file (lengths in mm, 10
+mm per unit as in Inventor) and names every body that is none. Which blobs and which bodies is
+"A design's structure". It is not the import: the bodies of a blob are one file, and they are
+not placed by their occurrences.
+
+## A design's structure
+
+`fusion_core::structure` reads it from the two streams of the design's segment
+([FORMAT.md](FORMAT.md) "The design streams"); `autodesk2sc FILE --structure [-o DIR]` prints
+it, a line for each component, occurrence, other design and loss (`structure.json` with `-o`).
+
+- **Components**: every component object, with its name. The root component is the one the
+  root occurrence places.
+- **Occurrences**: each with what it places (a component of the design, or the root component
+  of another design), the component it is placed in (none: the root occurrence), its name
+  when it has one of its own, and its transform as a 4x4 matrix by rows in mm (the file's
+  translation times 10; the identity when the file flags it). The tree follows from the
+  components: an occurrence is stored once, not for each path.
+- **Which occurrences are in the design**: those the list of their parent component names.
+  One it does not name was removed by the timeline and is not in the design; the reader
+  says so (`removed`) when the timeline's items prove it ([FORMAT.md](FORMAT.md) "The
+  timeline": no creation item of the occurrence that a timeline lists with clear flags is
+  left after the Removes and put-backs that count). Unlisted and not proven so, it is
+  `listed` false alone: 4 of 874 in the corpus.
+- **Other designs** (a `.f3z`): the design an occurrence places is looked up among the
+  members of the archive by its URN ([FORMAT.md](FORMAT.md) "Other designs"); the archive's
+  root design is the one `Manifest.json` names.
+- **Bodies** (`fusion_core::design_blobs`): for each component the bodies its blob with a
+  history (`.smbh`) lists when it has one, else those its `.smb` lists; the blobs are those
+  of the asset folder the design's segment lies in. A body a blob holds and no component
+  lists is not a body of the design: it is not read and not counted as left out. In a
+  `.smbh` a listed key is the body's identifier, in a `.smb` the keys count the blob's last
+  bodies. A body lies where the blob's current model has it; no motion is applied to it.
+  The box and the matrix its body object keeps are read (`Structure::boxes`, `box` in
+  `structure.json`) and used for nothing: the matrix is a motion the blob's body already
+  has, and the box is that of the moved body for one `.smbh` body in seven, so it is no
+  check of a body's place ([FORMAT.md](FORMAT.md) "Bodies").
+
+Losses, each with a count (`structure::Loss`); nothing of them is left out in silence:
+
+| Code | What |
+|---|---|
+| `structure-unread` | no design segment in an active `FusionAssetName` folder, or its streams are not read: no structure |
+| `bodies-not-chosen` | the structure, a blob object or a blob's component is not read: the bodies are every body of the blobs with a history when the design has any, else of all its blobs (of every folder) |
+| `blob-object-unread`, `blob-without-component` | why the bodies are not chosen |
+| `blob-missing` | a blob that lists bodies of a component is not in the file (the check: a blob that cannot be read) |
+| `blob-unnamed` | a blob of the design's folder that no component names: left out |
+| `component-unnamed` | the name is not found; the component is kept |
+| `occurrence-unread` | the occurrence is left out (most: the older forms of a reference into another design) |
+| `occurrence-parent-unknown` | the component it is placed in is not found: left out |
+| `occurrence-removed` | no loss: the list of the component it is placed in does not name it and the timeline removed it; kept and marked |
+| `occurrence-unlisted` | kept and marked: its parent's list does not name it and the timeline does not say that it was removed (or a timeline is not read) |
+| `occurrence-several-components` | it refers to several components: the last is taken |
+| `other-design-unknown`, `other-design-unresolved` | the design an occurrence places is not in the stream's list, or not found in the file (every such occurrence of a lone `.f3d`) |
+| `joints` | the joints, as-built joints, grounds, motion links and geometric relationships of the feature list, which are not imported: every occurrence stands where the file places it, held with the others by the rigid group. `degraded`, counted for the design and so the same whether its components come as history or as exact solids; a design without a feature list is not counted |
+| `root-occurrence` | the design has not exactly one root occurrence |
+| `listed body is not in the blob` | a reason of the check: the blob has no body for a listed key |
+
+## Writing a design
+
+`autodesk2sc FILE.f3d|.f3z -o DIR [--no-run | --check-only] [--cache DIR]`
+(`fusion_core::import`: `plan` makes the tree from the structures, `read` adds the bodies,
+`Read::write` the document and the report through `autodesk_core::design::write`). Written:
+`NAME.document.json`, one STEP file for each body, `NAME.report.json`, and `NAME.sc` when
+SolidCraft opens the design.
+
+- **The design** is the file's one design, or of a `.f3z` the design its `Manifest.json`
+  names, with the member designs its occurrences place, as deep as they nest. A member
+  nothing places is not read (`design-not-placed`, info).
+- **Components**: one for each component object that a placed occurrence reaches from the
+  root component, named as the file names it (`Component` without a name); the root
+  component is the design's own, placed once at the identity, grounded. A member design's
+  root component is the component its occurrence in the other design places.
+- **Bodies**: for each placed component the bodies "A design's structure" gives it, each
+  read on its own (`fusion_core::bodies_of`) and written as one STEP file (10 mm per unit)
+  and one import feature of its component, named after the component (a body's own name is
+  not read; SolidCraft numbers equal names: `Cube`, `Cube (2)`). A body is where its blob
+  has it.
+- **A tool a Combine used up is not in the design** (FORMAT.md "Combine"): a body that
+  is the tool of a Combine of the feature list that does not keep its tools, and whose
+  body record says it is gone, is left out though its blob lists and stores it, counted
+  as `info` (`body-used-up`). A tool whose holder does not name one body record is not
+  found and stays.
+- **A body moved into a new component is in that component only** (FORMAT.md
+  "ComponentFromBodies"): a body that a ComponentFromBodies of the feature list names and
+  whose body record says it is gone is left out of the component it was taken from,
+  though that component's blob lists and stores it, counted as `info` (`body-moved`).
+  The new component stores its own copy, which is placed by its occurrence.
+- **What the timeline removed is not in the design and is no loss** (owner's rule: nothing
+  lost in silence, so it is counted, as `info`, and the report's `totals.removed` has it by
+  code): an occurrence the reader marks `removed`; and what only such occurrences would
+  place from the design's own component: components that hold bodies
+  (`component-removed`), their bodies (`body-removed`) and the listed occurrences inside
+  them (`occurrence-removed-with-component`). A component that would not be reached even
+  with the removed occurrences placed stays a loss.
+- **Occurrences**: one for each occurrence of a placed design that its parent's list names,
+  in the component it is placed in, with its transform (by rows in the file, mm; the
+  shared writer turns it into SolidCraft's and makes the rotation exactly orthonormal).
+  Its name is its own, or `COMPONENT:N` with N counting the occurrences of that component
+  in the file's order (the browser's number is not read). All of them are held by one rigid
+  group, as in an Inventor assembly.
+- **Whether SolidCraft reads a body as written** cannot be decided by the reader, and a
+  body it reads otherwise would be a wrong model. So the caller has SolidCraft measure each
+  body's STEP alone and leaves out, by name (`Read::leave_out`), what
+  `autodesk_core::measure::unusable` refuses, what has no volume and what SolidCraft does
+  not import (`body-not-confirmed`, with its reasons). The command line does that unless
+  `--no-run` (the report's `check.outcome` is then `not asked`); `--check-only` stops before
+  `NAME.sc`. The measure kept (the report's `alone`) names the body as the design does
+  (`selfcheck::named_as_design`), not as SolidCraft named it alone: a STEP file opened alone
+  whose product has a translator's name (`Open CASCADE STEP translator 6.8 1.1.1`) gives a
+  body named after the file, the design's import feature one named as the product, and the
+  check of the opened design finds a body by that name (`EnderWire-Open-Initial.f3z`,
+  `V0.2R1_Master_Assembly.f3d`: one such component each). The answers are kept with `--cache` (`eval timed`: the reply and its seconds).
+  The plugin will do the same through `evaluate`.
+- **A design whose components and bodies are not read** (no design segment, a blob object
+  not read, not one root occurrence) is one component with every solid `design_blobs`
+  chooses for the whole design, each where its blob has it, and no occurrence
+  (`structure-unread`, `bodies-not-chosen` or `root-occurrence`; `occurrence-not-placed`).
+  It is never DESIGN EXACT: a body of a placed component may stand elsewhere in Fusion. A
+  member design in that state is not placed (`other-design-unread`).
+
+Left out, each a loss item with its count (`import::Loss`; `dropped` makes the design
+incomplete, `info` and `degraded` do not):
+
+| Code | What |
+|---|---|
+| the structure's codes | "A design's structure"; an `occurrence-unlisted` occurrence is **not placed** and a loss: nothing proves that it was removed, and a body too many is a wrong model. `occurrence-removed`, `blob-unnamed`, `component-unnamed`: info |
+| `occurrence-no-component`, `occurrence-parent-unknown` | the component an occurrence places or stands in is not found |
+| `other-design-unread` | an occurrence of a member design whose components and bodies are not read |
+| `component-not-placed`, `body-not-placed`, `occurrence-not-reached` | components that hold bodies and that no placed occurrence reaches, their bodies and the occurrences inside them, unless the timeline removed them (`component-removed`, `body-removed`, `occurrence-removed-with-component`: info); `component-without-body-not-placed`: info |
+| `root-occurrence-moved` | degraded: a root occurrence with a transform of its own, not applied |
+| `body-not-read`, `blob-unread`, `body-not-in-blob`, `blob-missing` | solid bodies the reader does not carry over (its reasons: the report's `totals.bodies_refused`), listed bodies a blob does not hold, a blob that is missing |
+| `body-no-solid` | info: surfaces, wires, empty bodies ("Checking a design") |
+| `body-not-confirmed` | SolidCraft does not read the body's STEP as written (`totals.bodies_not_confirmed`) |
+| `design-over-open-limit` | degraded: the design is written whole and is larger than SolidCraft opens by default (256 MiB, `design::OPEN_LIMIT_BYTES`); the item says where the user raises the limit. Named by the command line, which knows the size written |
+| the writer's | `occurrence-not-rigid` (a mirrored or scaled occurrence: SolidCraft refuses the transform), `occurrence-inside-itself`, `occurrence-over-placements`, `occurrence-no-component`, with the components and bodies only they place |
+
+**The report**: `root` (the root design's name in the file), `totals` (`designs` placed,
+`components`, `occurrences` in the placed designs and `placed`, `bodies` written and
+`bodies_placed`, their `solids` and `solids_placed` (a body of several separate pieces is one
+body in Fusion and a body for each piece in SolidCraft: `solids_placed` is the number of
+bodies the opened design shows; `Schematic practice v1.f3d`: a copper layer of 8 pieces),
+`not_solids`, `left_out` by code for the dropped items, `removed` by code
+for what the timeline removed, `bodies_refused` and
+`bodies_not_confirmed` by reason, `step_bytes`), `parts` (each body written: component,
+blob, key, record, feature, `step`, solids, faces, tolerance, `alone`: SolidCraft's measure
+of it alone), `bodies_left_out`, `instances` (each body placement as Inventor's report has
+it: the path of occurrence names, the body, rotation by rows and translation in mm composed
+down the tree), `loss`, `document` (file, bytes), `check`, `rebuild`.
+
+Nothing is left out for size on the command line (a design over SolidCraft's 256 MiB open
+limit is written as it is and named, `design-over-open-limit`; the command line's own
+opening then ends with SolidCraft's refusal). The bodies' measures alone run one after the
+other.
+
+## The plugin's loop
+
+`fusion_core::selfcheck::import`, the same code in the plugin
+(`crates/autodesk-plugin/src/fusion.rs`: SolidCraft is the host's `evaluate`) and in
+`autodesk2sc FILE.f3d|.f3z --as-plugin` (`solidcraft-cli` in its place;
+`NAME.plugin.json` is the loss report the user would see). The design is the one
+"Writing a design" describes, with the same losses; what differs is how SolidCraft is asked.
+The plugin sets itself no limit of fuel, time or memory (owner, 2026-12-04): SolidCraft sets
+an importer none but 4096 MiB of memory, and no body is left out for its size or its work.
+The manifest's `runtime.limits` stay as they are: SolidCraft does not enforce them for an
+importer, and other values add an approval step or fail `plugin check`.
+
+1. **The file.** One read; nothing beside it (a `.f3z` holds its member designs, so no
+   `input_folder` call is made). Only a file of 4096 MiB or more is refused for its
+   size, with a message that says a plugin's memory ends there (`beyond_memory` in the
+   plugin: it holds the file whole, and a 32-bit address reaches no further); below that,
+   a design whose unpacked streams and STEP texts do not fit ends the import with
+   SolidCraft's message, not ours (a design's two streams are unpacked whole to read the
+   structure: `Panther.f3d`, 95 MB, has a `BulkStream.dat` of 0.5 MB that unpacks to
+   75 MB). A design that refers to
+   designs outside the file loses them by name, as on the command line.
+2. **Reading** (`import::read_file`).
+   The file's bytes are given up to the reader: a `.f3z` is freed once its member designs
+   are unpacked, a design once its bodies are read. The solid blobs are unpacked one at a
+   time and one body's model is held at a time; only the STEP texts stay.
+3. **The check** (`selfcheck::check`). SolidCraft is asked once for many bodies: they are
+   staged together as a flat design of import features, each body's STEP under a product
+   name of its own (`body-K`, set in the text's header; SolidCraft names an imported body
+   after the product and nothing else ties a body to its feature), and the design's features
+   (`document.inspect`: the import's warning) and bodies (`inspect.measure`) are read. Each
+   body is judged as on the command line (`selfcheck::confirmed`: `selfcheck::unusable` and a
+   volume); one that fails is left out as `body-not-confirmed`. The faces SolidCraft's heal
+   of the solid says it removed (`N sliver faces between coincident edges removed` in a
+   note `healed SMLib's check failures`) count as read: SolidCraft heals an imported solid
+   beside what is asked next, so `evaluate` mostly measures the body as written and the
+   command line the healed one, a face or more fewer, the same solid (`DecorativePieces.f3d`:
+   257 faces written, 257 or 256 read, volume equal to 1e-12; `spring` of `single chanel
+   assmebled (spring).f3z`: 15, 15 or 14). Without this the plugin placed a body the
+   command line left out. A body short of more faces than the heal names, or of faces left
+   out by the reading itself (`faces narrower than 0.015 mm left out`), is not confirmed.
+   A staged design holds at
+   most 32 MiB of STEP and 500 bodies (`Batch::DESIGN`: SolidCraft's answer for them is held
+   whole); a larger design is checked in several, every body in one of them.
+4. **When SolidCraft does not answer.** A staged design that fails is staged again in
+   halves; before the first answer the smallest body goes alone first. A body whose design
+   fails alone while others answer is left out as `body-not-confirmed`. When no design was
+   answered at all (two bodies alone, or `evaluate` not there), nothing is left out for it:
+   the design is handed over with every body read, and the report's first item says that
+   they are unchecked (`solids-unchecked`).
+5. **The history** ("History"): each component whose history was read is staged alone,
+   its features in place of the import features, and compared with its bodies of step 3;
+   then the design as it is handed over, the histories that passed with the solids of the
+   other components, is staged once.
+6. **The design** is written as on the command line and handed to the host in pieces.
+
+**The loss report** (`selfcheck::told`), in Inventor's style: the summary (bodies, places,
+and in brackets the solids when bodies of several pieces make them more: the number of
+bodies SolidCraft shows; components, occurrences placed; whether SolidCraft confirmed them; how much is left out);
+then the items: `solids-unchecked` first when it holds; `exact-solids` (what was imported,
+and why the timeline's features are not: the reason of "History"), or in its place
+`history-checked` with one item for each loss of the history, and `base-features` (info,
+no loss) for the components of base features only, with `derived-bodies` (info) for
+those of them whose bodies are derived, by what from, and `no-history` (info, once) for
+the components of designs that store no history; one item for each loss code
+with its count and reasons; and one item, no loss, for what the timeline removed (`removed-by-timeline`).
+`details` holds the totals, every loss, `history` (the outcome and its reason, as in the
+command line's report), `check` (designs staged, bytes, the outcome),
+`memory_mib` (the plugin's memory at its end, read) and the first 200 bodies
+left out by name.
+
+**What a large design costs.** Nothing ends the import but the user's Cancel, and a design
+staged for the check cannot be interrupted. `PrintNC-V3.0.f3d` (30 MB, 632 bodies) took
+171 s and SolidCraft 12.5 GB; `2602e-worlds-robot.f3z` (135 MB) was not finished after 20
+minutes.
+
+**Options.** The manifest has an importer entry for each system; Fusion's (`open-fusion`)
+asks for `content` (Inventor's field without `exact`: `checked`, the default, gives the
+history only when it gives the stored solids; `history` gives a history that was read all
+the same, said in the report's first item `history-kept`, or `history-unchecked` when
+SolidCraft was not asked) and `status_colors` ("Colours by import result"). `file_properties`
+does not apply (a design's properties are not decoded). `autodesk2sc --keep-history` is
+`content` = `history`.
+
+**Colours by import result** (`status_colors`, off by default; `fusion_core::status_colors`):
+each component in the design that holds or lost a solid body gets an appearance, written as
+Inventor's (`autodesk_core::design::color_components`), in Inventor's colours: green
+`Fusion import: solids confirmed` (every solid body of it written, the check confirmed them),
+yellow `Fusion import: solids not checked` (every one written, `solids-unchecked`), red
+`Fusion import: solids left out` (one or more of its solid bodies left out by the reader
+or the check: `Read::short` and the bodies left out). Surfaces and wires
+(`body-no-solid`) and what the timeline removed do not count. The report's item
+`status-colors` (info, after `exact-solids`) gives the legend with how many components have
+each colour. The command line (`--as-plugin` too) writes no colours.
+
+## Checking a design
+
+`autodesk2sc FILE --check -o DIR` (`fusion_core::check`; `tools/check_fusion.py` runs it on the
+corpus, design by design, a `.f3z` unpacked once with `autodesk2sc FILE.f3z --designs`). For each
+blob that holds bodies of the design ("A design's structure") the closed bodies among those the
+design lists are written as STEP and SolidCraft measures
+the STEP; its reading is the reference only when it is what was written, by the rule Inventor's
+stored solid is held to (`autodesk_core::measure::unusable`: closed, the same number of bodies,
+no face left out, none turned over; through `fusion_core::selfcheck::unusable`, which counts
+the sliver faces a heal removed as read: "The plugin's loop", step 3). The design's verdict is its worst blob's:
+
+- **SOLIDS**: every solid body is carried over and read as written.
+- **INCOMPLETE**: what is carried over is read as written; the reader left solid bodies out
+  (its reasons are the design's). A body whose every reason says it is no solid body (`solid
+  body is not closed`, `wire`, `shell without face`, `body without lump`: a surface, a sketch's
+  wire, an empty body) is left out and counted, and does not make the design incomplete. That
+  such a body is never a solid the reader failed to close is assumed, not shown. A listed body
+  the blob does not hold makes it incomplete.
+- **NO REFERENCE**: SolidCraft does not read a blob's solids as written, or a blob cannot be
+  read at all.
+- **NO SOLID**: no blob, or no solid body in any.
+
+The losses of the choice are in the design's row of `fusion.report.json` (`losses`) and counted
+in the run's report ("What the choice of the bodies lost"); they do not change the verdict.
+
+SOLIDS says the exact solids are there to import. It does not say they are the bodies the user
+sees (hidden bodies, components the timeline removed: [FORMAT.md](FORMAT.md) "Open questions"),
+and no volume from Fusion itself stands behind them: the reader is the one validated on
+Inventor's parts, and SolidCraft's reading is the second look.
+
+A blob of which no body is carried over counts as holding no solid body here, whatever the
+reader's reasons were (`solid_of` then says `no solid body`): a design whose only refused
+bodies are alone in their blobs is SOLIDS (`quadruped-v1-urdf-source.f3d`: four bodies with
+`spline-surface (VBL_SURF)`). The second stage reads body by body and names them.
+
+### Checking the opened design
+
+The second stage of `tools/check_fusion.py` (`--no-design` leaves it out), for each file: a
+`.f3d`, or a `.f3z` as a whole. Its verdicts are counted by files, apart from the first
+stage's, and stand in the row of the file's root design as `opened`. It is Inventor's check
+of an assembly ([its mapping](../inventor/MAPPING.md) "Checking an assembly", steps 3 to 5,
+with the code of `tools/check_assembly.py`: `expect`, `choose`, `judge`, `Checker`):
+
+1. `autodesk2sc FILE -o DIR --check-only` writes the design; each body was measured alone by
+   the importer and is in the design only when SolidCraft reads it as written.
+2. The expectation of each placed body (the report's `instances`): volume and area of the
+   body alone (relative 1e-6), its centre of mass at R·c + t (1e-3 mm), and the box as "bbox
+   only" (1e-3 mm; for a body with spline faces 1e-4 of its diagonal, counted in
+   `bodies.box_slack`: Inventor's step 3); within the limits of an approximated solid where the body's `tolerance_mm` is
+   above 0. The document's transforms, composed down the tree, must give the report's
+   placement for every body (placement only).
+3. The design is opened once, headless (`solidcraft-cli run --in`): every body is counted
+   by name, and as many placed bodies are measured as the time limit pays for, the cheapest
+   first. The answers are kept in `out/cache/BUILD/fusion-designs/`. A design named
+   `design-over-open-limit` is not opened: SolidCraft refuses the file for its size, which
+   shows nothing right or wrong in it (NO REFERENCE, counted by that code; its placements
+   are still compared with the report's).
+
+Verdicts: **DESIGN EXACT** (nothing left out, every body where expected), **DESIGN
+INCOMPLETE** (what is placed is right; a `dropped` loss, or placed bodies not compared),
+**DESIGN DIFFERS** (a body missing, extra, elsewhere, of another volume or area, or the
+design did not open), **NO REFERENCE** (nothing placed although something is left out, or no
+body compared: also a design over the open limit), **NO SOLID** (nothing placed, nothing left out), **TIMEOUT** (the wall
+clock, or a process ended by a signal, at every stage of the check, as for Inventor's
+assemblies: [the Inventor mapping](../inventor/MAPPING.md) "Checking an assembly"; the bodies'
+measures alone are kept, so a second run gets further), **ERROR**. `--only-timeouts` asks the
+TIMEOUTs of the first two stages again, and with `--plugin` those of the third. The
+report's "What blocks the most designs (opened)" counts files by loss code and by the
+bodies' reasons.
+
+### Checking the plugin
+
+`tools/check_fusion.py --plugin` (`--plugin-zip FILE`, default `out/autodesk-import.zip`), a
+third stage counted apart (`opened.plugin` in the row): the plugin is installed headless in a
+plugins folder of the run's own, each file is imported through it (`file.import`), and every
+body of the design SolidCraft then holds is measured where it stands. The bodies are
+compared with those the command line places (the second stage's expectations), each used
+once, by what a body is and where it stands (`check_assembly.judge`: volume, area, centre of
+mass, the box as "bbox only"), never by name: the plugin's design names its bodies as the
+command line's only while it places the same ones. The bodies of a component that holds its
+checked history in the plugin's report (`details.history.components`, tied to the command
+line's bodies by the component's id in the document: `component_id` of the report's
+`parts`) are built by SolidCraft from the features: they are held to the limits that kept
+the history ("History", step 5: `check_assembly.history_limits`, as a part's history in an
+Inventor assembly), counted in `bodies.by_history`; every other body is the stored solid
+itself (1e-6). The second stage opens the exact solids only, so this stage is the one that
+sees a built body in the design.
+
+**A body that is none of the command line's is measured once more, in the design saved and
+opened** (`plugin_judged_again`; the import's script ends with `file.save`). SolidCraft heals
+an imported solid beside what is asked next: the process that imports a file SolidCraft's
+data folder has not converted yet measures the body as written, the command line's measure
+of the body alone and every opened design the healed one, and a heal that rebuilds trims
+moves the area past 1e-6 (`Motorcycle Suspension Linkage.f3d`, three copies in the corpus:
+`Flip Chip (2)`, 12 faces, area 468.17157 mm² as written and 468.17090 healed, 1.4e-6; the
+volume 1.9e-9). The saved design is opened in a process of its own and judged whole by the
+same comparison; it counts only when it holds the same bodies by name and none of them is
+strange. The row says how many bodies took the second look (`bodies.healed`) and the report
+lists the files ("Bodies compared as the saved design holds them"). A body that differs in
+both states stays PLUGIN DIFFERS. The stage then says of such a body what the saved design
+holds, not what the importing process showed before the heal.
+
+PLUGIN EXACT: every body the command line places, nothing else, and the report names nothing
+left out. PLUGIN INCOMPLETE: every body in the design is one the command line places; bodies
+are left out and named. PLUGIN UNCHECKED: the same, with `solids-unchecked` as the report's
+first item. PLUGIN DIFFERS: a body that is none of the command line's, a body missing that
+the report does not name, another number of bodies than the report says (its
+`solids_placed`), or
+`solids-unchecked` not first. REFUSED: the import ended with a message and no design. NO
+REFERENCE: nothing placed though something is left out, or the command line gave no body to
+compare with. The report puts the verdicts beside the command line's, says what the import
+costs (memory, time, designs staged) and lists each file where the
+plugin gives less than the command line, with the loss codes that make the difference. A
+recorded run keeps the stage's counts (`plugin` of its row in `docs/results-fusion.json`);
+`docs/RESULTS.md` and the progress page show them beside the opened designs', never added.
+
+What it proves: the opened design holds each body the importer read, unchanged, where the
+occurrences the reader read place it. It does not prove the reader's transforms or its
+choice of bodies and occurrences against Fusion: no export from Fusion stands behind them
+([FORMAT.md](FORMAT.md) "Open questions").
+
+## History
+
+`fusion_core::history` reads it, `fusion_core::selfcheck::history` decides, the same code on
+both routes. The rule above all is Inventor's: a component is its history only when
+SolidCraft builds from it exactly the solids the file stores for it; otherwise it is its
+exact solids, and the report says why. Each component with solid bodies is decided alone,
+as an Inventor assembly keeps a part's history only when the part alone would keep it.
+
+**When a history is written** (`history::read`, once for each design of the file: the one
+of a `.f3d`, each member of a `.f3z`; anything else is a `Refusal` with a code, and the
+component stays its solids):
+
+- **Each component has the features that stand in its item list**, in the feature list's
+  order (FORMAT.md "Which component a feature belongs to"), and is read and refused
+  alone: `history::read` gives a history or a refusal for each component that has a
+  feature. A feature other than a timeline group that names no item list refuses the
+  design (`feature-component`); a design whose structure is not read takes its one
+  component's history or none (`several-components`).
+- **A sketch of another component under an extrude** (FORMAT.md "Extrude", "Which
+  sketch"; `history::lent`): SolidCraft's extrude takes a sketch of its own component
+  only. When the sketch's feature stands before the extrude in the feature list, it is
+  put in front of the extrude in the extrude's component, once, as it is stored (plane
+  and coordinates unchanged), and the other component keeps its own. The copies are
+  counted as `sketches-of-other-components` (degraded: in Fusion the sketch is the other
+  component's and one). Nothing is done about where the two components stand: the
+  self-check against the stored solids decides, and a component whose occurrence lies
+  elsewhere than the sketch's stays its exact solids (`history-differs`). A sketch that
+  does not stand before the extrude in the feature list, or under an extrude only the
+  timeline holds, is refused (`profile-sketch`: `sketch of another component, not before
+  it in the feature list`).
+- **A component with no feature in the feature list that makes or changes a body has
+  the features of its item list that the timeline alone holds**, in the timeline's order
+  (FORMAT.md "Features the feature list leaves out"; `history::unlisted`), and is then
+  read and refused as any other: the parts of a PCB design, whose sketches and extrudes
+  the list leaves out, get their history; an unlisted base feature alone is
+  `base-features-only` below; the other kinds are `feature-kind` with their names
+  (`BaseFeature`, `Box`, `PCBExtrude`, ...). A
+  component with listed features
+  keeps exactly those: what the timeline holds beside them is not added, and the
+  self-check refuses the history when it needed one of them. A feature list without an
+  entry ends nothing: every component of its design is read so. `no-features` is left
+  for a component whose item list holds no feature at all (`of the component`) and for
+  a design that names the classes of a history and has no feature list (none in the
+  corpus).
+- **A design that stores no history has none to import** (`no-history`; FORMAT.md
+  "Designs without a history"): the class table of its `MetaStream.dat` names no feature
+  list, no timeline and no feature class. Its components are their exact solids, and
+  that is all the file has of them: neither a history kept nor one lost, as a component
+  of base features only. Their outcome is `no-history`, they are counted apart
+  (`components_no_history`), make no design `partly`, and the report says so once for
+  the file ("Design without history", `no-history`, info: how many components, of how
+  many designs of an archive), never "Exact solids, no feature history" of them. A
+  component of such a design without a solid body is no timeline left out.
+- **A body moved into a new component takes the features that made it along**
+  (FORMAT.md "ComponentFromBodies"; `history::brought`). SolidCraft's features belong to
+  one component and build its bodies there, and the component the body left no longer
+  holds it ("Writing a design"), so the history can only stand in the new one. A
+  component without listed features whose base feature a listed ComponentFromBodies
+  names has, in place of that base feature: the sketch feature of the profile of the
+  extrude that made the body and that extrude, both of the component the body was taken
+  from, then its own features. The two features are counted as `features-of-parent`
+  (degraded: in Fusion they are the other component's; a sketch two bodies share stands
+  in each of their components). What the old component did to the body before it left
+  is not read: the self-check against the new component's stored solids decides, and a
+  body a later fillet or cut of the old component changed stays the exact solid
+  (`history-differs`). Refusing by the kinds that stand between the extrude and the move
+  was tried and lost four of nine histories: an extrude there mostly cuts another body.
+  The component is `bodies-of-another-component`, with the case, when the feature took
+  several bodies (`ComponentFromBodies: several bodies`), the body's record is not found
+  (`body not found`), the body was made by another kind (`body made by BaseFeature`,
+  `... Split`, ...), not in the component it was taken from (`body made in a third
+  component`), or by an extrude of several bodies (`one of an extrude's several
+  bodies`). The component the bodies left has the ComponentFromBodies in its list and
+  stays `feature-kind`: taking a body away is no feature SolidCraft's document has.
+- **Entries that make no geometry are left out** (FORMAT.md "Entries that make no
+  geometry"; the table is `NEUTRAL`): what makes, places or removes an occurrence (component
+  made or placed, CreateComponent, PasteInstance, a component or fastener inserted from
+  another design, DerivedInstance, RemoveInstance: nothing is lost, the occurrences are
+  in the design where the file places them), patterns and mirrors of components
+  (`component-copies`: the copies stand in their places and no longer follow), joints and
+  what else holds occurrences together (the design's loss `joints`, not said again for the
+  component), decals (`decals`), position snapshots (loss `position-snapshots`),
+  timeline groups (`timeline-groups`: their members are read in the list's order as if
+  not grouped), work planes, axes and points (`work-geometry`; a sketch made on a work
+  plane stands on the plane of its own placement), canvases (`canvases`), joint origins
+  (`joint-origins`: a place for a joint, no body) and the Derive features ExternalDerived
+  and DerivedContext (`derive-links`: their bodies are those of their derived base
+  features, below). They are counted with the component
+  they stand in, a group with that of the first feature behind it, and the report's
+  `left_out` names them by kind. An entry belongs to the component whose item list it ends
+  with, not to those whose occurrences it selects: a joint of the root between two parts
+  stands in the root's history only. Not passed over, because they change or move bodies:
+  Align, ComponentFromBodies, PasteBodies, RemoveBody; and Arrange and PCB, which are not
+  decided. That the entries passed over change no solid is the self-check's to
+  confirm, component by component: a history that needed one does not give the stored
+  solids.
+- The user parameters a component's history is given are those its features' parameters
+  name, directly or through others; the ones no history names go to the first component
+  that holds a history. `parameters-of-sketches` counts the component's own.
+
+- **A timeline of base features only is no history to import** (`base-features-only`;
+  FORMAT.md "Base features"). Fusion keeps the bodies of a base feature without history
+  (direct modelling, an imported model), and the stored solids of such a component are
+  exactly those bodies: the component is its exact solids, as before, and that is all the
+  file has of it. It is neither a history kept nor a history lost: its outcome is `base`,
+  it is counted apart (`components_base`), it does not make a design `partly`, and the
+  report says "Bodies without history" (`base-features`, info) instead of "Exact solids,
+  no feature history" (dropped). The import features are not renamed after the base
+  features. Said of a component only when the body objects its `.smbh` (else its `.smb`)
+  lists are exactly those the body records of its own base features name
+  (`history::base_bodies`); otherwise `feature-kind` with `BaseFeature`.
+- **A derived base feature is a base feature** (FORMAT.md "Derived base features"): its
+  component stores the copy, so nothing of the source is needed. A component of derived
+  base features only is `base-features-only` as above, and its refusal says what the
+  bodies are copies of (`what`: `derived: ...`, by the maker its record names: mirrored
+  copies of another component's bodies, copies of bodies of another design, copies whose
+  source the file does not name); the report names these components in `derived-bodies`
+  (info) beside `base-features`. Beside features that are read it is the import feature
+  of the next rule, its own bodies those of the list at the head of its record (the
+  record names the source bodies too), with the loss `derived-base-features` (it no
+  longer follows its source) and the refusal `derived-base-feature` (`record not read`).
+  Confirmed by SolidCraft: the root of `Spur Gear - Challenge.f3d` (a derived body, then
+  a Move) is its history, the built body equal to the stored one.
+  Not imported: the link to the source. Carrying the source's history into the copy
+  would need the source component's history read (in another design of the archive: that
+  design's), the entries of the record that pair source and copy, and for a mirror the
+  plane of the MirrorComponent; SolidCraft's document would have to hold the copy as a
+  body that follows another component, which it has no feature for.
+- **A base feature beside features that are read is an import feature at its place in
+  the history, one for each body it holds** (`Feature::Base`; FORMAT.md "Base features").
+  The solid is the base feature's own body as it made it: the record of the component's
+  `.smb` its key names among the last records at the top (`open_base_blob`), written as
+  STEP beside the design; the features after it change it as in Fusion. The self-check
+  of the component decides as for every history. A base feature that holds no body is
+  left out (loss `base-feature-empty`), and so is one whose body is no closed solid
+  (`base-feature-no-solid`): the check against the stored solids says whether that
+  mattered. Refused, the component its exact solids: `base-feature-body` when a base
+  feature's body records name bodies but its own bodies are not found (`own bodies not
+  found`), or when a body is in no `.smb` list or its record is not read (`body not
+  read`). A sketch drawn inside a base feature is not read (`profile-sketch`); a face of
+  its body is a profile as every face is.
+- Every feature of the feature list is a sketch, an extrude, a revolve, a fillet, a
+  chamfer, a hole, a Combine, a Move, a Mirror, a rectangular pattern or a base feature,
+  and one is an extrude or a revolve (`feature-kind` with the kinds named, `no-extrude`,
+  `no-features`, `feature-list`).
+- Every sketch is found by its feature and holds only lines, circles, arcs, splines,
+  ellipses and elliptic arcs that lie in its plane (`sketch-not-found`, `sketch-3d`,
+  `sketch-curve` with what stops it: `line` for a line of a subclass not read (`16DEFC4D`,
+  `F279874A`, `EA3B930A`), `curve` for another class or a curve without its sketch, `curve
+  not read` for a spline or ellipse whose record does not read, `spline SolidCraft's sketch
+  does not take` with the reason: degree above 9, weights with a degree other than 2, knots
+  that do not fit or are not clamped). A curve without a length is left out (loss
+  `sketch-curves-without-length`). The handles of splines and the axis lines of ellipses
+  (`AE42BAB6`, `58751243`) are left out (loss `sketch-helper-lines`); a `CC039B2C` object
+  without a curve id is no sketch entity.
+- Every extrude has the header that is read (`extrude-header`; the named values a
+  circuit board's extrude begins with, its colour, its body's name and what it is, are
+  stepped over and not imported, as no appearance of a Fusion design is; a value of
+  another type refuses), operation new body, join
+  or cut (`extrude-operation`), one side or symmetric (`extrude-sides` with `two sides`, or
+  `symmetric` when its measure is neither 1 nor 2; `symmetric from or to an object`), a
+  start at its profile's plane, at an offset from it or from a face (`extrude-start` with
+  `offset against the normal`: an offset other than 0 where the direction is against the
+  sketch's normal, which no file proves; or with `from an object: ` and why the face
+  below is not had), an extent by a distance, through all or to a face (`extrude-extent`
+  with `to an object: ` and why; `no length`; `parameters` when the items the header
+  names are not the ones its start and extent ask for), taper 0 (`extrude-taper`) and its
+  direction along the sketch's normal (`extrude-direction`). These are asked in this
+  order, before the profile.
+- Every revolve (FORMAT.md "Revolve") has the header that is read (`revolve-header` with
+  its class version), the operation new body, join or cut (`revolve-operation`), one
+  angle (`revolve-extent` with `two angles` when the second side's angle is set, `to an
+  object` when one of the references every revolve seen leaves null is set, `angle not
+  read`, `no angle` for 0 or more than a full turn) and the settings that built histories
+  prove (`revolve-kind` with `a setting not known`: the five bytes `00 01 01 00 00`, the
+  four `00 01 00 00` of class version 1, and `01 01 01 00 00` with a full turn). Its
+  axis is the one straight line its holder names, a line of a sketch, an origin or
+  construction axis or a straight edge, and lies in the plane of the profile's sketch
+  (`revolve-axis` with `no axis`, `axis not read`, `the axis of a face`, `no straight
+  line`, `axis without length`, `not in the sketch's plane`). Its profile is asked as an
+  extrude's; a face as its profile is `profile-faces` with `a revolve's`.
+- **The face an extrude starts from or goes to** (FORMAT.md "The face a selection
+  names") is had only when all of this holds; else the component is refused with what
+  fails: the holder is read and names one selection (`object not read`, `not one
+  object`), of a face (`a body`, `selection of another class`), whose recipe is a face's
+  and is read (`face not read`); the faces of the design's `.smb` blobs that carry
+  exactly the tags of the recipe's first entry exist (`face not stored`), are planes
+  (`face not planar`) and lie in one plane (`face stored in several places`); that plane
+  is parallel to the sketch (`face not parallel to the sketch`). A start at an offset
+  other than 0 from the face (`with an offset`), an extent to a face from a start offset
+  (`from an offset`) and an offset from the face that is not read (`offset not read`) are
+  refused too.
+- Its profile is pieces of curves of one sketch that was read, every loop closes, and the
+  loops give regions (`profile-sketch`, `profile-curve`, `profile-pieces`,
+  `profile-open`, `profile-regions`), or it is one planar face of a solid that the design
+  keeps one copy of alone (`profile-faces`, below). `profile-sketch` says which case it is (FORMAT.md
+  "Extrude", "Which sketch"): `a sketch text`, `single sketch curves`, `no profile`,
+  `of several sketches`, `sketch not named`, `sketch not in the file`, `no sketch
+  object`, `sketch without a feature` (drawn inside a base feature), `sketch whose
+  feature is not in the timeline`, `sketch behind it in the timeline`, `sketch of
+  another component, not before it in the feature list`. `profile-faces` says which
+  face profile is not written (FORMAT.md "A profile of faces"): `faces and sketch
+  curves`, `several faces`, `one face, not from its plane to one side` (a start from an
+  object or at an offset, an extent to an object, two sides), `face not read` (its
+  recipe), `face not stored` (no stored face has its tags), `no copy of the face alone`
+  (only on larger bodies, which are later states), `several copies of the face`, `face
+  not planar`, `not along the face's normal`, and of the copy's outline `face without
+  edges`, `face with an edge not read`, `face with an edge off its plane`, `face with a
+  spline edge`, `no point found inside the face`.
+- Every fillet has the header that is read, and each of its edge sets is of one radius
+  above 0 with a tangency weight of 1 (`fillet-header`; `fillet-kind` with `variable
+  radius`, `chord length`, `no radius`, `tangency weight` or `other parameters`), of a
+  layout that is read (`fillet-set`), with F = 1 where the layout has it (`fillet-chain`:
+  what 0 means is not proved), with its edges where the layout has them
+  (`fillet-selection`), each edge a selection whose copy is a straight or a circular edge
+  (`fillet-edge` with what it is instead: `spline edge`, `ellipse edge`, `face`, ...).
+- Every chamfer has the header that is read (`chamfer-header`), and each of its sets is of
+  one distance above 0 (`chamfer-kind` with `two distances`, `distance and angle`, `other
+  parameters` or `no distance`: which face takes which distance is not known), its
+  parameter read under the role `Distance` or `leftDistance` (`chamfer-set`), with B = 1
+  and L = 1 where the layout has them (`chamfer-chain` with `chamfer` or `set`: what 0
+  means is not proved), with edges and nothing else picked (`chamfer-selection` with `no
+  edges` or `several selections`), each edge as for a fillet (`chamfer-edge`).
+- Every hole (FORMAT.md "Hole") is of class version 5 to 7 with the layout read
+  (`hole-layout` with the class version), not tapped (`hole-tapped`: the stored solid's
+  diameter is not the parameter's), with b0 = b1 = 1 and the byte behind the shape 0
+  (`hole-kind`, `a setting not known`), its diameter and tip angle, its depth where it has
+  one, and the sizes of its counterbore or countersink read under their roles and above 0
+  (`hole-size` with `diameter`, `tip angle`, `counterbore` or `countersink`;
+  `hole-extent` with `depth not read`), and stands where the bytes say it for certain
+  (`hole-position`): its plane is read (`plane not read`), each point is one on a face or
+  a sketch point (`point not read`, `point of another kind`); with placement 1 it is one
+  point and the second point is the same place (`second reference`); with placement 2 it
+  is one point, two straight edges in the hole's plane that do not run alike and a
+  distance from each, and one of the four places they give is nearest to the stored
+  point (`distances from edges`).
+- Every thread (FORMAT.md "Thread") is of class version 2 to 5 with the layout read
+  (`thread-layout` with the class version) and cosmetic (`thread-modelled`: SolidCraft's
+  modelled thread cuts its own groove, which is not the file's).
+
+**What is written**
+
+- **Parameter** → a SolidCraft parameter: the user parameters, then the distance of each
+  extrude, the radius of each fillet, the distance of each chamfer and the sizes of each
+  hole. The expression as typed when it is made only of numbers with a unit SolidCraft
+  reads as Fusion does (`mm`, `cm`, `m`, `in`, `ft`, `deg`, or none), names of parameters
+  written, `+ - * /` and brackets; otherwise the stored value (cm × 10 = mm, radians as
+  degrees) and the loss `parameter-value`. Each parameter is written after those its
+  expression names. Not written, each a loss: a `Text` parameter (`parameter-text`), a unit
+  that is neither a length nor an angle (`parameter-unit`), a name that is not letters,
+  digits and `_`, stands for a unit or function, or is taken (`parameter-name`), a parameter
+  object of a layout not read (`parameters-unread`), and the parameters of sketch
+  dimensions and taper angles (`parameters-of-sketches`: nothing written follows them).
+- **Sketch** → a sketch feature on the plane of its placement matrix (`origin`, `x_dir`,
+  `y_dir`, lengths × 10; the identity: the origin's XY), with its lines, circles and arcs
+  between points that are all fixed, no constraints or dimensions (loss `sketch-fixed`).
+  A spline is written as stored: `spline` with `control`, its degree, knots and control
+  points. A whole ellipse is an `ellipse` (centre, the end of its longer half-axis, the
+  shorter radius). An elliptic arc is the same curve as a rational spline of degree 2,
+  because SolidCraft's sketch has no ellipse with ends (loss `sketch-ellipse-pieces`,
+  degraded: it is no longer an ellipse to the user). A profile names the pieces of a cut
+  ellipse along its angle from its start angle (FORMAT.md "A cut ellipse in a profile").
+  No profile bounded by a spline or an ellipse of a corpus file is confirmed by a built
+  history yet; the check decides each one as for every history.
+- **Revolve** → a revolve of its sketch: the profile as an extrude's, the axis as a line
+  (`axis` of type `line`: the start of the line the file keeps for the axis, mm, and its
+  unit direction, in the component's coordinates, whatever the axis was picked as), the
+  angle as the AlongAngle parameter's name (the angle in degrees when the parameter is
+  not written) with the sign it has in the file, `convention` `sketch_normal`, the
+  operation `new_body`, `join` or `cut`. A positive angle turns the profile to the side
+  the sketch's normal points to in the file as in SolidCraft, whichever way the axis
+  points (FORMAT.md "Revolve", "The side of the angle"). The axis no longer follows the
+  sketch line, the axis or the edge it was picked as: loss `revolve-axis-fixed`
+  (degraded), counted by revolves. Body names as for an extrude.
+- **Extrude** → an extrude of its sketch: the profile as one point inside each region
+  (the regions of the profile's loops, FORMAT.md "Profile", found by
+  `autodesk_core::regions`; a point inside the outer loop and outside every hole), the
+  distance as the parameter's name (`-name` for a negative value, a length in mm when the
+  parameter is not written), the operation `new_body`, `join` or `cut`, and SolidCraft's
+  own extent for each kind (FORMAT.md "Extrude"):
+  - one side: `total_distance`, the direction `positive` when the header's direction times
+    the distance's sign is along the sketch's normal, else `negative`;
+  - symmetric: the direction `symmetric`; measure 1 (the whole length) `total_distance`,
+    measure 2 (each side's) `legacy_per_side`;
+  - through all: `through_all` with the distance `0`; one side: `positive` when the
+    header's direction, turned round when its byte P is 1, is along the sketch's normal;
+    symmetric: `symmetric`;
+  - a start offset: `start_offset`, the ProfileOffset parameter's name (a length in mm
+    when it is not written). SolidCraft measures it along the sketch's normal whatever the
+    direction, and lays a symmetric extrude about the moved plane, as Fusion does. Which bodies a join or cut acts on is not read (`9716F783`):
+  every body it meets, and the check decides. An extrude that makes a new body gives its
+  bodies names (`body_names`: `Body` and the id of the body record) only when a Combine
+  names one of them; else SolidCraft names them.
+  - from a face: `from`, the point of the sketch's origin moved along the sketch's normal
+    into the face's plane (SolidCraft starts at the plane through it parallel to the
+    sketch); the distance and its direction as from the profile's plane. The start no
+    longer follows the face: loss `extrude-from-face` (degraded), counted by extrudes.
+  - to a face: a `distance` in mm, from the start (the profile's plane or the face it
+    starts from) to the face's plane and on by the Side1Offset the way the extrude runs;
+    the direction `positive` when that way is along the sketch's normal. SolidCraft's own
+    extent to a face (`to`, a point) is not written: the file's face is a plane, not a
+    point on a face that the rebuilt body is known to have. The length no longer follows
+    the face: loss `extrude-to-face` (degraded). The check against the stored solids
+    decides as for every history.
+- **An extrude of a face** (its profile is one face selection, FORMAT.md "A profile of
+  faces") → two features: a sketch `NAME (face)` and the extrude `NAME` of it. The face
+  is the one-face body the `.smb` keeps under the selection's tags, the face as it was
+  picked. The sketch lies on a `custom` plane through a point inside that face whose
+  normal (x × y) is the face's outward normal; it has no curves, only the link that
+  projects the face at that point (`"links": [{"id": "j1", "kind": "project", "source":
+  {"type": "face", "at", "body": ""}}]`), and the extrude's profile is that link
+  (`{"type": "linked_faces", "links": ["j1"]}`): SolidCraft finds the face of the built
+  body at the point and takes its outline, holes and all (docs/WORKING-NOTES.md "An
+  extrude of a face"). The extent is the one-side distance or `through_all` as above,
+  `positive` along the face's outward normal. The point is one inside the face's outline
+  (lines and arcs of circles and ellipses; even-odd over the edges, found on a grid and
+  beside the edges' middles, as far from every edge as can be found; the shared reader
+  gives no edge its sense, so only points outside the whole ellipse of every arc are
+  taken, where the arc chosen does not matter). A point on another face of the built
+  body, or a face of another outline there, gives another solid: the check against the
+  stored solids decides.
+- **Fillet** → one fillet for each edge set (FORMAT.md "Fillet"), in the fillet's place
+  and under its name (`Fillet1`, `Fillet1_2`, ... for several sets): `edges` as one point
+  on each edge, the middle of the selection's copy of it (a straight edge: start + half
+  the vector; a circular edge: the point at the middle angle; cm × 10), `radius` as the
+  parameter's name (a length in mm when the parameter is not written). The tangent chain
+  is SolidCraft's default, on, and `overflow` is not written: the round rolls past a face
+  narrower than itself (the document's default; written `keep_edges`, the 10 percent sample
+  builds the same bodies, so what Fusion does there is not known). The copy is the edge as
+  it was when the fillet was made:
+  SolidCraft takes the edge nearest to the point, and the check decides.
+- **Chamfer** → one chamfer for each set (FORMAT.md "Chamfer"), placed and named as a
+  fillet's sets are: `edges` as for a fillet, `distance` as the parameter's name (a length
+  in mm when the parameter is not written); the same distance on both faces, the tangent
+  chain SolidCraft's default.
+- **Combine** → `combine` (FORMAT.md "Combine"), in its place: operation 0 `join`, 1 `cut`;
+  `target` and `tools` the names of the bodies their records' extrudes gave; `keep_tools`.
+  Refused: a header that is not read and the operation 2 (`combine-kind`); a new component,
+  a GUID that is set or a list in front that holds entries, a body no earlier feature of
+  the component made (`combine-component`); a holder that does not name one selection
+  `9716F783` of one body record, a body named twice or used up by an earlier Combine, a
+  body made by anything but an extrude with the operation new body, and one of the several
+  bodies of one extrude unless a join that keeps no tools takes them all
+  (`combine-body`, with what).
+- **Move** of whole bodies → `move` (FORMAT.md "Move"), in its place: `bodies` the names
+  of the bodies its selections' records name, and the stored motion (the matrix, whatever
+  the kind) as a rotation about an axis through the component's origin (`origin` 0,
+  `rotate_axis`, `angle` in rad) and then `translate` (the matrix's fourth column, cm ×
+  10); SolidCraft's document takes no matrix. A body is named as for a Combine: the
+  extrude that made it gets `body_names`, and so does the import feature of a base
+  feature's body (its record names the timeline's body, the import feature holds the own
+  body that names it). A Move given by distances or by an angle no longer follows its
+  parameters (loss `move-fixed`, degraded; its parameters are not written and not counted
+  as `parameters-of-sketches`). Refused: a record that is not read, a Move without a
+  stored motion, a matrix that is no rotation with a translation, and selections that
+  name anything but one body record each (faces, sketch objects, components; `move-kind`
+  with `record not read`, `no motion stored`, `not a rigid motion`, `of other than whole
+  bodies`); a body whose record is not read, that a Combine used up, that no earlier
+  feature of the component made, a base feature's body that is not among its own, one of
+  the several bodies of one extrude unless the Move takes them all, and a body made by
+  anything but an extrude with the operation new body or a base feature (`move-body`,
+  with what). No Move of the corpus copies a body; a copy is not known in the bytes, and
+  the check decides as for every history.
+- **Mirror** of whole bodies about a plane → `mirror` (FORMAT.md "Mirror"), in its place,
+  as SolidCraft saves `solid.mirror {bodies}`: `features` empty, `bodies` the names of
+  the bodies its selections' records name (named as for a Move), and `plane`: `{"type":
+  "origin", "name"}` when the selection names an origin plane, else `{"type": "custom",
+  "plane": {origin, x_dir, y_dir}}` from the selection's frame (cm × 10; loss
+  `mirror-fixed`, degraded: it no longer follows the construction plane). New bodies
+  (the definition's byte 0, or none): `body_names`, one for each body, from the body
+  records the Mirror lists, so that a later Combine, Move or Mirror finds the copies.
+  Join (the byte 1): `"combine": true`, each copy joined to its body. Refused: a record
+  that is not read, a Mirror of features, of faces or of other selections (`mirror-kind`
+  with `record not read`, `of features`, `of faces`, `of selections that are not read`,
+  `of a body that is not found`); a plane that is a face of a body or is not read
+  (`mirror-plane` with `about a face`, `plane not read`); another number of bodies made
+  than mirrored, and a body as a Move refuses it (`mirror-body`, with what). A mirror of
+  features is not written: SolidCraft's `mirror {features}` replays the steps and makes a
+  body of each copy of a `new` step, which is not Fusion's result in general; it is its
+  own task, and so is MirrorComponent (class `71BBEDD5`, refused by the kind's name as
+  every unread kind). Which copy is which record when a Mirror copies several bodies is
+  taken as the order of the selections, not proved; the check decides.
+- **RectangularPattern** of whole bodies → `pattern` (FORMAT.md "RectangularPattern"),
+  in its place, as SolidCraft saves `solid.pattern {bodies}`: `features` empty, `bodies`
+  the names of the bodies its selections' records name (named as for a Move),
+  `body_names` one for each body record the pattern lists, and `pattern`: `{"type":
+  "rectangular", "dir1", "count1", "spacing1"}` with, when the second count is above 1,
+  `dir2`, `count2`, `spacing2`. `dir1` is the unit vector of the first direction's
+  object, `dir2` the definition's vector. A count and a distance are the parameters'
+  names (the number when a parameter is not written). The distances are spacings when
+  the definition's byte says so; extents are `"distanceN": "count_extent"` with
+  `extentN`, and `spacingN` (a field the document needs) as `(extent) / ((count) - 1)`. SolidCraft takes no extent below zero: a negative extent is written
+  positive along the direction turned round (`-name` when it is a parameter's name).
+  Symmetric along a direction: `"alignment": "center"` (the first), `"alignment2":
+  "center"` (the second), which sets the copies on alternating sides as Fusion does;
+  only with an odd count and a spacing. The directions are numbers (loss `pattern-fixed`, degraded:
+  they no longer follow the edge or axis). The copies stay bodies of their own; nothing
+  in the file joins them. Refused: `pattern-kind` with `record not read`, `of features`,
+  `of faces`, `of selections that are not read`, `of a body that is not found`,
+  `instances left out` (suppressed keys), `option N` (the definition's option when it is
+  not 2), `parameters not read`, `count not read`, `symmetric with an even count`, `symmetric with an extent` (the one
+  case stored spans twice the extent), `no
+  distance`, `of one instance`; `pattern-direction` with `direction not read`, `no
+  second direction` (a second count above 1 and a zero vector), `second direction not
+  along its object` (the vector is neither the second object's direction nor its
+  opposite: the objects are then in other coordinates, and the first cannot be
+  trusted), `second direction not across the first`, `an origin axis for a base
+  feature's bodies` (the stored copies stand along another axis in 22 of 25); `pattern-body` with `another
+  number of bodies made than copies` and a body as a Move refuses it. Which body record
+  is which copy is not read: a later Combine, Move or Mirror that names one copy of
+  several is refused (`one of a pattern's several bodies`), one that takes them all is
+  written. The feature's form is confirmed by SolidCraft opening
+  it after a box (the centre of every body's box and the body count): one direction
+  with a spacing, also a negative one; two directions; an extent, a negative one
+  turned, two extents; `alignment` and `alignment2` with an odd count. Not confirmed
+  that way: counts and distances as parameters' names, and a pattern in a component
+  below the root. A pattern of features or of faces is not written (its own task: the result
+  depends on what SolidCraft replays), nor is CircularPattern (refused by the kind's
+  name). The sign of the first direction against its object is not proved; the check
+  decides.
+- **Hole** → one hole for each of its points (FORMAT.md "Hole"), in the hole's place,
+  under its name (made unique: `Hole1`, `Hole1 (2)`, ...): `position` the point (cm × 10;
+  with placement 2 the point that has the two distances from the two edges and is nearest
+  to the stored one),
+  `direction` against the normal of the hole's plane, `diameter` and, where the hole has
+  one, `depth` as the parameters' names (a length in mm when a parameter is not written);
+  without a depth item no `depth`: through all. Whether such a hole ends at an object
+  instead is not read, and the check decides. The form: shape 0 → `simple`, or `drilled`
+  with `tip_angle` when the hole has a depth and its tip angle is below 180°; 1 →
+  `counterbore` with `cb_diameter`, `cb_depth`; 2 → `countersink` with `cs_diameter`,
+  `cs_angle` (both with `tip_angle` under the same condition). SolidCraft's hole has
+  these meanings (the depth is the full diameter's, the angles are full angles:
+  `docs/inventor/MAPPING.md` "Hole"). A clearance hole is its diameter; its standard,
+  fit, size and fastener are texts nothing follows and are not written. Which bodies it
+  drills is not read: every body under it, and the check decides.
+- **Thread**, cosmetic (FORMAT.md "Thread") → for each of its faces SolidCraft's
+  cosmetic thread (`thread`: `face` a point on the cylinder, `designation`, `series`,
+  `class`; no extent: the whole face), under the thread's name (made unique). Fusion sets
+  the face to the thread's size and SolidCraft's cosmetic thread leaves it: where the file
+  keeps the face with another radius too, an `offset_face` named `NAME (size)` stands in
+  front of the thread, on the face as it was, by the difference of the radii (a bore's
+  outward normal points to its axis). The point is on the axis' side away from a seam,
+  half way along what the copies of the face share. The designation as the file has it,
+  a numbered Unified size with `#` in front (`#10-32 UNF`); the series `unc`, `unf`,
+  `unef` by its text, `iso_metric_coarse` for a metric size with its coarse pitch (ISO
+  261) and `iso_metric_fine` for any other pitch. Written only when the thread runs over
+  the whole length, its list of 16-byte entries is empty, its designation is `M<d>x<p>`
+  or `<size>-<turns> UNC|UNF|UNEF`, and every face is read as a cylinder whose copies
+  (the stored faces with its recipe's tags) are whole bands on one axis, circles at both
+  ends and at most a seam, of the thread's radius (half the minor diameter in a bore,
+  half the major on a shaft, within 0.001 mm) or of one other radius. Otherwise the
+  thread is left out (loss `threads-left-out`, with the first and why) and refuses
+  nothing: the check decides, and where the thread had set its face to its size the
+  history differs. Each thread written is the loss `thread-fixed`: the hand is not read
+  (right-handed), and the offset is a number.
+- The features stand in place of the component's import features, in that component,
+  under the names Fusion shows (made unique in the component). Its occurrences stay where
+  they are placed. The histories are written in front of the import features of the other
+  components: SolidCraft finds the edge a point names among the bodies of every component,
+  each in its own space, so a solid imported before a fillet can take its pick.
+- A parameter name that a component written before already has gets `_2`, `_3`, ...
+  (SolidCraft's parameters are the design's; loss `parameter-renamed`).
+
+**When the history is the component** (`selfcheck::history`; for each component with solid
+bodies the first that fails is its reason in the report):
+
+1. The history of its design was read (the reader's code above).
+2. Every stored solid body of the component was carried over and measured by SolidCraft,
+   and there is one (`solids-left-out`, `solids-not-checked`, `no-solid`): without them
+   there is nothing to check against.
+3. SolidCraft opens the history alone, as a design of that one component at the origin
+   (`history-not-checked`: not asked or no answer), and builds every feature without an
+   error or warning (`history-rebuild`). The warning of a base feature's import feature
+   is its solid's, not the history's, while everything it says is what leaves a stored
+   solid the reference: "N seam edges added to faces that wind around their surface"
+   (every closed net) and "K edges lie off their faces' surfaces ..." (`selfcheck::said`;
+   SolidCraft builds the body, closed, and the comparison of 5 decides). Faces turned
+   over, "imported as surfaces", "pcurves failed", "needs repair" and any other words
+   stay `history-rebuild`.
+4. Each parameter has the file's value in SolidCraft (`history-parameter`).
+5. The bodies are the stored ones: as many, and each stored body equal to one built body in
+   volume and area (1e-5 relative), bounding box and centre of mass (0.001 mm)
+   (`history-differs`, with what differs).
+
+Then the design as it is handed over, the histories that passed with the exact solids of
+the other components, is opened once: every feature of the histories builds (what SolidCraft says of an import
+feature is not theirs), each built body stands at each
+placement of its component, and each solid of the other components is there as SolidCraft
+measured it alone, at each placement of its component (volume and area 1e-5 relative, the
+centre of mass moved by the placement within 0.001 mm), with no body more (unless a solid
+was not measured alone). A feature that does not build there although it built alone
+costs its own component the history (`history-rebuild`), and the design is opened again
+without it (the import feature of a base feature's body: SolidCraft's `evaluate` said
+"needs repair" of one in the design and nothing of it alone, `4089 ADT7410 Sensor.f3d`
+component `CHIPLED_0603_NOOUTLINE`). When the bodies are not as said, the last component
+whose history holds a thread (its face and the face of its `offset_face` are points, which
+SolidCraft finds among the bodies of every component: `New assembly.f3z`, where the
+point on the `420mm t8 leadscrew` is on the `500mm smooth rod` too) keeps its solids
+(`history-differs` with what `placed bodies` or `bodies of other components`) and the
+design is opened again without it; with no such component left, every component keeps
+its solids; without an answer `history-not-checked`.
+
+The report (`history` in `NAME.report.json` and in the plugin's `details`): `outcome`
+(`history`: every component with solid bodies and a history to import holds its own;
+`partly`: some do; `solids`: none, with the reason `base-features-only` or `no-history`
+when no component has one),
+`checked`, the `reason`, `what` and `message` of the first component that keeps its
+solids, the sums of features, sketches, extrudes, fillets, chamfers, holes and parameters, the losses, the bodies
+built and stored, `components` (each component with solid bodies: its name, outcome,
+reason and counts, and `left_out`: the entries without geometry that were not built, by
+kind; `base` for one of base features only, `no-history` with its `design` for one of a
+design that stores none), `components_history`,
+`components_base`, `components_no_history`, `components_solids` and
+`timelines_without_solid` (components without a solid body whose design holds features:
+nothing of them is written). The plugin's report names the components that keep their
+solids, by reason (`exact-solids`). The command line writes `NAME.history.json` beside
+`NAME.document.json` (always the exact solids, which the check's second stage opens) and
+builds `NAME.sc` from the history when any component holds one. `tools/check_fusion.py`
+counts the files that come in as checked history, those with the history of some
+components and the components themselves, the components of base features only and those of designs that store no history each apart, and lists the reasons of the others ("What
+blocks the most designs (history)"); it changes no verdict.
+
+That table counts files by a component's first refusal, and most refused components hold
+several things that are not read. **What to read next is measured by
+`python3 tools/fusion_blockers.py`** (reading only, no SolidCraft, the corpus in two
+minutes; run it capped like every run): `autodesk2sc FILE --history-blockers`
+(`history::blockers`) gives every reason of each refused component (each unread kind
+alone, each check of its sketches' curves, the first reason of each feature; a reason that
+only follows from another, as a body made by a feature that is not read, is marked and not
+counted), and the tool counts for each reason the components where it is the only one, the
+pairs and triples that are all that blocks a component, and a greedy order of reading. Its
+counts are upper bounds: SolidCraft's check may still refuse a component the reading frees.
+
+**Not written yet** (FORMAT.md "The history" holds the bytes or the open question): an
+extrude of two sides, to an object or from one whose face is not had as one plane
+parallel to the sketch ("The face an extrude starts from or goes to"), with a start offset
+against the sketch's normal, a taper,
+the operation `a` = 3, a revolve of two angles, symmetric, to an object, with the
+operation 3, about the axis of a face or with a setting not proved, a profile of several faces, of faces with sketch curves or of a
+face the design keeps no single copy of alone (`profile-faces`), sketch constraints and
+dimensions, splines, ellipses and points of class version 10, a fillet of a variable
+radius or a chord length, on a spline or an ellipse edge or with a selection that names no
+edges, a chamfer of two distances or of a distance and an angle or with picks that are
+no edges, a Move of faces, sketch objects or components, of a body another kind made or
+without a stored motion, a Mirror of features or faces or about a face, a rectangular
+pattern of features or faces, with instances left out or directions that are not proved,
+every other feature kind, and
+a design whose own structure holds several components (the features of an assembly made in
+one design).
+
+The rules that hold for every system (the reference is the solid stored in the file, nothing is
+dropped silently, the design SolidCraft gets) are in `CLAUDE.md` and
+[the Inventor mapping](../inventor/MAPPING.md); what Fusion shares with them moves to a shared
+doc when its first rule is written.

@@ -1,0 +1,46 @@
+{
+  "entry": "teardrop",
+  "design": "hollow.json",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          0,
+          20,
+          20
+        ]
+      },
+      {
+        "type": "face",
+        "body": "Body1",
+        "point": [
+          20,
+          40,
+          20
+        ]
+      }
+    ],
+    "diameter": 10,
+    "shape": "teardrop",
+    "extent": "next",
+    "angle": 45,
+    "up": "+Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "holes": 2,
+        "diameter": 10,
+        "fully_defined": true
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 20724.570826471147
+      }
+    }
+  }
+}

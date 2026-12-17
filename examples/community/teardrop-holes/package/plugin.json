@@ -1,0 +1,96 @@
+{
+  "id": "teardrop-holes",
+  "name": "Teardrop Holes",
+  "version": "1.1.0",
+  "description": "Cuts horizontal holes with a teardrop or flat-topped teardrop profile, so they print without support.",
+  "min_host_version": "0.53.0",
+  "updates": {"github": "MarkusReichart/solidcraft-teardrop-holes"},
+  "capabilities": ["commands@0.2", "dialog@0.1"],
+  "runtime": {
+    "module": "teardrop-holes.wasm",
+    "commands": [
+      "inspect.classify_points",
+      "inspect.measure",
+      "model.faces",
+      "sketch.arc.three_point",
+      "sketch.constraint.equal",
+      "sketch.constraint.horizontal",
+      "sketch.constraint.tangent",
+      "sketch.create",
+      "sketch.dimension",
+      "sketch.finish",
+      "sketch.line",
+      "sketch.solve",
+      "solid.extrude"
+    ],
+    "entries": [{
+      "name": "teardrop",
+      "effect": "edit",
+      "dialog_hook": true,
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-field-order": "declared",
+        "required": ["faces"],
+        "properties": {
+          "faces": {
+            "type": "array", "title": "Hole positions",
+            "description": "Click a flat side face where a new hole starts (it goes straight into that face), or the wall of an existing round hole to turn it into a teardrop with the same diameter and length.",
+            "minItems": 1,
+            "x-solidcraft-selection": {"version": 1, "accept": ["face"]}
+          },
+          "diameter": {"type": "number", "title": "Diameter", "default": 5, "minimum": 0.1, "unit": "mm"},
+          "shape": {
+            "type": "string", "title": "Shape", "default": "teardrop",
+            "oneOf": [
+              {"const": "teardrop", "title": "Teardrop (pointed top)", "description": "For screw holes: nothing prints into the air."},
+              {"const": "truncated", "title": "Flat-topped teardrop", "description": "For shafts and bearings: the point is cut off just above the circle."}
+            ]
+          },
+          "flat_top": {
+            "type": "number", "title": "Flat top above the circle", "default": 0.3, "minimum": 0, "unit": "mm",
+            "description": "How far above the round hole the flat top lies; 0.2 to 0.4 mm suits most printers.",
+            "x-solidcraft-visible-when": {"field": "shape", "eq": "truncated"}
+          },
+          "flat_bottom": {
+            "type": "boolean", "title": "Flat bottom", "default": false,
+            "description": "Also widen the bottom of the hole a little: lines at the overhang angle down to a flat bottom just below the circle, so the hole keeps its size where the printer squashes its lowest layers."
+          },
+          "bottom_gap": {
+            "type": "number", "title": "Flat bottom below the circle", "default": 0.3, "minimum": 0, "unit": "mm",
+            "description": "How far below the round hole the flat bottom lies; about one layer height (0.2 to 0.3 mm), twice that for layers of 0.1 mm.",
+            "x-solidcraft-visible-when": {"field": "flat_bottom", "eq": true}
+          },
+          "extent": {
+            "type": "string", "title": "Extent", "default": "next",
+            "oneOf": [
+              {"const": "next", "title": "Up to the next face", "description": "Through the wall the hole starts in, and no further. A converted hole keeps its length."},
+              {"const": "all", "title": "Through all", "description": "Through everything behind the face, every wall. A converted hole goes on through everything along its axis."},
+              {"const": "depth", "title": "Depth", "description": "A blind hole of the depth given. A converted hole is measured from its outer end, and never gets shorter."}
+            ]
+          },
+          "depth": {
+            "type": "number", "title": "Depth", "default": 10, "minimum": 0.01, "unit": "mm",
+            "x-solidcraft-visible-when": {"field": "extent", "eq": "depth"}
+          },
+          "angle": {
+            "type": "number", "title": "Overhang angle", "default": 45, "minimum": 20, "maximum": 70, "unit": "deg",
+            "description": "The angle of the pointed top from horizontal; 45 degrees prints on almost every printer."
+          },
+          "up": {
+            "type": "string", "title": "Print direction (up)", "default": "+Z",
+            "oneOf": [
+              {"const": "+Z", "title": "+Z"},
+              {"const": "-Z", "title": "-Z"},
+              {"const": "+Y", "title": "+Y"},
+              {"const": "-Y", "title": "-Y"},
+              {"const": "+X", "title": "+X"},
+              {"const": "-X", "title": "-X"}
+            ]
+          }
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}

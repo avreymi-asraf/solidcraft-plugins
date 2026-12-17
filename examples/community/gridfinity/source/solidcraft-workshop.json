@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "gridfinity",
+  "name": "Gridfinity",
+  "kind": "plugin",
+  "version": "1.7.6",
+  "licence": "MIT",
+  "min_app_version": "0.53.0",
+  "summary": "Gridfinity bins (also L, T and U shapes), lids, baseplates and drawer plates split to fit your printer, as editable SolidCraft features.",
+  "description": "WORKSHOP.md",
+  "category": "generators",
+  "tags": [
+    "gridfinity",
+    "storage",
+    "bins",
+    "organizer",
+    "baseplate",
+    "drawer"
+  ],
+  "permissions": [
+    "commands:drawing",
+    "commands:inspect",
+    "commands:model",
+    "commands:parameters",
+    "commands:sketch",
+    "commands:solid",
+    "commands:storage",
+    "commands:timeline"
+  ],
+  "files": [
+    {
+      "asset": "gridfinity-1.7.6.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/images/workshop-cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/bin-shapes.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/drawer-pieces.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/workspace.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/images/dialog-bin-shape.png",
+      "role": "image"
+    }
+  ]
+}
