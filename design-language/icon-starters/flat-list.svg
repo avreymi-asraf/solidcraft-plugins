@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>List (starter, flat)</title>
+  <circle cx="12" cy="18" r="3.4" fill="currentColor"/>
+  <circle cx="12" cy="32" r="3.4" fill="currentColor"/>
+  <circle cx="12" cy="46" r="3.4" fill="currentColor"/>
+  <path d="M22 18L52 18" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 32L52 32" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 46L52 46" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
