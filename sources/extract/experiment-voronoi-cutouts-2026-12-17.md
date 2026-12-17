@@ -77,3 +77,4 @@ licence: MIT OR Apache-2.0
     voronoi-cutouts 0.1.0: 5 passed, 0 failed, 0 skipped
     ```
     The cases' `expect.model` volumes (computed by the plugin's own arithmetic for exact fillets, tolerance 1e-4) matched SolidCraft's measured volumes, and the 40-hole panel with one `sketch.fillet` call over 240 corners and a `cut-top-face` design written as `"format": "solidcraft/57"` both worked.
+11. In SolidCraft v0.66.0 on the owner's Windows PC (2026-12-17, reported by the CLI thread and confirmed by the owner): with `runtime.ribbon_groups` (one "Voronoi" group holding both entries), the Model tab showed one "Voro..." button with a dropdown; clicking it opened no menu and no dialog, for computer use and for the owner. Running `voronoi-cutouts.panel` through the app's MCP worked. Version 0.1.1 drops `ribbon_groups`, so each entry gets its own button; `plugin check` passes and `plugin test --require-cases` passes 5 of 5 on solidcraft-cli 0.67.0.
