@@ -1,0 +1,88 @@
+---
+type: claims
+---
+# Build methods and toolchains
+
+How a plugin's component is built: languages, toolchains, crate setup, templates, and the build failures they cause.
+
+## any-language-to-wasm-component
+A SolidCraft plugin can be written in any language that compiles to a WebAssembly component; the official guide and its examples use Rust.
+- status: draft
+- basis: The vendor's own tutorial, first-hand. It gives only Rust; no other language is shown working.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph
+    > Plugins can be written in any language that compiles to a WebAssembly component. This guide uses Rust.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## rust-toolchain-three-tools
+The official Rust route needs three tools: Rust with the `wasm32-unknown-unknown` target, `wasm-tools` (`cargo install wasm-tools`) to wrap the module as a component, and `solidcraft-cli`, which ships with SolidCraft and checks and tests plugins.
+- status: draft
+- basis: The vendor's own tutorial, first-hand. Nothing run by us; no tool versions are given.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What you need"
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## build-wasm32-unknown-unknown-not-wasi
+A plugin must be built for `wasm32-unknown-unknown`, not a WASI target, because SolidCraft links no WASI and refuses a component that imports any WASI interface, including one pulled in by a `std` feature that needs it.
+- status: draft
+- basis: The vendor's own tutorial, first-hand, in the build step and the troubleshooting table, which quotes the `plugin check` error. Nothing run by us.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 5: build it"
+    > Build for `wasm32-unknown-unknown`, not a WASI target: SolidCraft links no WASI, so a component that imports any is refused.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "When something goes wrong", row "component imports instance `wasi:...`"
+    > The crate was built for a WASI target, or uses something in `std` that needs it.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## wasm-tools-component-new-required
+The `cargo build` output is a core WebAssembly module, which must be turned into a component with `wasm-tools component new <module> -o <package>/<id>.wasm`; without that step `plugin check` reports "this is a core WebAssembly module, not a component".
+- status: draft
+- basis: The vendor's own tutorial, first-hand: build step and troubleshooting row. Nothing run by us.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 5: build it"
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "When something goes wrong", first row
+    > "this is a core WebAssembly module, not a component"
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## rust-crate-setup
+The official Rust crate depends on `wit-bindgen` and `serde_json`, sets `crate-type = ["cdylib"]`, and uses a release profile with `opt-level = "s"`, `lto = true` and `strip = true` to keep the component small.
+- status: draft
+- basis: The vendor's own tutorial, first-hand. Nothing run by us; no crate versions are pinned in the text.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 2: the crate"
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## wit-bindgen-generate-and-export
+In Rust, a plugin binds the contract with `wit_bindgen::generate!({ path: "wit", world: "<world>" })`, implements the world's exported `Guest` trait (for a command plugin, `exports::craft::plugin::entry::Guest`), and registers it with `export!(<type>)`.
+- status: draft
+- basis: The vendor's own example code, which the chapter says is built in SolidCraft's CI against the current WIT. Nothing run by us.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Step 4: write the component", code
+    > wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph (examples built with `cargo xtask plugin-examples`)
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), `craft:plugin@0.2.0`, captured 2026-12-17.
+
+## wit-version-mismatch-refused
+A component built from the WIT of another SolidCraft version is reported by `plugin check` as "built against craft:plugin@...", and the fix is to copy the target version's `plugin.wit` and rebuild.
+- status: draft
+- basis: The vendor's own tutorial, first-hand (troubleshooting table; `plugin check` also lists the WIT version among what it checks). Nothing run by us; how far apart versions may be is not said.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "When something goes wrong", row "built against craft:plugin@..."
+    > The WIT came from another SolidCraft version. Copy this version's `plugin.wit` and rebuild.
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17. The manifest table says plugins built for the 0.1 capabilities still run, so not every older WIT is refused.
+
+## package-folder-apart-from-source
+The official layout keeps the package folder (`<id>/` with `plugin.json`, the built `<id>.wasm` and `tests/`) apart from the source crate (`<id>-src/` with `Cargo.toml`, `src/lib.rs` and `wit/plugin.wit`).
+- status: draft
+- basis: The vendor's own tutorial, first-hand; a recommendation, not a requirement the host enforces.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Lay out the folders"
+    > Keep the package (what ships) apart from the source (what builds it)
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## official-examples-in-source-tree
+The book's example plugins live in SolidCraft's source under `docs/book/plugin-examples` and are rebuilt against the current WIT with every change to it (`cargo xtask plugin-examples`).
+- status: draft
+- basis: The vendor's own statement about its own CI. Nothing run by us.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "What a plugin is", last paragraph
+    > are built against the current WIT with every change to it (`cargo xtask plugin-examples`)
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
+
+## design-json-from-cli-script
+To see the JSON an importer must write for a design, build that design with a command script and save it as JSON: `solidcraft-cli run box.json --save design.json`, where the script is `{"commands": [{"command": ..., "params": {...}}]}`.
+- status: draft
+- basis: The vendor's own tutorial, first-hand. Nothing run by us.
+  - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "An importer", paragraph before the code
+    > `solidcraft-cli run box.json --save design.json`
+- conditions: SolidCraft book at commit 7830a1cc (v0.66.0), captured 2026-12-17.
