@@ -7,7 +7,7 @@ What community plugins and templates do, and what they show beyond the docs.
 
 ## community-template-endorsed-by-book
 The official book recommends starting from the community-maintained template `AlpDmr/solidcraft-plugin-template`, which it describes as a working Rust command plugin with test cases, build scripts for Linux, macOS and Windows, and a GitHub Actions release workflow, and it warns to check the template's SolidCraft and WIT versions against the target.
-- status: draft
+- status: checked
 - basis: The vendor's description of a third-party repository, from the outside; the template itself has not been read for this claim.
   - [[sources/solidcraft-book-writing-a-plugin-7830a1cc]], section "Start from a template"
     > Check the SolidCraft and WIT versions against the version you target.
@@ -26,7 +26,7 @@ The community template's CI builds the plugin, runs `plugin check` and `plugin t
 
 ## plugin-validates-and-defaults-in-code
 The template's code does not rely on the form's schema: for each field it falls back to the same default as `input_schema` when the field is missing or null, and refuses a value that is not a finite number above 0 with `invalid-input` naming the field.
-- status: draft
+- status: checked
 - basis: The template's own code and manifest, first-hand; one author's choice.
   - [[sources/alpdmr-plugin-template-8eda628]], src/lib.rs, `number`
     > None | Some(Value::Null) => Ok(default),
@@ -37,7 +37,7 @@ The template's code does not rely on the form's schema: for each field it falls 
 
 ## add-entry-four-places
 In the template, adding an entry touches four places: `runtime.entries` in `plugin.json`, every command it runs in `runtime.commands`, an arm of the `match` in `src/lib.rs`, and a test case in `tests/`.
-- status: draft
+- status: checked
 - basis: The template author's README, first-hand for the template's layout.
   - [[sources/alpdmr-plugin-template-8eda628]], README.md, "Make it yours", "To add an entry"
     > 1. Add it to `runtime.entries` in `plugin.json`.
@@ -48,7 +48,7 @@ In the template, adding an entry touches four places: `runtime.entries` in `plug
 
 ## resolve-all-picks-before-editing
 Teardrop resolves every face pick through `model.faces` before its first cut, because, its author writes, each cut renumbers the faces, so a face index taken from the dialog is valid only against the model as it was before the run edits it.
-- status: draft
+- status: checked
 - basis: One community plugin's code, with the reason in the author's comment; the renumbering is the author's statement about the host, not observed by us.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop`, comment before the `picks` loop; `README.md`, "How it works"
     > Every pick names its face by index, and each cut renumbers the faces, so all picks are read [...] before the first cut.
@@ -56,7 +56,7 @@ Teardrop resolves every face pick through `model.faces` before its first cut, be
 
 ## pick-point-off-exact-face
 Teardrop treats a viewport pick's `point` as approximate: on a flat face it projects the point back onto the face's exact plane (and refuses a point more than 0.5 mm off), and on a round face it trusts the `index` and uses the point only to detect a stale index.
-- status: draft
+- status: checked
 - basis: One community plugin's code and comments, first-hand for the handling; that the point lies on the drawn mesh is the author's statement, and the test `new-hole-mesh-pick.json` uses a point 0.01 mm off the face.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `teardrop` (`Some("plane")` branch) and `picked_face`
     > pick point lies on the drawn mesh, so it is put back onto the exact plane. [...] A stale index (the model changed since the pick) names another face: the point tells.
@@ -64,7 +64,7 @@ Teardrop treats a viewport pick's `point` as approximate: on a flat face it proj
 
 ## exit-face-by-classify-walk
 Having no ray-cast command among those it uses, Teardrop finds where a line leaves a body by walking it with `inspect.classify_points` in windows of 256 points (0.02 mm apart at first, the spacing doubled each window), then narrowing the exit to 1e-7 mm, and passes that point as the extrude's `to`.
-- status: draft
+- status: checked
 - basis: One community plugin's code and README, first-hand; the author notes the method can step over a gap narrower than the spacing at that depth. That the host offers no ray-cast is not shown, only that this plugin uses none.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `exit_point` and `SAMPLES`; `README.md`, "How it works"
     > Points per classification call (the command takes at most 256). [...] A gap in the material narrower than the step at that depth can be stepped over.
@@ -72,7 +72,7 @@ Having no ray-cast command among those it uses, Teardrop finds where a line leav
 
 ## classify-centroid-hole-vs-boss
 Teardrop tells the wall of a hole from the outside of a boss by classifying a point on the round face's axis (the whole wall's centroid) with `inspect.classify_points`: `outside` means air on the axis, a hole; anything else is refused as a boss or bar.
-- status: draft
+- status: checked
 - basis: One community plugin's code and a test case that expects the refusal; first-hand.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, `convert`; test `convert-boss-refused.json`
     > // A hole has air on its axis; a boss or a round bar has material there.
@@ -88,7 +88,7 @@ Teardrop leaves every sketch it makes fully defined (centre on the sketch origin
 
 ## empty-changed-bodies-as-error
 Teardrop treats a `solid.extrude` reply whose `changed_bodies` is missing or empty as a failure of the run (`invalid_input` on `faces`: the hole "cuts nothing"), rather than as success.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/teardrop-holes-314b7d0]], `lib.rs`, end of `cut`
     > if reply["changed_bodies"].as_array().is_none_or(|b| b.is_empty()) {
@@ -112,7 +112,7 @@ Teardrop asks in its manifest for 1,000,000,000 fuel, 32 MiB of memory and a 5,0
 
 ## plan-as-data-then-run
 Gridfinity turns an entry's params into a plain list of host commands (JSON) in host-free code, and only a small runner in the guest sends them with `commands::run`, resolving symbolic references (`@created`, `@last`, sketch and body names) from earlier replies as it goes.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1322-1358 (`plan`), 955-1083 (`Runner::prepare`, `Runner::record`) and 1776-1790 (the loop in `build`)
     > /// The command list for an entry, or a message saying what is wrong with the input.
@@ -120,7 +120,7 @@ Gridfinity turns an entry's params into a plain list of host commands (JSON) in 
 
 ## validate-plan-before-destructive-edit
 Gridfinity's `edit` entry builds and checks the new part's plan before it deletes the old part, so invalid settings leave the design unchanged.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand; the README says the same for users.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `edit` in `mod guest`
     > // check the new settings before anything is deleted
@@ -128,7 +128,7 @@ Gridfinity's `edit` entry builds and checks the new part's plan before it delete
 
 ## per-part-settings-kept-in-design-storage
 To make its parts editable later, Gridfinity stores in the design's plugin storage, under each part's body name, the entry and params it was made with, its timeline folder, feature ids, the names its parameters got, and its component.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1085-1095 (`stored_item`) and 1813-1826 (in `build`)
     > /// What the design keeps about a part the plugin made (SolidCraft 0.45 and later): the entry and
@@ -136,7 +136,7 @@ To make its parts editable later, Gridfinity stores in the design's plugin stora
 
 ## edit-entry-rebuilds-from-stored-settings
 Gridfinity edits a part by deleting it (its component, or its timeline folder, and its parameters) and running the original entry again with the stored params merged with the user's changes, in one run.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `edit`, `remove_part` and `rebuild` in `mod guest`
     > /// Makes stored part `name` again with `params`: its folder (sketches and features) and
@@ -144,7 +144,7 @@ Gridfinity edits a part by deleting it (its component, or its timeline folder, a
 
 ## keep-sentinels-in-edit-form
 Gridfinity's edit form uses sentinel values that mean "keep what the part has" (`"Keep"` in choices, 0 or -1 in numbers, empty text, `-` to clear), so a script that leaves a field out or at its sentinel changes nothing there.
-- status: draft
+- status: checked
 - basis: One community plugin's manifest, code and README, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin.json` entry `edit` (field defaults and descriptions); README.md, "Edit bin"
     > In a script, a field left out or at **Keep** (0 or -1 for numbers) keeps the bin's own value.
@@ -152,7 +152,7 @@ Gridfinity's edit form uses sentinel values that mean "keep what the part has" (
 
 ## dialog-hook-fills-edit-form-from-pick
 Gridfinity's `edit` entry has `dialog_hook: true`, and its `update_fields` export, when a body is picked, reads that part's stored settings and returns `{"<field>": {"value": ...}}` for every field, so the form shows the part's current settings.
-- status: draft
+- status: checked
 - basis: One community plugin's manifest and code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin.json` entry `edit`; `plugin/src/lib.rs`, `edit_dialog` and `impl DialogGuest`
     > /// The Edit bin dialog's fields for what is picked (#20): the picked bin's own settings, or
@@ -160,7 +160,7 @@ Gridfinity's `edit` entry has `dialog_hook: true`, and its `update_fields` expor
 
 ## dialog-hook-hint-shows-derived-result
 Gridfinity's `bin` form uses the dialog hook to put a computed hint under a field (the bin's outside size, or why the settings cannot be made), returned as `{"height": {"hint": ...}}`.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1268-1280 (`bin_dialog`)
     > json!({"height": {"hint": hint}})
@@ -168,7 +168,7 @@ Gridfinity's `bin` form uses the dialog hook to put a computed hint under a fiel
 
 ## cheaper-preview-build
 When a run is a live preview, Gridfinity builds the same part without its magnet and screw holes, which take longest, so the preview keeps up; Run builds them.
-- status: draft
+- status: checked
 - basis: One community plugin's code and README, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1252-1265 (`preview_params`) and line 1730; README.md, after the form description
     > The form's live preview leaves out the magnet and screw holes, which are under the part and take
@@ -176,7 +176,7 @@ When a run is a live preview, Gridfinity builds the same part without its magnet
 
 ## one-component-and-folder-per-run
 Gridfinity wraps each part in a component of its own (created and activated before the commands, the previous one activated again after) and groups every feature the run made into one timeline folder named like the part.
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs` lines 1765-1812 (in `build`)
     > // One folder in the timeline, named like the body, holds everything the run made.
@@ -184,7 +184,7 @@ Gridfinity wraps each part in a component of its own (created and activated befo
 
 ## parameters-for-edits-without-rerun
 Gridfinity adds user parameters (height in units, each label's text) to the design, so the user can change those in Parameters without running the plugin again, and prefixes their names (`Bin2_`, ...) to avoid clashing with earlier parts.
-- status: draft
+- status: checked
 - basis: One community plugin's README and code, first-hand for what it does.
   - [[sources/gridfinity-658edf9]], README.md, "Height as a parameter" and "Label text"; `plugin/src/lib.rs`, `Runner::name_params`
     > Change it in **Parameters** and the bin grows or shrinks with its walls,
@@ -192,7 +192,7 @@ Gridfinity adds user parameters (height in units, each label's text) to the desi
 
 ## panel-actions-as-entries
 Gridfinity's panel does all its work through ordinary manifest entries named by its widgets (`on_select`, `on_change`, button `entry`), with empty `input_schema`s and no slots, and its `on_event` export does nothing.
-- status: draft
+- status: checked
 - basis: One community plugin's manifest and code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin.json` entries `panel-refresh` to `settings-change` and `runtime.ui`; `plugin/src/lib.rs`, `impl UiGuest`
     > // the entry the event names does the work
@@ -200,7 +200,7 @@ Gridfinity's panel does all its work through ordinary manifest entries named by 
 
 ## panel-data-refreshed-from-storage
 Gridfinity's panel table is filled from the per-part settings in design storage, filtered to bodies still in the design, by clearing the panel's data and setting it path by path (`/parts/<i>/<key>`).
-- status: draft
+- status: checked
 - basis: One community plugin's code, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `panel_refresh` and `part_rows`
     > ui::clear_data(PANEL)?;
@@ -208,7 +208,7 @@ Gridfinity's panel table is filled from the per-part settings in design storage,
 
 ## workspace-reuses-form-entries
 Gridfinity's workspace has a ribbon tab of its own made of its form entries and the panel entry, docks its panel at the bottom and keeps the host's Browser panel, and leaves the other workspaces as they were.
-- status: draft
+- status: checked
 - basis: One community plugin's manifest and code, first-hand; README for the user-facing effect.
   - [[sources/gridfinity-658edf9]], `plugin/src/panel.rs`, `workspace` (lines 214-222)
     > "builtin_panels": ["browser"], "on_enter": null, "on_exit": null})
@@ -216,7 +216,7 @@ Gridfinity's workspace has a ribbon tab of its own made of its form entries and 
 
 ## plugin-settings-in-design-storage
 Gridfinity keeps its panel's Settings (defaults for its one-click parts) in the design's plugin storage under `settings`, beside the per-part `items`, so they travel with the design rather than with the user.
-- status: draft
+- status: checked
 - basis: One community plugin's code and panel text, first-hand.
   - [[sources/gridfinity-658edf9]], `plugin/src/lib.rs`, `settings_change`; `plugin/src/panel.rs`, `declarations`
     > "For the parts the Quick tab makes, kept in this design."
@@ -224,7 +224,7 @@ Gridfinity keeps its panel's Settings (defaults for its one-click parts) in the 
 
 ## copy-one-cell-to-stay-in-budget
 To stay inside the per-run host-call and time limits at any size, Gridfinity builds one cell and copies it with pattern commands, joining the copies once at the end, rather than building each cell.
-- status: draft
+- status: checked
 - basis: The author's README and the header comment of the plate builder, first-hand.
   - [[sources/gridfinity-658edf9]], README.md, "Limits"
     > The plugin makes one cell and copies it, so the number

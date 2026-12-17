@@ -7,7 +7,7 @@ How an entry's `input_schema` becomes its dialog, its agent-tool arguments and i
 
 ## dialog-field-order-default
 By default an entry's dialog shows required fields in `required` order and then optional fields alphabetically; the manifest's property order is used only when the root `input_schema` sets `"x-solidcraft-field-order": "declared"`.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Integration APIs", paragraph on field order
     > dialog fields show required fields in `required` array order, then optional fields alphabetically. To use the order of `input_schema.properties` in the manifest, set `"x-solidcraft-field-order": "declared"` on the root `input_schema` object.
@@ -15,7 +15,7 @@ By default an entry's dialog shows required fields in `required` order and then 
 
 ## oneof-for-labelled-choices
 A string field with `enum` becomes a dropdown showing the raw values; to show words while the plugin still receives the value, list options as `oneOf` items of `{"const": value, "title": shown}`.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Integration APIs", paragraph on dropdowns
     > With `enum` the dropdown shows the values themselves; to show words instead, list the options as `oneOf`, each `{"const": value, "title": shown}`
@@ -23,7 +23,7 @@ A string field with `enum` becomes a dropdown showing the raw values; to show wo
 
 ## mm-unit-is-a-length-field
 A number field with `"unit": "mm"` is drawn as a length in the design's units and accepts typed arithmetic and units such as `1/4 in`, while the plugin still receives millimetres.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Headings, folding sections, units and help links"
     > A number field whose `unit` is `"mm"` (without `x-solidcraft-unit-from`) is a length, drawn as the built-in tools draw theirs: in the design's units, and it takes typed arithmetic and units (`2*3`, `1/4 in`). The plugin still gets millimetres.
@@ -31,7 +31,7 @@ A number field with `"unit": "mm"` is drawn as a length in the design's units an
 
 ## visible-when-removes-key
 A field hidden by a false `x-solidcraft-visible-when` is omitted from the parameters the plugin receives, even when a program supplied it, and is not required; a false `x-solidcraft-enabled-when` greys the field but still sends its value.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Conditional fields, choices and defaults"
     > A false `x-solidcraft-visible-when` hides the row and omits its key from Run and live preview, including when a program supplies that hidden key. A hidden property is not required. A false `x-solidcraft-enabled-when` leaves the row visible and greyed; its value is kept and sent.
@@ -39,7 +39,7 @@ A field hidden by a false `x-solidcraft-visible-when` is omitted from the parame
 
 ## conditions-have-five-forms
 Field conditions have no expression language: each is one of `{"field", "eq"}`, `{"field", "in"}`, `{"all": [...]}`, `{"any": [...]}` or `{"not": ...}` over sibling scalar properties, and a malformed condition, non-scalar controller or dependency cycle refuses the plugin at load.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Conditional fields, choices and defaults"
     > Conditions have exactly one of these forms, with no expression parser:
@@ -61,7 +61,7 @@ Computed defaults or choices need `dialog@0.1` in `capabilities`, `"dialog_hook"
 
 ## dialog-hook-runs-for-scripts-too
 An entry's dialog hook also runs once before every scripted, `plugin.run` or MCP call of that entry, read-only and within at most 10,000,000 fuel and 250 ms; an exhausted budget fails the call with `exhausted` and the entry does not run.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Computed fields with an optional dialog hook"
     > Scripts, `plugin.run` and namespaced MCP plugin tools call the same hook once before executing the entry.
@@ -83,7 +83,7 @@ A field that takes viewport picks is an array with `"x-solidcraft-selection": {"
 
 ## dialog-only-for-settings
 `"x-solidcraft-dialog": false` on the root `input_schema` makes a button run the entry without a dialog, but only for a command entry whose schema has no properties and no dialog hook; on any other entry it changes nothing.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Buttons that run without a dialog"
     > It applies only to a command entry whose `input_schema` has no properties (and nothing the dialog cannot draw) and no dialog hook.
@@ -91,7 +91,7 @@ A field that takes viewport picks is an array with `"x-solidcraft-selection": {"
 
 ## preview-runs-without-grants
 In a plugin dialog, an edit entry is previewed by default on a scratch copy without any of the plugin's folder or command-group grants, so an entry that needs a file can opt out with `"x-solidcraft-preview": false` or detect the preview with the `plugin.preview` command.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Preview"
     > The run has none of the plugin's folder or command-group grants, so it reads and writes no file and reaches nothing past the design.
@@ -103,7 +103,7 @@ In a plugin dialog, an edit entry is previewed by default on a scratch copy with
 
 ## read-folder-for-one-run
 A dialog can grant read access to a user-chosen folder for one run with a top-level string field `"format": "directory"` plus `"x-solidcraft-grant": "read"`, read through the `folders` interface (capability `folders@0.1`, world `command-with-folders` or `importer-with-folders`) using the property key as the grant name.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Folder fields and read access for one run"
     > Add `"x-solidcraft-grant": "read"` to ask for read access to a selected directory and its subdirectories for this entry invocation:
@@ -115,7 +115,7 @@ A dialog can grant read access to a user-chosen folder for one run with a top-le
 
 ## shared-defs
 Fields shared by several entries can be defined once under a top-level `$defs` in the manifest and referenced with `{"$ref": "#/$defs/<name>"}`, with keys beside the `$ref` overriding the definition's.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Shared field definitions"
     > The `$defs` can sit at the top of the manifest, where every entry can use it, or in one entry's `input_schema`, where it wins over a top-level definition of the same name. Keys beside a `$ref` replace the definition's own
@@ -133,7 +133,7 @@ An entry or option icon (`x-solidcraft-icon`) must be an SVG inside the package 
 
 ## agent-only-entries
 An entry meant only for agents and scripts can set `"host_ui": false` to stay out of the Plugins group and menu, and it must then declare no `slots` and be in no `ribbon_groups`, or the manifest is invalid.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Entries for agents and scripts"
     > Because the entry has no host item, it declares no `slots` and is not in a [`ribbon_groups`](#grouping-ribbon-buttons); the manifest is invalid otherwise.
@@ -141,7 +141,7 @@ An entry meant only for agents and scripts can set `"host_ui": false` to stay ou
 
 ## menu-slots-limited
 Slots place entries in only a few host places: a `menu` slot adds a host menu item only when named `File` or `Help`, and a `ribbon` slot adds a button only for a Design tab other than Model; any other slot name adds nothing beyond the entry's default place in the Plugins menu and the Model tab's Plugins group.
-- status: draft
+- status: checked
 - basis: Vendor reference, first-hand; the placement table.
   - [[sources/solidcraft-plugins-md-7830a1cc]], "Menu and ribbon entries", placement table
     > | Any other `menu` name | No host menu item; the entry remains in the Plugins menu |
