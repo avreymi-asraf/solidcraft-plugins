@@ -22,6 +22,9 @@ pub struct Names {
     pub text: String,
     pub size: String,
     pub depth: String,
+    /// Which way straight words read (`Lettering1_direction`); where the words are is in
+    /// `place.rs`, by axis.
+    pub direction: String,
 }
 
 impl Names {
@@ -35,6 +38,7 @@ impl Names {
             text: format!("Lettering{n}_text"),
             size: format!("Lettering{n}_size"),
             depth: format!("Lettering{n}_depth"),
+            direction: format!("Lettering{n}_direction"),
         }
     }
 
@@ -44,6 +48,7 @@ impl Names {
         match key {
             "text" => format!("The words of Lettering {}", self.n),
             "size" => format!("Capital height of Lettering {}", self.n),
+            "direction" => format!("Lettering {}, direction: which way the words read, in degrees: 0 left to right, 90 upward, 180 upside down", self.n),
             _ => format!("How far Lettering {} stands out or sinks in", self.n),
         }
     }
@@ -51,11 +56,12 @@ impl Names {
     /// These names with the parameters' names as the design has them now: a parameter a person
     /// renamed is found by its comment, so the lettering keeps using it.
     pub fn with_parameters(mut self, params: &[Value]) -> Names {
-        for key in ["text", "size", "depth"] {
+        for key in ["text", "size", "depth", "direction"] {
             let comment = self.comment(key);
             let name = match key {
                 "text" => &mut self.text,
                 "size" => &mut self.size,
+                "direction" => &mut self.direction,
                 _ => &mut self.depth,
             };
             if find(params, name).is_none()
@@ -89,6 +95,8 @@ pub struct Design {
     folders: Vec<Folder>,
     /// Each sketch's plane, `{origin, x_dir, y_dir}`, by the sketch's name.
     planes: Vec<(String, Value)>,
+    /// How many curves each sketch has, by its name.
+    curves: Vec<(String, u64)>,
 }
 
 struct Folder {
@@ -116,7 +124,8 @@ impl Design {
             })
             .collect();
         let planes = list("sketches").iter().filter_map(|s| Some((s["name"].as_str()?.to_string(), s["plane"].clone()))).collect();
-        Ok(Design { bodies, features, folders, planes })
+        let curves = list("sketches").iter().filter_map(|s| Some((s["name"].as_str()?.to_string(), s["curves"].as_u64()?))).collect();
+        Ok(Design { bodies, features, folders, planes, curves })
     }
 
     /// Whether the design has a feature of that name.
@@ -140,6 +149,11 @@ impl Design {
     pub fn plane(&self, sketch: &str) -> Option<&Value> {
         self.planes.iter().find(|(name, _)| name == sketch).map(|(_, plane)| plane)
     }
+
+    /// How many curves a sketch has now.
+    pub fn curves(&self, sketch: &str) -> Option<u64> {
+        self.curves.iter().find(|(name, _)| name == sketch).map(|(_, n)| *n)
+    }
 }
 
 /// The design's parameters, as `parameters.list` gives them.
@@ -156,7 +170,8 @@ pub fn next_number(saved: &Map<String, Value>, params: &[Value], design: &Design
     let mut n = saved.keys().filter_map(|k| k.parse::<u64>().ok()).max().unwrap_or(0) + 1;
     loop {
         let names = Names::new(n);
-        let taken = [&names.text, &names.size, &names.depth].iter().any(|p| find(params, p).is_some())
+        let taken = [&names.text, &names.size, &names.depth, &names.direction].iter().any(|p| find(params, p).is_some())
+            || crate::place::KEYS.iter().any(|k| find(params, &crate::place::name(n, k)).is_some())
             || [&names.sketch, &names.relief, &names.plane].iter().any(|f| design.has(f))
             || design.folder(&names.group).is_some();
         if !taken {
@@ -226,6 +241,12 @@ pub fn current_settings(names: &Names, record: &Value, params: &[Value]) -> Valu
         if let Some(x) = find(params, name).and_then(|p| p["value"].as_f64()) {
             settings[key] = json!(x);
         }
+    }
+    // Straight words turn with their direction parameter.
+    if settings["line"].as_str().is_none_or(|l| l == "straight")
+        && let Some(x) = find(params, &names.direction).and_then(|p| p["value"].as_f64())
+    {
+        settings["direction"] = json!(crate::host::round6(x.rem_euclid(360.0)));
     }
     settings
 }

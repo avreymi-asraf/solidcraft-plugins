@@ -7,6 +7,7 @@
 //! - `layout.rs` works out the guide line and which way the words read: plain geometry.
 //! - `fonts.rs` names fonts, and turns a font's missing letters into a refusal with advice.
 //! - `build.rs` runs the five steps (frame, line, words, relief, tidy) and Edit Lettering.
+//! - `place.rs` keeps where the words are in the design: parameters the sketch follows, read back by Edit.
 //! - `store.rs` keeps each lettering's names and settings; `dialog.rs` fills Edit Lettering.
 
 wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
@@ -17,6 +18,7 @@ mod fonts;
 mod geom;
 mod host;
 mod layout;
+mod place;
 mod settings;
 mod store;
 

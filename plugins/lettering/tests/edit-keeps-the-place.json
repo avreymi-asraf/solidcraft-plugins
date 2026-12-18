@@ -1,0 +1,23 @@
+{
+ "entry": "edit",
+ "description": "The words were moved to X 60, Y 22 in the Parameters table; an edit of the size alone keeps them there (0.1.1 put them back where the face was first clicked).",
+ "design": "moved-in-parameters.sc",
+ "params": {
+  "lettering": "Lettering 1",
+  "size": 8
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "lettering": "Lettering 1",
+    "at": {"x": 60, "y": 22, "direction": 0},
+    "parameters": {"x": "Lettering1_x", "y": "Lettering1_y", "direction": "Lettering1_direction"},
+    "settings": {"size": 8, "text": "Move me"}
+   }
+  },
+  "model": {
+   "body_count": 1
+  },
+  "tolerance": 0.0001
+ }
+}

@@ -3,6 +3,7 @@
 //! hook only reads; Add Lettering needs none, its preview shows the result itself.
 
 use crate::craft::plugin::types::PluginError;
+use crate::place;
 use crate::store::{self, Design, Names};
 use serde_json::{Map, Value, json};
 
@@ -45,6 +46,8 @@ pub fn update(entry: &str, values: &Value) -> Result<Value, PluginError> {
     // with the same values either way.)
     if values["place"].as_array().is_some_and(|a| !a.is_empty()) {
         reply.insert("place".into(), json!({"hint": "The words move to this spot. Clear it to keep them where they are."}));
+    } else if let Some(at) = place::shown(names, &params, &design) {
+        reply.insert("place".into(), json!({"hint": format!("Left empty, the words stay where they are: {at} in the Parameters table.")}));
     }
     for key in FIELDS {
         if let Some(v) = settings.get(key)
