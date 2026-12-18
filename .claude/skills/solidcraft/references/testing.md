@@ -58,6 +58,10 @@ Run it in the cloud app, or on the PC with computer use:
 6. **Check the result:** a screenshot, the timeline and feature names, one undo step.
 7. **Keep the screenshots** (`/mnt/project-files/screenshots/<plugin>-e2e/`) and record the run as an experiment source in the cortex.
 
+## After the run: what it left
+
+The dialog closing is not the end of the test. With the result in the design, go through "Check before shipping" in [docs/plugin-interface-principles.md](../../../../docs/plugin-interface-principles.md): tell what was made from the Browser and History alone, move it with a standard tool, change it in Parameters, then run the plugin's Edit and check that those changes survived and every name is still true. Lettering 0.1.1 passed 115 of 115 e2e cases and still put the words back after they were moved in the sketch, because no case made a change with a standard tool before the Edit.
+
 ## Recording
 
 Write one experiment source per test round, `sources/extract/exp-<plugin>-e2e-<date>.md`. It holds the tool versions, the cases file, both agents' result tables, the UI steps with screenshots, the profiling table and the bugs found. Tell the plugin's owner thread which cases fail.

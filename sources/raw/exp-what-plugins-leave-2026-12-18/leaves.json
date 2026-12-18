@@ -1,0 +1,821 @@
+{
+ "voronoi-cutouts.panel": {
+  "error": null,
+  "reply_keys": [
+   "body",
+   "holes",
+   "open_area_mm2",
+   "open_percent",
+   "volume_mm3"
+  ],
+  "bodies": [
+   "Body1"
+  ],
+  "sketches": [
+   "Sketch1",
+   "Sketch2"
+  ],
+  "timeline": [
+   [
+    "Sketch1",
+    "Sketch"
+   ],
+   [
+    "Extrude1",
+    "ExtrudeFeature"
+   ],
+   [
+    "Sketch2",
+    "Sketch"
+   ],
+   [
+    "Extrude2",
+    "ExtrudeFeature"
+   ]
+  ],
+  "folders": [],
+  "user_params": [],
+  "model_params": 1,
+  "metadata": {}
+ },
+ "lettering.add": {
+  "error": null,
+  "reply_keys": [
+   "body",
+   "features",
+   "folder",
+   "font",
+   "lettering",
+   "look",
+   "next",
+   "parameters",
+   "settings",
+   "warnings"
+  ],
+  "bodies": [
+   "Body1"
+  ],
+  "sketches": [
+   "Lettering 1 sketch"
+  ],
+  "timeline": [
+   [
+    "Lettering 1 sketch",
+    "Sketch"
+   ],
+   [
+    "Lettering 1 relief",
+    "ExtrudeFeature"
+   ]
+  ],
+  "folders": [
+   {
+    "features": [
+     2,
+     3
+    ],
+    "id": 4,
+    "joints": [],
+    "name": "Lettering 1",
+    "parent": null
+   }
+  ],
+  "user_params": [
+   [
+    "Lettering1_size",
+    "6 mm",
+    "Capital height of Lettering 1"
+   ],
+   [
+    "Lettering1_depth",
+    "1 mm",
+    "How far Lettering 1 stands out or sinks in"
+   ],
+   [
+    "Lettering1_text",
+    "Text",
+    "The words of Lettering 1"
+   ]
+  ],
+  "model_params": 0,
+  "metadata": {}
+ },
+ "first-gear-maker.spur": {
+  "error": null,
+  "reply_keys": [
+   "base_diameter",
+   "body",
+   "bore_diameter",
+   "gear",
+   "module",
+   "notes",
+   "pitch_diameter",
+   "placement",
+   "preset",
+   "root_diameter",
+   "teeth",
+   "tip_diameter",
+   "type",
+   "undercut",
+   "width"
+  ],
+  "bodies": [
+   "Spur Gear m2 z20"
+  ],
+  "sketches": [
+   "Spur Gear m2 z20 Profile"
+  ],
+  "timeline": [
+   [
+    "Spur Gear m2 z20 Profile",
+    "Sketch"
+   ],
+   [
+    "Spur Gear m2 z20",
+    "ExtrudeFeature"
+   ]
+  ],
+  "folders": [
+   {
+    "features": [
+     1,
+     2
+    ],
+    "id": 3,
+    "joints": [],
+    "name": "Spur Gear m2 z20",
+    "parent": null
+   }
+  ],
+  "user_params": [],
+  "model_params": 0,
+  "metadata": {}
+ },
+ "solidcraft-sprockets.make-sprocket": {
+  "error": null,
+  "reply_keys": [
+   "bore_diameter",
+   "bore_shape",
+   "bore_size",
+   "chain",
+   "chain_iso",
+   "face_width",
+   "has_bore",
+   "hub_diameter",
+   "inner_width",
+   "keyway",
+   "keyway_depth",
+   "keyway_width",
+   "outside_diameter",
+   "outside_diameter_max",
+   "outside_diameter_min",
+   "pitch",
+   "pitch_diameter",
+   "roller_diameter",
+   "root_diameter",
+   "seat_diameter",
+   "series",
+   "standard",
+   "standard_name",
+   "teeth",
+   "tooth_width",
+   "transverse_pitch"
+  ],
+  "bodies": [
+   "Sprocket"
+  ],
+  "sketches": [
+   "Tooth profile"
+  ],
+  "timeline": [
+   [
+    "Sprocket",
+    "CylinderFeature"
+   ],
+   [
+    "Tooth profile",
+    "Sketch"
+   ],
+   [
+    "Tooth",
+    "ExtrudeFeature"
+   ],
+   [
+    "CircularPattern1",
+    "CircularPatternFeature"
+   ]
+  ],
+  "folders": [],
+  "user_params": [],
+  "model_params": 0,
+  "metadata": {}
+ },
+ "opengrid.board": {
+  "error": null,
+  "reply_keys": [
+   "body",
+   "commands"
+  ],
+  "bodies": [
+   "openGrid 4x4"
+  ],
+  "sketches": [
+   "openGrid 4x4 Tile",
+   "openGrid 4x4 Opening 1",
+   "openGrid 4x4 Opening 2",
+   "openGrid 4x4 Opening 3",
+   "openGrid 4x4 Opening 4",
+   "openGrid 4x4 Opening 5",
+   "openGrid 4x4 Opening 6",
+   "openGrid 4x4 Opening 7",
+   "openGrid 4x4 Opening 8",
+   "openGrid 4x4 Cut corners",
+   "openGrid 4x4 Connector slots front",
+   "openGrid 4x4 Connector slots back",
+   "openGrid 4x4 Connector slots left",
+   "openGrid 4x4 Connector slots right"
+  ],
+  "timeline": [
+   [
+    "openGrid 4x4 Tile",
+    "Sketch"
+   ],
+   [
+    "Extrude1",
+    "ExtrudeFeature"
+   ],
+   [
+    "openGrid 4x4 Opening 1",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 2",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 3",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 4",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 5",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 6",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 7",
+    "Sketch"
+   ],
+   [
+    "openGrid 4x4 Opening 8",
+    "Sketch"
+   ],
+   [
+    "Loft1",
+    "LoftFeature"
+   ],
+   [
+    "Loft2",
+    "LoftFeature"
+   ],
+   [
+    "Loft3",
+    "LoftFeature"
+   ],
+   [
+    "Loft4",
+    "LoftFeature"
+   ],
+   [
+    "Loft5",
+    "LoftFeature"
+   ],
+   [
+    "Loft6",
+    "LoftFeature"
+   ],
+   [
+    "Loft7",
+    "LoftFeature"
+   ],
+   [
+    "RectangularPattern1",
+    "RectangularPatternFeature"
+   ],
+   [
+    "Combine1",
+    "CombineFeature"
+   ],
+   [
+    "RectangularPattern2",
+    "RectangularPatternFeature"
+   ],
+   [
+    "Combine2",
+    "CombineFeature"
+   ],
+   [
+    "openGrid 4x4 Cut corners",
+    "Sketch"
+   ],
+   [
+    "Extrude2",
+    "ExtrudeFeature"
+   ],
+   [
+    "RectangularPattern3",
+    "RectangularPatternFeature"
+   ],
+   [
+    "Remove1",
+    "RemoveFeature"
+   ],
+   [
+    "openGrid 4x4 Connector slots front",
+    "Sketch"
+   ],
+   [
+    "Extrude3",
+    "ExtrudeFeature"
+   ],
+   [
+    "RectangularPattern4",
+    "RectangularPatternFeature"
+   ],
+   [
+    "openGrid 4x4 Connector slots back",
+    "Sketch"
+   ],
+   [
+    "Extrude4",
+    "ExtrudeFeature"
+   ],
+   [
+    "RectangularPattern5",
+    "RectangularPatternFeature"
+   ],
+   [
+    "openGrid 4x4 Connector slots left",
+    "Sketch"
+   ],
+   [
+    "Extrude5",
+    "ExtrudeFeature"
+   ],
+   [
+    "RectangularPattern6",
+    "RectangularPatternFeature"
+   ],
+   [
+    "openGrid 4x4 Connector slots right",
+    "Sketch"
+   ],
+   [
+    "Extrude6",
+    "ExtrudeFeature"
+   ],
+   [
+    "RectangularPattern7",
+    "RectangularPatternFeature"
+   ],
+   [
+    "Combine3",
+    "CombineFeature"
+   ]
+  ],
+  "folders": [
+   {
+    "features": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "id": 39,
+    "joints": [],
+    "name": "openGrid 4x4",
+    "parent": null
+   }
+  ],
+  "user_params": [],
+  "model_params": 0,
+  "metadata": {}
+ },
+ "for-scale.add": {
+  "error": null,
+  "reply_keys": [
+   "object",
+   "size_mm"
+  ],
+  "bodies": [
+   "Banana for scale (tips)",
+   "Banana for scale (peel)"
+  ],
+  "sketches": [],
+  "timeline": [
+   [
+    "Banana for scale",
+    "MeshFeature"
+   ]
+  ],
+  "folders": [],
+  "user_params": [],
+  "model_params": 0,
+  "metadata": {}
+ },
+ "curve-generator.hammered": {
+  "error": null,
+  "reply_keys": [
+   "block_mm",
+   "body",
+   "control_points",
+   "face_mm",
+   "fit_error_mm",
+   "highest_z_mm",
+   "lowest_z_mm",
+   "name",
+   "slice_spacing_mm",
+   "slices",
+   "smallest_hollow_radius_mm",
+   "steepest_slope_deg",
+   "texture",
+   "thick_mm",
+   "volume_removed_mm3"
+  ],
+  "bodies": [
+   "Textured panel",
+   "Curve Generator skin"
+  ],
+  "sketches": [
+   "CG1 slice 01",
+   "CG1 slice 02",
+   "CG1 slice 03",
+   "CG1 slice 04",
+   "CG1 slice 05",
+   "CG1 slice 06",
+   "CG1 slice 07",
+   "CG1 slice 08",
+   "CG1 slice 09",
+   "CG1 slice 10",
+   "CG1 slice 11",
+   "CG1 slice 12",
+   "CG1 slice 13",
+   "CG1 slice 14",
+   "CG1 slice 15",
+   "CG1 slice 16",
+   "CG1 slice 17",
+   "CG1 slice 18",
+   "CG1 slice 19",
+   "CG1 slice 20",
+   "CG1 slice 21",
+   "CG1 slice 22",
+   "CG1 slice 23",
+   "CG1 slice 24",
+   "CG1 slice 25",
+   "CG1 slice 26",
+   "CG1 slice 27",
+   "CG1 slice 28",
+   "CG1 slice 29",
+   "CG1 slice 30",
+   "CG1 slice 31",
+   "CG1 slice 32",
+   "CG1 slice 33",
+   "CG1 slice 34",
+   "CG1 slice 35",
+   "CG1 slice 36",
+   "CG1 slice 37",
+   "CG1 slice 38",
+   "CG1 slice 39",
+   "CG1 slice 40",
+   "CG1 slice 41",
+   "CG1 slice 42",
+   "CG1 slice 43",
+   "CG1 slice 44",
+   "CG1 slice 45",
+   "CG1 slice 46",
+   "CG1 slice 47",
+   "CG1 slice 48",
+   "CG1 slice 49"
+  ],
+  "timeline": [
+   [
+    "CG1 panel",
+    "BoxFeature"
+   ],
+   [
+    "CG1 slice 01",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 02",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 03",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 04",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 05",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 06",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 07",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 08",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 09",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 10",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 11",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 12",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 13",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 14",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 15",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 16",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 17",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 18",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 19",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 20",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 21",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 22",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 23",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 24",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 25",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 26",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 27",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 28",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 29",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 30",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 31",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 32",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 33",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 34",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 35",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 36",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 37",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 38",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 39",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 40",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 41",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 42",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 43",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 44",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 45",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 46",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 47",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 48",
+    "Sketch"
+   ],
+   [
+    "CG1 slice 49",
+    "Sketch"
+   ],
+   [
+    "CG1 skin",
+    "SurfaceLoftFeature"
+   ],
+   [
+    "CG1 shape",
+    "SplitBodyFeature"
+   ],
+   [
+    "CG1 offcuts",
+    "RemoveFeature"
+   ]
+  ],
+  "folders": [
+   {
+    "features": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53
+    ],
+    "id": 55,
+    "joints": [],
+    "name": "Hammered 1",
+    "parent": null
+   }
+  ],
+  "user_params": [],
+  "model_params": 0,
+  "metadata": {}
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "first-gear-maker": {
+  "made": [
+   [
+    "Spur Gear m2 z20",
+    12175.6,
+    [
+     0.0,
+     0.0,
+     5.0
+    ]
+   ]
+  ],
+  "move": "Move1",
+  "after_move": [
+   [
+    "Spur Gear m2 z20",
+    12175.6,
+    [
+     40.0,
+     10.0,
+     5.0
+    ]
+   ]
+  ],
+  "after_plugin_edit": [
+   [
+    "Spur Gear m2 z14",
+    5808.2,
+    [
+     40.0,
+     10.0,
+     5.0
+    ]
+   ]
+  ],
+  "names": {
+   "bodies": [
+    "Spur Gear m2 z14"
+   ],
+   "timeline": [
+    [
+     "Spur Gear m2 z14 Profile",
+     "Sketch",
+     null
+    ],
+    [
+     "Spur Gear m2 z14",
+     "ExtrudeFeature",
+     null
+    ],
+    [
+     "Move1",
+     "MoveFeature",
+     null
+    ]
+   ],
+   "folders": [
+    [
+     "Spur Gear m2 z20",
+     [
+      5,
+      2
+     ]
+    ]
+   ]
+  }
+ },
+ "lettering": {
+  "made": [
+   [
+    "Body1",
+    60029.2,
+    [
+     50.0,
+     30.0,
+     5.003
+    ]
+   ]
+  ],
+  "names": {
+   "bodies": [
+    "Body1"
+   ],
+   "timeline": [
+    [
+     "Box1",
+     "BoxFeature",
+     null
+    ],
+    [
+     "Lettering 1 sketch",
+     "Sketch",
+     null
+    ],
+    [
+     "Lettering 1 relief",
+     "ExtrudeFeature",
+     null
+    ]
+   ],
+   "folders": [
+    [
+     "Lettering 1",
+     [
+      2,
+      3
+     ]
+    ]
+   ]
+  },
+  "sketch": {
+   "curves": 56,
+   "dof": 4,
+   "constraints": 0,
+   "guide_line": [
+    {
+     "construction": true,
+     "end": "l1.end",
+     "end_at": [
+      410.0,
+      30.0
+     ],
+     "fixed": false,
+     "fully_constrained": false,
+     "id": "l1",
+     "start": "l1.start",
+     "start_at": [
+      -310.0,
+      30.0
+     ],
+     "type": "line"
+    }
+   ],
+   "text_link": [
+    {
+     "id": "j1",
+     "kind": "text",
+     "source": {
+      "angle": 0.0,
+      "at": [
+       50.0,
+       30.0
+      ],
+      "exprs": {
+       "height": "Lettering1_size",
+       "text": "Lettering1_text"
+      },
+      "height": 6.0,
+      "style": {
+       "align": "center",
+       "path": "l1",
+       "vertical_align": "middle"
+      },
+      "text": "Text",
+      "type": "text"
+     }
+    }
+   ]
+  },
+  "edit_text_at": false,
+  "after_edit_text_at": [
+   [
+    "Body1",
+    60029.2,
+    [
+     50.0,
+     30.0,
+     5.003
+    ]
+   ]
+  ],
+  "after_moving_guide_line": [
+   [
+    "Body1",
+    60029.2,
+    [
+     49.988,
+     30.006,
+     5.003
+    ]
+   ]
+  ],
+  "plugin_edit_place": [
+   {
+    "body": "Body1",
+    "index": 0,
+    "point": [
+     50.0,
+     30.0,
+     10.0
+    ],
+    "type": "face"
+   }
+  ],
+  "plugin_edit_warnings": [],
+  "after_plugin_edit": [
+   [
+    "Body1",
+    60052.0,
+    [
+     50.001,
+     30.0,
+     5.005
+    ]
+   ]
+  ]
+ }
+}
