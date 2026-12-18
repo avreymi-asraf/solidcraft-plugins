@@ -1,0 +1,31 @@
+{
+ "entry": "panel",
+ "description": "What a panel leaves, by name: the body Voronoi Panel 1, its sketches and features, its History folder and its thickness parameter, all in the reply.",
+ "params": {
+  "cells": 12,
+  "width": 100,
+  "height": 60,
+  "seed": 3
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "panel": "Voronoi Panel 1",
+    "body": "Voronoi Panel 1",
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Voronoi Panel 1 plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ],
+    "folder": "Voronoi Panel 1",
+    "parameters": {
+     "thickness": "VoronoiPanel1_thickness"
+    }
+   }
+  },
+  "model": {
+   "body_count": 1
+  }
+ }
+}

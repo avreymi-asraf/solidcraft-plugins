@@ -1,0 +1,13 @@
+{
+ "entry": "edit",
+ "description": "Edit Voronoi Panel in a design with none: refused, saying so.",
+ "design": "block.json",
+ "params": {
+  "panel": "Voronoi Panel 1",
+  "cells": 20
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "no Voronoi panel yet"
+ }
+}
