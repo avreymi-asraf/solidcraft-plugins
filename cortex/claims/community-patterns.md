@@ -356,3 +356,35 @@ MCP Plus 0.1.1's README says a failing script returns ok with `error: true` and 
   - [[sources/exp-plugin-ui-agent-survey-2026-12-17]], Text item 4, same run
     > "result": "MCP Plus: command model.edges failed: invalid parameters for `model.edges`: no body `Nope`"
 - conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-17. A script error that is not a failed host command (a Python exception) was not tried.
+
+## run-leaves-names-folder-parameters-vary
+After one default run on SolidCraft 0.67, plugins differ widely in what they leave: First Gear Maker, openGrid and Curve Generator name the body and group every feature in one History folder named like the thing; Sprockets and For Scale name the body but make no folder; our Voronoi Cutouts 0.1.3 leaves `Body1`, `Sketch1`, `Extrude1`, `Sketch2`, `Extrude2` with no folder; of the seven only our Lettering adds user parameters.
+- status: checked
+- basis: Our own experiment, first-hand: one default run per plugin, names read from `document.inspect` and `parameters.list`.
+  - [[sources/exp-what-plugins-leave-2026-12-18]], "What one default run leaves", table
+    > | `voronoi-cutouts.panel` | `Body1` | `Sketch1`, `Extrude1`, `Sketch2`, `Extrude2` | none | none |
+- conditions: `solidcraft-cli 0.67.0 mcp --headless`, 2026-12-18, Workshop versions installed 2026-12-17, voronoi-cutouts 0.1.3, lettering 0.1.1. Names as commands report them, not as the app shows them.
+
+## own-body-moves-with-standard-tool-and-survives-edit
+A First Gear Maker gear, being its own body, moved with the standard `solid.move`, and the plugin's edit afterwards rebuilt it in place: the move stayed and the body and features were renamed for the new tooth count, while the History folder kept the old name.
+- status: checked
+- basis: Our own experiment, first-hand.
+  - [[sources/exp-what-plugins-leave-2026-12-18]], "Moving a gear, then editing it (First Gear Maker)"
+    > centre still (40, 10, 5), body and both features renamed to `Spur Gear m2 z14…`, `Move1` kept after them. The History folder kept its old name,
+- conditions: SolidCraft 0.67.0 headless, 2026-12-18, First Gear Maker as on the Workshop 2026-12-17; one gear, one move, one edit.
+
+## lettering-edit-undoes-standard-tool-move
+In Lettering 0.1.1 the words follow an unconstrained construction line in their sketch; moving that line with the sketch tool moves the words, but the plugin's next Edit rebuilds them at the place it stored and reports no warning, so a move made with a standard tool is lost.
+- status: checked
+- basis: Our own experiment, first-hand; the letters' move is read from a small shift of the body's centre of mass that matches the move.
+  - [[sources/exp-what-plugins-leave-2026-12-18]], "Moving Lettering's words, then editing them (Lettering 0.1.1)", step 3
+    > its reply's `settings.place` is the original point (50, 30, 10), `warnings` is empty, and
+- conditions: SolidCraft 0.67.0 headless, 2026-12-18, lettering 0.1.1, a straight line on a flat face. Dragging in the app was not tried.
+
+## owner-rule-results-managed-with-standard-tools
+The owner's rule for our plugins (2026-12-18): it must be clear what a run created; objects and parameters are named with care; the result fits the existing system and can be managed with the standard tools; and the result must stay easy to maintain and change after it is made.
+- status: checked
+- basis: The owner's own statement in the project thread, recorded in the experiment's notes; a decision for our plugins, not a vendor rule.
+  - [[sources/exp-what-plugins-leave-2026-12-18]], Notes, "What it is and what it can establish"
+    > The owner said (2026-12-18) that a plugin's result must
+- conditions: Our plugins, from 2026-12-18. Written out as principles 11 to 16 in `docs/plugin-interface-principles.md`.

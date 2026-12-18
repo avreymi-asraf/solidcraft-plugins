@@ -1,7 +1,7 @@
 ---
 type: concept
 status: developing
-updated: 2026-12-17
+updated: 2026-12-18
 aliases: [what a run leaves behind, fully defined sketches, user parameters, timeline folder, component per part, free spot placement]
 ---
 # Results that fit the design
@@ -21,6 +21,9 @@ Both community plugins take care over *what a run leaves in the design*, not onl
 
 ## What follows
 As we read it, the two authors share an aim: the user should be able to keep working on the result with the host's own tools (sketch dimensions, Parameters, the timeline) without coming back to the plugin. This fits the vendor's statement (v0.66.0) that plugins emit native features and that the initial plugin boundary does not promise automatic replay of plugin code when parameters change ([[claims/plugin-contract#plugin-emits-native-features-only]]): what should stay editable without counting on such replay has to be native. A skill could list these as options for a generator plugin. Which ones pay off depends on the plugin.
+
+## What we observed ourselves (2026-12-18)
+On SolidCraft 0.67 we listed what seven plugins leave after one run. They differ widely: some name the body and put every feature in one History folder, our Voronoi Cutouts left `Body1`, `Sketch1`, `Extrude1` and no folder, and only our Lettering added user parameters ([[claims/community-patterns#run-leaves-names-folder-parameters-vary]]). A result that is its own body can be moved with the standard Move tool, and First Gear Maker's edit kept such a move ([[claims/community-patterns#own-body-moves-with-standard-tool-and-survives-edit]]). Lettering's words can be moved in their sketch, but its Edit then puts them back where it stored them, without a warning ([[claims/community-patterns#lettering-edit-undoes-standard-tool-move]]). The owner made this a rule for our plugins: the result must be clear, well named and manageable with the standard tools ([[claims/community-patterns#owner-rule-results-managed-with-standard-tools]]); the principles are in `docs/plugin-interface-principles.md`, part C.
 
 ## Where it stops holding
 - Each practice is from one plugin at SolidCraft 0.53.0. The component, folder and parameter commands they use are not described here; see the contract area.

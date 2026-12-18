@@ -20,6 +20,8 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 
 **Testing policy** (the owner's, 2026-12-17): e2e tests are the important ones. Every plugin must suit three users: an agent with the CLI, an agent with MCP (different tools) and a person in the UI. Expect them to act irrationally. Failing is acceptable only where the software isn't meant to work, and even then without a hang, a crash or a broken design. Profiling comes after. Unit tests are only for complicated calculations. The details and the traps are in [references/testing.md](references/testing.md), which follows the [testing skill](../testing/SKILL.md).
 
+**Read [docs/plugin-interface-principles.md](../../../docs/plugin-interface-principles.md) before designing a plugin.** It holds the owner's principles for what a plugin asks, answers and leaves behind: three users on one entry, fields that appear when they apply, one step, and a result that is clearly named, grouped in one History folder and manageable with SolidCraft's standard tools. Its "Check before shipping" list is part of the UI test.
+
 Designing the entries themselves (names, descriptions, replies, refusals) so that both a person and an agent can use them is covered in [references/agent-friendly-ui.md](references/agent-friendly-ui.md).
 
 Making it look and speak like SolidCraft (words, placement, dialogs, panels, icons, option pictures) is covered in [design-language/README.md](../../../design-language/README.md): draw icons for modes to the app's rules and check them with `check_icons.py`, render pictures of things with SolidCraft itself (`design-language/kit/render_options.py`), and record the dialog in use with `tools/cloud-app/record.py` to judge it.
