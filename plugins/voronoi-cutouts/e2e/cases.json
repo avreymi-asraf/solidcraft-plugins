@@ -353,7 +353,14 @@
    "class": "must-work",
    "note": "The same panel ten times in one design.",
    "repeat": 10,
-   "bodies_added": 10
+   "bodies_added": 10,
+   "reply": {
+    "panel": "Voronoi Panel 10",
+    "folder": "Voronoi Panel 10",
+    "parameters": {
+     "thickness": "VoronoiPanel10_thickness"
+    }
+   }
   },
   {
    "id": "cut-face-index-no-point",
@@ -507,7 +514,11 @@
    "note": "The same cut twice.",
    "design": "../tests/block.json",
    "repeat": 2,
-   "bodies_added": 0
+   "bodies_added": 0,
+   "reply": {
+    "cutout": "Voronoi Cutout 2",
+    "folder": "Voronoi Cutout 2"
+   }
   },
   {
    "id": "cut-depth-500",
@@ -655,6 +666,1656 @@
    "class": "must-refuse-clearly",
    "note": "No face at all.",
    "design": "../tests/block.json"
+  },
+  {
+   "id": "leave-panel-names",
+   "entry": "panel",
+   "params": {},
+   "class": "must-work",
+   "note": "What a panel leaves: a body, two sketches and two features named Voronoi Panel 1 …, one History folder, a thickness parameter; the reply names them all.",
+   "bodies_added": 1,
+   "reply": {
+    "panel": "Voronoi Panel 1",
+    "body": "Voronoi Panel 1",
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Voronoi Panel 1 plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ],
+    "folder": "Voronoi Panel 1",
+    "parameters": {
+     "thickness": "VoronoiPanel1_thickness"
+    },
+    "holes": 40,
+    "volume_mm3": 14286.001,
+    "bbox": {
+     "min": [
+      -60,
+      -40,
+      0
+     ],
+     "max": [
+      60,
+      40,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "leave-panel-second",
+   "entry": "panel",
+   "params": {
+    "seed": 2
+   },
+   "class": "must-work",
+   "note": "A second panel in a design that has one: its own number, names, folder and parameter.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 1,
+   "reply": {
+    "panel": "Voronoi Panel 2",
+    "body": "Voronoi Panel 2",
+    "features": [
+     "Voronoi Panel 2 outline",
+     "Voronoi Panel 2 plate",
+     "Voronoi Panel 2 hole pattern",
+     "Voronoi Panel 2 holes"
+    ],
+    "folder": "Voronoi Panel 2",
+    "parameters": {
+     "thickness": "VoronoiPanel2_thickness"
+    }
+   }
+  },
+  {
+   "id": "leave-panel-third",
+   "entry": "panel",
+   "params": {
+    "seed": 3,
+    "cells": 8
+   },
+   "class": "must-work",
+   "note": "A third panel: Voronoi Panel 3, after a second made in the same design.",
+   "design": "../tests/panelled.sc",
+   "pre": [
+    {
+     "entry": "panel",
+     "params": {
+      "seed": 2,
+      "cells": 8
+     }
+    }
+   ],
+   "bodies_added": 1,
+   "reply": {
+    "panel": "Voronoi Panel 3",
+    "folder": "Voronoi Panel 3",
+    "parameters": {
+     "thickness": "VoronoiPanel3_thickness"
+    }
+   }
+  },
+  {
+   "id": "leave-panel-name-taken",
+   "entry": "panel",
+   "params": {
+    "cells": 8
+   },
+   "class": "must-work",
+   "note": "The person already has a body called Voronoi Panel 1 (not the plugin's): the new panel takes number 2 rather than clash.",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "length": 10,
+      "width": 10,
+      "height": 10
+     }
+    },
+    {
+     "command": "body.rename",
+     "params": {
+      "body": "Body1",
+      "name": "Voronoi Panel 1"
+     }
+    }
+   ],
+   "bodies_added": 1,
+   "reply": {
+    "panel": "Voronoi Panel 2",
+    "body": "Voronoi Panel 2"
+   }
+  },
+  {
+   "id": "leave-panel-thickness-in-parameters",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1"
+   },
+   "class": "must-work",
+   "note": "Thickness changed in the Parameters table, without the plugin: the plate follows (its box is 6 mm high), and Edit reads 6 mm back and changes nothing.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "VoronoiPanel1_thickness",
+      "expression": "6 mm"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "changed": {},
+    "settings": {
+     "thickness": 6
+    },
+    "bbox": {
+     "min": [
+      -50,
+      -30,
+      0
+     ],
+     "max": [
+      50,
+      30,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "id": "edit-panel-cells",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 20
+   },
+   "class": "must-work",
+   "note": "Edit: more cells; the reply says what changed.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 0,
+   "reply": {
+    "panel": "Voronoi Panel 1",
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 20
+     }
+    },
+    "settings": {
+     "cells": 20,
+     "width": 100
+    },
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Voronoi Panel 1 plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ],
+    "folder": "Voronoi Panel 1"
+   }
+  },
+  {
+   "id": "edit-panel-after-move",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 20,
+    "width": 120
+   },
+   "class": "must-work",
+   "note": "Moved with the standard Move/Copy, then Edit to a wider plate with more cells: the move stays (the box is centred on (40, 10)), the names and folder too.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.move",
+     "params": {
+      "bodies": [
+       "Voronoi Panel 1"
+      ],
+      "translate": [
+       40,
+       10,
+       0
+      ]
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "volume": "up",
+   "reply": {
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 20
+     },
+     "width": {
+      "from": 100,
+      "to": 120
+     }
+    },
+    "kept": [
+     "Move1"
+    ],
+    "bbox": {
+     "min": [
+      -20,
+      -20,
+      0
+     ],
+     "max": [
+      100,
+      40,
+      3
+     ]
+    },
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Voronoi Panel 1 plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ],
+    "folder": "Voronoi Panel 1",
+    "body": "Voronoi Panel 1"
+   }
+  },
+  {
+   "id": "edit-panel-thickness-after-move",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "thickness": 5
+   },
+   "class": "must-work",
+   "note": "Moved, then Edit only the thickness: it goes through the parameter, the move stays.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.move",
+     "params": {
+      "bodies": [
+       "Voronoi Panel 1"
+      ],
+      "translate": [
+       0,
+       0,
+       20
+      ]
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "volume": "up",
+   "reply": {
+    "changed": {
+     "thickness": {
+      "from": 3,
+      "to": 5
+     }
+    },
+    "kept": [
+     "Move1"
+    ],
+    "bbox": {
+     "min": [
+      -50,
+      -30,
+      20
+     ],
+     "max": [
+      50,
+      30,
+      25
+     ]
+    }
+   }
+  },
+  {
+   "id": "edit-panel-renamed",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "thickness": 4,
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "The person renamed the body, the thickness parameter and the plate feature: Edit finds them, keeps their names and changes the renamed parameter.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "body.rename",
+     "params": {
+      "body": "Voronoi Panel 1",
+      "name": "Lid"
+     }
+    },
+    {
+     "command": "parameters.rename",
+     "params": {
+      "name": "VoronoiPanel1_thickness",
+      "new_name": "LidThickness"
+     }
+    },
+    {
+     "command": "timeline.rename",
+     "params": {
+      "feature": "Voronoi Panel 1 plate",
+      "name": "Lid plate"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "body": "Lid",
+    "parameters": {
+     "thickness": "LidThickness"
+    },
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Lid plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ],
+    "settings": {
+     "thickness": 4,
+     "cells": 14
+    },
+    "bbox": {
+     "min": [
+      -50,
+      -30,
+      0
+     ],
+     "max": [
+      50,
+      30,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "edit-panel-fillet-on-outline",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": 110,
+    "cells": 15
+   },
+   "class": "must-work",
+   "note": "A fillet on a corner of the plate, then Edit to a wider plate: the outline's corners are moved, not redrawn, so the fillet follows and is kept.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.fillet",
+     "params": {
+      "edges": [
+       [
+        50,
+        30,
+        1.5
+       ]
+      ],
+      "radius": 3
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "kept": [
+     "Fillet1"
+    ],
+    "changed": {
+     "width": {
+      "from": 100,
+      "to": 110
+     },
+     "cells": {
+      "from": 12,
+      "to": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-panel-chamfer-on-hole",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 15
+   },
+   "class": "must-refuse-clearly",
+   "note": "A chamfer on a hole's edge, then Edit to another pattern: that hole goes, so Edit refuses, names the chamfer, and changes nothing.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.chamfer",
+     "params": {
+      "edges": [
+       [
+        11.50344374424202,
+        11.184730746946324,
+        3.0
+       ]
+      ],
+      "distance": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-panel-chamfer-on-hole-thickness",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "thickness": 4
+   },
+   "class": "must-work",
+   "note": "A chamfer on a hole's edge, then Edit only the thickness: the holes stay, so the chamfer is kept.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.chamfer",
+     "params": {
+      "edges": [
+       [
+        11.50344374424202,
+        11.184730746946324,
+        3.0
+       ]
+      ],
+      "distance": 0.5
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "volume": "up",
+   "reply": {
+    "kept": [
+     "Chamfer1"
+    ],
+    "changed": {
+     "thickness": {
+      "from": 3,
+      "to": 4
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-panel-own-hole-kept",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 20
+   },
+   "class": "must-work",
+   "note": "The person cut a hole of their own in the border; Edit redraws the pattern and keeps it.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.create",
+     "params": {
+      "plane": "XY",
+      "name": "Mounting hole"
+     }
+    },
+    {
+     "command": "sketch.circle.center",
+     "params": {
+      "center": [
+       46,
+       26
+      ],
+      "radius": 1.5
+     }
+    },
+    {
+     "command": "sketch.finish",
+     "params": {}
+    },
+    {
+     "command": "solid.extrude",
+     "params": {
+      "sketch": "Mounting hole",
+      "operation": "cut",
+      "targets": [
+       "Voronoi Panel 1"
+      ],
+      "through_all": true,
+      "name": "Mounting hole cut"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "kept": [
+     "Mounting hole cut"
+    ],
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 20
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-panel-outline-resized-by-hand",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "The person widened the outline in its sketch (two corners moved 10 mm): Edit reads the new width back and lays the holes out for it.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.move_points",
+     "params": {
+      "sketch": "Voronoi Panel 1 outline",
+      "moves": [
+       {
+        "near": [
+         50,
+         -30
+        ],
+        "to": [
+         60,
+         -30
+        ]
+       },
+       {
+        "near": [
+         50,
+         30
+        ],
+        "to": [
+         60,
+         30
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "settings": {
+     "width": 110,
+     "cells": 14
+    },
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 14
+     }
+    },
+    "bbox": {
+     "min": [
+      -50,
+      -30,
+      0
+     ],
+     "max": [
+      60,
+      30,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "edit-panel-outline-reshaped-resize",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": 120
+   },
+   "class": "must-refuse-clearly",
+   "note": "The outline is no longer a rectangle (a corner dragged): Edit can't resize it, and says to change it in its sketch.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.move_points",
+     "params": {
+      "sketch": "Voronoi Panel 1 outline",
+      "moves": [
+       {
+        "near": [
+         50,
+         30
+        ],
+        "to": [
+         55,
+         40
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-panel-outline-reshaped-cells",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "The outline is no longer a rectangle; Edit still changes the holes, inside the size it was made with.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.move_points",
+     "params": {
+      "sketch": "Voronoi Panel 1 outline",
+      "moves": [
+       {
+        "near": [
+         50,
+         30
+        ],
+        "to": [
+         55,
+         40
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-panel-pattern-hand-edited",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "seed": 9
+   },
+   "class": "must-work",
+   "note": "A line drawn by hand in the hole pattern sketch: Edit draws the pattern again and warns that the hand change is gone.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.line",
+     "params": {
+      "sketch": "Voronoi Panel 1 hole pattern",
+      "points": [
+       [
+        -45,
+        -25
+       ],
+       [
+        -40,
+        -25
+       ]
+      ],
+      "construction": true
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "changed": {
+     "seed": {
+      "from": 3,
+      "to": 9
+     }
+    },
+    "warnings": [
+     "The sketch Voronoi Panel 1 hole pattern had been changed by hand; Edit drew the hole pattern again, so those changes are gone (Undo brings them back)"
+    ]
+   }
+  },
+  {
+   "id": "edit-panel-repeat-3",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 16,
+    "seed": 4
+   },
+   "class": "must-work",
+   "note": "The same edit three times: each finds the features the last one left.",
+   "design": "../tests/panelled.sc",
+   "repeat": 3,
+   "bodies_added": 0,
+   "reply": {
+    "changed": {},
+    "settings": {
+     "cells": 16,
+     "seed": 4
+    },
+    "features": [
+     "Voronoi Panel 1 outline",
+     "Voronoi Panel 1 plate",
+     "Voronoi Panel 1 hole pattern",
+     "Voronoi Panel 1 holes"
+    ]
+   }
+  },
+  {
+   "id": "edit-panel-second-of-two",
+   "entry": "edit",
+   "params": {
+    "panel": "2",
+    "cells": 10
+   },
+   "class": "must-work",
+   "note": "Two panels; Edit names the second by its number only: only Voronoi Panel 2 changes.",
+   "design": "../tests/panelled.sc",
+   "pre": [
+    {
+     "entry": "panel",
+     "params": {
+      "seed": 2,
+      "cells": 8
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "panel": "Voronoi Panel 2",
+    "changed": {
+     "cells": {
+      "from": 8,
+      "to": 10
+     }
+    },
+    "folder": "Voronoi Panel 2"
+   }
+  },
+  {
+   "id": "edit-panel-no-name",
+   "entry": "edit",
+   "params": {
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "Edit with no panel named: the dialog's choice, the newest panel, is used, and the reply names it.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 0,
+   "reply": {
+    "panel": "Voronoi Panel 1",
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-panel-nothing",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1"
+   },
+   "class": "must-work",
+   "note": "Edit with nothing to change: nothing is rebuilt, and the reply says so.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 0,
+   "reply": {
+    "changed": {},
+    "message": "Nothing to change: Voronoi Panel 1 already has these settings."
+   }
+  },
+  {
+   "id": "edit-panel-deleted-feature",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "The holes feature was deleted: Edit refuses and says what is gone.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "timeline.delete",
+     "params": {
+      "features": [
+       "Voronoi Panel 1 holes"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-panel-deleted-folder",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "The whole folder was deleted: Edit refuses, the panel is gone.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "timeline.delete",
+     "params": {
+      "features": [
+       "Voronoi Panel 1 outline",
+       "Voronoi Panel 1 plate",
+       "Voronoi Panel 1 hole pattern",
+       "Voronoi Panel 1 holes"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-panel-unknown",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 7",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "A panel that isn't there: refused, naming the panels the design has.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "edit-panel-not-a-name",
+   "entry": "edit",
+   "params": {
+    "panel": "the big one",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "Not a panel's name at all.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "edit-panel-none",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "Edit in a design with no Voronoi panel.",
+   "design": "../tests/block.json"
+  },
+  {
+   "id": "edit-panel-cutout-name",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Cutout 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "A cutout's name given to the panel Edit: there is no such panel.",
+   "design": "../tests/cutout.sc"
+  },
+  {
+   "id": "edit-panel-border-too-wide",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "border": 30
+   },
+   "class": "must-refuse-clearly",
+   "note": "A border that leaves no room on a 100 x 60 plate.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "edit-panel-sketch-open",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "A sketch is open for editing: Edit asks to finish it first.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "sketch.create",
+     "params": {
+      "plane": "XZ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-panel-wall-50",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "wall": 50
+   },
+   "class": "must-refuse-clearly",
+   "note": "Walls so thick no hole fits.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "leave-cut-names",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ]
+   },
+   "class": "must-work",
+   "note": "What a cutout leaves: the body keeps its name; a sketch and a cut named Voronoi Cutout 1 …, one folder, the position as two parameters; the reply names the changed body.",
+   "design": "../tests/block.json",
+   "bodies_added": 0,
+   "volume": "down",
+   "reply": {
+    "cutout": "Voronoi Cutout 1",
+    "body": "Body1",
+    "feature": "Voronoi Cutout 1 holes",
+    "features": [
+     "Voronoi Cutout 1 hole pattern",
+     "Voronoi Cutout 1 holes"
+    ],
+    "folder": "Voronoi Cutout 1",
+    "parameters": {
+     "x": "VoronoiCutout1_x",
+     "y": "VoronoiCutout1_y"
+    },
+    "position": {
+     "x": 50,
+     "y": 30
+    }
+   }
+  },
+  {
+   "id": "leave-cut-depth-parameter",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "extent": "depth",
+    "depth": 4
+   },
+   "class": "must-work",
+   "note": "Pockets: the depth is a parameter too.",
+   "design": "../tests/block.json",
+   "bodies_added": 0,
+   "volume": "down",
+   "reply": {
+    "parameters": {
+     "x": "VoronoiCutout1_x",
+     "y": "VoronoiCutout1_y",
+     "depth": "VoronoiCutout1_depth"
+    },
+    "settings": {
+     "extent": "depth",
+     "depth": 4
+    }
+   }
+  },
+  {
+   "id": "leave-cut-side-face",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       0,
+       5
+      ]
+     }
+    ],
+    "width": 40,
+    "height": 6,
+    "cells": 6
+   },
+   "class": "must-work",
+   "note": "A cutout on a side face: the position parameters are the centre's X and Z.",
+   "design": "../tests/block.json",
+   "bodies_added": 0,
+   "volume": "down",
+   "reply": {
+    "cutout": "Voronoi Cutout 1",
+    "position": {
+     "x": 50,
+     "y": 5
+    }
+   }
+  },
+  {
+   "id": "leave-cut-second",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "width": 30,
+    "height": 20,
+    "cells": 6,
+    "seed": 3
+   },
+   "class": "must-work",
+   "note": "A second cutout on the same body: Voronoi Cutout 2, its own folder and parameters.",
+   "design": "../tests/cutout.sc",
+   "bodies_added": 0,
+   "reply": {
+    "cutout": "Voronoi Cutout 2",
+    "folder": "Voronoi Cutout 2",
+    "parameters": {
+     "x": "VoronoiCutout2_x",
+     "y": "VoronoiCutout2_y"
+    }
+   }
+  },
+  {
+   "id": "leave-cut-on-panel",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Voronoi Panel 1",
+      "index": 0
+     }
+    ],
+    "width": 20,
+    "height": 20,
+    "cells": 4
+   },
+   "class": "out-of-scope",
+   "note": "A cutout picked on a Voronoi panel's face by index: the window may fall on the panel's own holes.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "edit-cutout-cells",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "cells": 20,
+    "width": 70
+   },
+   "class": "must-work",
+   "note": "Edit: more cells in a wider window.",
+   "design": "../tests/cutout.sc",
+   "bodies_added": 0,
+   "reply": {
+    "cutout": "Voronoi Cutout 1",
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 20
+     },
+     "width": {
+      "from": 60,
+      "to": 70
+     }
+    },
+    "features": [
+     "Voronoi Cutout 1 hole pattern",
+     "Voronoi Cutout 1 holes"
+    ],
+    "folder": "Voronoi Cutout 1",
+    "body": "Body1"
+   }
+  },
+  {
+   "id": "edit-cutout-moved-in-parameters",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "seed": 5
+   },
+   "class": "must-work",
+   "note": "The pattern moved 10 mm with its X parameter, without the plugin; Edit keeps it there.",
+   "design": "../tests/cutout.sc",
+   "setup": [
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "VoronoiCutout1_x",
+      "expression": "40 mm"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "position": {
+     "x": 40,
+     "y": 30
+    },
+    "changed": {
+     "seed": {
+      "from": 1,
+      "to": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "edit-cutout-through-all",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "extent": "all"
+   },
+   "class": "must-work",
+   "note": "Pockets to through all: the depth parameter goes, as it would do nothing.",
+   "design": "../tests/cutout.sc",
+   "bodies_added": 0,
+   "volume": "down",
+   "reply": {
+    "settings": {
+     "extent": "all"
+    },
+    "changed": {
+     "extent": {
+      "from": "depth",
+      "to": "all"
+     }
+    },
+    "parameters": {
+     "depth": null
+    }
+   }
+  },
+  {
+   "id": "edit-cutout-back-to-depth",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "extent": "depth",
+    "depth": 2
+   },
+   "class": "must-work",
+   "note": "Through all, then pockets 2 mm deep again: the depth parameter comes back.",
+   "design": "../tests/cutout.sc",
+   "pre": [
+    {
+     "entry": "edit-cutout",
+     "params": {
+      "cutout": "Voronoi Cutout 1",
+      "extent": "all"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "volume": "up",
+   "reply": {
+    "settings": {
+     "extent": "depth",
+     "depth": 2
+    },
+    "parameters": {
+     "depth": "VoronoiCutout1_depth"
+    }
+   }
+  },
+  {
+   "id": "edit-cutout-depth-in-parameters",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "seed": 2
+   },
+   "class": "must-work",
+   "note": "The depth changed in Parameters: Edit reads it back.",
+   "design": "../tests/cutout.sc",
+   "setup": [
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "VoronoiCutout1_depth",
+      "expression": "6 mm"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "settings": {
+     "depth": 6
+    }
+   }
+  },
+  {
+   "id": "edit-cutout-body-renamed",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "The person renamed the body: Edit finds it and names it in the reply.",
+   "design": "../tests/cutout.sc",
+   "setup": [
+    {
+     "command": "body.rename",
+     "params": {
+      "body": "Body1",
+      "name": "Base plate"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "body": "Base plate"
+   }
+  },
+  {
+   "id": "edit-cutout-past-the-edge",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "width": 120
+   },
+   "class": "must-refuse-clearly",
+   "note": "A window wider than the face: refused, nothing changes.",
+   "design": "../tests/cutout.sc"
+  },
+  {
+   "id": "edit-cutout-deleted",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "The cut was deleted: refused.",
+   "design": "../tests/cutout.sc",
+   "setup": [
+    {
+     "command": "timeline.delete",
+     "params": {
+      "features": [
+       "Voronoi Cutout 1 holes"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-cutout-none",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "No cutout in the design.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "edit-cutout-nothing",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1"
+   },
+   "class": "must-work",
+   "note": "Nothing to change.",
+   "design": "../tests/cutout.sc",
+   "bodies_added": 0,
+   "reply": {
+    "changed": {}
+   }
+  },
+  {
+   "id": "irr-panel-parameter-name-taken",
+   "entry": "panel",
+   "params": {
+    "cells": 8
+   },
+   "class": "must-work",
+   "note": "The person already has a parameter called VoronoiPanel1_thickness: the new panel takes number 1's place only if every name is free, so it becomes Voronoi Panel 2.",
+   "setup": [
+    {
+     "command": "parameters.add",
+     "params": {
+      "name": "VoronoiPanel1_thickness",
+      "expression": "7 mm"
+     }
+    }
+   ],
+   "bodies_added": 1,
+   "reply": {
+    "panel": "Voronoi Panel 2",
+    "parameters": {
+     "thickness": "VoronoiPanel2_thickness"
+    }
+   }
+  },
+  {
+   "id": "irr-edit-thickness-over-expression",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "thickness": 4
+   },
+   "class": "must-work",
+   "note": "The thickness parameter holds an expression the person wrote; Edit to 4 mm sets a plain value and says it replaced the expression.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "parameters.add",
+     "params": {
+      "name": "Base",
+      "expression": "2 mm"
+     }
+    },
+    {
+     "command": "parameters.change",
+     "params": {
+      "name": "VoronoiPanel1_thickness",
+      "expression": "Base * 3"
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "changed": {
+     "thickness": {
+      "from": 6,
+      "to": 4
+     }
+    },
+    "warnings": [
+     "VoronoiPanel1_thickness was the expression \"Base * 3\"; Edit set it to a plain value"
+    ]
+   }
+  },
+  {
+   "id": "irr-edit-holes-suppressed",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-work",
+   "note": "The holes feature is suppressed: Edit changes the pattern and warns that it does not show until the holes are unsuppressed (it used to report the change with nothing to see).",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "timeline.suppress",
+     "params": {
+      "features": [
+       "Voronoi Panel 1 holes"
+      ]
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "reply": {
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 14
+     }
+    },
+    "warnings": [
+     "Voronoi Panel 1 holes is suppressed, so the change does not show until you unsuppress it"
+    ]
+   }
+  },
+  {
+   "id": "irr-edit-panel-number",
+   "entry": "edit",
+   "params": {
+    "panel": 1,
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "The panel given as a JSON number: the field takes its name as text.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "irr-edit-panel-negative-width",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": -5
+   },
+   "class": "must-refuse-clearly",
+   "note": "A negative width.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "irr-edit-cutout-on-panel-entry",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "extent": "depth"
+   },
+   "class": "must-refuse-clearly",
+   "note": "A cutout's field sent to the panel Edit.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "irr-edit-cutout-given-a-panel",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "must-refuse-clearly",
+   "note": "A panel's name sent to the cutout Edit, in a design with a panel and no cutout.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "irr-edit-panel-tiny",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": 1,
+    "height": 1,
+    "border": 0,
+    "cells": 200,
+    "wall": 0.1,
+    "rounding": 0
+   },
+   "class": "must-refuse-clearly",
+   "note": "200 cells on 1 mm²: no hole fits.",
+   "design": "../tests/panelled.sc"
+  },
+  {
+   "id": "irr-edit-panel-strip",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": 1000,
+    "height": 1,
+    "border": 0,
+    "cells": 200,
+    "wall": 0.1,
+    "rounding": 0
+   },
+   "class": "must-work",
+   "note": "Edit a panel into a 1000 x 1 mm strip of 200 slots: the most a run's 256 host calls allow.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 0,
+   "reply": {
+    "settings": {
+     "width": 1000,
+     "height": 1,
+     "cells": 200
+    }
+   }
+  },
+  {
+   "id": "irr-edit-panel-max-cells",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "width": 300,
+    "height": 200,
+    "cells": 200
+   },
+   "class": "must-work",
+   "note": "Edit to the most cells, on a big plate.",
+   "design": "../tests/panelled.sc",
+   "bodies_added": 0,
+   "volume": "up",
+   "reply": {
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 200
+     }
+    }
+   }
+  },
+  {
+   "id": "cut-max-cells",
+   "entry": "cut",
+   "params": {
+    "face": [
+     {
+      "type": "face",
+      "body": "Body1",
+      "point": [
+       50,
+       30,
+       10
+      ]
+     }
+    ],
+    "width": 90,
+    "height": 50,
+    "cells": 200,
+    "wall": 0.6,
+    "rounding": 0.3
+   },
+   "class": "must-work",
+   "note": "The most cells in a cutout: within a run's host calls.",
+   "design": "../tests/block.json",
+   "bodies_added": 0,
+   "volume": "down"
+  },
+  {
+   "id": "irr-edit-cutout-max-cells",
+   "entry": "edit-cutout",
+   "params": {
+    "cutout": "Voronoi Cutout 1",
+    "cells": 200,
+    "wall": 0.6,
+    "rounding": 0.3
+   },
+   "class": "must-work",
+   "note": "Edit a cutout to the most cells.",
+   "design": "../tests/cutout.sc",
+   "bodies_added": 0,
+   "reply": {
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 200
+     }
+    }
+   }
+  },
+  {
+   "id": "irr-edit-after-combine",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "cells": 14
+   },
+   "class": "out-of-scope",
+   "note": "The panel was joined into another body with Combine; Edit finds the body its plate is part of, or refuses.",
+   "design": "../tests/panelled.sc",
+   "setup": [
+    {
+     "command": "solid.box",
+     "params": {
+      "length": 20,
+      "width": 20,
+      "height": 20,
+      "corner": [
+       40,
+       20,
+       0
+      ]
+     }
+    },
+    {
+     "command": "solid.combine",
+     "params": {
+      "target": "Voronoi Panel 1",
+      "tools": [
+       "Body1"
+      ],
+      "operation": "join"
+     }
+    }
+   ]
+  },
+  {
+   "id": "irr-edit-twice-different",
+   "entry": "edit",
+   "params": {
+    "panel": "Voronoi Panel 1",
+    "thickness": 2
+   },
+   "class": "must-work",
+   "note": "Two edits in a row, the second on what the first left: the first's cells stay.",
+   "design": "../tests/panelled.sc",
+   "pre": [
+    {
+     "entry": "edit",
+     "params": {
+      "panel": "Voronoi Panel 1",
+      "cells": 18
+     }
+    }
+   ],
+   "bodies_added": 0,
+   "volume": "down",
+   "reply": {
+    "settings": {
+     "cells": 18,
+     "thickness": 2
+    },
+    "changed": {
+     "thickness": {
+      "from": 3,
+      "to": 2
+     }
+    }
+   }
   }
  ]
 }

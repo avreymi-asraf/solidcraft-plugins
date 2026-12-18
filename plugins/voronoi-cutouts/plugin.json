@@ -1,21 +1,38 @@
 {
   "id": "voronoi-cutouts",
   "name": "Voronoi Cutouts",
-  "version": "0.1.3",
-  "description": "Organic lightening holes: a Voronoi pattern with even walls and rounded corners, as a new panel or cut into a flat face.",
+  "version": "0.2.0",
+  "description": "Organic lightening holes: a Voronoi pattern with even walls and rounded corners, as a new panel or cut into a flat face. Each one is named, in its own History folder, with parameters, and stays editable.",
   "min_host_version": "0.66.0",
   "updates": {"github": "avreymi-asraf/solidcraft-plugins"},
-  "capabilities": ["commands@0.2", "dialog@0.1"],
+  "capabilities": ["commands@0.2", "dialog@0.1", "storage@0.1"],
   "runtime": {
     "module": "plugin.wasm",
+    "data_format": 1,
     "commands": [
+      "document.inspect",
+      "inspect.measure",
+      "model.body_features",
       "model.edges",
       "model.faces",
+      "parameters.add",
+      "parameters.change",
+      "parameters.list",
       "sketch.create",
+      "sketch.edit",
       "sketch.fillet",
       "sketch.finish",
+      "sketch.inspect",
       "sketch.line",
-      "solid.extrude"
+      "sketch.move_points",
+      "sketch.replace",
+      "solid.extrude",
+      "storage.get",
+      "storage.patch",
+      "timeline.delete",
+      "timeline.edit",
+      "timeline.group",
+      "timeline.inspect"
     ],
     "entries": [
       {
@@ -24,28 +41,50 @@
         "dialog_hook": true,
         "input_schema": {
           "type": "object",
+          "title": "Voronoi Panel",
+          "description": "A new plate with a Voronoi pattern of rounded holes cut through it, centred on the origin. It becomes the body Voronoi Panel 1 (2, 3…), with its sketches and features in a History folder of that name. Afterwards: move it with Move/Copy, change its thickness in Parameters, and change the rest with Edit Voronoi Panel.",
           "x-solidcraft-icon": "icons/voronoi.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Make panel",
           "properties": {
             "width": {"type": "number", "title": "Width", "default": 120, "minimum": 1, "unit": "mm"},
             "height": {"type": "number", "title": "Height", "default": 80, "minimum": 1, "unit": "mm"},
-            "thickness": {"type": "number", "title": "Thickness", "default": 3, "minimum": 0.1, "unit": "mm"},
-            "border": {"type": "number", "title": "Border", "default": 6, "minimum": 0, "unit": "mm",
-              "description": "Solid material left all round the edge of the plate."},
-            "cells": {"type": "integer", "title": "Cells", "default": 40, "minimum": 1, "maximum": 200,
-              "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
-            "wall": {"type": "number", "title": "Wall", "default": 2.5, "minimum": 0.1, "unit": "mm",
-              "description": "The thickness of the walls between holes."},
-            "rounding": {"type": "number", "title": "Corner rounding", "default": 1.5, "minimum": 0, "unit": "mm",
-              "description": "The radius of every hole's corners; 0 leaves them sharp. Corners too tight for it are trimmed first."},
-            "relax": {"type": "integer", "title": "Evenness", "default": 3, "minimum": 0, "maximum": 20,
-              "description": "Smoothing passes (Lloyd relaxation): 0 is wild and random, 5 and more is close to a honeycomb."},
-            "seed": {"type": "integer", "title": "Seed", "default": 1, "minimum": 0,
-              "description": "Change it for another pattern with the same settings."}
+            "thickness": {"type": "number", "title": "Thickness", "default": 3, "minimum": 0.1, "unit": "mm", "description": "Kept as a parameter, so it can be changed later in Parameters."},
+            "border": {"type": "number", "title": "Border", "default": 6, "minimum": 0, "unit": "mm", "description": "Solid material left all round the edge of the plate."},
+            "cells": {"type": "integer", "title": "Cells", "default": 40, "minimum": 1, "maximum": 200, "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "wall": {"type": "number", "title": "Wall", "default": 2.5, "minimum": 0.1, "unit": "mm", "description": "The thickness of the walls between holes."},
+            "rounding": {"type": "number", "title": "Corner rounding", "default": 1.5, "minimum": 0, "unit": "mm", "description": "The radius of every hole's corners; 0 leaves them sharp. Corners too tight for it are trimmed first."},
+            "relax": {"type": "integer", "title": "Evenness", "default": 3, "minimum": 0, "maximum": 20, "description": "Smoothing passes (Lloyd relaxation): 0 is wild and random, 5 and more is close to a honeycomb."},
+            "seed": {"type": "integer", "title": "Seed", "default": 1, "minimum": 0, "description": "Change it for another pattern with the same settings."}
           }
         },
         "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Panel"}]
+      },
+      {
+        "name": "edit",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Voronoi Panel",
+          "description": "Changes a Voronoi panel in place: choose it, then change only what you want; everything else stays as the design has it now. A Move, a hole or a fillet added afterwards stays, and so do names you gave. Width and height change through here, because the pattern is laid out for one size.",
+          "x-solidcraft-icon": "icons/edit.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Update panel",
+          "properties": {
+            "panel": {"type": "string", "title": "Panel", "minLength": 1, "x-solidcraft-choices": "hook", "description": "The panel to change, by its name, such as Voronoi Panel 1. The dialog starts with the newest."},
+            "width": {"type": "number", "title": "Width", "minimum": 1, "unit": "mm"},
+            "height": {"type": "number", "title": "Height", "minimum": 1, "unit": "mm"},
+            "thickness": {"type": "number", "title": "Thickness", "minimum": 0.1, "unit": "mm", "description": "Kept as a parameter, so it can be changed later in Parameters."},
+            "border": {"type": "number", "title": "Border", "minimum": 0, "unit": "mm", "description": "Solid material left all round the edge of the plate."},
+            "cells": {"type": "integer", "title": "Cells", "minimum": 1, "maximum": 200, "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "wall": {"type": "number", "title": "Wall", "minimum": 0.1, "unit": "mm", "description": "The thickness of the walls between holes."},
+            "rounding": {"type": "number", "title": "Corner rounding", "minimum": 0, "unit": "mm", "description": "The radius of every hole's corners; 0 leaves them sharp. Corners too tight for it are trimmed first."},
+            "relax": {"type": "integer", "title": "Evenness", "minimum": 0, "maximum": 20, "description": "Smoothing passes (Lloyd relaxation): 0 is wild and random, 5 and more is close to a honeycomb."},
+            "seed": {"type": "integer", "title": "Seed", "minimum": 0, "description": "Change it for another pattern with the same settings."}
+          }
+        },
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Edit Voronoi Panel"}]
       },
       {
         "name": "cut",
@@ -53,26 +92,18 @@
         "dialog_hook": true,
         "input_schema": {
           "type": "object",
+          "title": "Voronoi Cutout",
+          "description": "Cuts a window of the Voronoi pattern into a flat face of a body, centred where you click. The body keeps its name; the sketch and cut go in a History folder named Voronoi Cutout 1 (2, 3…). Afterwards: move the pattern with its position parameters, change a pocket's depth in Parameters, and change the rest with Edit Voronoi Cutout.",
           "x-solidcraft-icon": "icons/voronoi.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Cut pattern",
-          "required": ["face"],
           "properties": {
-            "face": {"type": "array", "title": "Face", "minItems": 1, "maxItems": 1,
-              "description": "Click a flat face: the pattern is centred where you click.",
-              "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
-            "width": {"type": "number", "title": "Width", "default": 60, "minimum": 1, "unit": "mm",
-              "description": "The width of the patterned area, along the face's horizontal direction."},
+            "face": {"type": "array", "title": "Face", "minItems": 1, "maxItems": 1, "description": "Click a flat face: the pattern is centred where you click.", "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+            "width": {"type": "number", "title": "Width", "default": 60, "minimum": 1, "unit": "mm", "description": "The width of the patterned area, along the face's horizontal direction."},
             "height": {"type": "number", "title": "Height", "default": 40, "minimum": 1, "unit": "mm"},
-            "extent": {"type": "string", "title": "Extent", "default": "all",
-              "oneOf": [
-                {"const": "all", "title": "Through all"},
-                {"const": "depth", "title": "Depth", "description": "Pockets of the depth given."}
-              ]},
-            "depth": {"type": "number", "title": "Depth", "default": 3, "minimum": 0.01, "unit": "mm",
-              "x-solidcraft-visible-when": {"field": "extent", "eq": "depth"}},
-            "cells": {"type": "integer", "title": "Cells", "default": 24, "minimum": 1, "maximum": 200,
-              "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "extent": {"type": "string", "title": "Extent", "default": "all", "oneOf": [{"const": "all", "title": "Through all", "x-solidcraft-icon": "icons/extent-through.svg", "description": "The holes go right through the body."}, {"const": "depth", "title": "Depth", "x-solidcraft-icon": "icons/extent-depth.svg", "description": "Pockets of the depth given."}]},
+            "depth": {"type": "number", "title": "Depth", "default": 3, "minimum": 0.01, "unit": "mm", "x-solidcraft-visible-when": {"field": "extent", "eq": "depth"}, "description": "Kept as a parameter, so it can be changed later in Parameters."},
+            "cells": {"type": "integer", "title": "Cells", "default": 24, "minimum": 1, "maximum": 200, "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
             "wall": {"type": "number", "title": "Wall", "default": 2.5, "minimum": 0.1, "unit": "mm"},
             "rounding": {"type": "number", "title": "Corner rounding", "default": 1.5, "minimum": 0, "unit": "mm"},
             "relax": {"type": "integer", "title": "Evenness", "default": 3, "minimum": 0, "maximum": 20},
@@ -80,8 +111,39 @@
           }
         },
         "slots": [{"kind": "ribbon", "name": "Model", "label": "Voronoi Cutout"}]
+      },
+      {
+        "name": "edit-cutout",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Voronoi Cutout",
+          "description": "Changes a Voronoi cutout in place: choose it, then change only what you want; everything else stays as the design has it now. To move the pattern on its face, change its position parameters in Parameters.",
+          "x-solidcraft-icon": "icons/edit.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Update cutout",
+          "properties": {
+            "cutout": {"type": "string", "title": "Cutout", "minLength": 1, "x-solidcraft-choices": "hook", "description": "The cutout to change, by its name, such as Voronoi Cutout 1. The dialog starts with the newest."},
+            "width": {"type": "number", "title": "Width", "minimum": 1, "unit": "mm", "description": "The width of the patterned area, along the face's horizontal direction."},
+            "height": {"type": "number", "title": "Height", "minimum": 1, "unit": "mm"},
+            "extent": {"type": "string", "title": "Extent", "oneOf": [{"const": "all", "title": "Through all", "x-solidcraft-icon": "icons/extent-through.svg", "description": "The holes go right through the body."}, {"const": "depth", "title": "Depth", "x-solidcraft-icon": "icons/extent-depth.svg", "description": "Pockets of the depth given."}]},
+            "depth": {"type": "number", "title": "Depth", "minimum": 0.01, "unit": "mm", "x-solidcraft-visible-when": {"any": [{"not": {"field": "extent", "in": ["all", "depth"]}}, {"field": "extent", "eq": "depth"}]}, "description": "Kept as a parameter, so it can be changed later in Parameters."},
+            "cells": {"type": "integer", "title": "Cells", "minimum": 1, "maximum": 200, "description": "How many cells the pattern has. Cells too small for a rounded hole stay solid."},
+            "wall": {"type": "number", "title": "Wall", "minimum": 0.1, "unit": "mm"},
+            "rounding": {"type": "number", "title": "Corner rounding", "minimum": 0, "unit": "mm"},
+            "relax": {"type": "integer", "title": "Evenness", "minimum": 0, "maximum": 20},
+            "seed": {"type": "integer", "title": "Seed", "minimum": 0}
+          }
+        },
+        "slots": [{"kind": "ribbon", "name": "Model", "label": "Edit Voronoi Cutout"}]
       }
     ],
-    "limits": {"fuel": 2000000000, "memory_mib": 32, "deadline_ms": 10000, "host_calls": 256}
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 32,
+      "deadline_ms": 10000,
+      "host_calls": 256
+    }
   }
 }
