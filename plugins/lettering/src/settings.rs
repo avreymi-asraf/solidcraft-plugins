@@ -111,6 +111,13 @@ pub struct Settings {
     pub line_width: f64,
     /// 0: as long as the words.
     pub line_length: f64,
+    /// Where the words are, in the world, when the design holds it (Edit reads it back from the
+    /// parameters or the sketch): the middle of the words, of their drawn line, of the arc, or
+    /// the circle's centre. `None`: where the face was clicked. Not a field.
+    pub spot: Option<V3>,
+    /// Along a straight edge: `spot` is where the words stand, not a click to set them beside
+    /// the edge from, so a move away from the edge is kept and becomes the Gap.
+    pub keep_spot: bool,
 }
 
 impl Settings {
@@ -170,7 +177,7 @@ impl Settings {
         }
         let edge = match (&v["edge"], line) {
             (Value::Null, Line::Edge) => {
-                return Err(invalid("edge", "pick the edge or sketch curve the words follow"));
+                return Err(invalid("edge", "Along an edge needs the edge the words follow: click an edge of the part or a sketch curve in Edge, or choose another Line"));
             }
             (Value::Null, _) => None,
             (e, _) => Some(read_curve(e)?),
@@ -212,6 +219,8 @@ impl Settings {
             show_line: show_line && line != Line::Edge,
             line_width,
             line_length,
+            spot: None,
+            keep_spot: false,
         })
     }
 

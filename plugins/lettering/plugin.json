@@ -1,7 +1,7 @@
 {
   "id": "lettering",
   "name": "Lettering",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Words on any face of a part, in any language and any direction: along a straight line, an arc, a circle or an edge; raised, recessed or cut through. Each lettering stays editable.",
   "min_host_version": "0.66.0",
   "updates": {"github": "avreymi-asraf/solidcraft-plugins"},
@@ -22,6 +22,7 @@
       "sketch.arc.center_point",
       "sketch.circle.center",
       "sketch.create",
+      "sketch.dimension",
       "sketch.finish",
       "sketch.inspect",
       "sketch.line",
@@ -46,11 +47,11 @@
         "input_schema": {
           "type": "object",
           "title": "Add Lettering",
-          "description": "Words on any face of a part, flat or round, in any language: along a straight line, an arc, a circle or an edge; raised, recessed or cut through. Click the face where they go; they are centred where you click. To move them, clear Face and click again. Change the words, size and depth later in the Parameters table, and the rest with Edit Lettering.",
+          "description": "Words on any face of a part, flat or round, in any language: along a straight line, an arc, a circle or an edge; raised, recessed or cut through. Click the face where they go; they are centred where you click. To move them before adding, clear Face and click again. Afterwards the words, their size, depth and place are parameters in the Parameters table (such as Lettering1_x and Lettering1_y for where they are), and Edit Lettering changes the rest.",
           "x-solidcraft-icon": "icons/lettering.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Add lettering",
-          "required": ["text", "place", "edge"],
+          "required": ["text", "place"],
           "properties": {
             "text": {"type": "string", "title": "Text", "default": "Text", "minLength": 1, "maxLength": 200,
               "description": "The words, in any language; Hebrew and Arabic read right to left by themselves."},
@@ -140,7 +141,7 @@
         "input_schema": {
           "type": "object",
           "title": "Edit Lettering",
-          "description": "Changes a lettering: choose it, then change only what you want; everything else stays as it was. It is rebuilt in its own place in the history, so later features stay after it.",
+          "description": "Changes a lettering: choose it, then change only what you want; everything else stays as it was, the words where they are now too, also after they were moved in the Parameters table. It is rebuilt in its own place in the history, so later features stay after it.",
           "x-solidcraft-icon": "icons/edit.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Update lettering",
@@ -150,7 +151,7 @@
               "description": "The lettering to change, by its folder's name, such as \"Lettering 1\". The dialog chooses the newest; a program that leaves it out changes the newest too."},
             "text": {"type": "string", "title": "Text", "minLength": 1, "maxLength": 200},
             "place": {"type": "array", "title": "Move to", "maxItems": 1,
-              "description": "Left empty, the words stay where they are. Click a spot, on this face or another, to move them there. From a script: [{\"type\": \"face\", \"body\": \"Body1\", \"point\": [x, y, z]}].",
+              "description": "Left empty, the words stay where they are now, also after a move in the Parameters table. Click a spot, on this face or another, to move them there. From a script: [{\"type\": \"face\", \"body\": \"Body1\", \"point\": [x, y, z]}].",
               "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
             "size": {"type": "number", "title": "Size", "minimum": 0.01, "unit": "mm",
               "description": "The height of a capital letter."},
