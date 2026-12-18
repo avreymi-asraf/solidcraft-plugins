@@ -388,3 +388,32 @@ The owner's rule for our plugins (2026-12-18): it must be clear what a run creat
   - [[sources/exp-what-plugins-leave-2026-12-18]], Notes, "What it is and what it can establish"
     > The owner said (2026-12-18) that a plugin's result must
 - conditions: Our plugins, from 2026-12-18. Written out as principles 11 to 16 in `docs/plugin-interface-principles.md`.
+
+## place-as-parameter-expressions-survives-edit
+A plugin can keep where its result sits in the design itself: on SolidCraft 0.67 sketch points, a sketch plane's origin and a text's position, angle and height accept parameter expressions, so the place follows named parameters in the Parameters table, the sketch is fully defined, and the plugin's Edit can read the place back from those parameters instead of from its own stored settings. Lettering 0.2.0 and Voronoi Cutouts 0.2.0 (cutouts) work this way, and a place changed in the Parameters table stayed after the plugin's Edit.
+- status: checked
+- basis: Our own experiment, first-hand: both plugins built this way, run by CLI, headless MCP and in the desktop app.
+  - [[sources/exp-plugins-meet-part-c-2026-12-18]], "Changed with a standard tool, then edited by the plugin (in the app)", step 2
+    > the preview and the result kept the words at x 70. On 0.1.1 this Edit put them back at the click.
+  - [[sources/exp-plugins-meet-part-c-2026-12-18]], "How each plugin does it"
+    > The sketch's points and the text's position, angle and height are written as
+- conditions: SolidCraft 0.67.0, 2026-12-18; flat faces that line up with the world axes use world coordinates, round and slanted faces use distances on the sketch plane. Not tried on 0.66.
+
+## edit-in-place-without-deleting-keeps-later-work
+An Edit entry that changes its own sketches in place and deletes no feature keeps what the person built afterwards: Voronoi Cutouts 0.2.0 moves the outline's corners with `sketch.move_points`, swaps the hole sketch's contents with `sketch.replace` and changes thickness and depth through their parameters, so a Move, a fillet or a hole added after the panel stays, and it refuses without changing anything when a later feature would newly fail.
+- status: checked
+- basis: Our own experiment, first-hand; the move was checked in the app by bounding box, the refusals by the plugin's e2e cases.
+  - [[sources/exp-plugins-meet-part-c-2026-12-18]], "Changed with a standard tool, then edited by the plugin (in the app)", step 1
+    > the preview and the result stayed at the moved place (same bounding box),
+  - [[sources/exp-plugins-meet-part-c-2026-12-18]], "How each plugin does it"
+    > Edit deletes no feature. It moves the outline's corners
+- conditions: SolidCraft 0.67.0, 2026-12-18, voronoi-cutouts 0.2.0. Lettering's Edit still deletes and rebuilds its own two features inside its folder.
+
+## ui-pass-finds-what-agent-runs-miss-again
+After both plugins passed every agent run (CLI and MCP), one pass through the desktop app's dialogs still found three faults: entry descriptions eight to ten lines long, a dialog that opened with a red error because its one required pick had been made optional for agents, and click positions shown to six decimals in the Parameters table.
+- status: checked
+- basis: Our own experiment, first-hand.
+  - [[sources/exp-plugins-meet-part-c-2026-12-18]], "What the app showed that the agents' runs did not"
+    > Voronoi Cutout's form no longer required Face, so the dialog opened with a red preview error
+- conditions: SolidCraft 0.67.0 desktop app on the cloud sandbox, 2026-12-18.
+

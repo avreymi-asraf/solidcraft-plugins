@@ -13,7 +13,9 @@ Two drivers, the two ways an agent reaches SolidCraft, which offer different too
   `plugin.tools`, then `measure`. The plugin must already be installed there (GUI or
   plugin.install). Where that command is unknown (0.67 bridged through `--connect` has no
   plugin commands), `--plugin-path <installed folder>` runs `plugin.run` instead; the folder
-  must be allowed (`--allow-path`).
+  must be allowed (`--allow-path`). Use it headless too (`-- --headless --allow-path ...`):
+  headless 0.67 wants an entry's fields nested in `params` and drops the flat ones this
+  harness sends to `<plugin>.<entry>`, so the run would use the defaults.
 
 cases.json: {"plugin": id, "cases": [{id, entry, params, class, design?, setup?, repeat?, note?}]}
 - design: a .sc/.json design file relative to cases.json, opened first (else an empty design);
@@ -115,6 +117,9 @@ class Mcp:
         self.p = subprocess.Popen([CLI, "mcp", "--structured", *extra], stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         self.n = 0
+        # The app opens each case in a tab of its own. Headless SolidCraft holds one design and
+        # refuses `new_tab`; there, opening replaces the design, which isolates cases as well.
+        self.tab = {} if "--headless" in extra else {"new_tab": True}
         self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                                 "clientInfo": {"name": "e2e", "version": "0"}})
         self.send({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}})
@@ -146,9 +151,9 @@ class Mcp:
 def mcp_case(case, base, mcp, plugin, approvals):
     approval = approvals[case["entry"]]
     if case.get("design"):
-        ok, data, text = mcp.tool("open", {"path": os.path.abspath(os.path.join(base, case["design"])), "new_tab": True})
+        ok, data, text = mcp.tool("open", {"path": os.path.abspath(os.path.join(base, case["design"])), **mcp.tab})
     else:
-        ok, data, text = mcp.tool("new_design", {"new_tab": True})
+        ok, data, text = mcp.tool("new_design", mcp.tab)
     if not ok:
         return {"outcome": "error", "message": "open: " + text[:300]}  # e.g. at most 32 designs open
     for s in case.get("setup", []):

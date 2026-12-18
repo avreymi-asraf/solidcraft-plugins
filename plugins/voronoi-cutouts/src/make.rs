@@ -270,7 +270,7 @@ pub fn edit_panel(v: &Value) -> Result<Value, PluginError> {
 // Cut a pattern into a face
 
 pub fn cut(v: &Value) -> Result<Value, PluginError> {
-    let pick = v["face"].as_array().and_then(|a| a.first()).ok_or_else(|| invalid("face", "pick a flat face: click it where the pattern goes (a program gives the face's body and a point on it)"))?;
+    let pick = v["face"].as_array().and_then(|a| a.first()).ok_or_else(|| invalid("face", "pick a flat face: click it where the pattern goes"))?;
     if pick["body"].as_str().is_none() {
         return Err(invalid("face", "pick a face of a body"));
     }
@@ -302,7 +302,9 @@ pub fn cut(v: &Value) -> Result<Value, PluginError> {
     // origin is written over them: along a world axis when the face's direction is one.
     let (ax, xlabel) = axis(x, "left-right");
     let (ay, ylabel) = axis(y, "up-down");
-    let (px, py, d) = (dot(origin, ax), dot(origin, ay), dot(origin, normal));
+    // Hundredths of a millimetre for the two the person will read in the Parameters table.
+    let hundredths = |v: f64| (v * 100.0).round() / 100.0;
+    let (px, py, d) = (hundredths(dot(origin, ax)), hundredths(dot(origin, ay)), dot(origin, normal));
     let xc = format!("{xlabel} of the centre of {}", names.name);
     let yc = format!("{ylabel} of the centre of {}", names.name);
     run("parameters.add", json!({"name": names.x, "expression": mm(px), "comment": xc}))?;

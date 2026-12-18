@@ -262,8 +262,8 @@ solidcraft-cli plugin check dist/lettering
 solidcraft-cli plugin test dist/lettering --require-cases     # tests/*.json, in the real geometry kernel
 # e2e as an agent would: with the CLI, then with MCP bridged to the app (see tools/e2e/e2e.py)
 SCCLI=solidcraft-cli ../../tools/e2e/e2e.py cli dist/lettering e2e/cases.json --out cli.json
-# the same cases by MCP against headless SolidCraft (no desktop app; see the script's header)
-SCCLI=solidcraft-cli python3 e2e/e2e-headless.py dist/lettering e2e/cases.json \
+# the same cases by MCP against headless SolidCraft (no desktop app); install the zip in that HOME first
+SCCLI=solidcraft-cli ../../tools/e2e/e2e.py mcp dist/lettering e2e/cases.json \
   --plugin-path ~/.local/share/solidcraft/plugins/lettering --out mcp.json -- --headless --allow-path "$PWD"
 # moves made with SolidCraft's own tools (Parameters table, sketch Move, drag, undo), by MCP
 SCCLI=solidcraft-cli python3 e2e/standard-tools.py dist/lettering.zip
@@ -276,7 +276,8 @@ default toolchain lacks the target). Built against `craft:plugin@0.2.0` from Sol
 
 ## Status
 
-Version 0.2.0, 2026-12-18. On SolidCraft 0.67.0, CLI and headless MCP in the cloud sandbox:
+Version 0.2.0, 2026-12-18. On SolidCraft 0.67.0 in the cloud sandbox, with the CLI, headless MCP
+and the desktop app:
 
 - `plugin check`: no problems. `plugin test --require-cases`: 12 of 12. `cargo test --lib`: 19.
 - e2e: 138 of 138 with the CLI and 138 of 138 by MCP against `solidcraft-cli mcp --headless`
@@ -287,8 +288,11 @@ Version 0.2.0, 2026-12-18. On SolidCraft 0.67.0, CLI and headless MCP in the clo
   a move made in the sketch survives Edit (with a warning) and the parameters are set to match;
   one undo takes a whole run away; a 0.1.1 design whose words were moved keeps them where they
   are and gets place parameters.
-- Not tested in 0.2.0: the desktop app's dialog and preview (the app was in use by another
-  tester), and SolidCraft on Windows.
+- In the desktop app: "Hello" added from the dialog, `Lettering1_x` changed to 70 mm in the
+  Parameters table, then Edit Lettering with only Size changed. The dialog said where the words
+  were, and the preview and the result kept them at 70 mm. That pass also cut both dialogs'
+  descriptions to two sentences and rounded places to hundredths of a millimetre.
+- Not tested in 0.2.0: SolidCraft on Windows (the owner's PC runs 0.66).
 
 0.2.0 put where the words are into the design: named parameters (`Lettering1_x`, `Lettering1_y`,
 and `Lettering1_direction` for straight words) drive the sketch, which is fully defined, and Edit
@@ -311,4 +315,5 @@ Known SolidCraft issues (0.66 and 0.67), not the plugin's:
 - A second click on the same face, at another point, doesn't move a face pick. Clear the field (×)
   and click again.
 
-The full record of the 0.1.1 tests, with what each found: `sources/extract/exp-lettering-e2e-2026-12-17.md`.
+The records: `sources/extract/exp-plugins-meet-part-c-2026-12-18.md` for 0.2.0, and
+`sources/extract/exp-lettering-e2e-2026-12-17.md` for the 0.1.1 tests, with what each found.

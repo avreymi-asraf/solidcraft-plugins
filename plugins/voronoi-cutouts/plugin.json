@@ -42,7 +42,7 @@
         "input_schema": {
           "type": "object",
           "title": "Voronoi Panel",
-          "description": "A new plate with a Voronoi pattern of rounded holes cut through it, centred on the origin. It becomes the body Voronoi Panel 1 (2, 3…), with its sketches and features in a History folder of that name. Afterwards: move it with Move/Copy, change its thickness in Parameters, and change the rest with Edit Voronoi Panel.",
+          "description": "A new plate with rounded Voronoi holes, centred on the origin. Afterwards, move it with Move/Copy, change its thickness in Parameters, or use Edit Voronoi Panel for the rest.",
           "x-solidcraft-icon": "icons/voronoi.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Make panel",
@@ -67,7 +67,7 @@
         "input_schema": {
           "type": "object",
           "title": "Edit Voronoi Panel",
-          "description": "Changes a Voronoi panel in place: choose it, then change only what you want; everything else stays as the design has it now. A Move, a hole or a fillet added afterwards stays, and so do names you gave. Width and height change through here, because the pattern is laid out for one size.",
+          "description": "Changes a Voronoi panel in place. Change only what you want; a Move, a hole or a fillet added afterwards stays.",
           "x-solidcraft-icon": "icons/edit.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Update panel",
@@ -93,12 +93,13 @@
         "input_schema": {
           "type": "object",
           "title": "Voronoi Cutout",
-          "description": "Cuts a window of the Voronoi pattern into a flat face of a body, centred where you click. The body keeps its name; the sketch and cut go in a History folder named Voronoi Cutout 1 (2, 3…). Afterwards: move the pattern with its position parameters, change a pocket's depth in Parameters, and change the rest with Edit Voronoi Cutout.",
+          "description": "Cuts a window of rounded Voronoi holes into a flat face of a body, centred where you click. Afterwards, move it with its position in Parameters, or use Edit Voronoi Cutout for the rest.",
           "x-solidcraft-icon": "icons/voronoi.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Cut pattern",
+          "required": ["face"],
           "properties": {
-            "face": {"type": "array", "title": "Face", "minItems": 1, "maxItems": 1, "description": "Click a flat face: the pattern is centred where you click.", "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+            "face": {"type": "array", "title": "Face", "minItems": 1, "maxItems": 1, "description": "Click a flat face: the pattern is centred where you click. A program gives the face's body and a point on it.", "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
             "width": {"type": "number", "title": "Width", "default": 60, "minimum": 1, "unit": "mm", "description": "The width of the patterned area, along the face's horizontal direction."},
             "height": {"type": "number", "title": "Height", "default": 40, "minimum": 1, "unit": "mm"},
             "extent": {"type": "string", "title": "Extent", "default": "all", "oneOf": [{"const": "all", "title": "Through all", "x-solidcraft-icon": "icons/extent-through.svg", "description": "The holes go right through the body."}, {"const": "depth", "title": "Depth", "x-solidcraft-icon": "icons/extent-depth.svg", "description": "Pockets of the depth given."}]},
@@ -119,7 +120,7 @@
         "input_schema": {
           "type": "object",
           "title": "Edit Voronoi Cutout",
-          "description": "Changes a Voronoi cutout in place: choose it, then change only what you want; everything else stays as the design has it now. To move the pattern on its face, change its position parameters in Parameters.",
+          "description": "Changes a Voronoi cutout in place. Change only what you want. To move the pattern on its face, change its position in Parameters.",
           "x-solidcraft-icon": "icons/edit.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Update cutout",

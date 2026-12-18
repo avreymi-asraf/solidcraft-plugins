@@ -150,20 +150,28 @@ Needs Rust 1.99.1 with `wasm32-unknown-unknown` and `wasm-tools`, against `plugi
 
 ## Status
 
-0.2.0, 2026-12-18, on solidcraft-cli 0.67.0 (`plugin.wasm` sha256 `890ddf8c…`):
+0.2.0, 2026-12-18, on SolidCraft 0.67.0 in the cloud sandbox (`plugin.wasm` sha256 `8f68a809…`):
 
 - `plugin check`: no problems. `plugin test --require-cases`: 10 of 10.
 - e2e cases (`e2e/cases.json`, 99: the 40 of 0.1.3 and 59 new ones on names, folders,
   parameters, second and third runs, Edit after Move, renames, fillets, chamfers, hand edits in
   the sketches, deletes, and odd calls):
   - CLI (`e2e.py cli`): 99 of 99.
-  - Headless MCP, through the entries' own tools (`voronoi-cutouts.edit {panel, cells}`): 98 of
-    99. `panel-cells-40.0` is refused there by SolidCraft's argument check ("argument `cells`
-    must be of type integer"), which the CLI and `call_command` let through.
-  - Headless MCP, through `call_command {id, params: {approval, params}}`: 99 of 99.
+  - Headless MCP (`e2e.py mcp --plugin-path … -- --headless`): 99 of 99.
+  - Called as the entries' own MCP tools (`voronoi-cutouts.edit {panel, cells}`), an earlier
+    build of 0.2.0 passed 98 of 99: `panel-cells-40.0` is refused there by SolidCraft's argument
+    check ("argument `cells` must be of type integer"), which the CLI and `plugin.run` let
+    through.
   - The most host calls a case used: 218 of 256 (200 cells, made or edited).
-- Not yet tried in the desktop app's dialogs (Edit's choice list and filled-in fields, the new
-  Extent icons).
+- In the desktop app: a panel made from the dialog, moved 40 and 25 mm with Move, then Edit
+  Voronoi Panel from 40 to 20 cells: the panel stayed where it was moved, with its names and
+  folder. A cutout made on a block; `VoronoiCutout1_x` changed in Parameters moved the holes;
+  Edit Voronoi Cutout opened filled in. That pass made Face required again (the Cutout dialog
+  had opened with a red error), cut the descriptions to two sentences and rounded a cutout's
+  position to hundredths of a millimetre.
+- Not tested in 0.2.0: SolidCraft on Windows (the owner's PC runs 0.66).
+
+The record: `sources/extract/exp-plugins-meet-part-c-2026-12-18.md`.
 
 Earlier: 0.1.3 (2026-12-17) fixed what the first e2e round found (holes keep half a wall from the
 edge, a pattern where no hole fits is refused, the cut checks its window against the face's

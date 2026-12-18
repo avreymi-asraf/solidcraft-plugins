@@ -69,7 +69,8 @@ impl Frame {
 
     /// The parameters' values for a spot in the sketch.
     pub fn values(&self, click: V2) -> [f64; 2] {
-        [0, 1].map(|i| round6(self.axes[i].offset + self.axes[i].sign * click[i]))
+        // Hundredths of a millimetre: a click gives 42.053887, and the Parameters table should read 42.05.
+        [0, 1].map(|i| ((self.axes[i].offset + self.axes[i].sign * click[i]) * 100.0).round() / 100.0)
     }
 
     /// The spot in the sketch for the parameters' values.

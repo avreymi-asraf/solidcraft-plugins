@@ -154,36 +154,79 @@ a run are unique per run (`Lettering 2`), so a second run never collides with th
 
 ## What plugins leave today
 
-Measured headless on SolidCraft 0.67, 18 December 2026, one default run each.
+Measured on SolidCraft 0.67, 18 December 2026, one default run each. Our two plugins are shown
+before and after the change that followed this file.
 
 | Plugin | Body | Features | History folder | Parameters |
 |---|---|---|---|---|
-| Voronoi Cutouts 0.1.3 (ours) | `Body1` | `Sketch1`, `Extrude1`, `Sketch2`, `Extrude2` | none | none |
-| Lettering 0.1.1 (ours) | none of its own: joined to the person's body | `Lettering 1 sketch`, `Lettering 1 relief` | `Lettering 1` | `Lettering1_size`, `_depth`, `_text`, with comments |
+| Voronoi Cutouts 0.1.3 (ours, before) | `Body1` | `Sketch1`, `Extrude1`, `Sketch2`, `Extrude2` | none | none |
+| **Voronoi Cutouts 0.2.0** (ours) | `Voronoi Panel 1` | `Voronoi Panel 1 outline`, `… plate`, `… hole pattern`, `… holes` | `Voronoi Panel 1` | `VoronoiPanel1_thickness`; a cutout adds `VoronoiCutout1_x`, `_y`, `_depth` |
+| Lettering 0.1.1 (ours, before) | none of its own: joined to the person's body | `Lettering 1 sketch`, `Lettering 1 relief` | `Lettering 1` | `Lettering1_size`, `_depth`, `_text`, with comments |
+| **Lettering 0.2.0** (ours) | none of its own; the reply and message name the body it changed | `Lettering 1 sketch`, `Lettering 1 relief` | `Lettering 1` | the same three, plus the place: `Lettering1_x`, `_y`, `_direction` |
 | First Gear Maker | `Spur Gear m2 z20` | `Spur Gear m2 z20 Profile`, `Spur Gear m2 z20` | `Spur Gear m2 z20` | none |
 | Sprockets | `Sprocket` | `Sprocket`, `Tooth profile`, `Tooth`, `CircularPattern1` | none | none |
 | openGrid | `openGrid 4x4` | 38: sketches named (`openGrid 4x4 Opening 1`), the rest `Loft1`, `Extrude1`… | `openGrid 4x4` | none |
 | For Scale | `Banana for scale (tips)`, `(peel)` | `Banana for scale` | none | none |
 | Curve Generator | `Textured panel`, `Curve Generator skin` | 53, named `CG1 panel`, `CG1 slice 01`… | `Hammered 1` | none |
 
-Two tests of changing the result afterwards:
+Two tests of changing the result afterwards, as first measured:
 
 - **First Gear Maker, the good case.** The gear is its own body with a telling name. The standard
   Move/Copy moved it. The plugin's edit to 14 teeth then kept the move and renamed the body and
   its features to `Spur Gear m2 z14`. One flaw: the History folder still said `z20`.
-- **Lettering, the owner's case.** There is no object to select: the letters are part of the
-  person's body. In the sketch the words hang on a 720 mm construction line with no dimensions
-  or constraints. Changing the text's own position did nothing, because the words follow that
-  line. Moving the line moved the words. The plugin's next Edit then put them back where it
-  remembered them, with no warning. So the only reliable way to move the words is the plugin's
-  own Edit, which breaks principles 12 and 14.
+- **Lettering 0.1.1, the owner's case.** There is no object to select: the letters are part of
+  the person's body. In the sketch the words hung on a 720 mm construction line with no
+  dimensions or constraints. Changing the text's own position did nothing, because the words
+  followed that line. Moving the line moved the words. The plugin's next Edit then put them
+  back where it remembered them, with no warning. So the only reliable way to move the words
+  was the plugin's own Edit, which broke principles 12 and 14.
 
-What this asks of our two plugins:
+## How our two plugins meet part C now
 
-- **Voronoi Cutouts**: name the body, sketches and features; one folder per run; parameters for
-  the plate's size and thickness.
-- **Lettering**: position as named parameters or sketch dimensions; Edit reads the position back
-  from the design; say which body was changed.
+Both were changed to 0.2.0 on 18 December 2026 and checked by CLI, by MCP and in the app
+([record](../sources/extract/exp-plugins-meet-part-c-2026-12-18.md)). The ways they do it are
+the ones to copy in the next plugin.
+
+**Voronoi Cutouts 0.2.0**
+
+- A panel is the body `Voronoi Panel 1`, its sketches and features carry that name, and they sit
+  in one History folder of that name. A cutout on the person's body leaves their body's name
+  alone and names only its own sketch, cut and folder (`Voronoi Cutout 1`). The number skips
+  any name already taken.
+- The plate's thickness, and a cutout's depth and position on its face, are named parameters.
+  Width and height are not: the pattern is laid out for one size, so a width parameter would
+  leave holes laid out for the old one. Those go through Edit.
+- **Edit Voronoi Panel** and **Edit Voronoi Cutout** reopen the same form, filled in from the
+  design. Edit deletes nothing: it moves the outline's corners and replaces the hole sketch's
+  contents, so a Move, a fillet or a hole added afterwards stays. Seen in the app: a panel moved
+  by 40 and 25 mm with Move/Copy stayed there after Edit changed 40 cells to 20.
+- When an Edit would break something built on the panel, it refuses in its own words and
+  changes nothing.
+
+**Lettering 0.2.0**
+
+- Where the words are is in the design: `Lettering1_x`, `Lettering1_y` and `Lettering1_direction`
+  in the Parameters table, measured from the design's origin on a flat face that lines up with
+  the axes (`_across` and `_up` on a round or slanted face). The sketch is fully defined and has
+  no long guide line. Changing a parameter moves the words, for a person and for an agent alike.
+- **Edit reads the place back from the design.** It uses the parameters, or the sketch when
+  someone moved the words there, and only a new click in Move to changes the place. The dialog
+  says where the words are now. Seen in the app: x changed to 70 mm in Parameters, then Edit
+  changed only the size, and the words stayed at 70 in the preview and after Update.
+- The reply and the finishing message name the body that was changed, the folder, the features
+  and the parameters. A lettering made by 0.1 gets its place parameters on its first Edit.
+- `edge` is no longer required from agents; Along an edge without one is refused in plain words.
+
+**Still open**
+
+- Lettering has no object of its own to click: the letters are part of the person's body, so
+  Move/Copy can't move them. The Parameters table and Edit can. The Browser still lists the
+  sketch and the relief in two places; only History shows the folder.
+- Changing a place parameter can push words off the face. Nothing stops it at that moment; the
+  next Edit refuses and says which parameters to change.
+- On an arc the direction, and on a circle the reading side, change only through Edit.
+- A Voronoi cutout can't move to another face, and its sketch does not follow its face when the
+  body is later made taller.
 
 ## Check before shipping
 
@@ -211,5 +254,6 @@ After the plugin has run, with the dialog closed:
   [`.claude/skills/solidcraft/references/testing.md`](../.claude/skills/solidcraft/references/testing.md)
 - What community plugins do to fit the design:
   [`cortex/pages/pattern-results-that-fit-the-design.md`](../cortex/pages/pattern-results-that-fit-the-design.md)
-- The record of the 18 December measurements:
-  [`sources/extract/exp-what-plugins-leave-2026-12-18.md`](../sources/extract/exp-what-plugins-leave-2026-12-18.md)
+- The records of the 18 December measurements:
+  [`exp-what-plugins-leave-2026-12-18.md`](../sources/extract/exp-what-plugins-leave-2026-12-18.md) (before) and
+  [`exp-plugins-meet-part-c-2026-12-18.md`](../sources/extract/exp-plugins-meet-part-c-2026-12-18.md) (after)

@@ -47,7 +47,7 @@
         "input_schema": {
           "type": "object",
           "title": "Add Lettering",
-          "description": "Words on any face of a part, flat or round, in any language: along a straight line, an arc, a circle or an edge; raised, recessed or cut through. Click the face where they go; they are centred where you click. To move them before adding, clear Face and click again. Afterwards the words, their size, depth and place are parameters in the Parameters table (such as Lettering1_x and Lettering1_y for where they are), and Edit Lettering changes the rest.",
+          "description": "Words on any face of a part, in any language. Click the face where they go; they are centred where you click. Afterwards, move them in Parameters (Lettering1_x, Lettering1_y) or with Edit Lettering.",
           "x-solidcraft-icon": "icons/lettering.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Add lettering",
@@ -141,7 +141,7 @@
         "input_schema": {
           "type": "object",
           "title": "Edit Lettering",
-          "description": "Changes a lettering: choose it, then change only what you want; everything else stays as it was, the words where they are now too, also after they were moved in the Parameters table. It is rebuilt in its own place in the history, so later features stay after it.",
+          "description": "Changes a lettering. Change only what you want; the words stay where they are now unless you click a new place in Move to.",
           "x-solidcraft-icon": "icons/edit.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Update lettering",
