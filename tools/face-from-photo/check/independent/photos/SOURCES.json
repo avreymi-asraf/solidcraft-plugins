@@ -1,0 +1,827 @@
+{
+ "note": "Portraits for the independent check (2026-12-18). Raw downloads were kept outside the repo; each file here is a crop round the face (made by prepare_photos.py), at most 600 px high, metadata dropped. All are works of the US government and in the public domain in the US: Commons files tagged PD-USGov(-Congress/-POTUS) on their file pages (checked 2026-12-18), NASA images under NASA's media usage guidelines (not copyrighted in the US). Used only to test face_from_photo.py locally; nothing was sent anywhere.",
+ "photos": [
+  {
+   "file": "aoc-1.jpg",
+   "person": "aoc",
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Alexandria_Ocasio-Cortez_Portrait_116th_Congress.jpg",
+   "licence": "PD-USGov (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "long hair; small original (335 px wide)",
+   "original_px": [
+    335,
+    410
+   ],
+   "crop_box": [
+    0,
+    0,
+    335,
+    405
+   ],
+   "face_px_original": 129.0,
+   "face_px_saved": 129.0,
+   "saved_px": [
+    335,
+    405
+   ]
+  },
+  {
+   "file": "aoc-2.jpg",
+   "person": "aoc",
+   "source": "https://commons.wikimedia.org/wiki/File:Alexandria_Ocasio-Cortez_Official_Portrait.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "long hair; another session than aoc-1",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1330
+   ],
+   "face_px_original": 414.3,
+   "face_px_saved": 186.9,
+   "saved_px": [
+    577,
+    600
+   ]
+  },
+  {
+   "file": "grassley-1.jpg",
+   "person": "grassley",
+   "source": "https://commons.wikimedia.org/wiki/File:Chuck_Grassley_official_photo_2017.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "glasses; aged",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1453
+   ],
+   "face_px_original": 503.4,
+   "face_px_saved": 207.9,
+   "saved_px": [
+    529,
+    600
+   ]
+  },
+  {
+   "file": "grassley-2.jpg",
+   "person": "grassley",
+   "source": "https://commons.wikimedia.org/wiki/File:Sen_Chuck_Grassley_official.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "glasses; another session",
+   "original_px": [
+    1280,
+    1621
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1444
+   ],
+   "face_px_original": 471.7,
+   "face_px_saved": 196.0,
+   "saved_px": [
+    532,
+    600
+   ]
+  },
+  {
+   "file": "gallego-1.jpg",
+   "person": "gallego",
+   "source": "https://commons.wikimedia.org/wiki/File:Ruben_Gallego_portrait_(118th_Congress).jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "beard; only a 320 px wide thumbnail could be downloaded (Commons answered 429 for larger sizes)",
+   "original_px": [
+    330,
+    404
+   ],
+   "crop_box": [
+    0,
+    0,
+    330,
+    404
+   ],
+   "face_px_original": 158.4,
+   "face_px_saved": 158.4,
+   "saved_px": [
+    330,
+    404
+   ]
+  },
+  {
+   "file": "gallego-2.jpg",
+   "person": "gallego",
+   "source": "https://commons.wikimedia.org/wiki/File:Sen._Ruben_Gallego_official_Senate_photo,_119th_Congress.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "beard; another session",
+   "original_px": [
+    600,
+    600
+   ],
+   "crop_box": [
+    0,
+    0,
+    600,
+    600
+   ],
+   "face_px_original": 231.0,
+   "face_px_saved": 231.0,
+   "saved_px": [
+    600,
+    600
+   ]
+  },
+  {
+   "file": "frost-1.jpg",
+   "person": "frost",
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Maxwell_Frost_-_118th_Congress.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "curly hair, beard, no glasses",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1270
+   ],
+   "face_px_original": 412.9,
+   "face_px_saved": 195.1,
+   "saved_px": [
+    605,
+    600
+   ]
+  },
+  {
+   "file": "frost-2.jpg",
+   "person": "frost",
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Maxwell_Frost_-_119th_Congress.jpg",
+   "licence": "PD-USGov (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "curly hair, beard, glasses",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1401
+   ],
+   "face_px_original": 444.0,
+   "face_px_saved": 190.1,
+   "saved_px": [
+    548,
+    600
+   ]
+  },
+  {
+   "file": "harris-1.jpg",
+   "person": "harris",
+   "source": "https://commons.wikimedia.org/wiki/File:Kamala_Harris_official_photo_(1).jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "shoulder-length hair",
+   "original_px": [
+    1280,
+    1705
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1389
+   ],
+   "face_px_original": 461.3,
+   "face_px_saved": 199.3,
+   "saved_px": [
+    553,
+    600
+   ]
+  },
+  {
+   "file": "harris-2.jpg",
+   "person": "harris",
+   "source": "https://commons.wikimedia.org/wiki/File:Kamala_Harris_Vice_Presidential_Portrait.jpg",
+   "licence": "PD-USGov-POTUS (Commons)",
+   "credit": "The White House",
+   "notes": "shoulder-length hair; another session (2021)",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    41,
+    0,
+    1255,
+    1172
+   ],
+   "face_px_original": 337.1,
+   "face_px_saved": 172.6,
+   "saved_px": [
+    622,
+    600
+   ]
+  },
+  {
+   "file": "hirono-1.jpg",
+   "person": "hirono",
+   "source": "https://commons.wikimedia.org/wiki/File:Mazie_Hirono,_official_portrait,_113th_Congress.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1276
+   ],
+   "face_px_original": 439.1,
+   "face_px_saved": 206.5,
+   "saved_px": [
+    602,
+    600
+   ]
+  },
+  {
+   "file": "duckworth-1.jpg",
+   "person": "duckworth",
+   "source": "https://commons.wikimedia.org/wiki/File:Tammy_Duckworth,_official_portrait,_115th_Congress.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "long hair; face small in the original",
+   "original_px": [
+    1280,
+    1599
+   ],
+   "crop_box": [
+    227,
+    0,
+    1193,
+    902
+   ],
+   "face_px_original": 268.5,
+   "face_px_saved": 178.6,
+   "saved_px": [
+    643,
+    600
+   ]
+  },
+  {
+   "file": "fetterman-1.jpg",
+   "person": "fetterman",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Fetterman_US_Senate_portrait.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "shaved head, goatee",
+   "original_px": [
+    819,
+    1024
+   ],
+   "crop_box": [
+    0,
+    0,
+    819,
+    777
+   ],
+   "face_px_original": 261.9,
+   "face_px_saved": 202.3,
+   "saved_px": [
+    632,
+    600
+   ]
+  },
+  {
+   "file": "booker-1.jpg",
+   "person": "booker",
+   "source": "https://commons.wikimedia.org/wiki/File:Cory_Booker,_official_portrait_(119th_Congress).jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "shaved head",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1189
+   ],
+   "face_px_original": 409.2,
+   "face_px_saved": 206.5,
+   "saved_px": [
+    646,
+    600
+   ]
+  },
+  {
+   "file": "pressley-1.jpg",
+   "person": "pressley",
+   "source": "https://commons.wikimedia.org/wiki/File:Ayanna_Pressley_117_cropped.jpg",
+   "licence": "PD-USGov (Commons)",
+   "credit": "U.S. House of Representatives",
+   "notes": "bald",
+   "original_px": [
+    1280,
+    1600
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1600
+   ],
+   "face_px_original": 605.3,
+   "face_px_saved": 227.0,
+   "saved_px": [
+    480,
+    600
+   ]
+  },
+  {
+   "file": "sanders-1.jpg",
+   "person": "sanders",
+   "source": "https://commons.wikimedia.org/wiki/File:Bernie_Sanders.jpg",
+   "licence": "PD-USGov-Congress (Commons)",
+   "credit": "U.S. Senate",
+   "notes": "glasses; bald on top; aged",
+   "original_px": [
+    682,
+    864
+   ],
+   "crop_box": [
+    0,
+    0,
+    682,
+    746
+   ],
+   "face_px_original": 235.2,
+   "face_px_saved": 189.1,
+   "saved_px": [
+    549,
+    600
+   ]
+  },
+  {
+   "file": "kelly-1.jpg",
+   "person": "kelly",
+   "source": "https://images.nasa.gov/details/KSC-01pp1513",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA (JSC2001-01916)",
+   "notes": "2001",
+   "original_px": [
+    1896,
+    1920
+   ],
+   "crop_box": [
+    251,
+    0,
+    1645,
+    1298
+   ],
+   "face_px_original": 387.2,
+   "face_px_saved": 179.0,
+   "saved_px": [
+    644,
+    600
+   ]
+  },
+  {
+   "file": "kelly-2.jpg",
+   "person": "kelly",
+   "source": "https://images.nasa.gov/details/jsc2005e20603",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "2005",
+   "original_px": [
+    1536,
+    1920
+   ],
+   "crop_box": [
+    247,
+    0,
+    1425,
+    1113
+   ],
+   "face_px_original": 327.2,
+   "face_px_saved": 176.4,
+   "saved_px": [
+    635,
+    600
+   ]
+  },
+  {
+   "file": "melvin-1.jpg",
+   "person": "melvin",
+   "source": "https://images.nasa.gov/details/201101060002HQ",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA/Bill Ingalls",
+   "notes": "shaved head; 2011",
+   "original_px": [
+    1535,
+    1920
+   ],
+   "crop_box": [
+    0,
+    0,
+    1535,
+    1607
+   ],
+   "face_px_original": 530.2,
+   "face_px_saved": 198.0,
+   "saved_px": [
+    573,
+    600
+   ]
+  },
+  {
+   "file": "melvin-2.jpg",
+   "person": "melvin",
+   "source": "https://images.nasa.gov/details/jsc2007e036047",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "shaved head; 2007",
+   "original_px": [
+    1536,
+    1920
+   ],
+   "crop_box": [
+    317,
+    0,
+    1263,
+    814
+   ],
+   "face_px_original": 262.7,
+   "face_px_saved": 193.6,
+   "saved_px": [
+    697,
+    600
+   ]
+  },
+  {
+   "file": "pettit-1.jpg",
+   "person": "pettit",
+   "source": "https://images.nasa.gov/details/jsc2011e046613",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "bald on top, mustache; Feb 2011",
+   "original_px": [
+    1279,
+    1920
+   ],
+   "crop_box": [
+    0,
+    0,
+    1279,
+    1288
+   ],
+   "face_px_original": 385.0,
+   "face_px_saved": 179.4,
+   "saved_px": [
+    596,
+    600
+   ]
+  },
+  {
+   "file": "pettit-2.jpg",
+   "person": "pettit",
+   "source": "https://images.nasa.gov/details/jsc2011e215049",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "bald on top, mustache; Aug 2011",
+   "original_px": [
+    1280,
+    1920
+   ],
+   "crop_box": [
+    0,
+    0,
+    1280,
+    1264
+   ],
+   "face_px_original": 395.9,
+   "face_px_saved": 187.9,
+   "saved_px": [
+    608,
+    600
+   ]
+  },
+  {
+   "file": "rubio-1.jpg",
+   "person": "rubio",
+   "source": "https://images.nasa.gov/details/NHQ202009160009",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "2020",
+   "original_px": [
+    1920,
+    1200
+   ],
+   "crop_box": [
+    340,
+    0,
+    1317,
+    770
+   ],
+   "face_px_original": 271.5,
+   "face_px_saved": 211.5,
+   "saved_px": [
+    761,
+    600
+   ]
+  },
+  {
+   "file": "rubio-2.jpg",
+   "person": "rubio",
+   "source": "https://images.nasa.gov/details/jsc2017e114795",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "2017",
+   "original_px": [
+    1536,
+    1920
+   ],
+   "crop_box": [
+    19,
+    0,
+    1447,
+    1267
+   ],
+   "face_px_original": 396.6,
+   "face_px_saved": 187.8,
+   "saved_px": [
+    676,
+    600
+   ]
+  },
+  {
+   "file": "wakata-1.jpg",
+   "person": "wakata",
+   "source": "https://images.nasa.gov/details/jsc2008e117660",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "2008",
+   "original_px": [
+    1275,
+    1920
+   ],
+   "crop_box": [
+    0,
+    0,
+    1275,
+    1364
+   ],
+   "face_px_original": 412.6,
+   "face_px_saved": 181.5,
+   "saved_px": [
+    561,
+    600
+   ]
+  },
+  {
+   "file": "wakata-2.jpg",
+   "person": "wakata",
+   "source": "https://images.nasa.gov/details/s92-44960",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "1992, 16 years younger",
+   "original_px": [
+    1536,
+    1920
+   ],
+   "crop_box": [
+    190,
+    74,
+    1309,
+    1167
+   ],
+   "face_px_original": 310.9,
+   "face_px_saved": 170.7,
+   "saved_px": [
+    614,
+    600
+   ]
+  },
+  {
+   "file": "watkins-1.jpg",
+   "person": "watkins",
+   "source": "https://images.nasa.gov/details/NHQ202009150003",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "curly hair tied back; 2020",
+   "original_px": [
+    1920,
+    1200
+   ],
+   "crop_box": [
+    184,
+    0,
+    1053,
+    783
+   ],
+   "face_px_original": 241.2,
+   "face_px_saved": 184.8,
+   "saved_px": [
+    666,
+    600
+   ]
+  },
+  {
+   "file": "watkins-2.jpg",
+   "person": "watkins",
+   "source": "https://images.nasa.gov/details/jsc2017e067121",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "2017, outdoors, full figure: the face (about 200 px wide) is 14% of the picture width and MediaPipe finds no face in the whole picture; cropped by hand to the middle half first (precrop, fractions of the original)",
+   "precrop": [
+    0.25,
+    0.25,
+    0.75,
+    0.75
+   ],
+   "original_px": [
+    720,
+    960
+   ],
+   "crop_box": [
+    63,
+    181,
+    607,
+    718
+   ],
+   "face_px_original": 150.9,
+   "face_px_saved": 150.9,
+   "saved_px": [
+    544,
+    537
+   ]
+  },
+  {
+   "file": "douglas-1.jpg",
+   "person": "douglas",
+   "source": "https://images.nasa.gov/details/jsc2024e013682_alt",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "shaved head; dark background",
+   "original_px": [
+    1439,
+    1920
+   ],
+   "crop_box": [
+    0,
+    0,
+    1439,
+    1730
+   ],
+   "face_px_original": 615.0,
+   "face_px_saved": 213.3,
+   "saved_px": [
+    499,
+    600
+   ]
+  },
+  {
+   "file": "epps-1.jpg",
+   "person": "epps",
+   "source": "https://images.nasa.gov/details/jsc2023e047050_alt",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "hair tied back",
+   "original_px": [
+    1535,
+    1919
+   ],
+   "crop_box": [
+    74,
+    0,
+    1465,
+    1234
+   ],
+   "face_px_original": 386.4,
+   "face_px_saved": 187.9,
+   "saved_px": [
+    676,
+    600
+   ]
+  },
+  {
+   "file": "glover-1.jpg",
+   "person": "glover",
+   "source": "https://images.nasa.gov/details/NHQ202009150002",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "beard",
+   "original_px": [
+    1920,
+    1199
+   ],
+   "crop_box": [
+    350,
+    0,
+    1305,
+    717
+   ],
+   "face_px_original": 265.1,
+   "face_px_saved": 221.8,
+   "saved_px": [
+    799,
+    600
+   ]
+  },
+  {
+   "file": "whitson-1.jpg",
+   "person": "whitson",
+   "source": "https://images.nasa.gov/details/JSC2001-03044",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "short hair",
+   "original_px": [
+    1535,
+    1919
+   ],
+   "crop_box": [
+    44,
+    0,
+    1522,
+    1397
+   ],
+   "face_px_original": 410.4,
+   "face_px_saved": 176.3,
+   "saved_px": [
+    635,
+    600
+   ]
+  },
+  {
+   "file": "moghbeli-1.jpg",
+   "person": "moghbeli",
+   "source": "https://images.nasa.gov/details/NHQ202009080004",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "hair tied back",
+   "original_px": [
+    1919,
+    1200
+   ],
+   "crop_box": [
+    407,
+    0,
+    1346,
+    736
+   ],
+   "face_px_original": 260.8,
+   "face_px_saved": 212.6,
+   "saved_px": [
+    765,
+    600
+   ]
+  },
+  {
+   "file": "kim-1.jpg",
+   "person": "kim",
+   "source": "https://images.nasa.gov/details/jsc2024e067210_alt",
+   "licence": "NASA, public domain in the US",
+   "credit": "NASA",
+   "notes": "dark background",
+   "original_px": [
+    1440,
+    1920
+   ],
+   "crop_box": [
+    228,
+    0,
+    1339,
+    1073
+   ],
+   "face_px_original": 308.5,
+   "face_px_saved": 172.5,
+   "saved_px": [
+    621,
+    600
+   ]
+  }
+ ]
+}

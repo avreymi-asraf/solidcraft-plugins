@@ -1,0 +1,13 @@
+{
+ "entry": "add",
+ "description": "Two differences that together fold the face over itself are refused, naming them and what to change.",
+ "params": {
+  "lips": 40,
+  "chin_length": 15,
+  "emphasis": 2
+ },
+ "expect": {
+  "error": "invalid_input",
+  "message": "make one of them smaller"
+ }
+}

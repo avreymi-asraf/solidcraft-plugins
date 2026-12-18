@@ -1,0 +1,115 @@
+{
+ "people_with_two_photos": [
+  "auchincloss",
+  "beyer",
+  "budzinski",
+  "burlison",
+  "castro"
+ ],
+ "people": 17,
+ "same_photo_pairs": 2,
+ "fields": {
+  "face_length": {
+   "within_person": 1.4600000000000002,
+   "between_people": 6.734558823529412,
+   "ratio": 0.2167922262255705,
+   "same_photo_cropped": 1.1547154250527325
+  },
+  "forehead_width": {
+   "within_person": 0.9,
+   "between_people": 1.5183823529411764,
+   "ratio": 0.5927360774818402,
+   "same_photo_cropped": 0.34628783393741425
+  },
+  "cheek_width": {
+   "within_person": 0.36000000000000004,
+   "between_people": 1.7514705882352943,
+   "ratio": 0.20554156171284635,
+   "same_photo_cropped": 0.5043632138593379
+  },
+  "jaw_width": {
+   "within_person": 1.2,
+   "between_people": 2.9235294117647057,
+   "ratio": 0.4104627766599598,
+   "same_photo_cropped": 0.4805412808580378
+  },
+  "chin_width": {
+   "within_person": 1.1,
+   "between_people": 5.727941176470588,
+   "ratio": 0.19204107830551992,
+   "same_photo_cropped": 0.18724028788144054
+  },
+  "nose_length": {
+   "within_person": 2.4200000000000004,
+   "between_people": 4.614705882352942,
+   "ratio": 0.5244104525175272,
+   "same_photo_cropped": 1.1007029735415728
+  },
+  "nose_width": {
+   "within_person": 2.5200000000000005,
+   "between_people": 6.536764705882354,
+   "ratio": 0.38551181102362203,
+   "same_photo_cropped": 1.0590463130176146
+  },
+  "nose_out": {
+   "within_person": 2.3600000000000003,
+   "between_people": 2.860294117647059,
+   "ratio": 0.8250899742930592,
+   "same_photo_cropped": 0.5463982630907693
+  },
+  "eye_gap": {
+   "within_person": 2.7800000000000002,
+   "between_people": 5.836029411764706,
+   "ratio": 0.4763512662214943,
+   "same_photo_cropped": 0.7544826668447246
+  },
+  "eye_size": {
+   "within_person": 1.9600000000000002,
+   "between_people": 5.009558823529411,
+   "ratio": 0.39125201820049915,
+   "same_photo_cropped": 0.567247253581038
+  },
+  "eye_open": {
+   "within_person": 5.86,
+   "between_people": 27.23014705882353,
+   "ratio": 0.21520265708962277,
+   "same_photo_cropped": 3.156721312080885
+  },
+  "eye_tilt": {
+   "within_person": 1.4600000000000002,
+   "between_people": 5.345588235294118,
+   "ratio": 0.27312242090784045,
+   "same_photo_cropped": 0.47866680854262
+  },
+  "brow_height": {
+   "within_person": 3.44,
+   "between_people": 24.91029411764706,
+   "ratio": 0.13809551921601038,
+   "same_photo_cropped": 1.9626182834600598
+  },
+  "mouth_width": {
+   "within_person": 1.1400000000000001,
+   "between_people": 12.412500000000001,
+   "ratio": 0.0918429003021148,
+   "same_photo_cropped": 0.034171662471621955
+  },
+  "lips": {
+   "within_person": 6.479999999999999,
+   "between_people": 20.800735294117647,
+   "ratio": 0.3115274488317013,
+   "same_photo_cropped": 2.594912515410254
+  },
+  "chin_length": {
+   "within_person": 2.6,
+   "between_people": 6.88014705882353,
+   "ratio": 0.3778988992198354,
+   "same_photo_cropped": 0.35319024933468945
+  },
+  "chin_out": {
+   "within_person": 3.1800000000000006,
+   "between_people": 4.956617647058824,
+   "ratio": 0.6415665331553183,
+   "same_photo_cropped": 0.17281838510813108
+  }
+ }
+}

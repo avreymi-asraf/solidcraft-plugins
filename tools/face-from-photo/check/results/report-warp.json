@@ -1,0 +1,4807 @@
+{
+ "photos": 22,
+ "cases": [
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.265711173736797,
+   "got": -14.963197817533626
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 19.74674343554028,
+   "got": 10.341278659893451
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -19.072957227865672,
+   "got": 0.017795768532569145
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 19.07295722786564,
+   "got": 3.436568008203822
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.580323664312576,
+   "got": -1.779068058253408
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.870485496468795,
+   "got": 2.615080851277818
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.343325822823193,
+   "got": -7.322754479668448
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.343325822823168,
+   "got": 1.6556184958699482
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.563981761310302,
+   "got": -3.6819915355615906
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.56398176131036,
+   "got": 2.4000804301236967
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.3874713049347,
+   "got": -8.453097929367681
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.924980869956492,
+   "got": 3.2761330913492315
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.675330054923332,
+   "got": -4.131281181984326
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.67533005492331,
+   "got": 4.081587591303448
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.403178131193282,
+   "got": -9.425318263276239
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.503972663991618,
+   "got": 10.641471732976516
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.83351208508942,
+   "got": -7.142446236398015
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.83351208508941,
+   "got": 5.23874748947204
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.931902137121245,
+   "got": -18.159011402573988
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.51828256454547,
+   "got": 36.46055253829657
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.300903353305431,
+   "got": -3.8514399450306294
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.345904858176606,
+   "got": 4.174128252785316
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.99766369559515,
+   "got": -12.746962566549591
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.996884927459973,
+   "got": 21.687651144032994
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.388986807122183,
+   "got": -11.029214607539075
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.388986807122171,
+   "got": 11.200631047665066
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.661876295275082,
+   "got": -31.699608146158333
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.66187629527508,
+   "got": 26.57351739729843
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.154579194246335,
+   "got": -14.400096824329612
+  },
+  {
+   "photo": "auchincloss-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.103052796164238,
+   "got": 11.952894416954507
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.588184073175807,
+   "got": -16.66952599447724
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 20.06414718163818,
+   "got": 14.118578762347255
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -19.04054772070335,
+   "got": -0.3729707339321209
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 19.040547720703394,
+   "got": 3.888424419020786
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.558946691406293,
+   "got": -2.496619584600679
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.838420037109394,
+   "got": 3.441206308291289
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.301960701348655,
+   "got": -5.130113864729002
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.30196070134867,
+   "got": 2.3466563002177976
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.523940931430534,
+   "got": -1.592828024913695
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.523940931430552,
+   "got": 1.8579461981567125
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.009691507591988,
+   "got": -9.005861612606825
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.673127671728011,
+   "got": 4.019798121948326
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.643596211243906,
+   "got": -3.8189359103851133
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.643596211243885,
+   "got": 3.8171310933310942
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.38210217083352,
+   "got": -8.836098970764116
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.477627713541885,
+   "got": 10.967066562364856
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.80320869108786,
+   "got": -9.030715078334085
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.803208691087868,
+   "got": 7.104289374973824
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.387627529938683,
+   "got": -22.463699291214244
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 32.86515303592627,
+   "got": 29.008189669474003
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.086623067990637,
+   "got": -3.62319468520303
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.08295921772035,
+   "got": 2.8002915118171092
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.588508060451872,
+   "got": -11.033282868004235
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.451344080602425,
+   "got": 17.756664226061336
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.366235722503404,
+   "got": -9.316184287735595
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.366235722503406,
+   "got": 8.075312392083578
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.06440604086246,
+   "got": -26.998428069274826
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.064406040862487,
+   "got": 25.543387306984535
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.80082324841036,
+   "got": -12.936485773455054
+  },
+  {
+   "photo": "auchincloss-2.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.867215498940254,
+   "got": 8.183616374485613
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -17.952180606303326,
+   "got": -14.155962632045247
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.214623197247704,
+   "got": 12.404938936624388
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.569802502986622,
+   "got": -3.4244127268048152
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.569802502986608,
+   "got": 3.091403755710731
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.24844805548151,
+   "got": -1.9321297700553464
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.37267208322222,
+   "got": 1.024903446529124
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.70113597985912,
+   "got": -5.199088398209584
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.7011359798591,
+   "got": 2.2029021458184195
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.942351427926845,
+   "got": -1.863958173592506
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.942351427926887,
+   "got": 1.012644304718524
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.822099433539375,
+   "got": -5.401358711912874
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.21473295569292,
+   "got": 3.5756733469957447
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.182664945703564,
+   "got": -2.383980637624883
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.182664945703575,
+   "got": 2.109401251612475
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.075975715455222,
+   "got": -7.9211251100589015
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.094969644319047,
+   "got": 9.7128104635267
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.363054580277794,
+   "got": -4.670809197862669
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.363054580277804,
+   "got": 6.0760759413373
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.55807922660756,
+   "got": -21.205140467955907
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 34.26969507192915,
+   "got": 29.282533505283926
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.842661357617596,
+   "got": -3.2247307265016167
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.821565220068322,
+   "got": 4.177654987364367
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.46838910034472,
+   "got": -17.7055069802857
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.624518800459597,
+   "got": 21.936039933397858
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.035778235799823,
+   "got": -13.168384155853264
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.035778235799821,
+   "got": 8.76703895332902
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -31.349253916838915,
+   "got": -25.627735246685123
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 31.349253916838936,
+   "got": 8.776657552397449
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.561568360429746,
+   "got": -13.9301765792763
+  },
+  {
+   "photo": "bilirakis-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.374378906953165,
+   "got": 8.819100342204855
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -20.718076199981095,
+   "got": -14.680651184518723
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 21.143385638888155,
+   "got": 12.62383097676516
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.85773394591286,
+   "got": -3.2498381304968516
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.85773394591286,
+   "got": 2.9667954757996773
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.438364632227794,
+   "got": -3.129521961754811
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.65754694834166,
+   "got": 1.853910458985275
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.06863058733133,
+   "got": -3.540948679913858
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.068630587331295,
+   "got": -0.6849567556114988
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.298080808985233,
+   "got": -1.3865649757250242
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.298080808985254,
+   "got": 0.0006585064295627774
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -17.661671067968566,
+   "got": -6.86896780591787
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 11.774447378645725,
+   "got": 4.837016996884369
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.464593682060283,
+   "got": -2.2869467089892566
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.464593682060272,
+   "got": 4.546141415568561
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.263218046758128,
+   "got": -7.87467272371849
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.329022558447603,
+   "got": 9.805226511142939
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.63227496418347,
+   "got": -4.741031515600003
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.632274964183473,
+   "got": 3.7476955216160013
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -25.445508601369504,
+   "got": -21.273603051660086
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 30.534610321643548,
+   "got": 19.036346698356695
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.480622711203267,
+   "got": -3.2559076131530658
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.450573436225131,
+   "got": 4.182055202618359
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -19.128530149934274,
+   "got": -12.108577759477047
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 25.504706866578665,
+   "got": 15.587751463399414
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.237902649158373,
+   "got": -8.675545249499693
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.237902649158363,
+   "got": 7.526379085721491
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -27.932470662950905,
+   "got": -19.92744328252344
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 27.932470662950927,
+   "got": 21.76268269982826
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -16.53852640517135,
+   "got": -8.659711747070421
+  },
+  {
+   "photo": "budd-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.025684270114244,
+   "got": 6.637399173701885
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -20.049100488699256,
+   "got": -16.03559292706186
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 20.51709463562694,
+   "got": 13.883055186525928
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.99425097320244,
+   "got": -2.2495103117467607
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.99425097320244,
+   "got": 2.1492015483290494
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.528409839610921,
+   "got": -1.7092226000927857
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.79261475941638,
+   "got": 2.262828708873421
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.242870923319636,
+   "got": -3.886396075151466
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.242870923319625,
+   "got": 2.0080101948931173
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.466742894404277,
+   "got": -2.6132267081987126
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.466742894404305,
+   "got": 1.8127844110417235
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.490992220728565,
+   "got": -6.949453624341673
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.327328147152382,
+   "got": 4.239310016705433
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.598264644160754,
+   "got": -4.647112430590605
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.598264644160746,
+   "got": 5.145376285688608
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.351995313292306,
+   "got": -8.189655684559426
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.439994141615387,
+   "got": 10.268996343251512
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.759920511064475,
+   "got": -4.514643860018341
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.759920511064475,
+   "got": 2.8569790696609143
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.640327508631714,
+   "got": -16.64617419709645
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 31.968393010358042,
+   "got": 31.60469254890176
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -9.074210953736182,
+   "got": -4.561714338930388
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.985253717478955,
+   "got": 4.497089595151424
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.026729114997853,
+   "got": -16.81381297540876
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.702305486663924,
+   "got": 21.417933494411347
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.333735962025917,
+   "got": -11.485262832574362
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.333735962025937,
+   "got": 9.76407558616734
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -29.244067322207314,
+   "got": -0.9333437067173502
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 29.24406732220728,
+   "got": 11.910083688642525
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.315109194563394,
+   "got": -11.86612232801526
+  },
+  {
+   "photo": "budzinski-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.543406129708966,
+   "got": 4.408646128642579
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.486061096156003,
+   "got": -15.82458052902771
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 19.78567469270822,
+   "got": 17.185908001855243
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.606771536244626,
+   "got": -3.07574281270776
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.606771536244604,
+   "got": 2.9007192207313293
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.272832444246518,
+   "got": -1.4756213420019315
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.409248666369706,
+   "got": 1.6645839291926867
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.74832054653131,
+   "got": -2.9237247627288854
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.748320546531286,
+   "got": 1.8608472524679565
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.988025395262756,
+   "got": -2.2019574749895354
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.98802539526278,
+   "got": 0.9311153707634467
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.327767801561034,
+   "got": -9.042818804806142
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.218511867707349,
+   "got": 4.505778493020318
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.218863259874574,
+   "got": -4.184920238277234
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.218863259874585,
+   "got": 3.7425551411651936
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.100016743773956,
+   "got": -9.354882769580142
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.125020929717458,
+   "got": 10.858380203238172
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.39762120219721,
+   "got": -4.821393525860952
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.3976212021972,
+   "got": 3.424471537827578
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.40516695412374,
+   "got": -16.706151753091692
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 31.686200344948457,
+   "got": 26.72300973395142
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.998804026871296,
+   "got": -4.7414162205566734
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.881074766136882,
+   "got": 4.595022581394647
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -19.849948378269666,
+   "got": -12.59605774723952
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.466597837692618,
+   "got": 22.163042224602158
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.061730052953813,
+   "got": -13.216750608663453
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.061730052953815,
+   "got": 10.38169368848241
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -28.98592293245343,
+   "got": -4.444577674948789
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 28.985922932453445,
+   "got": 5.66222861303477
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.162264576634435,
+   "got": -9.462373591787376
+  },
+  {
+   "photo": "budzinski-2.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.441509717756304,
+   "got": 6.510158736563243
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -16.616663609671036,
+   "got": -13.26384854364907
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 16.73406224950845,
+   "got": 12.75189957729853
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.199279309655694,
+   "got": -2.8958335550860026
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.19927930965568,
+   "got": 3.261756244732683
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.004054821566656,
+   "got": -2.7148743923210317
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.006082232349964,
+   "got": 1.7373292640042726
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.228227310668082,
+   "got": -3.7173842089947007
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.22822731066803,
+   "got": -0.29195183546835146
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.484582783794593,
+   "got": -0.9751352384127832
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.484582783794625,
+   "got": 0.8774775640908006
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -20.64575710161293,
+   "got": -8.409019064396484
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.763838067741974,
+   "got": 3.92490810286219
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.819866306468448,
+   "got": -3.3073441377090127
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.819866306468448,
+   "got": 4.687016784684805
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.835023821434953,
+   "got": -9.369026711444983
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.79377977679368,
+   "got": 12.260804927590918
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.016609623309144,
+   "got": -5.780476845529258
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.016609623309133,
+   "got": 5.287927762984368
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -29.74473864274639,
+   "got": -18.845933319323173
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 35.69368637129561,
+   "got": 42.998635787424604
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.389124438272939,
+   "got": -4.48327588997731
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.315028730524407,
+   "got": 3.999157110782605
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -22.360454209944905,
+   "got": -12.177078501819338
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 29.813938946592966,
+   "got": 24.859891289103153
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.775675406019849,
+   "got": -10.443661201664767
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.775675406019827,
+   "got": 8.808569897601704
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -32.65189360258783,
+   "got": -7.663488039309886
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 32.65189360258781,
+   "got": 6.9447696389493
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -19.33284781863239,
+   "got": -16.13378745303513
+  },
+  {
+   "photo": "burlison-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.888565212421632,
+   "got": 9.879938991188443
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -16.88882529032256,
+   "got": -14.504814805064548
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 17.03101859080095,
+   "got": 13.857254815371466
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.26591174201908,
+   "got": -2.112459730102323
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.265911742019103,
+   "got": 3.444139219823872
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.048004879004392,
+   "got": -2.7046315584628777
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.072007318506536,
+   "got": 0.6461412255224452
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.313272067598557,
+   "got": -2.865847970826385
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.313272067598522,
+   "got": -0.6057737874371583
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.56690485908499,
+   "got": -1.3005814724140867
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.566904859085014,
+   "got": 1.462109915187837
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -20.448376789783783,
+   "got": -7.849272923775207
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.632251193189195,
+   "got": 4.475264664023248
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.885109606282,
+   "got": -3.289450257212323
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.885109606281993,
+   "got": 3.8137053627010924
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.878355011142139,
+   "got": -10.166997792704336
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.847943763927695,
+   "got": 11.37632593219654
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.078911985423986,
+   "got": -6.943498042627527
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.07891198542397,
+   "got": 6.340300000459399
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -29.46036903790766,
+   "got": -18.783684588917758
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 35.35244284548915,
+   "got": 41.65172518656442
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.156710912149707,
+   "got": -3.790240999265328
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.10227044257671,
+   "got": 3.9147021626468543
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -22.146680822857256,
+   "got": -12.094314512639727
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 29.528907763809777,
+   "got": 21.270708820731354
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.822450572931878,
+   "got": -11.080699087530853
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.82245057293192,
+   "got": 9.258690849482477
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -32.33973062840511,
+   "got": -7.139176353293253
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 32.33973062840509,
+   "got": 4.604328342134044
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -19.148019356677427,
+   "got": -14.71845030911265
+  },
+  {
+   "photo": "burlison-2.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.765346237784957,
+   "got": 9.522529328783346
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.645186972241213,
+   "got": -13.126676291642314
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.83735416302754,
+   "got": 13.40617523418528
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.358614413753457,
+   "got": -3.109356490781201
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.358614413753493,
+   "got": 4.944481630101249
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.109150594429241,
+   "got": -2.397312817516495
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.16372589164379,
+   "got": 2.2704747371935285
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.43159096884263,
+   "got": -2.734298978240357
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.43159096884262,
+   "got": 1.9896206766423452
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.6814358172304,
+   "got": -1.9084227062692305
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.681435817230433,
+   "got": -0.02724185508626853
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.693237852576672,
+   "got": -2.7460998134449905
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.462158568384462,
+   "got": 3.6943048386327337
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.97587964109779,
+   "got": -2.5123642383619416
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.97587964109777,
+   "got": 1.85902873645849
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.938639724048617,
+   "got": -9.892986928401282
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.923299655060763,
+   "got": 11.02227508804685
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.165590427416213,
+   "got": -6.857716939880687
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.165590427416188,
+   "got": 6.8681766680178
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.93170667343315,
+   "got": -18.4640814533509
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 32.31804800811963,
+   "got": 22.70636233844484
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.595574549477133,
+   "got": -4.717037486054421
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.52977583574331,
+   "got": 4.60869057695192
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.245771902716733,
+   "got": -14.942580990401632
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.9943625369556,
+   "got": 21.136815824504573
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.887526734641286,
+   "got": -10.24648632189865
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.887526734641275,
+   "got": 9.103458332891245
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -29.563924948168474,
+   "got": -4.551943643389823
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 29.56392494816852,
+   "got": 2.8061904766384025
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.504493580093992,
+   "got": -8.114493116727273
+  },
+  {
+   "photo": "casar-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.669662386729375,
+   "got": 6.171225347701982
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.866438849695744,
+   "got": -15.089736496510941
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 20.393901067407285,
+   "got": 9.98555167278563
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -19.14942180153104,
+   "got": -4.086149671017991
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 19.14942180153101,
+   "got": 3.1603985706271986
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.63075889960784,
+   "got": -1.740917880521653
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.94613834941168,
+   "got": 1.9653348512113977
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.44091960486763,
+   "got": -4.146469025328692
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.44091960486763,
+   "got": 1.1037534607111876
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.658451108549496,
+   "got": -1.1298717872353148
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.658451108549517,
+   "got": 0.4186101981999091
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.937854946804478,
+   "got": -2.5949564164906236
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.625236631203007,
+   "got": 2.7492554694641624
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.750200518567183,
+   "got": -3.736570672046824
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.750200518567176,
+   "got": 3.969357741905432
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.45290317993989,
+   "got": -9.705307139394325
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.56612897492482,
+   "got": 11.948593247089834
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.90500765246532,
+   "got": -7.843248228270083
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.90500765246531,
+   "got": 5.673514696730086
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.284131217592105,
+   "got": -13.647818696109383
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 32.7409574611105,
+   "got": 20.849315718261096
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.974025527321242,
+   "got": -6.901447324947381
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.837759543601447,
+   "got": 5.129976079738276
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.510705240231708,
+   "got": -15.823255848192552
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.34760698697534,
+   "got": 22.96819960348311
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.442664019092309,
+   "got": -10.764877693759246
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.442664019092334,
+   "got": 11.635334251346887
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -29.950794332264664,
+   "got": -15.875021624760954
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 29.95079433226471,
+   "got": 2.0038618453698476
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.73355493314911,
+   "got": -11.826256065965502
+  },
+  {
+   "photo": "castro-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.822369955432755,
+   "got": 5.657270920273372
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -20.010010437382263,
+   "got": -15.600368568695224
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 20.594858182899543,
+   "got": 16.589998263036996
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -19.278548530011776,
+   "got": -4.428699057043362
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 19.27854853001181,
+   "got": 4.019881309182649
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.71592954297447,
+   "got": -2.249346930582441
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 19.073894314461647,
+   "got": 2.1998160919054266
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.60572750467509,
+   "got": -4.461027095471637
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.60572750467509,
+   "got": 1.3005923847227763
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.817982734320275,
+   "got": -1.5773943211326413
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.817982734320296,
+   "got": 1.9184652880484876
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.031937615803884,
+   "got": -4.008705723546213
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.687958410535959,
+   "got": 4.611523452707544
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.876635252545793,
+   "got": -3.4901042647436986
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.87663525254579,
+   "got": 3.667000298413914
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.536874521966755,
+   "got": -10.27592726120532
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.671093152458425,
+   "got": 12.083252023828717
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -18.025743154850094,
+   "got": -7.01015137754758
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 18.025743154850083,
+   "got": 9.628229580037175
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.419677925151746,
+   "got": -13.836136936005817
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 32.90361351018206,
+   "got": 22.19155190392904
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -9.076332784164904,
+   "got": -5.949000082951248
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.925164110242346,
+   "got": 5.582913531970101
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.612601780123853,
+   "got": -16.01477198069159
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.4834690401649,
+   "got": 21.020867480060488
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.533309430992567,
+   "got": -10.514251173844038
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.533309430992578,
+   "got": 11.856311564149568
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.09958893848311,
+   "got": -8.60920526905906
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.09958893848308,
+   "got": 21.938794508207152
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.821654677478385,
+   "got": -10.039656224103457
+  },
+  {
+   "photo": "castro-2.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.881103118318936,
+   "got": 5.8720567756357145
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.190493995412005,
+   "got": -15.492922954817743
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.41685873659814,
+   "got": 13.842681571506466
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.463409092577056,
+   "got": -2.6723864426091875
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.463409092577056,
+   "got": 5.239235083823191
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.178272071615371,
+   "got": -2.8435632122849386
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.267408107422977,
+   "got": 2.5499745160891374
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.56534322239319,
+   "got": -4.874072339604007
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.56534322239319,
+   "got": 1.418243648127615
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.810906033672406,
+   "got": -1.2014837649412904
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.810906033672453,
+   "got": 0.27034874719169544
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.359512156490013,
+   "got": -5.589699046686459
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.90634143766003,
+   "got": 4.30389382186851
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.07848959254099,
+   "got": -3.956642130680022
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.07848959254099,
+   "got": 3.5254237839890012
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.006787890749838,
+   "got": -9.392950915759801
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.0084848634373,
+   "got": 11.08887052864723
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.263575084379756,
+   "got": -6.723424056104754
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.263575084379756,
+   "got": 8.471999400973774
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.891620855157694,
+   "got": -24.878226302519256
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.46994502618921,
+   "got": 33.61950316976541
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.911928464295869,
+   "got": -5.752233480218049
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.604899933966816,
+   "got": 4.392614566969457
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.967382449164255,
+   "got": -16.392775330732604
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.956509932218765,
+   "got": 22.652521023392033
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.961091340038454,
+   "got": -12.343941233340761
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.961091340038465,
+   "got": 11.503992997794832
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.61765805054123,
+   "got": -5.950204924954992
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.617658050541177,
+   "got": 12.286320801629948
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.12839802978916,
+   "got": -14.711913520475484
+  },
+  {
+   "photo": "caraveo-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.085598686526101,
+   "got": 7.9906538347015
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.3218382069147,
+   "got": -14.829345492814227
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 19.642849010089126,
+   "got": 12.362917625474722
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.667190814298415,
+   "got": -3.5968769313886373
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.667190814298415,
+   "got": 1.7317323144848462
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.312684369902271,
+   "got": -1.8966829570652322
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.469026554853407,
+   "got": 1.6854024910603727
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.82543528831318,
+   "got": -2.3300829749368646
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.82543528831318,
+   "got": -0.7486759492678297
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.062671332391524,
+   "got": -0.7120558001737054
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.062671332391574,
+   "got": 0.6896429505019341
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.592532920067363,
+   "got": -4.228059077885193
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.395021946711582,
+   "got": 3.566330430361775
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.278022935317395,
+   "got": -3.4406270360132893
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.278022935317352,
+   "got": 3.4061361342403895
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.139307508142927,
+   "got": -8.384875834492632
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.17413438517865,
+   "got": 10.063244436373388
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.454114168257583,
+   "got": -5.180442228812698
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.454114168257572,
+   "got": 5.204707166290556
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.786619143691116,
+   "got": -14.547981279048617
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 32.14394297242937,
+   "got": 21.12550410213636
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.741452420959117,
+   "got": -3.4913293261095384
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.51696982703536,
+   "got": 4.248234281381679
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.13670309884543,
+   "got": -16.02374304515992
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.848937465127307,
+   "got": 21.607536195760012
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.104143660193301,
+   "got": -8.802314809004574
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.10414366019328,
+   "got": 9.5463069531861
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -29.404657030534494,
+   "got": -17.991439689250452
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 29.404657030534572,
+   "got": 12.275417053299599
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.410192696614345,
+   "got": -12.103577150371171
+  },
+  {
+   "photo": "amo-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.606795131076241,
+   "got": 7.814898844000229
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -19.286881545458723,
+   "got": -15.372655770716925
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 19.562400559325965,
+   "got": 14.28203050852319
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.553494157268492,
+   "got": -1.4589340190584221
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.5534941572685,
+   "got": 2.660564951676747
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.237691240735248,
+   "got": -0.7469469204177681
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.35653686110286,
+   "got": 2.067269798110627
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.68032120170467,
+   "got": -4.666604741676961
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.680321201704647,
+   "got": 5.960676874950233
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.922203028469557,
+   "got": -1.8264486908349253
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.92220302846959,
+   "got": 1.4899331927859416
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.420974939779356,
+   "got": -10.785013276229183
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.280649959852916,
+   "got": 4.085904285076226
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.166696591384035,
+   "got": -4.399477301409816
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.166696591384056,
+   "got": 4.061694395049664
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.065370369123762,
+   "got": -6.2380535193781945
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.08171296140467,
+   "got": 7.553621613885342
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.347806023015423,
+   "got": -3.845826541834618
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.347806023015423,
+   "got": 5.215574615934726
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.539452267677397,
+   "got": -4.8128524008537745
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 31.847342721212833,
+   "got": 21.578682113054736
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -9.356376956770141,
+   "got": -3.8778832513505987
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 9.327034529104433,
+   "got": 3.204836744038138
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -19.950896671708865,
+   "got": -9.592103571509146
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.601195562278566,
+   "got": 17.622583843352967
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.024329973054957,
+   "got": -8.401524035278626
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.02432997305496,
+   "got": 7.790207586009414
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -29.13333286007817,
+   "got": 18.89829961548817
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 29.133332860078177,
+   "got": 43.14080321122502
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.24954446711829,
+   "got": -12.312065843710064
+  },
+  {
+   "photo": "beyer-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.499696311412212,
+   "got": 7.113781183797774
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.819906706916047,
+   "got": -14.470635149276001
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.96793636930627,
+   "got": 13.786394198500073
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.238675291875918,
+   "got": -2.1550176215459627
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.23867529187595,
+   "got": 2.3168945273292607
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.030040000555042,
+   "got": -1.5390895900411206
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.04506000083257,
+   "got": 1.9104638155400977
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.278509457261265,
+   "got": -2.9296598855027667
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.278509457261254,
+   "got": 0.8498598176041594
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.533255162986567,
+   "got": -3.1019101489189738
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.533255162986567,
+   "got": 1.9585594943218432
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -18.300522378457664,
+   "got": -6.563747393133479
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.200348252305139,
+   "got": 3.676240963259536
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.85844097331277,
+   "got": -4.946951579532611
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.85844097331275,
+   "got": 5.29911855130819
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.860643098996018,
+   "got": -4.754546034797892
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.825803873745013,
+   "got": 7.7969837732850475
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.05344548030996,
+   "got": -2.430534406815422
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.053445480309982,
+   "got": 1.710317258365846
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -26.36591394996266,
+   "got": -18.50924627643016
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 31.639096739955043,
+   "got": 20.187990078012284
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -9.397067955816526,
+   "got": -2.9073407935416866
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 9.304169994863772,
+   "got": 2.1525134415846785
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -19.820440134384917,
+   "got": -3.29862167697852
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 26.42725351251338,
+   "got": 17.983737830278493
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.803330912184855,
+   "got": -8.132505906268829
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.803330912184839,
+   "got": 8.84999757026652
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -28.94283346608271,
+   "got": -26.290965085591175
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 28.942833466082703,
+   "got": 28.724702686902333
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.13675175014815,
+   "got": -12.392161704063309
+  },
+  {
+   "photo": "beyer-2.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.424501166765422,
+   "got": 6.402382886619995
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.395223486290515,
+   "got": -14.679871991065719
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.6823899397499,
+   "got": 13.078186376236133
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.618251848658495,
+   "got": -3.708325434093551
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.61825184865848,
+   "got": 5.172075256033004
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.280404738579708,
+   "got": -0.6964030992122727
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.42060710786951,
+   "got": 2.848161843654562
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.762973176550883,
+   "got": -4.764854590801315
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.76297317655086,
+   "got": 5.758214054105249
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.002208925855463,
+   "got": -1.5796412099117418
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.002208925855495,
+   "got": 1.8977447108688317
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.43633712112257,
+   "got": -6.5243190063178025
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.957558080748388,
+   "got": 4.0513397929482275
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.230104234250042,
+   "got": -2.9676887062033197
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.230104234250042,
+   "got": 2.9433065685863014
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.107482411429437,
+   "got": -8.744954880206768
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.134353014286852,
+   "got": 12.43135474720618
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.4083554731195,
+   "got": -4.63183170302287
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.40835547311952,
+   "got": 7.100035007005646
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.002304056698158,
+   "got": -14.570193718755919
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.60276486803792,
+   "got": 31.515465059830188
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.422292226825137,
+   "got": -4.893832290180523
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.22633403816273,
+   "got": 4.461338205686246
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.050587976352784,
+   "got": -14.507236086977636
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.06745063513698,
+   "got": 21.673708397869284
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.06978909432923,
+   "got": -11.03346254766201
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.069789094329233,
+   "got": 9.81290438369089
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.739159071736967,
+   "got": -6.628417927694864
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.739159071736964,
+   "got": 17.087554428556984
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.200337525279828,
+   "got": -11.99706791519739
+  },
+  {
+   "photo": "butler-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.133558350186568,
+   "got": 5.611937830821301
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.749289212366705,
+   "got": -13.696967379716806
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 19.132987572501357,
+   "got": 15.572863009130511
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.85463750862504,
+   "got": -0.7922121724858178
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.854637508625046,
+   "got": 2.884188094869
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.43632225448733,
+   "got": -2.1099740509739617
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.65448338173096,
+   "got": 2.3281872920515867
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.064678521540664,
+   "got": -6.048320862931755
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.06467852154067,
+   "got": 5.31992904294768
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.29425526736085,
+   "got": -0.6796058913138516
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.294255267360896,
+   "got": 2.2643897440507317
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.51044614163492,
+   "got": -7.6307941876537555
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.00696409442328,
+   "got": 7.160378818554669
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.461561798349035,
+   "got": -3.244516730448122
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.46156179834905,
+   "got": 2.637215688566108
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.261204428062612,
+   "got": -8.26735047774032
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.326505535078216,
+   "got": 10.134810915386925
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.62937974708978,
+   "got": -6.036890345296563
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.629379747089803,
+   "got": 5.839536664572242
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.10907434540011,
+   "got": -18.137326399446565
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.73088921448009,
+   "got": 35.84109983849921
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.78910279598535,
+   "got": -4.734456718855222
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.511118549429211,
+   "got": 2.685340195509222
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.130851991450616,
+   "got": -12.501946176951872
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.174469321933973,
+   "got": 26.7583626881956
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.235728987386853,
+   "got": -13.172891904741292
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.23572898738692,
+   "got": 10.404228597579301
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.856364744595098,
+   "got": -6.282581288602529
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.85636474459506,
+   "got": 3.3497372490092197
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.2697337895341,
+   "got": -14.986783923423554
+  },
+  {
+   "photo": "britt-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.179822526356098,
+   "got": 7.425665506006718
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.293637727516806,
+   "got": -10.673916859907552
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.506312174178763,
+   "got": 11.566377527716776
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.423307439858704,
+   "got": -2.5701417531611925
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.423307439858693,
+   "got": 2.830534061875012
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.151821439726262,
+   "got": -2.4734280465184333
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.227732159589394,
+   "got": 2.1402718701491352
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.51416040965505,
+   "got": -2.3342282313569163
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.514160409655037,
+   "got": 0.3074179372538399
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.761361822884105,
+   "got": 0.9525371720419562
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.761361822884155,
+   "got": 0.9555549672808583
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.174534033947733,
+   "got": -3.4084668805265608
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 12.783022689298507,
+   "got": 4.170809927988218
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.039223966801053,
+   "got": -2.859055097637664
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.039223966801067,
+   "got": 1.6000774295443443
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.980709714404192,
+   "got": -8.73586633329917
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.97588714300525,
+   "got": 9.019622952894569
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.226079414471798,
+   "got": -6.673989145488479
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.226079414471794,
+   "got": 5.855764902603433
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -27.625119322539327,
+   "got": -20.073050044415673
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.150143187047156,
+   "got": 34.89882365330562
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.699167018122507,
+   "got": -2.981543432389444
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.691988045433195,
+   "got": 4.0213476711071525
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -20.76704129342016,
+   "got": -11.475522839195328
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 27.68938839122669,
+   "got": 24.27302748233661
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.932940461662602,
+   "got": -8.799987606826067
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.93294046166259,
+   "got": 9.88619825720206
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.32510951641236,
+   "got": -13.098431525745202
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.325109516412407,
+   "got": 3.356890937614776
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -17.955183074518434,
+   "got": -6.076136185002379
+  },
+  {
+   "photo": "bean-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 11.970122049678956,
+   "got": 2.352959931281995
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -17.745187546484498,
+   "got": -15.259464673825086
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 17.93683150514647,
+   "got": 11.78460960400103
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.38281510852232,
+   "got": -1.249410116332439
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.382815108522344,
+   "got": 2.952194734569902
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.125113120295328,
+   "got": -2.083797521017572
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.187669680442987,
+   "got": 1.0413740972077257
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.462478963339684,
+   "got": -2.996523736102241
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.462478963339684,
+   "got": 0.5771192825318572
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.711334942118633,
+   "got": -1.203448742101909
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.71133494211869,
+   "got": 0.9028693224076734
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.688357539945923,
+   "got": -5.880502907996454
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.12557169329731,
+   "got": 3.948309250251847
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.999575807191306,
+   "got": -2.273670341857681
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.999575807191334,
+   "got": 2.683585985951198
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.9543774790559,
+   "got": -8.318258529114386
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.942971848819864,
+   "got": 10.59005249086601
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.188218453970816,
+   "got": -4.880235969253133
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.18821845397085,
+   "got": 6.800514258998901
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.36539471274152,
+   "got": -15.745974308052237
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 34.03847365528967,
+   "got": 35.876035744351164
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.505359453396554,
+   "got": -3.460919940151392
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.433632701386646,
+   "got": 3.9423322310193507
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.323539508589437,
+   "got": -14.046035134164036
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.43138601145253,
+   "got": 21.01820258945396
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.904515331590982,
+   "got": -10.591763632214956
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.904515331590982,
+   "got": 12.443474485430105
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -31.137737039142063,
+   "got": -6.6037875905195165
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 31.13773703914201,
+   "got": 12.964437872988121
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.436331409171803,
+   "got": -14.399903453641894
+  },
+  {
+   "photo": "alford-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.290887606114566,
+   "got": 8.921088545049471
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -17.29633678763408,
+   "got": -14.371374487990828
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 17.39793740067942,
+   "got": 13.490392582983379
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.14060494950861,
+   "got": -2.5394523855327256
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.14060494950862,
+   "got": 2.0061977524292507
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -11.965353825563351,
+   "got": -2.108633420223116
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 17.94803073834501,
+   "got": 1.273811174325612
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.153339654315573,
+   "got": -2.749451550065851
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.153339654315566,
+   "got": 1.0829061094669301
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.412092632642644,
+   "got": -1.1738586766088632
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.412092632642675,
+   "got": 0.15561601302784833
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.71840541360355,
+   "got": -6.223763836228235
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.145603609069056,
+   "got": 4.004804717116327
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -17.76241517141807,
+   "got": -5.1364205201258395
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 17.762415171418077,
+   "got": 2.307485303160006
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -11.796867780295461,
+   "got": -8.57864866821566
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 14.746084725369336,
+   "got": 9.11940555862123
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -16.961748182670078,
+   "got": -5.548731891836056
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 16.961748182670078,
+   "got": 5.86774044257804
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.408685261221624,
+   "got": -17.16283969101895
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 34.09042231346602,
+   "got": 25.57517845886779
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.976028027086159,
+   "got": -4.269253440662452
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.960832058736521,
+   "got": 3.97524800249243
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.356082955638648,
+   "got": -13.013298068070434
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.474777274184838,
+   "got": 24.987426668287682
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -12.734486710185177,
+   "got": -12.11173412760369
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 12.73448671018521,
+   "got": 8.30042065241826
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -31.185258666410267,
+   "got": -4.80023187165898
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 31.18525866641022,
+   "got": 1.0638960689926407
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.464468472193385,
+   "got": -14.146035017387515
+  },
+  {
+   "photo": "collins-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.309645648128953,
+   "got": 8.490720958796661
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.217234977122917,
+   "got": -14.20789781257641
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.479865881134852,
+   "got": 13.538122570837984
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.559912613313923,
+   "got": -1.868182850179556
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.559912613313944,
+   "got": 3.1160079935679152
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.241924787400938,
+   "got": -2.0846520606534136
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.362887181101385,
+   "got": 2.580394561870658
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -23.688513248953914,
+   "got": -5.9854286180718095
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 23.68851324895388,
+   "got": 5.181425257025773
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -22.930132809854975,
+   "got": -1.4922710797472982
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 22.930132809855007,
+   "got": 1.5508005045662188
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.51482608286148,
+   "got": -6.520464981860163
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.009884055240995,
+   "got": 1.404919583697395
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.172981237422924,
+   "got": -5.019417148054338
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.172981237422903,
+   "got": 4.5054870815231185
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.069544302547298,
+   "got": -9.297299570167938
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.086930378184094,
+   "got": 11.045865366984131
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.353807379390666,
+   "got": -3.0442254405158913
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.353807379390638,
+   "got": 5.828720749507876
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.115384610817518,
+   "got": -27.73981271847823
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 33.738461532981006,
+   "got": 41.80915461309469
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -9.125675210065209,
+   "got": -5.306005116067491
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.85423504615871,
+   "got": 4.666933997046443
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.135595701005894,
+   "got": -17.28155877581221
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.180794268007663,
+   "got": 24.497275567437658
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.028835652079364,
+   "got": -12.688611365837454
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.028835652079351,
+   "got": 12.263848973761027
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -30.863291755031742,
+   "got": 2.1952580845976843
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 30.863291755031753,
+   "got": 4.874169725190036
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.27383520062652,
+   "got": -11.348223716834749
+  },
+  {
+   "photo": "chu-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.182556800417698,
+   "got": 8.269958301445579
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "face_length",
+   "value": -18.0,
+   "asked": -18.2709959033756,
+   "got": -12.705999135637846
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "face_length",
+   "value": 18.0,
+   "asked": 18.633403143371762,
+   "got": 10.58045352093564
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "forehead_width",
+   "value": -18.0,
+   "asked": -18.824040280383727,
+   "got": -1.85646535400521
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "forehead_width",
+   "value": 18.0,
+   "asked": 18.824040280383777,
+   "got": 1.3274515306163304
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "cheek_width",
+   "value": -12.0,
+   "asked": -12.416140641856,
+   "got": -1.3145598321676832
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "cheek_width",
+   "value": 18.0,
+   "asked": 18.62421096278404,
+   "got": 1.2163683755148202
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "jaw_width",
+   "value": -24.0,
+   "asked": -24.025626460161085,
+   "got": -3.18885989658666
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "jaw_width",
+   "value": 24.0,
+   "asked": 24.025626460161043,
+   "got": 1.3894262090401899
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "chin_width",
+   "value": -24.0,
+   "asked": -23.256453445671077,
+   "got": -1.250655520282673
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "chin_width",
+   "value": 24.0,
+   "asked": 23.25645344567109,
+   "got": 0.41884955941262625
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "nose_length",
+   "value": -18.0,
+   "asked": -19.962355009646107,
+   "got": -4.996016536506887
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "nose_length",
+   "value": 12.0,
+   "asked": 13.308236673097419,
+   "got": 4.769176929110119
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "nose_width",
+   "value": -24.0,
+   "asked": -18.431602451754515,
+   "got": -3.2700016240649
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "nose_width",
+   "value": 24.0,
+   "asked": 18.431602451754525,
+   "got": 6.5576483134687455
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_gap",
+   "value": -12.0,
+   "asked": -12.241306995920132,
+   "got": -6.956577607793757
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_gap",
+   "value": 15.0,
+   "asked": 15.301633744900165,
+   "got": 8.924341400663337
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_size",
+   "value": -18.0,
+   "asked": -17.60077086210712,
+   "got": -2.4571955575616533
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_size",
+   "value": 18.0,
+   "asked": 17.600770862107098,
+   "got": 4.608545151480503
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_open",
+   "value": -30.0,
+   "asked": -28.76014812792962,
+   "got": -23.64782468743668
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_open",
+   "value": 36.0,
+   "asked": 34.51217775351547,
+   "got": 25.604623380500822
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_tilt",
+   "value": -9.0,
+   "asked": -8.307057871315688,
+   "got": -3.4721670961886684
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "eye_tilt",
+   "value": 9.0,
+   "asked": 8.209498693291987,
+   "got": 2.4480381001825506
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "brow_height",
+   "value": -18.0,
+   "asked": -21.620293357078378,
+   "got": -18.542248765008196
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "brow_height",
+   "value": 24.0,
+   "asked": 28.827057809437775,
+   "got": 21.648481708372373
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "mouth_width",
+   "value": -18.0,
+   "asked": -13.2142501007956,
+   "got": -6.502158195682794
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "mouth_width",
+   "value": 18.0,
+   "asked": 13.214250100795624,
+   "got": 7.831558427540396
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "lips",
+   "value": -30.0,
+   "asked": -31.571072381798373,
+   "got": -5.360085085021149
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "lips",
+   "value": 30.0,
+   "asked": 31.571072381798366,
+   "got": 9.819384332397151
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "chin_length",
+   "value": -18.0,
+   "asked": -18.692904774746765,
+   "got": -9.962124058232602
+  },
+  {
+   "photo": "clyburn-1.jpg",
+   "field": "chin_length",
+   "value": 12.0,
+   "asked": 12.461936516497873,
+   "got": 8.240321057730338
+  }
+ ],
+ "fields": {
+  "face_length": {
+   "cases": 44,
+   "asked_mean_abs": 18.865820459550747,
+   "gain_median": 0.7607958609909049,
+   "gain_q25_q75": [
+    0.6988753806991385,
+    0.7986233217628348
+   ],
+   "error_mean_abs": 4.986058944071047,
+   "gain_half_a": 0.7721511534041312,
+   "gain_half_b": 0.7555950921910897
+  },
+  "forehead_width": {
+   "cases": 44,
+   "asked_mean_abs": 18.641826309489883,
+   "gain_median": 0.15661051115279012,
+   "gain_q25_q75": [
+    0.11502531593672878,
+    0.18123700145012822
+   ],
+   "error_mean_abs": 15.84738475869177,
+   "gain_half_a": 0.14169343236093124,
+   "gain_half_b": 0.1657568146544156
+  },
+  "cheek_width": {
+   "cases": 44,
+   "asked_mean_abs": 15.369942758840045,
+   "gain_median": 0.13218246659015764,
+   "gain_q25_q75": [
+    0.10264084961371668,
+    0.1706804458035656
+   ],
+   "error_mean_abs": 13.380163501674135,
+   "gain_half_a": 0.13218246659015764,
+   "gain_half_b": 0.1276250266849007
+  },
+  "jaw_width": {
+   "cases": 44,
+   "asked_mean_abs": 23.793061891911556,
+   "gain_median": 0.12083870995439866,
+   "gain_q25_q75": [
+    0.05959533939898132,
+    0.19792906965659873
+   ],
+   "error_mean_abs": 20.866289124104455,
+   "gain_half_a": 0.12678405941744858,
+   "gain_half_b": 0.0953715654155284
+  },
+  "chin_width": {
+   "cases": 44,
+   "asked_mean_abs": 23.031334360282177,
+   "gain_median": 0.05857318859603794,
+   "gain_q25_q75": [
+    0.03957203211613872,
+    0.07989697859704924
+   ],
+   "error_mean_abs": 21.696794944161056,
+   "gain_half_a": 0.0729612709774855,
+   "gain_half_b": 0.04375385290409699
+  },
+  "nose_length": {
+   "cases": 44,
+   "asked_mean_abs": 15.98998717350238,
+   "gain_median": 0.3217339875869618,
+   "gain_q25_q75": [
+    0.28199359541193675,
+    0.3705321979832215
+   ],
+   "error_mean_abs": 10.791543203582906,
+   "gain_half_a": 0.33341976481824587,
+   "gain_half_b": 0.28822710035436633
+  },
+  "nose_width": {
+   "cases": 44,
+   "asked_mean_abs": 18.253187221939537,
+   "gain_median": 0.19714409121269144,
+   "gain_q25_q75": [
+    0.1607125700168663,
+    0.2328201149995228
+   ],
+   "error_mean_abs": 14.610710862117422,
+   "gain_half_a": 0.21198851710945837,
+   "gain_half_b": 0.18729496057869988
+  },
+  "eye_gap": {
+   "cases": 44,
+   "asked_mean_abs": 13.63816454106305,
+   "gain_median": 0.7111582630863797,
+   "gain_q25_q75": [
+    0.6528173052849119,
+    0.7682792572480748
+   ],
+   "error_mean_abs": 4.1519200286507525,
+   "gain_half_a": 0.7086366508427286,
+   "gain_half_b": 0.7340005547638244
+  },
+  "eye_size": {
+   "cases": 44,
+   "asked_mean_abs": 17.430397961188522,
+   "gain_median": 0.3291854966663939,
+   "gain_q25_q75": [
+    0.26818014728440326,
+    0.3910053555968794
+   ],
+   "error_mean_abs": 11.849504293099898,
+   "gain_half_a": 0.3138897909051169,
+   "gain_half_b": 0.33981608783144024
+  },
+  "eye_open": {
+   "cases": 44,
+   "asked_mean_abs": 30.408947605423,
+   "gain_median": 0.7146069403012021,
+   "gain_q25_q75": [
+    0.6359943143414604,
+    0.9034412080011288
+   ],
+   "error_mean_abs": 7.92996291096633,
+   "gain_half_a": 0.7023024920552297,
+   "gain_half_b": 0.7342621144461001
+  },
+  "eye_tilt": {
+   "cases": 44,
+   "asked_mean_abs": 8.68466239497301,
+   "gain_median": 0.48205821462458925,
+   "gain_q25_q75": [
+    0.41257576812514696,
+    0.5354797983158759
+   ],
+   "error_mean_abs": 4.545870821597454,
+   "gain_half_a": 0.487884620413263,
+   "gain_half_b": 0.48205821462458925
+  },
+  "brow_height": {
+   "cases": 44,
+   "asked_mean_abs": 24.24521047842231,
+   "gain_median": 0.7655961883975471,
+   "gain_q25_q75": [
+    0.6341756664610048,
+    0.8121208187075153
+   ],
+   "error_mean_abs": 6.58021680342699,
+   "gain_half_a": 0.71360997443293,
+   "gain_half_b": 0.7742020538642405
+  },
+  "mouth_width": {
+   "cases": 44,
+   "asked_mean_abs": 13.086338082579221,
+   "gain_median": 0.7814939637748616,
+   "gain_q25_q75": [
+    0.678458230422259,
+    0.8645111134092077
+   ],
+   "error_mean_abs": 2.9282109424133655,
+   "gain_half_a": 0.7949438460465077,
+   "gain_half_b": 0.7464576421593655
+  },
+  "lips": {
+   "cases": 44,
+   "asked_mean_abs": 30.346382009220942,
+   "gain_median": 0.2573332776141303,
+   "gain_q25_q75": [
+    0.15395872599060087,
+    0.6372463560393932
+   ],
+   "error_mean_abs": 19.37451904607767,
+   "gain_half_a": 0.20784519950238584,
+   "gain_half_b": 0.2985243734442759
+  },
+  "chin_length": {
+   "cases": 44,
+   "asked_mean_abs": 14.973148580879847,
+   "gain_median": 0.6700947845029768,
+   "gain_q25_q75": [
+    0.558142971075114,
+    0.7315432340612075
+   ],
+   "error_mean_abs": 5.2283120372979095,
+   "gain_half_a": 0.682070259392638,
+   "gain_half_b": 0.6640625077695321
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "entry": "add",
+ "description": "The default head: 7 mm, short hair, dark eyes; four bodies, one per color, and its size as a named parameter.",
+ "params": {},
+ "expect": {
+  "reply": {
+   "result": {
+    "head": "Head 1",
+    "parameters": {
+     "size": "Head1_size"
+    },
+    "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d"
+   }
+  },
+  "model": {
+   "body_count": 4
+  }
+ }
+}

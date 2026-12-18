@@ -1,0 +1,17 @@
+{
+ "entry": "add",
+ "description": "Long hair, a full beard, white eyes and red lips at 25 mm: each color one closed body, the mouth open through the beard and each eye white in one piece (bugs fixed: a skin island in the mouth, eye whites in two pieces, slivers of skin between hair and beard).",
+ "params": {
+  "size": 25,
+  "hair": "long",
+  "beard": "full",
+  "eyes": "whites",
+  "eye_color": "green",
+  "lips_color": "red"
+ },
+ "expect": {
+  "model": {
+   "body_count": 7
+  }
+ }
+}

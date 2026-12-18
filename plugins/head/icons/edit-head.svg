@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Edit head</title>
+  <defs><mask id="pen-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M0 0L64 0L64 64L0 64Z" fill="white"/><path d="M38.5 59.5L41.5 48.5L56.5 33.5L64 41L49 56Z" fill="black"/></mask></defs>
+  <path d="M22 40L22 52Q30 57 38 52L38 40Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round" mask="url(#pen-cut)"/>
+  <path d="M30 5A15 18 0 0 1 45 23A15 18 0 0 1 30 41A15 18 0 0 1 15 23A15 18 0 0 1 30 5Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round" mask="url(#pen-cut)"/>
+  <path d="M15.4 20C16 10 22 5 30 5C38 5 44 10 44.6 20C40 15 35 13 30 13C25 13 19 15 15.4 20Z" fill="#8e9faf" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round" mask="url(#pen-cut)"/>
+  <path d="M42 58L44.2 50.2L56.5 37.9L62.1 43.5L49.8 55.8Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44.2 50.2L49.8 55.8" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

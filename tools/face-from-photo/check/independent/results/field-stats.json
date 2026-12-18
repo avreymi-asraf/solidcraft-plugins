@@ -1,0 +1,487 @@
+{
+ "photos": 33,
+ "people": 22,
+ "pairs": [
+  "aoc",
+  "frost",
+  "gallego",
+  "grassley",
+  "harris",
+  "kelly",
+  "melvin",
+  "pettit",
+  "rubio",
+  "wakata",
+  "watkins"
+ ],
+ "fields": {
+  "face_length": {
+   "out": {
+    "within": 4.05,
+    "between": 8.09,
+    "ratio": 0.5,
+    "ratio_90ci": [
+     0.34,
+     0.68
+    ]
+   },
+   "raw": {
+    "within": 3.08,
+    "between": 6.15,
+    "ratio": 0.5,
+    "ratio_90ci": [
+     0.34,
+     0.67
+    ]
+   }
+  },
+  "forehead_width": {
+   "out": {
+    "within": 1.41,
+    "between": 3.0,
+    "ratio": 0.47,
+    "ratio_90ci": [
+     0.29,
+     0.69
+    ]
+   },
+   "raw": {
+    "within": 1.41,
+    "between": 3.0,
+    "ratio": 0.47,
+    "ratio_90ci": [
+     0.29,
+     0.69
+    ]
+   }
+  },
+  "cheek_width": {
+   "out": {
+    "within": 0.62,
+    "between": 1.62,
+    "ratio": 0.38,
+    "ratio_90ci": [
+     0.23,
+     0.56
+    ]
+   },
+   "raw": {
+    "within": 0.62,
+    "between": 1.63,
+    "ratio": 0.38,
+    "ratio_90ci": [
+     0.24,
+     0.57
+    ]
+   }
+  },
+  "jaw_width": {
+   "out": {
+    "within": 0.83,
+    "between": 2.8,
+    "ratio": 0.3,
+    "ratio_90ci": [
+     0.17,
+     0.45
+    ]
+   },
+   "raw": {
+    "within": 0.83,
+    "between": 2.81,
+    "ratio": 0.3,
+    "ratio_90ci": [
+     0.17,
+     0.45
+    ]
+   }
+  },
+  "chin_width": {
+   "out": {
+    "within": 2.12,
+    "between": 5.43,
+    "ratio": 0.39,
+    "ratio_90ci": [
+     0.27,
+     0.56
+    ]
+   },
+   "raw": {
+    "within": 2.12,
+    "between": 5.41,
+    "ratio": 0.39,
+    "ratio_90ci": [
+     0.27,
+     0.57
+    ]
+   }
+  },
+  "nose_length": {
+   "out": {
+    "within": 1.69,
+    "between": 4.03,
+    "ratio": 0.42,
+    "ratio_90ci": [
+     0.24,
+     0.73
+    ]
+   },
+   "raw": {
+    "within": 1.69,
+    "between": 4.03,
+    "ratio": 0.42,
+    "ratio_90ci": [
+     0.25,
+     0.73
+    ]
+   }
+  },
+  "nose_width": {
+   "out": {
+    "within": 2.9,
+    "between": 6.66,
+    "ratio": 0.44,
+    "ratio_90ci": [
+     0.28,
+     0.67
+    ]
+   },
+   "raw": {
+    "within": 2.9,
+    "between": 6.66,
+    "ratio": 0.44,
+    "ratio_90ci": [
+     0.28,
+     0.67
+    ]
+   }
+  },
+  "nose_out": {
+   "out": {
+    "within": 1.89,
+    "between": 4.86,
+    "ratio": 0.39,
+    "ratio_90ci": [
+     0.23,
+     0.61
+    ]
+   },
+   "raw": {
+    "within": 1.89,
+    "between": 4.87,
+    "ratio": 0.39,
+    "ratio_90ci": [
+     0.23,
+     0.61
+    ]
+   }
+  },
+  "eye_gap": {
+   "out": {
+    "within": 3.19,
+    "between": 7.01,
+    "ratio": 0.46,
+    "ratio_90ci": [
+     0.3,
+     0.69
+    ]
+   },
+   "raw": {
+    "within": 2.27,
+    "between": 4.98,
+    "ratio": 0.46,
+    "ratio_90ci": [
+     0.3,
+     0.69
+    ]
+   }
+  },
+  "eye_size": {
+   "out": {
+    "within": 2.97,
+    "between": 7.12,
+    "ratio": 0.42,
+    "ratio_90ci": [
+     0.25,
+     0.68
+    ]
+   },
+   "raw": {
+    "within": 2.96,
+    "between": 7.11,
+    "ratio": 0.42,
+    "ratio_90ci": [
+     0.25,
+     0.68
+    ]
+   }
+  },
+  "eye_open": {
+   "out": {
+    "within": 16.01,
+    "between": 30.69,
+    "ratio": 0.52,
+    "ratio_90ci": [
+     0.29,
+     0.83
+    ]
+   },
+   "raw": {
+    "within": 13.05,
+    "between": 23.9,
+    "ratio": 0.55,
+    "ratio_90ci": [
+     0.31,
+     0.84
+    ]
+   }
+  },
+  "eye_tilt": {
+   "out": {
+    "within": 2.69,
+    "between": 3.77,
+    "ratio": 0.71,
+    "ratio_90ci": [
+     0.47,
+     1.05
+    ]
+   },
+   "raw": {
+    "within": 1.3,
+    "between": 1.82,
+    "ratio": 0.72,
+    "ratio_90ci": [
+     0.48,
+     1.05
+    ]
+   }
+  },
+  "brow_height": {
+   "out": {
+    "within": 7.66,
+    "between": 21.05,
+    "ratio": 0.36,
+    "ratio_90ci": [
+     0.26,
+     0.48
+    ]
+   },
+   "raw": {
+    "within": 5.88,
+    "between": 16.73,
+    "ratio": 0.35,
+    "ratio_90ci": [
+     0.25,
+     0.47
+    ]
+   }
+  },
+  "mouth_width": {
+   "out": {
+    "within": 7.05,
+    "between": 14.73,
+    "ratio": 0.48,
+    "ratio_90ci": [
+     0.23,
+     0.8
+    ]
+   },
+   "raw": {
+    "within": 5.5,
+    "between": 11.51,
+    "ratio": 0.48,
+    "ratio_90ci": [
+     0.23,
+     0.8
+    ]
+   }
+  },
+  "lips": {
+   "out": {
+    "within": 6.95,
+    "between": 21.9,
+    "ratio": 0.32,
+    "ratio_90ci": [
+     0.14,
+     0.55
+    ]
+   },
+   "raw": {
+    "within": 6.96,
+    "between": 21.91,
+    "ratio": 0.32,
+    "ratio_90ci": [
+     0.14,
+     0.55
+    ]
+   }
+  },
+  "chin_length": {
+   "out": {
+    "within": 2.64,
+    "between": 5.14,
+    "ratio": 0.51,
+    "ratio_90ci": [
+     0.31,
+     0.76
+    ]
+   },
+   "raw": {
+    "within": 1.78,
+    "between": 3.44,
+    "ratio": 0.52,
+    "ratio_90ci": [
+     0.31,
+     0.76
+    ]
+   }
+  },
+  "chin_out": {
+   "out": {
+    "within": 3.43,
+    "between": 6.07,
+    "ratio": 0.57,
+    "ratio_90ci": [
+     0.36,
+     0.86
+    ]
+   },
+   "raw": {
+    "within": 3.43,
+    "between": 6.07,
+    "ratio": 0.57,
+    "ratio_90ci": [
+     0.36,
+     0.86
+    ]
+   }
+  }
+ },
+ "appearance_same_person_agreement": {
+  "skin": "4/11",
+  "hair": "8/11",
+  "hair_color": "8/11",
+  "eye_color": "5/11"
+ },
+ "identification": {
+  "all 17 out": {
+   "ranks": [
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank1": 10,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 1.45,
+   "chance_mean_rank": 11.5
+  },
+  "all 17 raw": {
+   "ranks": [
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank1": 10,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 1.45,
+   "chance_mean_rank": 11.5
+  },
+  "good 7 out": {
+   "ranks": [
+    2,
+    14,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    4,
+    1
+   ],
+   "rank1": 5,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 2.91,
+   "chance_mean_rank": 11.5
+  },
+  "good 7 raw": {
+   "ranks": [
+    4,
+    14,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    4,
+    1
+   ],
+   "rank1": 5,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 3.09,
+   "chance_mean_rank": 11.5
+  },
+  "rough 6 out": {
+   "ranks": [
+    1,
+    3,
+    1,
+    1,
+    2,
+    4,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "rank1": 7,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 1.64,
+   "chance_mean_rank": 11.5
+  },
+  "rough 6 raw": {
+   "ranks": [
+    1,
+    3,
+    1,
+    1,
+    2,
+    4,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "rank1": 7,
+   "queries": 11,
+   "gallery": 22,
+   "mean_rank": 1.64,
+   "chance_mean_rank": 11.5
+  }
+ }
+}

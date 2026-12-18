@@ -1,0 +1,3119 @@
+[
+ {
+  "ms": 20922,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86404538,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 11
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 2.628,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2.628,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 18705.924,
+    "profile": {
+     "boolean_ms": 10030.109,
+     "other_ms": 8073.161,
+     "tessellate_ms": 602.654
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2165.02,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2165.02,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 20893.2 ms wall, 2236 spans (0 not kept for the trace)\nself time by category: solidcore 17102.9 ms (63.8%), doc 3004.6 ms (11.2%), kernel 2548.0 ms (9.5%), command 2315.5 ms (8.6%), feature 1504.5 ms (5.6%), sketch 339.0 ms (1.3%)\n    self ms    total ms    count     max ms  span\n   7833.812    7833.812        9   2716.638  solidcore SmApiBoolean\n   3146.672    3146.672        4   2117.552  solidcore mass_properties\n   2998.193   17624.569       88   3268.081  doc evaluate\n   2871.640    2871.640       19    567.647  solidcore check\n   1903.484    1903.484        1   1903.484  solidcore smlib_boolean_union_all\n   1842.853    2170.313        3   2165.009  command inspect.measure\n   1652.087    1680.008        2   1418.886  kernel loft_with_rails\n   1441.483    2105.005        3    726.957  feature DomeFeature\n    840.276     840.276       14    389.133  solidcore bounds\n    560.767     560.767       10    130.538  kernel mesh_plan\n    335.212     335.212       52     22.553  sketch profiles\n    328.580   18705.912        1  18705.912  command plugin.run\n    220.194     220.194        4    208.317  solidcore SmBrep::Transform\n    101.064     188.877       24     22.168  kernel smlib_to_native_ordered\n     99.443    2809.101        3   1139.891  command solid.dome\n     87.223      87.223       24     11.979  solidcore FlatFromBrep\n     82.742    8061.142        9   2750.799  kernel boolean\n     64.307    3267.482        4   2164.099  kernel measure\n     62.249      62.249       38     10.511  solidcore BrepFromFlat\n     62.242      62.242       15     22.316  solidcore smlib_extrude\n     41.888     602.660       10    140.798  kernel mesh\n     28.709    1710.626        2   1442.157  feature LoftFeature\n     26.402      26.402      101     12.798  solidcore smlib_history_tag\n     22.422      22.422        2     11.560  solidcore create_sphere\n     19.180      19.180       19      7.174  solidcore SmApiBrepCopy\n     16.788    2154.173        2   1819.025  command solid.loft\n     12.899   10086.022        9   2845.311  feature CombineFeature\n     10.512    3203.174        4   2136.767  kernel measure_mass\n      9.785     355.798       24     23.405  command sketch.spline.fit_point\n      8.614      85.453        5     29.211  feature ExtrudeFeature\n(54 more span names)\n",
+  "id": "add-defaults",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 25881,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-dQbfIV-bifQdL-bfVdVP-aVVVVV-101201-0w",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 20.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 12.0,
+      "chin_length": -12.0,
+      "chin_out": 10.0,
+      "chin_width": -26.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": -10.0,
+      "eye_open": -20.0,
+      "eye_size": 16.0,
+      "eye_tilt": 6.0,
+      "eyes": "dark",
+      "face_length": 16.0,
+      "forehead_width": -10.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 20.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 16.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 12.0,
+      "nose_out": 20.0,
+      "nose_width": 26.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93194606,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2621440,
+     "running_ms": 15
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.734,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.734,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 23319.189,
+    "profile": {
+     "boolean_ms": 10723.888,
+     "other_ms": 8961.63,
+     "tessellate_ms": 3633.671
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2505.142,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2505.142,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 102.373,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 25840.1 ms wall, 2240 spans (0 not kept for the trace)\nself time by category: solidcore 18837.7 ms (61.3%), kernel 5466.0 ms (17.8%), doc 3374.3 ms (11.0%), feature 2074.8 ms (6.8%), command 677.5 ms (2.2%), sketch 305.5 ms (1.0%)\n    self ms    total ms    count     max ms  span\n   8463.118    8463.118        9   3182.169  solidcore SmApiBoolean\n   3797.642    3797.642        4   2411.971  solidcore mass_properties\n   3417.089    3417.089       12   1621.793  kernel mesh_plan\n   3370.709   19009.668       88   4054.511  doc evaluate\n   3232.340    3232.340       19    693.612  solidcore check\n   1964.535    1964.535        1   1964.535  solidcore smlib_boolean_union_all\n   1959.276    2621.822        3   1350.621  feature DomeFeature\n   1458.894    1485.210        2   1048.596  kernel loft_with_rails\n    824.827     824.827       14    318.032  solidcore bounds\n    423.094   23319.147        1  23319.147  command plugin.run\n    301.784     301.784       52     30.923  sketch profiles\n    235.094     235.094        4    217.882  solidcore SmBrep::Transform\n    216.584    3633.678       12   1715.699  kernel mesh\n    201.517    6463.707        3   3217.724  command solid.dome\n    111.145     189.910       24     26.969  kernel smlib_to_native_ordered\n    110.220    3987.957        4   2504.541  kernel measure\n     95.296      95.296       38     36.649  solidcore BrepFromFlat\n     81.715    8673.003        9   3224.207  kernel boolean\n     78.213      78.213       24     11.147  solidcore FlatFromBrep\n     74.692      74.692       15     28.285  solidcore smlib_extrude\n     51.764      62.088        2     51.536  feature ScaleFeature\n     31.549    1518.507        2   1065.673  feature LoftFeature\n     29.221      29.221      101      9.118  solidcore smlib_history_tag\n     22.115      66.177        3     66.107  kernel union_apart\n     19.438      19.438        2     13.255  solidcore create_sphere\n     18.145      18.145       19      5.311  solidcore SmApiBrepCopy\n     17.999    3877.737        4   2468.101  kernel measure_mass\n     16.678   10778.522        9   3337.797  feature CombineFeature\n     16.297    2077.519        2   1519.803  command solid.loft\n      9.166     325.719       24     32.419  command sketch.spline.fit_point\n(54 more span names)\n",
+  "id": "add-face-code-and-a-field",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 61093,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#d0ad6a",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#d0ad6a",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#d0ad6a",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-514201-0Z",
+     "features": 71,
+     "folder": 72,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "stubble",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "blond",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 92860645,
+     "fuel_limit": 4000000000,
+     "host_calls": 126,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 17
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.175,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.175,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 57479.473,
+    "profile": {
+     "boolean_ms": 41008.835,
+     "other_ms": 12072.226,
+     "tessellate_ms": 4398.412
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 3472.851,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 3472.851,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 169.134,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 60986.8 ms wall, 3653 spans (0 not kept for the trace)\nself time by category: solidcore 59211.5 ms (80.4%), kernel 7777.7 ms (10.6%), doc 3663.7 ms (5.0%), feature 1755.4 ms (2.4%), command 613.4 ms (0.8%), sketch 598.3 ms (0.8%)\n    self ms    total ms    count     max ms  span\n  28756.114   28756.114       12  21425.082  solidcore SmApiBoolean\n  11438.218   11438.218        1  11438.218  solidcore smlib_boolean_union_all\n   8677.703    8677.703        8   3342.856  solidcore mass_properties\n   8504.119    8504.119       26   3073.060  solidcore check\n   4231.905    4231.905       16   3635.786  kernel mesh_plan\n   3649.128   56177.399      116  27011.869  doc evaluate\n   2364.454    2724.070        3   1765.080  kernel loft_with_rails\n   1551.401    2071.928        4    604.427  feature DomeFeature\n    864.223     864.223       22    165.423  solidcore bounds\n    592.127     592.127       78     34.442  sketch profiles\n    439.400   57479.458        1  57479.458  command plugin.run\n    313.228     313.228        1    313.228  solidcore smlib_loft\n    269.339   11766.258        1  11766.258  kernel union_all\n    265.299     422.127       28     80.390  kernel smlib_to_native_ordered\n    253.069     253.069        3    235.465  solidcore SmBrep::Transform\n    218.780    7552.764        8   3472.218  kernel measure\n    166.508    4398.420       16   3751.474  kernel mesh\n    156.083     156.083       28     26.528  solidcore FlatFromBrep\n    154.944   29168.438       12  21545.304  kernel boolean\n    118.083     118.083       46     27.168  solidcore BrepFromFlat\n     91.749    2766.381        4    979.715  command solid.dome\n     87.702   46562.418       12  27010.348  feature CombineFeature\n     73.542      73.542       21     18.137  solidcore smlib_extrude\n     63.015    2789.968        3   1797.672  feature LoftFeature\n     47.210    8829.830       11   3417.458  kernel measure_mass\n     34.132    3391.876        3   2125.606  command solid.loft\n     24.004      24.004      117      3.724  solidcore smlib_history_tag\n     23.899     117.457        7     34.411  feature ExtrudeFeature\n     22.344      22.344       26      8.916  solidcore SmApiBrepCopy\n     19.774     618.110       78     34.847  feature Sketch\n(53 more span names)\n",
+  "id": "add-long-hair-stubble",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 28053,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#e8bf9f",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#9c4422",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#9c4422",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#9c4422",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-625101-0N",
+     "features": 70,
+     "folder": 71,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "mustache",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "bun",
+      "hair_color": "red",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "light"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 89554353,
+     "fuel_limit": 4000000000,
+     "host_calls": 118,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 12
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.796,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.796,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 25174.066,
+    "profile": {
+     "boolean_ms": 14301.506,
+     "other_ms": 10186.229,
+     "tessellate_ms": 686.331
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2828.992,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2828.992,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 144.012,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 28019.9 ms wall, 3327 spans (0 not kept for the trace)\nself time by category: solidcore 24264.5 ms (70.7%), doc 4564.3 ms (13.3%), kernel 2788.5 ms (8.1%), feature 1763.5 ms (5.1%), command 553.9 ms (1.6%), sketch 378.4 ms (1.1%)\n    self ms    total ms    count     max ms  span\n  11532.221   11532.221       12   4987.478  solidcore SmApiBoolean\n   4561.412   23934.769      108   6408.224  doc evaluate\n   4406.319    4406.319       26   1257.919  solidcore check\n   4361.369    4361.369        5   2746.594  solidcore mass_properties\n   2378.141    2378.141        1   2378.141  solidcore smlib_boolean_union_all\n   1669.523    2285.214        3    969.412  feature DomeFeature\n   1641.051    1826.131        3   1268.328  kernel loft_with_rails\n    858.277     858.277       18    371.762  solidcore bounds\n    643.313     643.313       10    189.619  kernel mesh_plan\n    373.510     373.510       64     30.761  sketch profiles\n    372.882   25174.056        1  25174.056  command plugin.run\n    216.888     216.888        5    195.902  solidcore SmBrep::Transform\n    152.480     261.163       32     37.290  kernel smlib_to_native_ordered\n    150.846     150.846        1    150.846  solidcore smlib_loft\n    126.009    4556.455        5   2828.540  kernel measure\n    113.321    3091.517        3   1139.260  command solid.dome\n    110.649   11835.753       12   5052.248  kernel boolean\n    107.982     107.982       32     17.066  solidcore FlatFromBrep\n     82.376      82.376       48     17.893  solidcore BrepFromFlat\n     79.259      79.259       21     18.348  solidcore smlib_extrude\n     48.086    1876.367        3   1291.874  feature LoftFeature\n     43.019     686.337       10    199.015  kernel mesh\n     30.890      30.890      128      4.219  solidcore smlib_history_tag\n     25.664      25.664        3     12.350  solidcore create_sphere\n     23.478      23.478       26      5.604  solidcore SmApiBrepCopy\n     20.150    2475.238        3   1682.174  command solid.loft\n     17.107     405.955       29     32.174  command sketch.spline.fit_point\n     16.601      61.357        3     61.300  kernel union_apart\n     16.035     394.452       64     31.154  feature Sketch\n     11.739    2404.408        1   2404.408  kernel union_all\n(55 more span names)\n",
+  "id": "add-bun-mustache",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 20525,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#f3d9c6",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      },
+      {
+       "body": "Head 1 lips",
+       "color": "#d0867a",
+       "part": "lips"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-401001-12",
+     "features": 55,
+     "folder": 56,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "medium",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "natural",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "porcelain"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86663286,
+     "fuel_limit": 4000000000,
+     "host_calls": 98,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 10
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.717,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.717,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 18301.853,
+    "profile": {
+     "boolean_ms": 10225.927,
+     "other_ms": 7574.071,
+     "tessellate_ms": 501.855
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2130.796,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2130.796,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 159.106,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 20448.4 ms wall, 2617 spans (0 not kept for the trace)\nself time by category: solidcore 17556.9 ms (69.5%), doc 3266.2 ms (12.9%), kernel 2528.7 ms (10.0%), feature 1211.7 ms (4.8%), command 423.7 ms (1.7%), sketch 265.6 ms (1.1%)\n    self ms    total ms    count     max ms  span\n   9894.821    9894.821       11   2971.419  solidcore SmApiBoolean\n   3447.203    3447.203        5   2051.408  solidcore mass_properties\n   3263.727   17376.975       88   3634.230  doc evaluate\n   3158.713    3158.713       21    531.644  solidcore check\n   1637.552    1665.346        2   1482.610  kernel loft_with_rails\n   1146.176    1447.780        3    661.204  feature DomeFeature\n    506.210     506.210       16    156.643  solidcore bounds\n    462.679     462.679       13     88.024  kernel mesh_plan\n    319.256   18301.842        1  18301.842  command plugin.run\n    266.454     266.454        3    258.694  solidcore SmBrep::Transform\n    254.255     254.255       54     14.973  sketch profiles\n    123.383    3641.110        5   2130.182  kernel measure\n    116.616     202.379       25     35.023  kernel smlib_to_native_ordered\n    112.243   10172.805       11   3011.360  kernel boolean\n     85.172      85.172       25     15.775  solidcore FlatFromBrep\n     84.669      84.669       21     29.923  solidcore smlib_extrude\n     68.115      68.115       40     15.365  solidcore BrepFromFlat\n     59.682    2011.089        3    717.541  command solid.dome\n     39.181     501.865       13     92.149  kernel mesh\n     28.156    1695.153        2   1505.444  feature LoftFeature\n     27.124      27.124       97      6.348  solidcore smlib_history_tag\n     15.367    2090.618        2   1848.360  command solid.loft\n     15.266     117.706        7     39.748  feature ExtrudeFeature\n     11.274    3517.727        5   2084.209  kernel measure_mass\n     11.043      11.043       54      8.096  sketch solve\n      9.126       9.126       21      2.471  solidcore SmApiBrepCopy\n      8.887   10263.232       10   3094.030  feature CombineFeature\n      8.721     272.662       25     15.640  command sketch.spline.fit_point\n      6.851      98.151        7     32.540  kernel extrude_whole_sides\n      6.391     272.003       54     15.137  feature Sketch\n(50 more span names)\n",
+  "id": "add-medium-hair-natural-lips",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 27307,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVk-VVVVVV-VVzVVV-Vpzuku-101201-0f",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 108.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        28.69565
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "45 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 30.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 60.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 40.0,
+      "ears_out": 60.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 50.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 50.0,
+      "neck_width": 30.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 30.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 19.993518,
+      "head_height_mm": 30.0,
+      "with_neck_mm": 43.695652
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86430812,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 13
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.197,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.197,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 24784.485,
+    "profile": {
+     "boolean_ms": 11408.16,
+     "other_ms": 10235.78,
+     "tessellate_ms": 3140.545
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2435.725,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2435.725,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 14999.33,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 27242.3 ms wall, 2238 spans (0 not kept for the trace)\nself time by category: solidcore 20041.3 ms (62.0%), kernel 5409.8 ms (16.7%), doc 3428.5 ms (10.6%), feature 2375.3 ms (7.4%), command 655.0 ms (2.0%), sketch 390.2 ms (1.2%)\n    self ms    total ms    count     max ms  span\n   8807.423    8807.423        9   3360.649  solidcore SmApiBoolean\n   3914.208    3914.208        4   2357.400  solidcore mass_properties\n   3426.296   20991.533       88   4122.596  doc evaluate\n   3319.439    3319.439       19    620.958  solidcore check\n   2979.529    2979.529       11   2221.106  kernel mesh_plan\n   2292.860    3281.863        3   1554.759  feature DomeFeature\n   2237.301    2237.301        1   2237.301  solidcore smlib_boolean_union_all\n   1827.786    1871.746        2   1605.986  kernel loft_with_rails\n   1093.840    1093.840       14    475.745  solidcore bounds\n    441.269   24784.451        1  24784.451  command plugin.run\n    385.721     385.721       52     30.835  sketch profiles\n    356.842     356.842        4    344.138  solidcore SmBrep::Transform\n    161.019    3140.552       11   2339.814  kernel mesh\n    155.088    6579.537        3   3535.677  command solid.dome\n    123.122    9089.632        9   3424.722  kernel boolean\n    122.751     243.847       24     37.351  kernel smlib_to_native_ordered\n    120.539     120.539       24     23.036  solidcore FlatFromBrep\n    118.801    4103.383        4   2435.086  kernel measure\n     79.654      79.654       38     14.821  solidcore BrepFromFlat\n     62.262      62.262       15     25.394  solidcore smlib_extrude\n     35.643    1909.080        2   1634.532  feature LoftFeature\n     25.822    2277.385        1   2277.385  kernel union_all\n     19.737   11452.826        9   3496.170  feature CombineFeature\n     18.983    3984.581        4   2394.007  kernel measure_mass\n     18.185      18.185      101      6.362  solidcore smlib_history_tag\n     17.484    2475.457        2   2087.977  command solid.loft\n     14.009      14.009        2      7.857  solidcore create_sphere\n     11.765     402.027       52     31.205  feature Sketch\n     11.607    1105.461       13    485.056  kernel exact_bounds\n     11.251      11.251       19      2.818  solidcore SmApiBrepCopy\n(54 more span names)\n",
+  "id": "add-every-shape-field-high",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 25279,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-ZVVbVV-ZaVSVV-VVVVbV-YVVVVV-201201-0G",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 6.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 2.0,
+      "eye_color": "brown",
+      "eye_gap": -6.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 8.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 12.0,
+      "lips": 12.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 8.0,
+      "nose_out": 0.0,
+      "nose_width": 10.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 88308108,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 20
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.795,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.795,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 21924.686,
+    "profile": {
+     "boolean_ms": 11208.1,
+     "other_ms": 10232.805,
+     "tessellate_ms": 483.781
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 3271.29,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 3271.29,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 111.222,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 25213.5 ms wall, 2236 spans (0 not kept for the trace)\nself time by category: solidcore 21222.9 ms (67.5%), doc 3879.3 ms (12.3%), kernel 3548.6 ms (11.3%), feature 1579.5 ms (5.0%), command 795.1 ms (2.5%), sketch 410.6 ms (1.3%)\n    self ms    total ms    count     max ms  span\n   8630.381    8630.381        9   2949.151  solidcore SmApiBoolean\n   5339.629    5339.629        4   3165.658  solidcore mass_properties\n   3874.043   20644.658       88   3725.300  doc evaluate\n   3750.248    3750.248       19    720.072  solidcore check\n   2564.003    2591.346        2   2411.606  kernel loft_with_rails\n   2269.351    2269.351        1   2269.351  solidcore smlib_boolean_union_all\n   1498.629    1992.462        3    803.468  feature DomeFeature\n    638.282     638.282       14    220.565  solidcore bounds\n    633.576   21924.671        1  21924.671  command plugin.run\n    449.776     449.776       10    143.114  kernel mesh_plan\n    402.259     402.259       52     40.955  sketch profiles\n    315.163     315.163        4    297.541  solidcore SmBrep::Transform\n    234.106    5652.474        4   3270.811  kernel measure\n    107.594     186.355       24     24.137  kernel smlib_to_native_ordered\n    101.830    8857.657        9   2997.875  kernel boolean\n     87.879      87.879       38     28.079  solidcore BrepFromFlat\n     80.494    2559.230        3    998.659  command solid.dome\n     78.262      78.262       24     14.051  solidcore FlatFromBrep\n     52.254      52.254       15     15.189  solidcore smlib_extrude\n     47.904    3147.834        2   2836.732  command solid.loft\n     35.164    2628.559        2   2442.558  feature LoftFeature\n     34.006     483.785       10    156.477  kernel mesh\n     21.028      21.028      101      7.299  solidcore smlib_history_tag\n     20.344     430.954       52     45.476  feature Sketch\n     17.364      17.364       19      9.203  solidcore SmApiBrepCopy\n     17.295    5418.367        4   3211.123  kernel measure_mass\n     13.258      13.258        2      7.420  solidcore create_sphere\n     10.591      68.040        5     21.628  kernel extrude_whole_sides\n     10.105     450.156       24     46.082  command sketch.spline.fit_point\n      9.949   11245.130        9   3089.537  feature CombineFeature\n(54 more span names)\n",
+  "id": "add-mixed-face-emphasis-2",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 21548,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-kVVVVV-VVuVVV-VVVVVV-VVVVVV-201201-0V",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 0.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 30.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 50.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86403931,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 10
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.17,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.17,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 18368.322,
+    "profile": {
+     "boolean_ms": 9989.998,
+     "other_ms": 7891.572,
+     "tessellate_ms": 486.752
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 3126.201,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 3126.201,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 21504.4 ms wall, 2236 spans (0 not kept for the trace)\nself time by category: solidcore 18194.3 ms (70.2%), doc 3210.6 ms (12.4%), kernel 2364.9 ms (9.1%), feature 1350.6 ms (5.2%), command 528.0 ms (2.0%), sketch 261.5 ms (1.0%)\n    self ms    total ms    count     max ms  span\n   7467.105    7467.105        9   2508.015  solidcore SmApiBoolean\n   4119.506    4119.506        4   3052.830  solidcore mass_properties\n   3208.478   17353.382       88   2985.305  doc evaluate\n   3114.489    3114.489       19    699.112  solidcore check\n   2259.277    2259.277        1   2259.277  solidcore smlib_boolean_union_all\n   1518.032    1543.795        2   1339.605  kernel loft_with_rails\n   1294.624    1918.823        3    662.194  feature DomeFeature\n    778.119     778.119       14    420.928  solidcore bounds\n    446.714     446.714       10     84.120  kernel mesh_plan\n    399.008   18368.305        1  18368.305  command plugin.run\n    258.385     258.385       52     13.967  sketch profiles\n    231.369     231.369        4    209.135  solidcore SmBrep::Transform\n    110.260     185.703       24     24.698  kernel smlib_to_native_ordered\n     93.971    4276.253        4   3125.753  kernel measure\n     84.569    2491.966        3    997.128  command solid.dome\n     74.925      74.925       24     11.878  solidcore FlatFromBrep\n     70.521    7660.400        9   2541.234  kernel boolean\n     54.919      54.919       38      6.985  solidcore BrepFromFlat\n     46.023      46.023       15     18.154  solidcore smlib_extrude\n     40.038     486.757       10     89.491  kernel mesh\n     29.258      53.418        3     53.348  kernel union_apart\n     27.714    1573.257        2   1361.883  feature LoftFeature\n     19.283    4182.282        4   3085.004  kernel measure_mass\n     17.318      17.318      101      2.736  solidcore smlib_history_tag\n     16.393    2127.826        2   1826.128  command solid.loft\n     14.996      14.996        2     11.009  solidcore create_sphere\n     11.960   10023.106        9   2615.776  feature CombineFeature\n      9.769     269.779       24     14.955  command sketch.spline.fit_point\n      9.552       9.552       19      2.479  solidcore SmApiBrepCopy\n      9.144     294.815       17    212.634  kernel transform_matrix\n(54 more span names)\n",
+  "id": "add-emphasis-0",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 17,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.714,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.714,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 4.94,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 4.94,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be of type number",
+  "profile": "profile: 7.0 ms wall, 5 spans (0 not kept for the trace)\nself time by category: command 5.2 ms (95.2%), doc 0.3 ms (4.8%)\n    self ms    total ms    count     max ms  span\n      4.920       4.925        1      4.925  command plugin.run\n      0.251       0.265        1      0.265  command inspect.measure\n      0.242       0.242        1      0.242  doc evaluate\n      0.019       0.019        2      0.014  doc release\nerror: step 2 (plugin.run): Head: must be of type number\n",
+  "id": "refuse-size-as-text",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 39978,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 2 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 2 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 2 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 2 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-701201-0e",
+     "features": 52,
+     "folder": 110,
+     "head": "Head 2",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        11.9,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head2_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 2",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head2_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "afro",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93596710,
+     "fuel_limit": 4000000000,
+     "host_calls": 93,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 12
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 20803.851,
+    "profile": {
+     "boolean_ms": 11513.682,
+     "other_ms": 8618.614,
+     "tessellate_ms": 671.555
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 2306.76,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2306.76,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 14540.746,
+    "profile": {
+     "boolean_ms": 7593.057,
+     "other_ms": 6314.662,
+     "tessellate_ms": 633.028
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 2259.387,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2259.387,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 8,
+   "volume": 352.936,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 39936.0 ms wall, 5860 spans (0 not kept for the trace)\nself time by category: solidcore 33326.5 ms (65.5%), doc 5943.0 ms (11.7%), kernel 5268.8 ms (10.4%), command 2983.4 ms (5.9%), feature 2939.3 ms (5.8%), sketch 430.8 ms (0.8%)\n    self ms    total ms    count     max ms  span\n  16000.626   16000.626       19   2635.170  solidcore SmApiBoolean\n   6978.696    6978.696        8   2232.974  solidcore mass_properties\n   5935.428   33074.343      171   3363.694  doc evaluate\n   5648.606    5648.606       37    580.753  solidcore check\n   3161.459    3214.757        4   1363.897  kernel loft_with_rails\n   2797.095    3570.527        6    788.749  feature DomeFeature\n   2550.420    2550.420        1   2550.420  solidcore smlib_boolean_union_all\n   2025.493    4572.279        3   2306.748  command inspect.measure\n   1213.146    1213.146       28    412.274  solidcore bounds\n   1174.431    1174.431       24    191.751  kernel mesh_plan\n    695.841   35344.164        2  20803.451  command plugin.run\n    423.792     423.792      104     30.862  sketch profiles\n    360.691     360.691        7    308.303  solidcore SmBrep::Transform\n    252.131    7680.625        8   2305.798  kernel measure\n    206.108     372.058       46     31.967  kernel smlib_to_native_ordered\n    204.709     204.709       77     36.166  solidcore BrepFromFlat\n    193.623   16458.978       19   2689.243  kernel boolean\n    164.708     164.708       46     18.514  solidcore FlatFromBrep\n    158.384    5038.049        6   1265.915  command solid.dome\n    130.153    1304.594       24    198.066  kernel mesh\n     99.117      99.117       30     20.136  solidcore smlib_extrude\n     66.865    3285.162        4   1392.706  feature LoftFeature\n     39.292      39.292      190      6.378  solidcore smlib_history_tag\n     35.645    7428.494        8   2282.538  kernel measure_mass\n     34.975    1249.749       38    412.282  kernel exact_bounds\n     34.957     465.880      104     31.373  feature Sketch\n     30.582    4100.876        4   1700.667  command solid.loft\n     29.097      29.097       37      6.293  solidcore SmApiBrepCopy\n     21.426     475.818       34    311.993  kernel transform_matrix\n     21.414     472.749       48     32.980  command sketch.spline.fit_point\n(54 more span names)\n",
+  "id": "add-second-head",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 24933,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 58,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 72.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        16.08696
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "30 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 20.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 13.329012,
+      "head_height_mm": 20.0,
+      "with_neck_mm": 26.086957
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86628221,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 10
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "solid.box",
+    "index": 0,
+    "ms": 9.551,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 9.551,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 1.665,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.665,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 22037.059,
+    "profile": {
+     "boolean_ms": 13793.546,
+     "other_ms": 7773.788,
+     "tessellate_ms": 469.725
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 2807.704,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2807.704,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8000.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 11429.308,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 24870.6 ms wall, 2664 spans (0 not kept for the trace)\nself time by category: solidcore 21948.1 ms (69.2%), doc 2933.5 ms (9.2%), command 2639.1 ms (8.3%), kernel 2377.1 ms (7.5%), feature 1577.6 ms (5.0%), sketch 257.7 ms (0.8%)\n    self ms    total ms    count     max ms  span\n  11526.082   11526.082        9   5712.370  solidcore SmApiBoolean\n   4345.411    4345.411        5   2751.673  solidcore mass_properties\n   2928.976   21089.479       89   6403.342  doc evaluate\n   2822.756    2822.756       20    544.878  solidcore check\n   2156.454    2811.609        3   2807.693  command inspect.measure\n   1934.848    1934.848        1   1934.848  solidcore smlib_boolean_union_all\n   1493.973    1523.069        2   1340.903  kernel loft_with_rails\n   1481.711    1979.098        3    785.980  feature DomeFeature\n    655.823     655.823       15    298.091  solidcore bounds\n    424.919     424.919       11     98.608  kernel mesh_plan\n    358.892   22037.048        1  22037.048  command plugin.run\n    353.283     353.283        4    338.361  solidcore SmBrep::Transform\n    254.469     254.469       52     17.844  sketch profiles\n    130.430    4536.084        5   2805.498  kernel measure\n    106.495   11783.170        9   5764.330  kernel boolean\n    101.655     202.511       25     28.455  kernel smlib_to_native_ordered\n    100.367     100.367       25     22.632  solidcore FlatFromBrep\n     85.856      85.856       18     26.840  solidcore smlib_extrude\n     80.282    2530.894        3    873.359  command solid.dome\n     63.034      63.034       39     15.135  solidcore BrepFromFlat\n     44.806     469.730       11    111.087  kernel mesh\n     32.466    1557.185        2   1368.472  feature LoftFeature\n     32.248      41.622        2     34.727  feature ScaleFeature\n     28.079      28.079      101      9.763  solidcore smlib_history_tag\n     22.019      59.027        3     58.968  kernel union_apart\n     19.597    4405.654        5   2779.207  kernel measure_mass\n     17.656      17.656       20      6.184  solidcore SmApiBrepCopy\n     15.963    1996.844        2   1744.413  command solid.loft\n     10.292   13827.706        9   5848.646  feature CombineFeature\n      9.618     119.826        5     41.455  feature ExtrudeFeature\n(58 more span names)\n",
+  "id": "add-next-to-own-work",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 47612,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#3a271b",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-551201-0w",
+     "features": 70,
+     "folder": 128,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "full",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 96968010,
+     "fuel_limit": 4000000000,
+     "host_calls": 128,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 16
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 18792.686,
+    "profile": {
+     "boolean_ms": 11456.209,
+     "other_ms": 6923.667,
+     "tessellate_ms": 412.81
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 2442.531,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2442.531,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 24376.665,
+    "profile": {
+     "boolean_ms": 14509.523,
+     "other_ms": 9150.627,
+     "tessellate_ms": 716.515
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 1930.616,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1930.616,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 174.061,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 47568.2 ms wall, 6300 spans (0 not kept for the trace)\nself time by category: solidcore 40943.2 ms (71.6%), doc 6745.7 ms (11.8%), kernel 5216.7 ms (9.1%), feature 2722.6 ms (4.8%), command 1013.8 ms (1.8%), sketch 531.9 ms (0.9%)\n    self ms    total ms    count     max ms  span\n  23468.117   23468.117       24   7011.772  solidcore SmApiBoolean\n   6919.283    6919.283        9   2373.938  solidcore mass_properties\n   6734.452   41127.852      205   8485.347  doc evaluate\n   6540.940    6540.940       46   1356.040  solidcore check\n   3260.135    3559.097        6   1244.498  kernel loft_with_rails\n   2542.227    3342.738       10    594.783  feature DomeFeature\n   1897.498    1897.498        1   1897.498  solidcore smlib_boolean_union_all\n   1032.762    1032.762       30    104.665  kernel mesh_plan\n   1023.125    1023.125       35    375.544  solidcore bounds\n    709.583   43168.887        2  24376.647  command plugin.run\n    520.022     520.022      130     22.497  sketch profiles\n    309.473     309.473        7    259.175  solidcore SmBrep::Transform\n    269.010    7306.007        9   2442.064  kernel measure\n    252.341     441.551       56     43.192  kernel smlib_to_native_ordered\n    231.424     231.424        1    231.424  solidcore smlib_loft\n    208.951   24003.976       24   7075.058  kernel boolean\n    188.005    4445.122        7    897.933  command solid.dome\n    187.989     187.989       56     15.781  solidcore FlatFromBrep\n    152.154     152.154       92     24.155  solidcore BrepFromFlat\n    116.752     116.752       36     16.562  solidcore smlib_extrude\n     96.564    1129.337       31    109.249  kernel mesh\n     87.331    3651.139        6   1276.708  feature LoftFeature\n     39.471    4345.842        5   1528.817  command solid.loft\n     39.337      39.337      225      6.261  solidcore smlib_history_tag\n     36.101   26112.389       29   7095.028  feature CombineFeature\n     27.146     583.165       60     26.783  command sketch.spline.fit_point\n     27.114      27.114       46      4.664  solidcore SmApiBrepCopy\n     26.420     558.417      155     22.936  feature Sketch\n     26.201    7036.997        9   2397.222  kernel measure_mass\n     16.619     154.400       12     18.492  kernel extrude_whole_sides\n(59 more span names)\n",
+  "id": "edit-hair-and-beard",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 66465,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 2 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 2 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 2 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 2 eye whites",
+       "color": "#f2efe8",
+       "part": "eye whites"
+      },
+      {
+       "body": "Head 2 irises",
+       "color": "#5b3a1e",
+       "part": "irises"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-101211-0h",
+     "features": 61,
+     "folder": 177,
+     "head": "Head 2",
+     "look": {
+      "camera": {
+       "distance": 72.0,
+       "pitch": 0.12,
+       "target": [
+        34.0,
+        0,
+        16.08696
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "30 mm",
+        "name": "Head2_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 2",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head2_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "whites",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 20.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 13.329012,
+      "head_height_mm": 20.0,
+      "with_neck_mm": 26.086957
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 98782541,
+     "fuel_limit": 4000000000,
+     "host_calls": 107,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2883584,
+     "running_ms": 14
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 17837.031,
+    "profile": {
+     "boolean_ms": 9815.91,
+     "other_ms": 7579.0,
+     "tessellate_ms": 442.12
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 15135.931,
+    "profile": {
+     "boolean_ms": 8305.871,
+     "other_ms": 6055.805,
+     "tessellate_ms": 774.255
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 4218.686,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 4218.686,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 25420.667,
+    "profile": {
+     "boolean_ms": 17969.129,
+     "other_ms": 6697.188,
+     "tessellate_ms": 754.351
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 3782.26,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 3782.26,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 8,
+   "volume": 284.869,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 9,
+   "volume": 3361.891,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 66419.7 ms wall, 11432 spans (0 not kept for the trace)\nself time by category: solidcore 64068.9 ms (71.3%), doc 7533.5 ms (8.4%), kernel 7371.4 ms (8.2%), command 6468.3 ms (7.2%), feature 4003.8 ms (4.5%), sketch 366.8 ms (0.4%)\n    self ms    total ms    count     max ms  span\n  29289.485   29289.485       36   4140.902  solidcore SmApiBoolean\n  15888.232   15888.232       13   4186.881  solidcore mass_properties\n   7511.598   55220.506      272   8509.628  doc evaluate\n   7160.338    7160.338       65    843.183  solidcore check\n   5937.303    5937.303        3   2423.319  solidcore smlib_boolean_union_all\n   5038.309    8001.546        3   4218.674  command inspect.measure\n   4095.513    4157.440        7   1317.437  kernel loft_with_rails\n   3688.506    5084.233       12   1239.846  feature DomeFeature\n   3146.886    3146.886       47    591.999  solidcore bounds\n   1788.460    1788.460       45    152.824  kernel mesh_plan\n   1740.932    1740.932       14    695.687  solidcore SmBrep::Transform\n   1016.509   58393.100        3  25420.648  command plugin.run\n    439.094   18244.622       13   4217.980  kernel measure\n    356.730     356.730      156     18.472  sketch profiles\n    323.681   30030.447       36   4180.101  kernel boolean\n    303.799     593.193       86     35.261  kernel smlib_to_native_ordered\n    299.413     299.413      142     23.140  solidcore BrepFromFlat\n    287.349     287.349       86     22.463  solidcore FlatFromBrep\n    242.588    6886.640        9   1508.841  command solid.dome\n    182.265    1970.743       45    160.775  kernel mesh\n    140.534     140.534       48     17.035  solidcore smlib_extrude\n    112.844    4275.883        7   1343.157  feature LoftFeature\n     85.359      85.359      374     13.892  solidcore smlib_history_tag\n     79.000   17805.528       13   4186.898  kernel measure_mass\n     56.375    3287.662       75    601.474  kernel exact_bounds\n     56.307     169.768        8     55.884  feature ScaleFeature\n     49.079    4921.505        6   1640.132  command solid.loft\n     41.671   36252.467       39   7960.914  feature CombineFeature\n     40.978      40.978        6     10.454  solidcore create_sphere\n     38.019     405.024      181     18.775  feature Sketch\n(62 more span names)\n",
+  "id": "edit-no-head-named-takes-the-newest",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 38080,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 114,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 43.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        9.65217
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "18 mm",
+        "name": "FigureHead"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "FigureHead"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 12.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 7.997407,
+      "head_height_mm": 12.0,
+      "with_neck_mm": 15.652174
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 90627439,
+     "fuel_limit": 4000000000,
+     "host_calls": 101,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 10
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 20217.645,
+    "profile": {
+     "boolean_ms": 11345.751,
+     "other_ms": 8285.533,
+     "tessellate_ms": 586.361
+    }
+   },
+   {
+    "command": "parameters.rename",
+    "index": 1,
+    "ms": 1.953,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.953,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 2111.947,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2111.947,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 13643.581,
+    "profile": {
+     "boolean_ms": 8233.774,
+     "other_ms": 4871.649,
+     "tessellate_ms": 538.158
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 2045.763,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2045.763,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 740.73,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 38033.0 ms wall, 5014 spans (0 not kept for the trace)\nself time by category: solidcore 31267.9 ms (69.8%), kernel 5102.6 ms (11.4%), doc 4609.1 ms (10.3%), feature 2513.1 ms (5.6%), command 948.7 ms (2.1%), sketch 366.1 ms (0.8%)\n    self ms    total ms    count     max ms  span\n  14903.541   14903.541       21   2623.790  solidcore SmApiBoolean\n   6078.939    6078.939        8   2059.590  solidcore mass_properties\n   4602.684   31909.275      179   3190.195  doc evaluate\n   4460.289    4460.289       42    568.349  solidcore check\n   4233.166    4233.166        2   2656.019  solidcore smlib_boolean_union_all\n   3452.564    3512.309        5   1871.003  kernel loft_with_rails\n   2357.586    2945.529        9    628.807  feature DomeFeature\n   1014.172    1014.172       26    161.849  kernel mesh_plan\n    734.855     734.855       30    361.690  solidcore bounds\n    694.810   33860.731        2  20217.168  command plugin.run\n    394.163     394.163        8    329.402  solidcore SmBrep::Transform\n    359.499     359.499      104     25.975  sketch profiles\n    158.632   15266.047       21   2656.517  kernel boolean\n    157.386    3990.416        6   1110.146  command solid.dome\n    154.682     154.682       53     21.715  solidcore FlatFromBrep\n    150.319     306.044       53     30.737  kernel smlib_to_native_ordered\n    130.103    6326.955        8   2111.538  kernel measure\n    128.976     128.976       87     14.885  solidcore BrepFromFlat\n    110.350    1124.533       27    177.857  kernel mesh\n     91.518      91.518       30     16.318  solidcore smlib_extrude\n     62.828    3579.214        5   1896.538  feature LoftFeature\n     40.140      97.485        6     38.690  feature ScaleFeature\n     31.623      31.623      221      5.083  solidcore smlib_history_tag\n     31.241    4129.213        4   2357.438  command solid.loft\n     22.670      22.670        4      7.573  solidcore create_sphere\n     19.391      19.391       42      1.815  solidcore SmApiBrepCopy\n     17.500    6196.853        8   2084.478  kernel measure_mass\n     17.420   19631.697       27   2704.063  feature CombineFeature\n     16.834     399.139       48     26.976  command sketch.spline.fit_point\n     15.315    4265.342        2   2672.357  kernel union_all\n(60 more span names)\n",
+  "id": "edit-after-size-parameter-renamed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 44098,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-dQbfIV-bifQdL-bfVdkP-aVVVVV-201201-0S",
+     "features": 56,
+     "folder": 109,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 20.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 12.0,
+      "chin_length": -12.0,
+      "chin_out": 10.0,
+      "chin_width": -26.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": -10.0,
+      "eye_open": -20.0,
+      "eye_size": 16.0,
+      "eye_tilt": 6.0,
+      "eyes": "dark",
+      "face_length": 16.0,
+      "forehead_width": -10.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 20.0,
+      "lips": 30.0,
+      "lips_color": "skin",
+      "mouth_width": 16.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 12.0,
+      "nose_out": 20.0,
+      "nose_width": 26.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 96885468,
+     "fuel_limit": 4000000000,
+     "host_calls": 100,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 16
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 17697.638,
+    "profile": {
+     "boolean_ms": 9905.978,
+     "other_ms": 7340.149,
+     "tessellate_ms": 451.512
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 1,
+    "ms": 2504.282,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2504.282,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 2,
+    "ms": 21293.302,
+    "profile": {
+     "boolean_ms": 11507.293,
+     "other_ms": 7626.912,
+     "tessellate_ms": 2159.098
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 3,
+    "ms": 2540.066,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2540.066,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 205.904,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 4,
+   "volume": 108.891,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 44050.9 ms wall, 4759 spans (0 not kept for the trace)\nself time by category: solidcore 36323.9 ms (68.5%), kernel 6538.8 ms (12.3%), doc 6038.0 ms (11.4%), feature 2618.2 ms (4.9%), command 902.2 ms (1.7%), sketch 594.7 ms (1.1%)\n    self ms    total ms    count     max ms  span\n  18769.446   18769.446       22   3578.460  solidcore SmApiBoolean\n   7464.346    7464.346        8   2457.763  solidcore mass_properties\n   6029.026   35522.917      173   4164.694  doc evaluate\n   5863.840    5863.840       41    656.482  solidcore check\n   3100.816    3157.866        5   1369.730  kernel loft_with_rails\n   2496.763    3300.079        9    616.327  feature DomeFeature\n   2455.760    2455.760       25   1603.765  kernel mesh_plan\n   1980.022    1980.022        1   1980.022  solidcore smlib_boolean_union_all\n   1216.011    1216.011       30    340.665  solidcore bounds\n    665.357   38988.028        2  21293.283  command plugin.run\n    588.311     588.311      104     27.407  sketch profiles\n    532.769     532.769        7    268.989  solidcore SmBrep::Transform\n    288.557    7884.309        8   2539.547  kernel measure\n    220.081     393.255       51     38.073  kernel smlib_to_native_ordered\n    215.497   19276.058       22   3613.851  kernel boolean\n    172.005     172.005       51     18.150  solidcore FlatFromBrep\n    154.852    2610.622       26   1680.878  kernel mesh\n    134.460     134.460       84     16.231  solidcore BrepFromFlat\n    132.287    5903.077        6   2606.873  command solid.dome\n     86.917      86.917       30     14.971  solidcore smlib_extrude\n     61.064    3222.900        5   1389.046  feature LoftFeature\n     45.123      45.123      209      9.669  solidcore smlib_history_tag\n     38.389    3808.047        4   1666.593  command solid.loft\n     30.911    7595.752        8   2485.189  kernel measure_mass\n     28.998      28.998       41      6.934  solidcore SmApiBrepCopy\n     26.287   21532.728       27   3742.806  feature CombineFeature\n     23.423     633.168       48     33.495  command sketch.spline.fit_point\n     16.279     141.099        6     72.560  kernel union_apart\n     16.153      16.153        3      6.652  solidcore create_sphere\n     14.493     123.656       15     19.268  feature ExtrudeFeature\n(58 more span names)\n",
+  "id": "edit-face-code",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 22,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.809,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.809,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 6.574,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 6.574,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be at most 20",
+  "profile": "profile: 12.4 ms wall, 5 spans (0 not kept for the trace)\nself time by category: command 6.9 ms (95.5%), doc 0.3 ms (4.5%)\n    self ms    total ms    count     max ms  span\n      6.550       6.555        1      6.555  command plugin.run\n      0.325       0.337        1      0.337  command inspect.measure\n      0.305       0.305        1      0.305  doc evaluate\n      0.016       0.016        2      0.012  doc release\nerror: step 2 (plugin.run): Head: must be at most 20\n",
+  "id": "refuse-out-of-range",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 399,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.868,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.868,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 378.754,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 378.754,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: this face code has a typo (its check digit does not match): copy the whole code again",
+  "profile": "profile: 381.4 ms wall, 5 spans (0 not kept for the trace)\nself time by category: command 379.1 ms (99.9%), doc 0.4 ms (0.1%)\n    self ms    total ms    count     max ms  span\n    378.732     378.740        1    378.740  command plugin.run\n      0.365       0.365        1      0.365  doc evaluate\n      0.339       0.351        1      0.351  command inspect.measure\n      0.020       0.020        2      0.012  doc release\nerror: step 2 (plugin.run): Head: this face code has a typo (its check digit does not match): copy the whole code again\n",
+  "id": "refuse-bad-face-code",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 23,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.994,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.994,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 7.459,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 7.459,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be of type number",
+  "profile": "profile: 10.4 ms wall, 5 spans (0 not kept for the trace)\nself time by category: command 7.8 ms (95.2%), doc 0.4 ms (4.8%)\n    self ms    total ms    count     max ms  span\n      7.434       7.440        1      7.440  command plugin.run\n      0.369       0.387        1      0.387  command inspect.measure\n      0.367       0.367        1      0.367  doc evaluate\n      0.023       0.023        2      0.018  doc release\nerror: step 2 (plugin.run): Head: must be of type number\n",
+  "id": "refuse-size-negative-text",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 456,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 0.949,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 0.949,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 434.304,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 434.304,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: the face folds over itself with Forehead width at 30 and Cheek width at 30 together: make one of them smaller",
+  "profile": "profile: 437.1 ms wall, 9 spans (0 not kept for the trace)\nself time by category: command 434.6 ms (99.9%), doc 0.4 ms (0.1%)\n    self ms    total ms    count     max ms  span\n    433.944     434.277        1    434.277  command plugin.run\n      0.381       0.398        1      0.398  command inspect.measure\n      0.336       0.336        1      0.336  doc evaluate\n      0.103       0.103        1      0.103  command document.inspect\n      0.100       0.100        1      0.100  command parameters.list\n      0.080       0.080        1      0.080  command plugin.preview\n      0.042       0.042        1      0.042  command storage.get\n      0.025       0.025        2      0.017  doc release\nerror: step 2 (plugin.run): Head: the face folds over itself with Forehead width at 30 and Cheek width at 30 together: make one of them smaller\n",
+  "id": "refuse-every-face-field-high",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 456,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 5.214,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 5.214,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 422.839,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 422.839,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: the face folds over itself with Lip fullness at 40 and Chin length at 15 together: make one of them smaller, or lower Emphasis",
+  "profile": "profile: 430.0 ms wall, 9 spans (0 not kept for the trace)\nself time by category: command 423.2 ms (99.9%), doc 0.4 ms (0.1%)\n    self ms    total ms    count     max ms  span\n    422.425     422.748        1    422.748  command plugin.run\n      0.438       0.454        1      0.454  command inspect.measure\n      0.381       0.381        1      0.381  doc evaluate\n      0.117       0.117        1      0.117  command document.inspect\n      0.096       0.096        1      0.096  command parameters.list\n      0.057       0.057        1      0.057  command plugin.preview\n      0.044       0.044        1      0.044  command storage.get\n      0.025       0.025        2      0.017  doc release\nerror: step 2 (plugin.run): Head: the face folds over itself with Lip fullness at 40 and Chin length at 15 together: make one of them smaller, or lower Emphasis\n",
+  "id": "refuse-emphasis-folds",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 257,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "inspect.measure",
+    "index": 0,
+    "ms": 1.048,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 1.048,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 1,
+    "ms": 226.574,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 226.574,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: is required",
+  "profile": "profile: 229.6 ms wall, 8 spans (0 not kept for the trace)\nself time by category: command 227.0 ms (99.8%), doc 0.5 ms (0.2%)\n    self ms    total ms    count     max ms  span\n    226.267     226.559        1    226.559  command plugin.run\n      0.447       0.466        1      0.466  command inspect.measure\n      0.431       0.431        1      0.431  doc evaluate\n      0.099       0.099        1      0.099  command storage.get\n      0.097       0.097        1      0.097  command parameters.list\n      0.087       0.087        1      0.087  command document.inspect\n      0.027       0.027        2      0.019  doc release\nerror: step 2 (plugin.run): Head: is required\n",
+  "id": "refuse-edit-without-heads",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "ms": 47404,
+  "exit": 0,
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-501201-0q",
+     "features": 54,
+     "folder": 113,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 91821188,
+     "fuel_limit": 4000000000,
+     "host_calls": 101,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 11
+    }
+   }
+  ],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 17364.961,
+    "profile": {
+     "boolean_ms": 9787.261,
+     "other_ms": 7084.092,
+     "tessellate_ms": 493.608
+    }
+   },
+   {
+    "command": "solid.mirror",
+    "index": 1,
+    "ms": 6033.325,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 6033.325,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 4329.253,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 4329.253,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 16881.791,
+    "profile": {
+     "boolean_ms": 7634.179,
+     "other_ms": 8581.55,
+     "tessellate_ms": 666.063
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 4,
+    "ms": 2725.73,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 2725.73,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 5,
+   "volume": 239.707,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 5,
+   "volume": 231.944,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "profile": "profile: 47350.3 ms wall, 5167 spans (0 not kept for the trace)\nself time by category: solidcore 45009.1 ms (73.5%), kernel 5584.7 ms (9.1%), doc 4808.3 ms (7.9%), command 2722.9 ms (4.4%), feature 2669.3 ms (4.4%), sketch 425.2 ms (0.7%)\n    self ms    total ms    count     max ms  span\n  15072.799   15072.799       22   2284.154  solidcore SmApiBoolean\n  13950.453   13950.453       10   3847.734  solidcore mass_properties\n   8148.343    8148.343        9   5979.707  solidcore SmBrep::Transform\n   4800.350   38432.957      183   6032.172  doc evaluate\n   4666.503    4666.503       41    476.219  solidcore check\n   3616.197    3663.932        5   1518.253  kernel loft_with_rails\n   2543.230    3213.785        9    612.818  feature DomeFeature\n   1898.730    1898.730        1   1898.730  solidcore smlib_boolean_union_all\n   1735.505    7055.485        3   4329.238  command inspect.measure\n   1066.521    1066.521       26    126.026  kernel mesh_plan\n    831.781     831.781       32    320.126  solidcore bounds\n    748.341   34246.139        2  17364.368  command plugin.run\n    415.442     415.442      110     21.229  sketch profiles\n    338.714   14431.499       10   3924.419  kernel measure\n    204.734     351.744       53     38.450  kernel smlib_to_native_ordered\n    175.670   15469.013       22   2315.871  kernel boolean\n    145.816     145.816       53     11.175  solidcore FlatFromBrep\n    138.002    3973.208        6    882.186  command solid.dome\n    110.344     110.344       86     13.268  solidcore BrepFromFlat\n     93.150    1159.682       27    138.110  kernel mesh\n     83.890      83.890       30     14.813  solidcore smlib_extrude\n     69.546    3737.587        5   1536.124  feature LoftFeature\n     43.070      43.070      217      6.648  solidcore smlib_history_tag\n     41.579    4271.175        4   1759.493  command solid.loft\n     24.453   14092.785       10   3871.971  kernel measure_mass\n     22.986      22.986        3     14.768  solidcore create_sphere\n     22.534    8309.427       35   6031.309  kernel transform_matrix\n     20.363      20.363       41      3.223  solidcore SmApiBrepCopy\n     18.991   17467.129       27   2365.054  feature CombineFeature\n     17.756     477.398       51     22.374  command sketch.spline.fit_point\n(58 more span names)\n",
+  "id": "edit-with-own-feature-on-the-head",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "ms": 18992,
+  "exit": 1,
+  "runs": [],
+  "timings": [
+   {
+    "command": "plugin.run",
+    "index": 0,
+    "ms": 16911.744,
+    "profile": {
+     "boolean_ms": 8860.384,
+     "other_ms": 7619.733,
+     "tessellate_ms": 431.627
+    }
+   },
+   {
+    "command": "timeline.delete",
+    "index": 1,
+    "ms": 1466.452,
+    "profile": {
+     "boolean_ms": 585.508,
+     "other_ms": 671.734,
+     "tessellate_ms": 209.21
+    }
+   },
+   {
+    "command": "inspect.measure",
+    "index": 2,
+    "ms": 283.15,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 283.15,
+     "tessellate_ms": 0.0
+    }
+   },
+   {
+    "command": "plugin.run",
+    "index": 3,
+    "ms": 282.249,
+    "profile": {
+     "boolean_ms": 0.0,
+     "other_ms": 282.249,
+     "tessellate_ms": 0.0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 7,
+   "volume": 243294966.076,
+   "open_bodies": []
+  },
+  "after": {
+   "bodies": 7,
+   "volume": 243294966.076,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: Head 1 is no longer in the design: its features were deleted or renamed. Add a new head instead; the design has no head yet: add one with Add Head first",
+  "profile": "profile: 18952.1 ms wall, 2783 spans (0 not kept for the trace)\nself time by category: solidcore 13794.5 ms (61.5%), kernel 2916.2 ms (13.0%), doc 2847.7 ms (12.7%), feature 1440.0 ms (6.4%), command 983.7 ms (4.4%), sketch 460.7 ms (2.1%)\n    self ms    total ms    count     max ms  span\n   7509.890    7509.890       12   2415.393  solidcore SmApiBoolean\n   2859.102    2859.102       23    474.586  solidcore check\n   2841.616   17403.686       89   3022.507  doc evaluate\n   2057.167    2096.852        3   1554.760  kernel loft_with_rails\n   1674.047    1674.047        1   1674.047  solidcore smlib_boolean_union_all\n   1287.093    1844.583        6    598.860  feature DomeFeature\n    692.188   17193.380        2  16911.150  command plugin.run\n    658.488     658.488       17    408.102  solidcore bounds\n    615.429     615.429        7    208.564  solidcore mass_properties\n    567.038     567.038       16    120.983  kernel mesh_plan\n    453.001     453.001       52     30.582  sketch profiles\n    223.121     223.121        4    197.996  solidcore SmBrep::Transform\n    164.942     283.136        1    283.136  command inspect.measure\n    113.000     113.000       29     21.793  solidcore FlatFromBrep\n    102.723     216.453       29     35.838  kernel smlib_to_native_ordered\n     76.367    2165.579        3    914.576  command solid.dome\n     73.798     640.843       17    127.407  kernel mesh\n     68.991    7702.192       12   2457.311  kernel boolean\n     55.958    2154.879        3   1587.620  feature LoftFeature\n     53.845      53.845       49      8.091  solidcore BrepFromFlat\n     49.546      83.225        4     63.132  feature ScaleFeature\n     43.283      43.283       15     10.157  solidcore smlib_extrude\n     21.613    9499.521       18   2535.028  feature CombineFeature\n     14.567     486.861       24     31.159  command sketch.spline.fit_point\n     14.252      14.252      120      3.087  solidcore smlib_history_tag\n     13.347    2141.426        2   1888.412  command solid.loft\n     12.134     472.844       62     30.744  feature Sketch\n     11.041     636.376        7    216.368  kernel measure\n     10.441      10.441        2      7.471  solidcore smlib_revolve\n      9.298       9.298       23      1.794  solidcore SmApiBrepCopy\n(55 more span names)\nerror: step 4 (plugin.run): Head: Head 1 is no longer in the design: its features were deleted or renamed. Add a new head instead; the design has no head yet: add one with Add Head first\n",
+  "id": "refuse-edit-head-deleted",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ }
+]

@@ -1,0 +1,4705 @@
+[
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86403972,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 23
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 20622,
+  "after": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "id": "add-defaults",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-dQbfIV-bifQdL-bfVdkP-aVVVVV-201201-0S",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 20.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 12.0,
+      "chin_length": -12.0,
+      "chin_out": 10.0,
+      "chin_width": -26.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": -10.0,
+      "eye_open": -20.0,
+      "eye_size": 16.0,
+      "eye_tilt": 6.0,
+      "eyes": "dark",
+      "face_length": 16.0,
+      "forehead_width": -10.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 20.0,
+      "lips": 30.0,
+      "lips_color": "skin",
+      "mouth_width": 16.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 12.0,
+      "nose_out": 20.0,
+      "nose_width": 26.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93198232,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2621440,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 23012,
+  "after": {
+   "bodies": 4,
+   "volume": 108.891,
+   "open_bodies": []
+  },
+  "id": "add-face-code",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-dQbfIV-bifQdL-bfVdVP-aVVVVV-101201-0w",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 20.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 12.0,
+      "chin_length": -12.0,
+      "chin_out": 10.0,
+      "chin_width": -26.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": -10.0,
+      "eye_open": -20.0,
+      "eye_size": 16.0,
+      "eye_tilt": 6.0,
+      "eyes": "dark",
+      "face_length": 16.0,
+      "forehead_width": -10.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 20.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 16.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 12.0,
+      "nose_out": 20.0,
+      "nose_width": 26.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93195234,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2621440,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 24275,
+  "after": {
+   "bodies": 4,
+   "volume": 102.373,
+   "open_bodies": []
+  },
+  "id": "add-face-code-and-a-field",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#3a271b",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eye whites",
+       "color": "#f2efe8",
+       "part": "eye whites"
+      },
+      {
+       "body": "Head 1 irises",
+       "color": "#4a6f9a",
+       "part": "irises"
+      },
+      {
+       "body": "Head 1 lips",
+       "color": "#a8232e",
+       "part": "lips"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-051214-2q",
+     "features": 65,
+     "folder": 66,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 90.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        20.1087
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "37.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "full",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "blue",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "whites",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "none",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "red",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 25.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 16.661265,
+      "head_height_mm": 25.0,
+      "with_neck_mm": 32.608696
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 88339455,
+     "fuel_limit": 4000000000,
+     "host_calls": 111,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 15
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 31729,
+  "after": {
+   "bodies": 6,
+   "volume": 6409.41,
+   "open_bodies": []
+  },
+  "id": "add-bald-full-beard-whites-red-lips",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#d0ad6a",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#d0ad6a",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#d0ad6a",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-514201-0Z",
+     "features": 71,
+     "folder": 72,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "stubble",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "blond",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 92862102,
+     "fuel_limit": 4000000000,
+     "host_calls": 126,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 28
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 66095,
+  "after": {
+   "bodies": 5,
+   "volume": 169.134,
+   "open_bodies": []
+  },
+  "id": "add-long-hair-stubble",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#5c3824",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#1b1714",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#1b1714",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#1b1714",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eye whites",
+       "color": "#f2efe8",
+       "part": "eye whites"
+      },
+      {
+       "body": "Head 1 irises",
+       "color": "#4f6b3a",
+       "part": "irises"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-730513-0G",
+     "features": 70,
+     "folder": 71,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 72.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        16.08696
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "30 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "goatee",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "green",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "whites",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "afro",
+      "hair_color": "black",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 20.0,
+      "skin": "dark"
+     },
+     "size": {
+      "face_width_mm": 13.329012,
+      "head_height_mm": 20.0,
+      "with_neck_mm": 26.086957
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 91088032,
+     "fuel_limit": 4000000000,
+     "host_calls": 122,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 17
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 31843,
+  "after": {
+   "bodies": 6,
+   "volume": 4817.954,
+   "open_bodies": []
+  },
+  "id": "add-afro-goatee-whites",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#e8bf9f",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#9c4422",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#9c4422",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#9c4422",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-625101-0N",
+     "features": 70,
+     "folder": 71,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "mustache",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "bun",
+      "hair_color": "red",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "light"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 89555323,
+     "fuel_limit": 4000000000,
+     "host_calls": 118,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 22
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 22547,
+  "after": {
+   "bodies": 5,
+   "volume": 144.012,
+   "open_bodies": []
+  },
+  "id": "add-bun-mustache",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#8f8b86",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#8f8b86",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#8f8b86",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-346201-0t",
+     "features": 72,
+     "folder": 73,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "short",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "sides",
+      "hair_color": "gray",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 91617344,
+     "fuel_limit": 4000000000,
+     "host_calls": 124,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 23
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 28068,
+  "after": {
+   "bodies": 5,
+   "volume": 141.078,
+   "open_bodies": []
+  },
+  "id": "add-bald-on-top-short-beard",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#f3d9c6",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      },
+      {
+       "body": "Head 1 lips",
+       "color": "#d0867a",
+       "part": "lips"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-401001-12",
+     "features": 55,
+     "folder": 56,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "medium",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "natural",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "porcelain"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86661040,
+     "fuel_limit": 4000000000,
+     "host_calls": 98,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 29
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 19530,
+  "after": {
+   "bodies": 5,
+   "volume": 159.106,
+   "open_bodies": []
+  },
+  "id": "add-medium-hair-natural-lips",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eye whites",
+       "color": "#f2efe8",
+       "part": "eye whites"
+      },
+      {
+       "body": "Head 1 irises",
+       "color": "#5b3a1e",
+       "part": "irises"
+      },
+      {
+       "body": "Head 1 lips",
+       "color": "#b46047",
+       "part": "lips"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-101211-1C",
+     "features": 64,
+     "folder": 65,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "whites",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "natural",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "Whites and iris on a head 7 mm high gives irises under 0.5 mm across: Dark eyes print better below 15 mm"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 87275380,
+     "fuel_limit": 4000000000,
+     "host_calls": 108,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 14
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 28545,
+  "after": {
+   "bodies": 6,
+   "volume": 137.837,
+   "open_bodies": []
+  },
+  "id": "add-buzz-whites-lips",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVk-VVVVVV-VVzVVV-Vpzuku-101201-0f",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 108.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        28.69565
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "45 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 30.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 60.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 40.0,
+      "ears_out": 60.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 50.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 50.0,
+      "neck_width": 30.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 30.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 19.993518,
+      "head_height_mm": 30.0,
+      "with_neck_mm": 43.695652
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86427803,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 22158,
+  "after": {
+   "bodies": 4,
+   "volume": 14999.33,
+   "open_bodies": []
+  },
+  "id": "add-every-shape-field-high",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVG-VVVVVV-VV6VVV-VG16GV-301201-06",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 7.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        1.30435
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "3 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": -30.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": -50.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": -30.0,
+      "ears_out": -60.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "sides",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": -50.0,
+      "neck_width": -30.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 2.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 1.332901,
+      "head_height_mm": 2.0,
+      "with_neck_mm": 2.304348
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86374143,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 15
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 16196,
+  "after": {
+   "bodies": 4,
+   "volume": 2.409,
+   "open_bodies": []
+  },
+  "id": "add-every-shape-field-low",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-ZVVbVV-ZaVSVV-VVVVbV-YVVVVV-201201-0G",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 6.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 2.0,
+      "eye_color": "brown",
+      "eye_gap": -6.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 8.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 12.0,
+      "lips": 12.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 8.0,
+      "nose_out": 0.0,
+      "nose_width": 10.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 88305635,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 14
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 20249,
+  "after": {
+   "bodies": 4,
+   "volume": 111.222,
+   "open_bodies": []
+  },
+  "id": "add-mixed-face-emphasis-2",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-fVVVVV-VVVVfV-VVVVVV-VVVVVV-201201-0Z",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 3.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 20.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 20.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 3.45567,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "Face length times Emphasis asks for 60%; the head is built with 35%, the most it takes",
+      "Eye width times Emphasis asks for 60%; the head is built with 35%, the most it takes"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86528242,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 28
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 21988,
+  "after": {
+   "bodies": 4,
+   "volume": 80.84,
+   "open_bodies": []
+  },
+  "id": "add-emphasis-3-capped",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-kVVVVV-VVuVVV-VVVVVV-VVVVVV-201201-0V",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 0.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 30.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 50.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86406125,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 21
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 17805,
+  "after": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "id": "add-emphasis-0",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 1080.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        241.30435
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "450 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 300.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 199.935183,
+      "head_height_mm": 300.0,
+      "with_neck_mm": 391.304348
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86395039,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 17363,
+  "after": {
+   "bodies": 4,
+   "volume": 11573913.46,
+   "open_bodies": []
+  },
+  "id": "add-size-300",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be of type number",
+  "ms": 214,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-size-as-text",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be one of \"none\", \"stubble\", \"mustache\", \"goatee\", \"short\", \"full\"",
+  "ms": 150,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-choice-by-title",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 2 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 2 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 2 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 2 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-701201-0e",
+     "features": 52,
+     "folder": 110,
+     "head": "Head 2",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        11.9,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head2_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 2",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head2_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "afro",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93594848,
+     "fuel_limit": 4000000000,
+     "host_calls": 93,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 25
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 17306,
+  "after": {
+   "bodies": 8,
+   "volume": 352.936,
+   "open_bodies": []
+  },
+  "id": "add-second-head",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 57,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86406145,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 22
+    }
+   },
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 2 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 2 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 2 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 2 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 57,
+     "folder": 115,
+     "head": "Head 2",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        11.9,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head2_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 2",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head2_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 93912254,
+     "fuel_limit": 4000000000,
+     "host_calls": 98,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 17
+    }
+   },
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 3 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 3 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 3 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 3 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 57,
+     "folder": 173,
+     "head": "Head 3",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        23.8,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head3_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 3",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head3_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 101671458,
+     "fuel_limit": 4000000000,
+     "host_calls": 98,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2883584,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 49879,
+  "after": {
+   "bodies": 12,
+   "volume": 441.095,
+   "open_bodies": []
+  },
+  "id": "add-three-in-a-row",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 58,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 72.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        16.08696
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "30 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 20.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 13.329012,
+      "head_height_mm": 20.0,
+      "with_neck_mm": 26.086957
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 86628323,
+     "fuel_limit": 4000000000,
+     "host_calls": 97,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2555904,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 13108,
+  "after": {
+   "bodies": 5,
+   "volume": 11429.308,
+   "open_bodies": []
+  },
+  "id": "add-next-to-own-work",
+  "entry": "add",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-aVVVVV-VVVVfV-VVVVVV-401201-0k",
+     "features": 51,
+     "folder": 104,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "medium",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 20.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 10.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 90036265,
+     "fuel_limit": 4000000000,
+     "host_calls": 95,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 20
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 159.082,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 12422,
+  "after": {
+   "bodies": 4,
+   "volume": 159.072,
+   "open_bodies": []
+  },
+  "id": "edit-one-field-keeps-the-rest",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 beard",
+       "color": "#3a271b",
+       "part": "beard"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-551201-0w",
+     "features": 70,
+     "folder": 128,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "full",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 96963684,
+     "fuel_limit": 4000000000,
+     "host_calls": 128,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 19
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 16902,
+  "after": {
+   "bodies": 5,
+   "volume": 174.061,
+   "open_bodies": []
+  },
+  "id": "edit-hair-and-beard",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 114,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 90.0,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        20.1087
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "37.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 25.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 16.661265,
+      "head_height_mm": 25.0,
+      "with_neck_mm": 32.608696
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 90618375,
+     "fuel_limit": 4000000000,
+     "host_calls": 101,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 14670,
+  "after": {
+   "bodies": 4,
+   "volume": 6697.867,
+   "open_bodies": []
+  },
+  "id": "edit-size",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 2 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 2 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 2 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 2 eye whites",
+       "color": "#f2efe8",
+       "part": "eye whites"
+      },
+      {
+       "body": "Head 2 irises",
+       "color": "#5b3a1e",
+       "part": "irises"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-101211-0h",
+     "features": 61,
+     "folder": 177,
+     "head": "Head 2",
+     "look": {
+      "camera": {
+       "distance": 72.0,
+       "pitch": 0.12,
+       "target": [
+        34.0,
+        0,
+        16.08696
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "30 mm",
+        "name": "Head2_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 2",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head2_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "whites",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 20.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 13.329012,
+      "head_height_mm": 20.0,
+      "with_neck_mm": 26.086957
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 98783510,
+     "fuel_limit": 4000000000,
+     "host_calls": 107,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2883584,
+     "running_ms": 26
+    }
+   }
+  ],
+  "before": {
+   "bodies": 8,
+   "volume": 284.869,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 19663,
+  "after": {
+   "bodies": 9,
+   "volume": 3361.891,
+   "open_bodies": []
+  },
+  "id": "edit-no-head-named-takes-the-newest",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-701201-0e",
+     "features": 51,
+     "folder": 167,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "afro",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 97522463,
+     "fuel_limit": 4000000000,
+     "host_calls": 95,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2883584,
+     "running_ms": 16
+    }
+   }
+  ],
+  "before": {
+   "bodies": 8,
+   "volume": 284.869,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 41336,
+  "after": {
+   "bodies": 8,
+   "volume": 343.741,
+   "open_bodies": []
+  },
+  "id": "edit-the-first-of-two",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-201201-0d",
+     "features": 56,
+     "folder": 114,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 43.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        9.65217
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "18 mm",
+        "name": "FigureHead"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "FigureHead"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 12.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 7.997407,
+      "head_height_mm": 12.0,
+      "with_neck_mm": 15.652174
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 90626827,
+     "fuel_limit": 4000000000,
+     "host_calls": 101,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 13254,
+  "after": {
+   "bodies": 4,
+   "volume": 740.73,
+   "open_bodies": []
+  },
+  "id": "edit-after-size-parameter-renamed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-101201-0E",
+     "features": 56,
+     "folder": 114,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 64.8,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        14.47826
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "27 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "buzz",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 18.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 11.996111,
+      "head_height_mm": 18.0,
+      "with_neck_mm": 23.478261
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 90592851,
+     "fuel_limit": 4000000000,
+     "host_calls": 100,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 13
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 2499.965,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 14373,
+  "after": {
+   "bodies": 4,
+   "volume": 2343.633,
+   "open_bodies": []
+  },
+  "id": "edit-after-size-changed-in-table",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-dQbfIV-bifQdL-bfVdkP-aVVVVV-201201-0S",
+     "features": 56,
+     "folder": 109,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 20.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 12.0,
+      "chin_length": -12.0,
+      "chin_out": 10.0,
+      "chin_width": -26.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": -10.0,
+      "eye_open": -20.0,
+      "eye_size": 16.0,
+      "eye_tilt": 6.0,
+      "eyes": "dark",
+      "face_length": 16.0,
+      "forehead_width": -10.0,
+      "hair": "short",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 20.0,
+      "lips": 30.0,
+      "lips_color": "skin",
+      "mouth_width": 16.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 12.0,
+      "nose_out": 20.0,
+      "nose_width": 26.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.021685,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 96883199,
+     "fuel_limit": 4000000000,
+     "host_calls": 100,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 20
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 205.904,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 18276,
+  "after": {
+   "bodies": 4,
+   "volume": 108.891,
+   "open_bodies": []
+  },
+  "id": "edit-face-code",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: is not an input of this entry",
+  "ms": 115,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-unknown-field",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be at most 20",
+  "ms": 105,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-out-of-range",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be one of \"none\", \"buzz\", \"short\", \"sides\", \"medium\", \"long\", \"bun\", \"afro\"",
+  "ms": 108,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-unknown-choice",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: this face code has a typo (its check digit does not match): copy the whole code again",
+  "ms": 524,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-bad-face-code",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be at least 2",
+  "ms": 114,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-size-zero",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be of type number",
+  "ms": 113,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-size-negative-text",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: must be at most 3",
+  "ms": 107,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-emphasis-5",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: the face folds over itself with Forehead width at 30 and Cheek width at 30 together: make one of them smaller",
+  "ms": 384,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-every-face-field-high",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: the face folds over itself with Nose length at 20 and Chin length at 20 together: make one of them smaller",
+  "ms": 478,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-nose-and-chin-long",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: the face folds over itself with Lip fullness at 40 and Chin length at 15 together: make one of them smaller, or lower Emphasis",
+  "ms": 419,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-emphasis-folds",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: is not an input of this entry",
+  "ms": 115,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-head-in-add",
+  "entry": "add",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: is required",
+  "ms": 296,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "refuse-edit-without-heads",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: `head` is outside the dialog hook's available choices",
+  "ms": 275,
+  "after": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "id": "refuse-edit-unknown-head",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VVVVVV-VVVVVV-VVVVVV-501201-0q",
+     "features": 54,
+     "folder": 113,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "long",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 0.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 91821038,
+     "fuel_limit": 4000000000,
+     "host_calls": 101,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 5,
+   "volume": 239.707,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 15731,
+  "after": {
+   "bodies": 5,
+   "volume": 231.944,
+   "open_bodies": []
+  },
+  "id": "edit-with-own-feature-on-the-head",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bodies": [
+      {
+       "body": "Head 1 skin",
+       "color": "#d29c74",
+       "part": "skin"
+      },
+      {
+       "body": "Head 1 hair",
+       "color": "#3a271b",
+       "part": "hair"
+      },
+      {
+       "body": "Head 1 brows",
+       "color": "#3a271b",
+       "part": "brows"
+      },
+      {
+       "body": "Head 1 eyes",
+       "color": "#1d1a18",
+       "part": "eyes"
+      }
+     ],
+     "face_code": "H1-VVVVVV-VdVVVV-VVVVVV-VVVVVV-401201-0T",
+     "features": 51,
+     "folder": 110,
+     "head": "Head 1",
+     "look": {
+      "camera": {
+       "distance": 25.2,
+       "pitch": 0.12,
+       "target": [
+        0.0,
+        0,
+        5.63043
+       ],
+       "yaw": 0.55
+      },
+      "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`"
+     },
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "makes the head larger or smaller; the head follows",
+       "params": {
+        "expression": "10.5 mm",
+        "name": "Head1_size"
+       }
+      },
+      {
+       "command": "head.edit",
+       "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params",
+       "params": {
+        "hair": "long",
+        "head": "Head 1",
+        "nose_length": 10
+       }
+      },
+      {
+       "does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"
+      }
+     ],
+     "parameters": {
+      "size": "Head1_size"
+     },
+     "preview": false,
+     "settings": {
+      "back_of_head": 0.0,
+      "beard": "none",
+      "brow_height": 0.0,
+      "brow_thickness": 0.0,
+      "cheek_width": 0.0,
+      "chin_length": 0.0,
+      "chin_out": 0.0,
+      "chin_width": 0.0,
+      "ear_size": 0.0,
+      "ears_out": 0.0,
+      "emphasis": 1.0,
+      "eye_color": "brown",
+      "eye_gap": 0.0,
+      "eye_open": 0.0,
+      "eye_size": 0.0,
+      "eye_tilt": 0.0,
+      "eyes": "dark",
+      "face_length": 0.0,
+      "forehead_width": 0.0,
+      "hair": "medium",
+      "hair_color": "dark_brown",
+      "hairline": 0.0,
+      "jaw_width": 0.0,
+      "lips": 0.0,
+      "lips_color": "skin",
+      "mouth_width": 0.0,
+      "neck_length": 0.0,
+      "neck_width": 0.0,
+      "nose_length": 0.0,
+      "nose_out": 0.0,
+      "nose_width": 15.0,
+      "size": 7.0,
+      "skin": "medium"
+     },
+     "size": {
+      "face_width_mm": 4.665154,
+      "head_height_mm": 7.0,
+      "with_neck_mm": 9.130435
+     },
+     "warnings": [
+      "The hair covers the ears, so the head has none"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 15000,
+     "fuel_consumed": 91088385,
+     "fuel_limit": 4000000000,
+     "host_calls": 95,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 67108864,
+     "memory_peak_bytes": 2686976,
+     "running_ms": 11
+    }
+   }
+  ],
+  "before": {
+   "bodies": 4,
+   "volume": 147.032,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 12148,
+  "after": {
+   "bodies": 4,
+   "volume": 159.228,
+   "open_bodies": []
+  },
+  "id": "edit-after-moving-the-head",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 7,
+   "volume": 243294966.076,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Head: Head 1 is no longer in the design: its features were deleted or renamed. Add a new head instead; the design has no head yet: add one with Add Head first",
+  "ms": 595,
+  "after": {
+   "bodies": 7,
+   "volume": 243294966.076,
+   "open_bodies": []
+  },
+  "id": "refuse-edit-head-deleted",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ }
+]

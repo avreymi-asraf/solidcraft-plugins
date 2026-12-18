@@ -1,0 +1,30 @@
+{
+ "1": "M",
+ "2": "F",
+ "3": "G",
+ "4": "S",
+ "5": "D",
+ "6": "L",
+ "7": "P",
+ "8": "T",
+ "9": "H",
+ "10": "A",
+ "11": "B",
+ "12": "C",
+ "13": "K",
+ "14": "N",
+ "15": "Q",
+ "16": "I",
+ "17": "E",
+ "18": "R",
+ "19": "J",
+ "20": "O",
+ "judge": "the checking agent, from sheets/blind-full-photos.jpg and sheets/blind-full-heads.jpg only, before opening results/blind-full-key.json",
+ "confidence": {
+  "fair (beard, mustache or goatee plus skin and hair)": ["2", "9", "11", "15", "17"],
+  "some (hair colour or style plus skin tone, one of two or three candidates)": ["1", "4", "5", "6", "7", "8", "16", "18"],
+  "guess (several heads with the same appearance and no face cue I could rely on)": ["3", "10", "12", "13", "14", "19", "20"]
+ },
+ "cues_used": "beards first, then hair colour and style, then skin tone, then eye opening (AOC's very open eyes, Grassley's narrow ones). Face outline cues were too weak to use.",
+ "contamination": "The judge had read the tool's answers for several photos earlier in the check (e.g. which photos got 'afro', 'sides' or an odd skin tone) and had seen these heads' shapes, without hair, on the shape-only sheet (key unopened). It tried to answer from what the sheets show; where it could not tell, it used one-to-one elimination as any judge with both sheets could. Duckworth is left out: her full head failed to build (see results/build-failures.json). Booker is left out: the judge had seen his head next to his photo."
+}

@@ -1,0 +1,2344 @@
+{
+ "photos": [
+  {
+   "person": "auchincloss",
+   "photo": "auchincloss-1.jpg",
+   "fields": {
+    "face_length": 1.8,
+    "forehead_width": -1.9,
+    "cheek_width": -0.4,
+    "jaw_width": 1.9,
+    "chin_width": 3.5,
+    "nose_length": -1.5,
+    "nose_width": -3.8,
+    "nose_out": 6.9,
+    "eye_gap": 9.4,
+    "eye_size": 7.3,
+    "eye_open": 17.6,
+    "eye_tilt": -7.2,
+    "brow_height": -7.8,
+    "mouth_width": -12.7,
+    "lips": 6.7,
+    "chin_length": -4.4,
+    "chin_out": 15.3,
+    "skin": "light",
+    "hair_color": "dark_brown",
+    "hair": "short",
+    "hairline": 4.0,
+    "eye_color": "gray"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": 5.2,
+    "pitch": -2.2,
+    "roll": 1.4
+   },
+   "face_px": 159.5,
+   "guessed": {
+    "eye_color": "gray",
+    "hair": "short",
+    "hair_color": "dark_brown",
+    "hairline": 4.0,
+    "skin": "light"
+   },
+   "measurements": {
+    "skin_rgb": [
+     234,
+     194,
+     178
+    ],
+    "hair_pixels_per_face_area": 0.54,
+    "hair_rgb": [
+     92,
+     73,
+     74
+    ],
+    "hair_top_above_skull": 0.213,
+    "hair_lowest_beside_face": 0.759,
+    "hair_on_top": 0.552,
+    "forehead_over_face_length": 0.69,
+    "iris_rgb": [
+     114,
+     99,
+     108
+    ]
+   },
+   "render": {
+    "face_length": 1.31443156180151,
+    "forehead_width": 0.3931219273963338,
+    "cheek_width": 0.5248848130301464,
+    "jaw_width": 1.2591900267719502,
+    "chin_width": 0.8633037302816726,
+    "nose_length": 2.206311466516997,
+    "nose_width": -1.8488928573854757,
+    "nose_out": 2.62880081186625,
+    "eye_gap": 3.1726682142781293,
+    "eye_size": 3.007719206300208,
+    "eye_open": 20.303159942489792,
+    "eye_tilt": -0.7024054373664526,
+    "brow_height": -4.570551426402303,
+    "mouth_width": -1.6015804187097693,
+    "lips": -31.37520367651263,
+    "chin_length": -0.10247725097962679,
+    "chin_out": 6.836658558578157
+   },
+   "error": {
+    "face_length": 0.48556843819848994,
+    "forehead_width": 2.2931219273963337,
+    "cheek_width": 0.9248848130301465,
+    "jaw_width": 0.6408099732280497,
+    "chin_width": 2.6366962697183274,
+    "nose_length": 3.706311466516997,
+    "nose_width": 1.9511071426145241,
+    "nose_out": 4.2711991881337505,
+    "eye_gap": 6.227331785721871,
+    "eye_size": 4.292280793699792,
+    "eye_open": 2.7031599424897905,
+    "eye_tilt": 6.497594562633548,
+    "brow_height": 3.229448573597697,
+    "mouth_width": 11.09841958129023,
+    "lips": 38.07520367651263,
+    "chin_length": 4.297522749020374,
+    "chin_out": 8.463341441421843
+   }
+  },
+  {
+   "person": "auchincloss",
+   "photo": "auchincloss-2.jpg",
+   "fields": {
+    "face_length": 4.3,
+    "forehead_width": -0.4,
+    "cheek_width": -0.9,
+    "jaw_width": -0.7,
+    "chin_width": 0.4,
+    "nose_length": 2.2,
+    "nose_width": -0.8,
+    "nose_out": 4.8,
+    "eye_gap": 6.3,
+    "eye_size": 10.3,
+    "eye_open": 20.5,
+    "eye_tilt": -4.7,
+    "brow_height": -21.6,
+    "mouth_width": -13.9,
+    "lips": 11.6,
+    "chin_length": -3.1,
+    "chin_out": 8.4,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 5.2,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -0.1,
+    "pitch": -4.7,
+    "roll": 0.1
+   },
+   "face_px": 105.3,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 5.2,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     225,
+     164,
+     137
+    ],
+    "hair_pixels_per_face_area": 0.6,
+    "hair_rgb": [
+     34,
+     27,
+     22
+    ],
+    "hair_top_above_skull": 0.27,
+    "hair_lowest_beside_face": 0.796,
+    "hair_on_top": 0.625,
+    "forehead_over_face_length": 0.698,
+    "iris_rgb": [
+     67,
+     53,
+     43
+    ]
+   },
+   "render": {
+    "face_length": 1.5189827170671855,
+    "forehead_width": -0.16487759437329164,
+    "cheek_width": 0.26293748619727886,
+    "jaw_width": 1.0551241227245267,
+    "chin_width": 3.645965747592106,
+    "nose_length": -1.6959975370944735,
+    "nose_width": 5.440258684514476,
+    "nose_out": 5.068048059394137,
+    "eye_gap": 2.1239688122833167,
+    "eye_size": 4.464023460086364,
+    "eye_open": 12.064151953516511,
+    "eye_tilt": -2.5296801830170246,
+    "brow_height": -8.329706720932473,
+    "mouth_width": -5.9929013574548495,
+    "lips": 2.0209669219672044,
+    "chin_length": -0.5514675691511761,
+    "chin_out": 3.7584480455217673
+   },
+   "error": {
+    "face_length": 2.7810172829328144,
+    "forehead_width": 0.2351224056267084,
+    "cheek_width": 1.1629374861972788,
+    "jaw_width": 1.7551241227245267,
+    "chin_width": 3.245965747592106,
+    "nose_length": 3.8959975370944737,
+    "nose_width": 6.240258684514476,
+    "nose_out": 0.268048059394137,
+    "eye_gap": 4.176031187716683,
+    "eye_size": 5.835976539913637,
+    "eye_open": 8.435848046483489,
+    "eye_tilt": 2.1703198169829756,
+    "brow_height": 13.270293279067529,
+    "mouth_width": 7.907098642545151,
+    "lips": 9.579033078032795,
+    "chin_length": 2.548532430848824,
+    "chin_out": 4.641551954478233
+   }
+  },
+  {
+   "person": "bilirakis",
+   "photo": "bilirakis-1.jpg",
+   "fields": {
+    "face_length": -4.5,
+    "forehead_width": 0.3,
+    "cheek_width": 1.3,
+    "jaw_width": 4.4,
+    "chin_width": 6.3,
+    "nose_length": -2.3,
+    "nose_width": 4.6,
+    "nose_out": 3.0,
+    "eye_gap": 0.0,
+    "eye_size": -1.7,
+    "eye_open": -12.4,
+    "eye_tilt": -4.3,
+    "brow_height": -13.0,
+    "mouth_width": 11.4,
+    "lips": -9.6,
+    "chin_length": 4.5,
+    "chin_out": 8.8,
+    "skin": "tan",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 5.1,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": 2.1,
+    "pitch": -1.8,
+    "roll": -3.7
+   },
+   "face_px": 195.3,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 5.1,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     164,
+     125,
+     115
+    ],
+    "hair_pixels_per_face_area": 0.422,
+    "hair_rgb": [
+     59,
+     56,
+     67
+    ],
+    "hair_top_above_skull": 0.155,
+    "hair_lowest_beside_face": 0.783,
+    "hair_on_top": 0.434,
+    "forehead_over_face_length": 0.698,
+    "iris_rgb": [
+     73,
+     60,
+     65
+    ]
+   },
+   "render": {
+    "face_length": -5.843202673535508,
+    "forehead_width": -0.9584441728538784,
+    "cheek_width": 1.1234042643000208,
+    "jaw_width": 2.467049559080259,
+    "chin_width": 3.7499326375641795,
+    "nose_length": 0.233701138207576,
+    "nose_width": -0.5952473529362234,
+    "nose_out": 2.2224989613108592,
+    "eye_gap": 0.021251243977360446,
+    "eye_size": -0.17752940595400224,
+    "eye_open": -44.47630237641489,
+    "eye_tilt": -2.8373042099902275,
+    "brow_height": -5.365000958373944,
+    "mouth_width": 5.551571647389597,
+    "lips": -17.297946726831405,
+    "chin_length": 6.131472100401347,
+    "chin_out": 8.090011245963113
+   },
+   "error": {
+    "face_length": 1.343202673535508,
+    "forehead_width": 1.2584441728538784,
+    "cheek_width": 0.17659573569997922,
+    "jaw_width": 1.9329504409197416,
+    "chin_width": 2.5500673624358203,
+    "nose_length": 2.533701138207576,
+    "nose_width": 5.195247352936223,
+    "nose_out": 0.7775010386891408,
+    "eye_gap": 0.021251243977360446,
+    "eye_size": 1.5224705940459977,
+    "eye_open": 32.076302376414894,
+    "eye_tilt": 1.4626957900097723,
+    "brow_height": 7.634999041626056,
+    "mouth_width": 5.848428352610403,
+    "lips": 7.697946726831406,
+    "chin_length": 1.6314721004013473,
+    "chin_out": 0.7099887540368872
+   }
+  },
+  {
+   "person": "budd",
+   "photo": "budd-1.jpg",
+   "fields": {
+    "face_length": 13.2,
+    "forehead_width": 0.4,
+    "cheek_width": -0.0,
+    "jaw_width": -0.2,
+    "chin_width": 3.2,
+    "nose_length": 0.4,
+    "nose_width": -3.2,
+    "nose_out": 1.4,
+    "eye_gap": -2.4,
+    "eye_size": 4.1,
+    "eye_open": 29.5,
+    "eye_tilt": -3.6,
+    "brow_height": -15.2,
+    "mouth_width": -5.6,
+    "lips": -3.3,
+    "chin_length": -2.2,
+    "chin_out": -2.0,
+    "skin": "tan",
+    "hair_color": "dark_brown",
+    "hair": "short",
+    "hairline": 12.5,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -1.9,
+    "pitch": -8.6,
+    "roll": 0.1
+   },
+   "face_px": 143.0,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "short",
+    "hair_color": "dark_brown",
+    "hairline": 12.5,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     202,
+     134,
+     114
+    ],
+    "hair_pixels_per_face_area": 0.297,
+    "hair_rgb": [
+     66,
+     42,
+     34
+    ],
+    "hair_top_above_skull": 0.127,
+    "hair_lowest_beside_face": 0.919,
+    "hair_on_top": 0.319,
+    "forehead_over_face_length": 0.747,
+    "iris_rgb": [
+     85,
+     66,
+     61
+    ]
+   },
+   "render": {
+    "face_length": 7.549807896601957,
+    "forehead_width": -0.534761871154954,
+    "cheek_width": 0.5631692684224587,
+    "jaw_width": 0.7188073427009778,
+    "chin_width": 4.969807225044431,
+    "nose_length": -3.868582444019275,
+    "nose_width": 6.05708319679561,
+    "nose_out": 4.538070784536674,
+    "eye_gap": -2.7039655679616303,
+    "eye_size": 6.572944621705079,
+    "eye_open": 58.0672849032253,
+    "eye_tilt": 0.69581061557352,
+    "brow_height": -16.87827295384562,
+    "mouth_width": 1.6292057912543623,
+    "lips": -5.408392223452452,
+    "chin_length": 2.2478974985742806,
+    "chin_out": 0.9796358959437867
+   },
+   "error": {
+    "face_length": 5.650192103398043,
+    "forehead_width": 0.934761871154954,
+    "cheek_width": 0.5631692684224587,
+    "jaw_width": 0.9188073427009777,
+    "chin_width": 1.7698072250444312,
+    "nose_length": 4.268582444019275,
+    "nose_width": 9.257083196795609,
+    "nose_out": 3.138070784536674,
+    "eye_gap": 0.30396556796163043,
+    "eye_size": 2.4729446217050794,
+    "eye_open": 28.5672849032253,
+    "eye_tilt": 4.2958106155735205,
+    "brow_height": 1.678272953845621,
+    "mouth_width": 7.229205791254362,
+    "lips": 2.1083922234524524,
+    "chin_length": 4.447897498574281,
+    "chin_out": 2.9796358959437867
+   }
+  },
+  {
+   "person": "budzinski",
+   "photo": "budzinski-1.jpg",
+   "fields": {
+    "face_length": 7.7,
+    "forehead_width": 1.4,
+    "cheek_width": -1.1,
+    "jaw_width": -1.7,
+    "chin_width": -2.9,
+    "nose_length": -0.2,
+    "nose_width": 1.9,
+    "nose_out": 3.1,
+    "eye_gap": -0.6,
+    "eye_size": -1.9,
+    "eye_open": -44.0,
+    "eye_tilt": -1.6,
+    "brow_height": -8.8,
+    "mouth_width": 13.6,
+    "lips": -12.3,
+    "chin_length": 4.5,
+    "chin_out": 3.3,
+    "skin": "medium",
+    "hair_color": "brown",
+    "hair": "medium",
+    "hairline": 7.8,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -3.7,
+    "pitch": -3.3,
+    "roll": -0.9
+   },
+   "face_px": 118.5,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "medium",
+    "hair_color": "brown",
+    "hairline": 7.8,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     191,
+     145,
+     132
+    ],
+    "hair_pixels_per_face_area": 1.234,
+    "hair_rgb": [
+     89,
+     77,
+     62
+    ],
+    "hair_top_above_skull": 0.19,
+    "hair_lowest_beside_face": -0.022,
+    "hair_on_top": 0.481,
+    "forehead_over_face_length": 0.716,
+    "iris_rgb": [
+     98,
+     84,
+     79
+    ]
+   },
+   "render": {
+    "face_length": 3.537146945251002,
+    "forehead_width": -0.8701762460954776,
+    "cheek_width": -0.40212956157252844,
+    "jaw_width": 0.1962056878388907,
+    "chin_width": 5.270209797347158,
+    "nose_length": -2.988265018304481,
+    "nose_width": 1.6834474287267476,
+    "nose_out": 3.7807517508717137,
+    "eye_gap": 1.2653590929217584,
+    "eye_size": -3.469615641873558,
+    "eye_open": -25.379448739774134,
+    "eye_tilt": -1.4793348269880702,
+    "brow_height": -6.175147417239579,
+    "mouth_width": 3.8792037384575595,
+    "lips": -6.137891606761714,
+    "chin_length": 5.851490066720788,
+    "chin_out": 6.0132354777382435
+   },
+   "error": {
+    "face_length": 4.162853054748998,
+    "forehead_width": 2.2701762460954775,
+    "cheek_width": 0.6978704384274717,
+    "jaw_width": 1.8962056878388907,
+    "chin_width": 8.170209797347159,
+    "nose_length": 2.788265018304481,
+    "nose_width": 0.21655257127325234,
+    "nose_out": 0.6807517508717136,
+    "eye_gap": 1.8653590929217585,
+    "eye_size": 1.569615641873558,
+    "eye_open": 18.620551260225866,
+    "eye_tilt": 0.12066517301192992,
+    "brow_height": 2.624852582760422,
+    "mouth_width": 9.72079626154244,
+    "lips": 6.162108393238286,
+    "chin_length": 1.351490066720788,
+    "chin_out": 2.7132354777382437
+   }
+  },
+  {
+   "person": "budzinski",
+   "photo": "budzinski-2.jpg",
+   "fields": {
+    "face_length": 6.1,
+    "forehead_width": -0.7,
+    "cheek_width": -0.4,
+    "jaw_width": -0.5,
+    "chin_width": -2.1,
+    "nose_length": 2.0,
+    "nose_width": 0.2,
+    "nose_out": 0.5,
+    "eye_gap": -1.1,
+    "eye_size": -3.1,
+    "eye_open": -30.8,
+    "eye_tilt": -0.2,
+    "brow_height": -9.2,
+    "mouth_width": 11.6,
+    "lips": -18.0,
+    "chin_length": 1.7,
+    "chin_out": 1.8,
+    "skin": "medium",
+    "hair_color": "brown",
+    "hair": "medium",
+    "hairline": 9.0,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -1.6,
+    "pitch": -1.2,
+    "roll": -2.8
+   },
+   "face_px": 117.0,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "medium",
+    "hair_color": "brown",
+    "hairline": 9.0,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     194,
+     148,
+     136
+    ],
+    "hair_pixels_per_face_area": 1.398,
+    "hair_rgb": [
+     99,
+     89,
+     76
+    ],
+    "hair_top_above_skull": 0.19,
+    "hair_lowest_beside_face": -0.118,
+    "hair_on_top": 0.48,
+    "forehead_over_face_length": 0.723,
+    "iris_rgb": [
+     82,
+     65,
+     60
+    ]
+   },
+   "render": {
+    "face_length": 2.4793960106228363,
+    "forehead_width": -0.5645016005010217,
+    "cheek_width": -0.3589259611781581,
+    "jaw_width": 0.1795317566701593,
+    "chin_width": 4.774815314345648,
+    "nose_length": -0.38595188315728723,
+    "nose_width": -0.6644091216137293,
+    "nose_out": 3.1215134891291907,
+    "eye_gap": -0.6131359105161938,
+    "eye_size": -2.718689434703536,
+    "eye_open": 2.6148098708164147,
+    "eye_tilt": 0.10049743996985772,
+    "brow_height": -12.090936992135715,
+    "mouth_width": 2.8184527006427373,
+    "lips": -8.829667151666431,
+    "chin_length": 2.5868758334595787,
+    "chin_out": 3.516628861411397
+   },
+   "error": {
+    "face_length": 3.6206039893771633,
+    "forehead_width": 0.13549839949897824,
+    "cheek_width": 0.04107403882184191,
+    "jaw_width": 0.6795317566701593,
+    "chin_width": 6.874815314345648,
+    "nose_length": 2.3859518831572872,
+    "nose_width": 0.8644091216137293,
+    "nose_out": 2.6215134891291907,
+    "eye_gap": 0.48686408948380633,
+    "eye_size": 0.3813105652964639,
+    "eye_open": 33.41480987081641,
+    "eye_tilt": 0.3004974399698577,
+    "brow_height": 2.8909369921357158,
+    "mouth_width": 8.781547299357262,
+    "lips": 9.170332848333569,
+    "chin_length": 0.8868758334595788,
+    "chin_out": 1.7166288614113971
+   }
+  },
+  {
+   "person": "burlison",
+   "photo": "burlison-1.jpg",
+   "fields": {
+    "face_length": -12.0,
+    "forehead_width": -0.5,
+    "cheek_width": 1.1,
+    "jaw_width": 1.3,
+    "chin_width": -3.9,
+    "nose_length": 0.9,
+    "nose_width": -8.3,
+    "nose_out": -2.5,
+    "eye_gap": -1.2,
+    "eye_size": 1.7,
+    "eye_open": 20.7,
+    "eye_tilt": -1.4,
+    "brow_height": -7.6,
+    "mouth_width": 1.1,
+    "lips": -7.5,
+    "chin_length": 3.1,
+    "chin_out": -0.9,
+    "skin": "tan",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 6.2,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -0.8,
+    "pitch": -3.2,
+    "roll": 0.7
+   },
+   "face_px": 108.2,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 6.2,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     182,
+     126,
+     114
+    ],
+    "hair_pixels_per_face_area": 0.284,
+    "hair_rgb": [
+     38,
+     33,
+     34
+    ],
+    "hair_top_above_skull": 0.148,
+    "hair_lowest_beside_face": 0.854,
+    "hair_on_top": 0.388,
+    "forehead_over_face_length": 0.705,
+    "iris_rgb": [
+     93,
+     67,
+     59
+    ]
+   },
+   "render": {
+    "face_length": -12.44216459737305,
+    "forehead_width": -1.2216119561645922,
+    "cheek_width": 0.9671571680350155,
+    "jaw_width": 0.7157718040376571,
+    "chin_width": -1.9239769575344123,
+    "nose_length": 2.093619843248029,
+    "nose_width": -0.8755649413579425,
+    "nose_out": -0.3892992687807406,
+    "eye_gap": 0.45611948305337435,
+    "eye_size": 4.542282286335064,
+    "eye_open": -34.74990080057763,
+    "eye_tilt": -2.6856218832632006,
+    "brow_height": 8.320480829055011,
+    "mouth_width": 1.3010031873017525,
+    "lips": -4.525371976415116,
+    "chin_length": 4.569361005128458,
+    "chin_out": 6.203600807827669
+   },
+   "error": {
+    "face_length": 0.4421645973730506,
+    "forehead_width": 0.7216119561645922,
+    "cheek_width": 0.1328428319649846,
+    "jaw_width": 0.584228195962343,
+    "chin_width": 1.9760230424655876,
+    "nose_length": 1.1936198432480292,
+    "nose_width": 7.424435058642058,
+    "nose_out": 2.1107007312192594,
+    "eye_gap": 1.6561194830533743,
+    "eye_size": 2.842282286335064,
+    "eye_open": 55.44990080057762,
+    "eye_tilt": 1.2856218832632007,
+    "brow_height": 15.92048082905501,
+    "mouth_width": 0.20100318730175237,
+    "lips": 2.9746280235848843,
+    "chin_length": 1.4693610051284582,
+    "chin_out": 7.10360080782767
+   }
+  },
+  {
+   "person": "burlison",
+   "photo": "burlison-2.jpg",
+   "fields": {
+    "face_length": -10.4,
+    "forehead_width": -0.4,
+    "cheek_width": 0.7,
+    "jaw_width": 0.0,
+    "chin_width": -3.8,
+    "nose_length": -1.1,
+    "nose_width": -5.3,
+    "nose_out": -1.5,
+    "eye_gap": -1.8,
+    "eye_size": 5.0,
+    "eye_open": 22.3,
+    "eye_tilt": -2.1,
+    "brow_height": -10.6,
+    "mouth_width": 1.3,
+    "lips": 4.5,
+    "chin_length": 5.6,
+    "chin_out": -2.1,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 13.2,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -3.6,
+    "pitch": -3.0,
+    "roll": -0.6
+   },
+   "face_px": 129.0,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 13.2,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     209,
+     145,
+     137
+    ],
+    "hair_pixels_per_face_area": 0.282,
+    "hair_rgb": [
+     22,
+     19,
+     20
+    ],
+    "hair_top_above_skull": 0.087,
+    "hair_lowest_beside_face": 0.859,
+    "hair_on_top": 0.268,
+    "forehead_over_face_length": 0.751,
+    "iris_rgb": [
+     76,
+     51,
+     45
+    ]
+   },
+   "render": {
+    "face_length": -13.763147286296773,
+    "forehead_width": -1.5490847877835723,
+    "cheek_width": 1.1722550816362531,
+    "jaw_width": 0.6016017603180934,
+    "chin_width": -2.572820232563977,
+    "nose_length": 0.2645130203459356,
+    "nose_width": -0.39200520205505685,
+    "nose_out": -0.7396245793490408,
+    "eye_gap": -0.06488609446844151,
+    "eye_size": 3.491992637570185,
+    "eye_open": -15.687339234748176,
+    "eye_tilt": -2.8516255337435643,
+    "brow_height": 6.347906532747394,
+    "mouth_width": 0.47887123499499307,
+    "lips": 13.550745264764807,
+    "chin_length": 8.47826886176344,
+    "chin_out": 4.204788001148918
+   },
+   "error": {
+    "face_length": 3.3631472862967726,
+    "forehead_width": 1.1490847877835724,
+    "cheek_width": 0.4722550816362532,
+    "jaw_width": 0.6016017603180934,
+    "chin_width": 1.2271797674360228,
+    "nose_length": 1.3645130203459357,
+    "nose_width": 4.9079947979449425,
+    "nose_out": 0.7603754206509592,
+    "eye_gap": 1.7351139055315585,
+    "eye_size": 1.5080073624298151,
+    "eye_open": 37.98733923474818,
+    "eye_tilt": 0.7516255337435642,
+    "brow_height": 16.947906532747393,
+    "mouth_width": 0.821128765005007,
+    "lips": 9.050745264764807,
+    "chin_length": 2.8782688617634395,
+    "chin_out": 6.304788001148918
+   }
+  },
+  {
+   "person": "casar",
+   "photo": "casar-1.jpg",
+   "fields": {
+    "face_length": 1.6,
+    "forehead_width": -2.4,
+    "cheek_width": 2.1,
+    "jaw_width": 3.0,
+    "chin_width": 6.2,
+    "nose_length": -1.3,
+    "nose_width": 1.4,
+    "nose_out": 1.8,
+    "eye_gap": -2.4,
+    "eye_size": 0.1,
+    "eye_open": -13.7,
+    "eye_tilt": -2.0,
+    "brow_height": -6.4,
+    "mouth_width": -4.0,
+    "lips": -17.7,
+    "chin_length": 6.1,
+    "chin_out": -4.0,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": -20.6,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -4.9,
+    "pitch": -6.1,
+    "roll": -2.1
+   },
+   "face_px": 187.3,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": -20.6,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     193,
+     139,
+     119
+    ],
+    "hair_pixels_per_face_area": 0.603,
+    "hair_rgb": [
+     12,
+     11,
+     12
+    ],
+    "hair_top_above_skull": 0.163,
+    "hair_lowest_beside_face": 0.75,
+    "hair_on_top": 0.737,
+    "forehead_over_face_length": 0.527,
+    "iris_rgb": [
+     107,
+     72,
+     57
+    ]
+   },
+   "render": {
+    "face_length": -0.8942831234268422,
+    "forehead_width": -1.5883669068960882,
+    "cheek_width": 1.1890156278762998,
+    "jaw_width": 1.664046857868784,
+    "chin_width": 1.5311408336193155,
+    "nose_length": 0.22672852283620593,
+    "nose_width": -5.488227939087443,
+    "nose_out": -2.1399623772862197,
+    "eye_gap": -1.8926751559649735,
+    "eye_size": -3.438058529179333,
+    "eye_open": -9.130452481958674,
+    "eye_tilt": 0.3093808634784292,
+    "brow_height": -4.18066041474926,
+    "mouth_width": -1.3678423148258734,
+    "lips": -4.742798072314958,
+    "chin_length": 3.4175586971758376,
+    "chin_out": 0.6966394202889914
+   },
+   "error": {
+    "face_length": 2.4942831234268423,
+    "forehead_width": 0.8116330931039117,
+    "cheek_width": 0.9109843721237003,
+    "jaw_width": 1.335953142131216,
+    "chin_width": 4.668859166380685,
+    "nose_length": 1.526728522836206,
+    "nose_width": 6.888227939087443,
+    "nose_out": 3.9399623772862196,
+    "eye_gap": 0.5073248440350264,
+    "eye_size": 3.538058529179333,
+    "eye_open": 4.569547518041325,
+    "eye_tilt": 2.309380863478429,
+    "brow_height": 2.21933958525074,
+    "mouth_width": 2.6321576851741266,
+    "lips": 12.957201927685041,
+    "chin_length": 2.682441302824162,
+    "chin_out": 4.696639420288991
+   }
+  },
+  {
+   "person": "castro",
+   "photo": "castro-1.jpg",
+   "fields": {
+    "face_length": 5.6,
+    "forehead_width": 1.7,
+    "cheek_width": -0.7,
+    "jaw_width": -0.7,
+    "chin_width": -1.2,
+    "nose_length": 2.5,
+    "nose_width": 5.1,
+    "nose_out": -1.1,
+    "eye_gap": 4.8,
+    "eye_size": -0.0,
+    "eye_open": -22.6,
+    "eye_tilt": 0.7,
+    "brow_height": 40.0,
+    "mouth_width": 1.9,
+    "lips": 16.5,
+    "chin_length": 1.1,
+    "chin_out": 5.3,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 2.9,
+    "eye_color": "brown"
+   },
+   "clamped": {
+    "brow_height": 41.1
+   },
+   "pose": {
+    "yaw": 4.0,
+    "pitch": 1.3,
+    "roll": 1.7
+   },
+   "face_px": 123.3,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 2.9,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     184,
+     144,
+     123
+    ],
+    "hair_pixels_per_face_area": 0.337,
+    "hair_rgb": [
+     14,
+     15,
+     17
+    ],
+    "hair_top_above_skull": 0.146,
+    "hair_lowest_beside_face": 0.866,
+    "hair_on_top": 0.392,
+    "forehead_over_face_length": 0.683,
+    "iris_rgb": [
+     84,
+     64,
+     53
+    ]
+   },
+   "render": {
+    "face_length": 3.3746694760382834,
+    "forehead_width": 1.147986330679629,
+    "cheek_width": -1.1353989018096144,
+    "jaw_width": -0.7676299162525546,
+    "chin_width": -0.28943106524043083,
+    "nose_length": 5.208385846681263,
+    "nose_width": -1.149698699155477,
+    "nose_out": -0.30975397806090044,
+    "eye_gap": 3.594211345447973,
+    "eye_size": 0.8105723097641127,
+    "eye_open": -12.4591393410721,
+    "eye_tilt": 0.5806800488552382,
+    "brow_height": 14.65302241511839,
+    "mouth_width": 2.061237449723552,
+    "lips": 4.075817107718116,
+    "chin_length": -2.479764266709583,
+    "chin_out": 1.6706398908916897
+   },
+   "error": {
+    "face_length": 2.2253305239617163,
+    "forehead_width": 0.552013669320371,
+    "cheek_width": 0.4353989018096145,
+    "jaw_width": 0.06762991625255466,
+    "chin_width": 0.9105689347595691,
+    "nose_length": 2.7083858466812627,
+    "nose_width": 6.249698699155477,
+    "nose_out": 0.7902460219390997,
+    "eye_gap": 1.2057886545520269,
+    "eye_size": 0.8105723097641127,
+    "eye_open": 10.1408606589279,
+    "eye_tilt": 0.1193199511447618,
+    "brow_height": 25.34697758488161,
+    "mouth_width": 0.16123744972355203,
+    "lips": 12.424182892281884,
+    "chin_length": 3.5797642667095833,
+    "chin_out": 3.62936010910831
+   }
+  },
+  {
+   "person": "castro",
+   "photo": "castro-2.jpg",
+   "fields": {
+    "face_length": 5.8,
+    "forehead_width": 1.8,
+    "cheek_width": -0.7,
+    "jaw_width": -1.0,
+    "chin_width": -1.6,
+    "nose_length": 0.3,
+    "nose_width": 8.4,
+    "nose_out": 1.2,
+    "eye_gap": 8.0,
+    "eye_size": -0.5,
+    "eye_open": -20.2,
+    "eye_tilt": 1.1,
+    "brow_height": 40.0,
+    "mouth_width": 3.0,
+    "lips": 16.5,
+    "chin_length": 1.4,
+    "chin_out": 3.3,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 9.2,
+    "eye_color": "brown"
+   },
+   "clamped": {
+    "brow_height": 46.4
+   },
+   "pose": {
+    "yaw": 4.5,
+    "pitch": -2.1,
+    "roll": 0.5
+   },
+   "face_px": 168.9,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 9.2,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     177,
+     134,
+     119
+    ],
+    "hair_pixels_per_face_area": 0.334,
+    "hair_rgb": [
+     40,
+     39,
+     47
+    ],
+    "hair_top_above_skull": 0.153,
+    "hair_lowest_beside_face": 0.88,
+    "hair_on_top": 0.369,
+    "forehead_over_face_length": 0.725,
+    "iris_rgb": [
+     93,
+     77,
+     73
+    ]
+   },
+   "render": {
+    "face_length": 3.2794547496106663,
+    "forehead_width": 0.9816686853910683,
+    "cheek_width": -1.2024021945682306,
+    "jaw_width": -0.633589437890536,
+    "chin_width": 0.03388057269582134,
+    "nose_length": 3.3520479249958823,
+    "nose_width": 0.28547258928426356,
+    "nose_out": -0.5192488841374243,
+    "eye_gap": 6.286040690856942,
+    "eye_size": 3.2894276815263135,
+    "eye_open": -20.818689214378093,
+    "eye_tilt": 0.4862418971653373,
+    "brow_height": 19.202227126291493,
+    "mouth_width": 2.6923294866631142,
+    "lips": 14.253741403141351,
+    "chin_length": -0.3562136470614097,
+    "chin_out": 2.2948998413092836
+   },
+   "error": {
+    "face_length": 2.5205452503893335,
+    "forehead_width": 0.8183313146089317,
+    "cheek_width": 0.5024021945682307,
+    "jaw_width": 0.366410562109464,
+    "chin_width": 1.6338805726958214,
+    "nose_length": 3.0520479249958825,
+    "nose_width": 8.114527410715738,
+    "nose_out": 1.7192488841374243,
+    "eye_gap": 1.7139593091430578,
+    "eye_size": 3.7894276815263135,
+    "eye_open": 0.6186892143780938,
+    "eye_tilt": 0.6137581028346628,
+    "brow_height": 20.797772873708507,
+    "mouth_width": 0.3076705133368858,
+    "lips": 2.246258596858649,
+    "chin_length": 1.7562136470614096,
+    "chin_out": 1.0051001586907162
+   }
+  },
+  {
+   "person": "caraveo",
+   "photo": "caraveo-1.jpg",
+   "fields": {
+    "face_length": -2.2,
+    "forehead_width": -2.2,
+    "cheek_width": 0.3,
+    "jaw_width": -1.4,
+    "chin_width": -8.6,
+    "nose_length": 4.0,
+    "nose_width": -6.8,
+    "nose_out": -3.8,
+    "eye_gap": -3.8,
+    "eye_size": -3.4,
+    "eye_open": 24.1,
+    "eye_tilt": 8.5,
+    "brow_height": 25.7,
+    "mouth_width": 3.6,
+    "lips": 18.2,
+    "chin_length": -5.4,
+    "chin_out": -3.3,
+    "skin": "medium",
+    "hair_color": "dark_brown",
+    "hair": "long",
+    "hairline": -2.9,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -5.0,
+    "pitch": -3.0,
+    "roll": 3.3
+   },
+   "face_px": 126.8,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "long",
+    "hair_color": "dark_brown",
+    "hairline": -2.9,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     215,
+     151,
+     126
+    ],
+    "hair_pixels_per_face_area": 1.287,
+    "hair_rgb": [
+     58,
+     34,
+     18
+    ],
+    "hair_top_above_skull": 0.154,
+    "hair_lowest_beside_face": -0.246,
+    "hair_on_top": 0.516,
+    "forehead_over_face_length": 0.645,
+    "iris_rgb": [
+     90,
+     62,
+     51
+    ]
+   },
+   "render": {
+    "face_length": -4.637968030457995,
+    "forehead_width": -1.5801899738731806,
+    "cheek_width": 0.6369929665355212,
+    "jaw_width": -0.8303331894129795,
+    "chin_width": -6.710227121850543,
+    "nose_length": 7.002147042081175,
+    "nose_width": -6.856290752017536,
+    "nose_out": -8.601486527696157,
+    "eye_gap": -4.089611783376945,
+    "eye_size": -2.4593675794171155,
+    "eye_open": 23.90520532842213,
+    "eye_tilt": 3.317971863361022,
+    "brow_height": 21.464428216766642,
+    "mouth_width": -3.1001290355109457,
+    "lips": 8.300454857282723,
+    "chin_length": -4.710766557282442,
+    "chin_out": -5.950311261113406
+   },
+   "error": {
+    "face_length": 2.437968030457995,
+    "forehead_width": 0.6198100261268196,
+    "cheek_width": 0.3369929665355212,
+    "jaw_width": 0.5696668105870204,
+    "chin_width": 1.889772878149457,
+    "nose_length": 3.002147042081175,
+    "nose_width": 0.05629075201753597,
+    "nose_out": 4.801486527696157,
+    "eye_gap": 0.2896117833769454,
+    "eye_size": 0.9406324205828844,
+    "eye_open": 0.19479467157787056,
+    "eye_tilt": 5.182028136638978,
+    "brow_height": 4.2355717832333575,
+    "mouth_width": 6.700129035510946,
+    "lips": 9.899545142717276,
+    "chin_length": 0.6892334427175584,
+    "chin_out": 2.650311261113406
+   }
+  },
+  {
+   "person": "amo",
+   "photo": "amo-1.jpg",
+   "fields": {
+    "face_length": 4.6,
+    "forehead_width": 2.2,
+    "cheek_width": 0.8,
+    "jaw_width": 0.2,
+    "chin_width": 3.2,
+    "nose_length": -4.0,
+    "nose_width": 12.4,
+    "nose_out": -0.7,
+    "eye_gap": -0.1,
+    "eye_size": -0.1,
+    "eye_open": -14.2,
+    "eye_tilt": 5.1,
+    "brow_height": 15.2,
+    "mouth_width": 19.3,
+    "lips": 36.1,
+    "chin_length": -1.4,
+    "chin_out": -5.3,
+    "skin": "brown",
+    "hair_color": "dark_brown",
+    "hair": "buzz",
+    "hairline": -6.0,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -2.7,
+    "pitch": -0.7,
+    "roll": 1.0
+   },
+   "face_px": 177.5,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "buzz",
+    "hair_color": "dark_brown",
+    "hairline": -6.0,
+    "skin": "brown"
+   },
+   "measurements": {
+    "skin_rgb": [
+     134,
+     93,
+     79
+    ],
+    "hair_pixels_per_face_area": 0.223,
+    "hair_rgb": [
+     66,
+     52,
+     55
+    ],
+    "hair_top_above_skull": 0.043,
+    "hair_lowest_beside_face": 1.022,
+    "hair_on_top": 0.364,
+    "forehead_over_face_length": 0.624,
+    "iris_rgb": [
+     58,
+     48,
+     50
+    ]
+   },
+   "render": {
+    "face_length": -0.4470243050522682,
+    "forehead_width": -0.21011201403512425,
+    "cheek_width": 0.8059498346844052,
+    "jaw_width": 0.01719523493080022,
+    "chin_width": 0.020779858131381168,
+    "nose_length": 0.19971008551680214,
+    "nose_width": 4.740192301246604,
+    "nose_out": -0.29568051467074863,
+    "eye_gap": 0.5115740365333687,
+    "eye_size": 0.00552028349332101,
+    "eye_open": -5.143447139677582,
+    "eye_tilt": 0.315331474157305,
+    "brow_height": 8.335759968662115,
+    "mouth_width": 1.899697823314317,
+    "lips": -5.63501638644095,
+    "chin_length": -1.0934270877723584,
+    "chin_out": 3.740275072090804
+   },
+   "error": {
+    "face_length": 5.047024305052268,
+    "forehead_width": 2.4101120140351244,
+    "cheek_width": 0.005949834684405131,
+    "jaw_width": 0.1828047650691998,
+    "chin_width": 3.179220141868619,
+    "nose_length": 4.199710085516802,
+    "nose_width": 7.659807698753396,
+    "nose_out": 0.4043194853292513,
+    "eye_gap": 0.6115740365333687,
+    "eye_size": 0.10552028349332102,
+    "eye_open": 9.056552860322418,
+    "eye_tilt": 4.784668525842695,
+    "brow_height": 6.864240031337884,
+    "mouth_width": 17.400302176685685,
+    "lips": 41.735016386440954,
+    "chin_length": 0.3065729122276415,
+    "chin_out": 9.040275072090804
+   }
+  },
+  {
+   "person": "beyer",
+   "photo": "beyer-1.jpg",
+   "fields": {
+    "face_length": 5.0,
+    "forehead_width": 0.1,
+    "cheek_width": -1.7,
+    "jaw_width": -1.5,
+    "chin_width": 2.8,
+    "nose_length": 7.7,
+    "nose_width": -7.0,
+    "nose_out": 0.4,
+    "eye_gap": -8.0,
+    "eye_size": -7.3,
+    "eye_open": -24.0,
+    "eye_tilt": -4.2,
+    "brow_height": -30.0,
+    "mouth_width": -23.8,
+    "lips": -50.0,
+    "chin_length": -14.1,
+    "chin_out": 1.3,
+    "skin": "light",
+    "hair_color": "gray",
+    "hair": "short",
+    "hairline": -7.7,
+    "eye_color": "gray"
+   },
+   "clamped": {
+    "brow_height": -36.0,
+    "lips": -57.8
+   },
+   "pose": {
+    "yaw": -2.3,
+    "pitch": -9.2,
+    "roll": -1.7
+   },
+   "face_px": 183.2,
+   "guessed": {
+    "eye_color": "gray",
+    "hair": "short",
+    "hair_color": "gray",
+    "hairline": -7.7,
+    "skin": "light"
+   },
+   "measurements": {
+    "skin_rgb": [
+     203,
+     161,
+     150
+    ],
+    "hair_pixels_per_face_area": 0.687,
+    "hair_rgb": [
+     175,
+     170,
+     178
+    ],
+    "hair_top_above_skull": 0.318,
+    "hair_lowest_beside_face": 0.954,
+    "hair_on_top": 0.831,
+    "forehead_over_face_length": 0.613,
+    "iris_rgb": [
+     128,
+     104,
+     109
+    ]
+   },
+   "render": {
+    "face_length": 3.6270126130625524,
+    "forehead_width": -0.6669897758145527,
+    "cheek_width": 0.47007298157919486,
+    "jaw_width": 1.3649072278963503,
+    "chin_width": 5.843402699170164,
+    "nose_length": 4.459738109899036,
+    "nose_width": -4.113551259548586,
+    "nose_out": 2.7014528623374723,
+    "eye_gap": -0.3340924686672797,
+    "eye_size": -1.6146728940669486,
+    "eye_open": -30.20938347590687,
+    "eye_tilt": -1.664914324085217,
+    "brow_height": -14.846296617602995,
+    "mouth_width": -16.66950051363112,
+    "lips": -6.492266537127178,
+    "chin_length": -6.040857506627728,
+    "chin_out": -1.8622594515854574
+   },
+   "error": {
+    "face_length": 1.3729873869374476,
+    "forehead_width": 0.7669897758145526,
+    "cheek_width": 2.170072981579195,
+    "jaw_width": 2.8649072278963503,
+    "chin_width": 3.043402699170164,
+    "nose_length": 3.240261890100964,
+    "nose_width": 2.8864487404514136,
+    "nose_out": 2.3014528623374724,
+    "eye_gap": 7.665907531332721,
+    "eye_size": 5.685327105933052,
+    "eye_open": 6.2093834759068685,
+    "eye_tilt": 2.5350856759147833,
+    "brow_height": 15.153703382397005,
+    "mouth_width": 7.13049948636888,
+    "lips": 43.50773346287282,
+    "chin_length": 8.05914249337227,
+    "chin_out": 3.1622594515854576
+   }
+  },
+  {
+   "person": "beyer",
+   "photo": "beyer-2.jpg",
+   "fields": {
+    "face_length": 3.6,
+    "forehead_width": 0.8,
+    "cheek_width": -1.9,
+    "jaw_width": -2.1,
+    "chin_width": 1.7,
+    "nose_length": 5.7,
+    "nose_width": -8.6,
+    "nose_out": -3.4,
+    "eye_gap": -14.5,
+    "eye_size": -9.1,
+    "eye_open": -14.8,
+    "eye_tilt": -1.9,
+    "brow_height": -30.0,
+    "mouth_width": -22.6,
+    "lips": -40.2,
+    "chin_length": -8.0,
+    "chin_out": -3.0,
+    "skin": "tan",
+    "hair_color": "gray",
+    "hair": "short",
+    "hairline": -11.8,
+    "eye_color": "gray"
+   },
+   "clamped": {
+    "brow_height": -39.9
+   },
+   "pose": {
+    "yaw": -8.9,
+    "pitch": -9.3,
+    "roll": 0.4
+   },
+   "face_px": 131.3,
+   "guessed": {
+    "eye_color": "gray",
+    "hair": "short",
+    "hair_color": "gray",
+    "hairline": -11.8,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     186,
+     130,
+     118
+    ],
+    "hair_pixels_per_face_area": 0.745,
+    "hair_rgb": [
+     146,
+     144,
+     143
+    ],
+    "hair_top_above_skull": 0.283,
+    "hair_lowest_beside_face": 0.512,
+    "hair_on_top": 0.81,
+    "forehead_over_face_length": 0.585,
+    "iris_rgb": [
+     119,
+     100,
+     95
+    ]
+   },
+   "render": {
+    "face_length": -0.797620482771777,
+    "forehead_width": -4.022290706107023,
+    "cheek_width": 0.9498349775591386,
+    "jaw_width": 1.3122999696009607,
+    "chin_width": 5.378099460560093,
+    "nose_length": -2.3872251839000214,
+    "nose_width": -1.1053649383806485,
+    "nose_out": 0.6384024392572574,
+    "eye_gap": -1.917761174379995,
+    "eye_size": -2.836742985157714,
+    "eye_open": -4.786662892979098,
+    "eye_tilt": -0.2612739992948181,
+    "brow_height": -5.025322125247833,
+    "mouth_width": -14.490751033383164,
+    "lips": -2.1580086670763388,
+    "chin_length": 0.19039779663152512,
+    "chin_out": 0.8624488726001189
+   },
+   "error": {
+    "face_length": 4.397620482771777,
+    "forehead_width": 4.822290706107023,
+    "cheek_width": 2.8498349775591385,
+    "jaw_width": 3.412299969600961,
+    "chin_width": 3.6780994605600927,
+    "nose_length": 8.08722518390002,
+    "nose_width": 7.494635061619351,
+    "nose_out": 4.038402439257258,
+    "eye_gap": 12.582238825620005,
+    "eye_size": 6.263257014842285,
+    "eye_open": 10.013337107020902,
+    "eye_tilt": 1.6387260007051818,
+    "brow_height": 24.974677874752167,
+    "mouth_width": 8.109248966616837,
+    "lips": 38.041991332923665,
+    "chin_length": 8.190397796631526,
+    "chin_out": 3.862448872600119
+   }
+  },
+  {
+   "person": "butler",
+   "photo": "butler-1.jpg",
+   "fields": {
+    "face_length": -1.7,
+    "forehead_width": 0.2,
+    "cheek_width": -2.1,
+    "jaw_width": -3.1,
+    "chin_width": -1.6,
+    "nose_length": 1.6,
+    "nose_width": 5.9,
+    "nose_out": -1.4,
+    "eye_gap": 4.2,
+    "eye_size": 3.4,
+    "eye_open": 19.7,
+    "eye_tilt": 4.6,
+    "brow_height": 22.3,
+    "mouth_width": 9.2,
+    "lips": 15.0,
+    "chin_length": 0.2,
+    "chin_out": 1.5,
+    "skin": "dark",
+    "hair_color": "dark_brown",
+    "hair": "long",
+    "hairline": 4.8,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": 1.5,
+    "pitch": 0.7,
+    "roll": 3.5
+   },
+   "face_px": 113.3,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "long",
+    "hair_color": "dark_brown",
+    "hairline": 4.8,
+    "skin": "dark"
+   },
+   "measurements": {
+    "skin_rgb": [
+     89,
+     54,
+     34
+    ],
+    "hair_pixels_per_face_area": 1.19,
+    "hair_rgb": [
+     48,
+     40,
+     34
+    ],
+    "hair_top_above_skull": 0.172,
+    "hair_lowest_beside_face": -0.895,
+    "hair_on_top": 0.486,
+    "forehead_over_face_length": 0.696,
+    "iris_rgb": [
+     54,
+     41,
+     32
+    ]
+   },
+   "render": {
+    "face_length": -3.167558509230972,
+    "forehead_width": -0.7950567109261897,
+    "cheek_width": 0.6672179840861325,
+    "jaw_width": -0.4707567954267189,
+    "chin_width": -2.939789921462943,
+    "nose_length": 2.0156103277715776,
+    "nose_width": 0.9343537176180972,
+    "nose_out": 0.7351528485412429,
+    "eye_gap": 3.369984852672281,
+    "eye_size": 4.7963113658064715,
+    "eye_open": 11.553521185870208,
+    "eye_tilt": -1.1589107750023606,
+    "brow_height": 9.30278622863887,
+    "mouth_width": -1.061460520050661,
+    "lips": 2.0781727212306533,
+    "chin_length": 0.831112551183133,
+    "chin_out": 4.0980977461620105
+   },
+   "error": {
+    "face_length": 1.4675585092309722,
+    "forehead_width": 0.9950567109261896,
+    "cheek_width": 2.7672179840861326,
+    "jaw_width": 2.629243204573281,
+    "chin_width": 1.339789921462943,
+    "nose_length": 0.41561032777157747,
+    "nose_width": 4.965646282381903,
+    "nose_out": 2.1351528485412428,
+    "eye_gap": 0.8300151473277193,
+    "eye_size": 1.3963113658064716,
+    "eye_open": 8.146478814129791,
+    "eye_tilt": 5.75891077500236,
+    "brow_height": 12.99721377136113,
+    "mouth_width": 10.26146052005066,
+    "lips": 12.921827278769346,
+    "chin_length": 0.631112551183133,
+    "chin_out": 2.5980977461620105
+   }
+  },
+  {
+   "person": "britt",
+   "photo": "britt-1.jpg",
+   "fields": {
+    "face_length": -0.5,
+    "forehead_width": -0.4,
+    "cheek_width": -2.0,
+    "jaw_width": -4.3,
+    "chin_width": -9.2,
+    "nose_length": 3.8,
+    "nose_width": -2.4,
+    "nose_out": 1.8,
+    "eye_gap": 6.8,
+    "eye_size": 0.1,
+    "eye_open": 31.2,
+    "eye_tilt": 7.5,
+    "brow_height": 10.1,
+    "mouth_width": 9.1,
+    "lips": 15.3,
+    "chin_length": -8.3,
+    "chin_out": -2.6,
+    "skin": "medium",
+    "hair_color": "dark_brown",
+    "hair": "long",
+    "hairline": 5.6,
+    "eye_color": "brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -1.9,
+    "pitch": -8.1,
+    "roll": -0.3
+   },
+   "face_px": 120.1,
+   "guessed": {
+    "eye_color": "brown",
+    "hair": "long",
+    "hair_color": "dark_brown",
+    "hairline": 5.6,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     216,
+     143,
+     115
+    ],
+    "hair_pixels_per_face_area": 1.987,
+    "hair_rgb": [
+     60,
+     38,
+     28
+    ],
+    "hair_top_above_skull": 0.387,
+    "hair_lowest_beside_face": -0.432,
+    "hair_on_top": 0.811,
+    "forehead_over_face_length": 0.701,
+    "iris_rgb": [
+     121,
+     93,
+     76
+    ]
+   },
+   "render": {
+    "face_length": -1.0309359191441603,
+    "forehead_width": 0.7923273158655153,
+    "cheek_width": -0.7849222316124504,
+    "jaw_width": -2.1455080156771666,
+    "chin_width": -3.292500837778889,
+    "nose_length": 6.799389739437145,
+    "nose_width": 2.3206901846009265,
+    "nose_out": 0.9520975572522961,
+    "eye_gap": 5.659101600419492,
+    "eye_size": 4.988717326985825,
+    "eye_open": 52.60119545991016,
+    "eye_tilt": 2.2623696192806175,
+    "brow_height": 9.218391718065465,
+    "mouth_width": 0.09964314773183158,
+    "lips": -1.9041759859277585,
+    "chin_length": -8.730113254281092,
+    "chin_out": 3.940993988779984
+   },
+   "error": {
+    "face_length": 0.5309359191441603,
+    "forehead_width": 1.1923273158655152,
+    "cheek_width": 1.2150777683875496,
+    "jaw_width": 2.154491984322833,
+    "chin_width": 5.907499162221111,
+    "nose_length": 2.999389739437145,
+    "nose_width": 4.720690184600926,
+    "nose_out": 0.847902442747704,
+    "eye_gap": 1.1408983995805082,
+    "eye_size": 4.888717326985826,
+    "eye_open": 21.40119545991016,
+    "eye_tilt": 5.2376303807193825,
+    "brow_height": 0.8816082819345343,
+    "mouth_width": 9.000356852268169,
+    "lips": 17.20417598592776,
+    "chin_length": 0.4301132542810908,
+    "chin_out": 6.540993988779984
+   }
+  },
+  {
+   "person": "bean",
+   "photo": "bean-1.jpg",
+   "fields": {
+    "face_length": -1.3,
+    "forehead_width": 0.3,
+    "cheek_width": 1.3,
+    "jaw_width": 2.6,
+    "chin_width": 5.4,
+    "nose_length": -8.2,
+    "nose_width": -3.0,
+    "nose_out": -2.5,
+    "eye_gap": -3.7,
+    "eye_size": -0.9,
+    "eye_open": -20.1,
+    "eye_tilt": -4.9,
+    "brow_height": -21.0,
+    "mouth_width": -8.0,
+    "lips": 0.1,
+    "chin_length": 5.3,
+    "chin_out": 0.6,
+    "skin": "tan",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": 6.1,
+    "eye_color": "gray"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -5.5,
+    "pitch": -1.7,
+    "roll": 0.6
+   },
+   "face_px": 121.5,
+   "guessed": {
+    "eye_color": "gray",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": 6.1,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     180,
+     126,
+     105
+    ],
+    "hair_pixels_per_face_area": 0.332,
+    "hair_rgb": [
+     34,
+     29,
+     27
+    ],
+    "hair_top_above_skull": 0.167,
+    "hair_lowest_beside_face": 0.892,
+    "hair_on_top": 0.463,
+    "forehead_over_face_length": 0.704,
+    "iris_rgb": [
+     114,
+     103,
+     98
+    ]
+   },
+   "render": {
+    "face_length": -5.492337952033943,
+    "forehead_width": -2.3589390319980086,
+    "cheek_width": 1.2619558988729018,
+    "jaw_width": 1.7574343980037543,
+    "chin_width": 3.9242085578289787,
+    "nose_length": -7.717051299959832,
+    "nose_width": 0.43445886732844663,
+    "nose_out": 1.0387398723152197,
+    "eye_gap": -0.9711841410398492,
+    "eye_size": 0.06188323351841163,
+    "eye_open": -34.770538146540574,
+    "eye_tilt": -3.1990784663736433,
+    "brow_height": -8.658781930391035,
+    "mouth_width": -0.33054719744657346,
+    "lips": -7.829247187231692,
+    "chin_length": 9.891450295438364,
+    "chin_out": 2.0270475531885657
+   },
+   "error": {
+    "face_length": 4.192337952033943,
+    "forehead_width": 2.6589390319980084,
+    "cheek_width": 0.03804410112709822,
+    "jaw_width": 0.8425656019962457,
+    "chin_width": 1.4757914421710217,
+    "nose_length": 0.48294870004016754,
+    "nose_width": 3.4344588673284466,
+    "nose_out": 3.5387398723152197,
+    "eye_gap": 2.728815858960151,
+    "eye_size": 0.9618832335184117,
+    "eye_open": 14.670538146540572,
+    "eye_tilt": 1.700921533626357,
+    "brow_height": 12.341218069608965,
+    "mouth_width": 7.669452802553426,
+    "lips": 7.929247187231692,
+    "chin_length": 4.5914502954383645,
+    "chin_out": 1.4270475531885656
+   }
+  },
+  {
+   "person": "alford",
+   "photo": "alford-1.jpg",
+   "fields": {
+    "face_length": -4.9,
+    "forehead_width": -1.0,
+    "cheek_width": 1.8,
+    "jaw_width": 1.2,
+    "chin_width": -1.8,
+    "nose_length": -3.1,
+    "nose_width": -1.9,
+    "nose_out": 0.7,
+    "eye_gap": -4.2,
+    "eye_size": 1.3,
+    "eye_open": 7.5,
+    "eye_tilt": -1.6,
+    "brow_height": -17.7,
+    "mouth_width": -3.0,
+    "lips": -9.9,
+    "chin_length": 7.8,
+    "chin_out": -1.5,
+    "skin": "tan",
+    "hair_color": "gray",
+    "hair": "short",
+    "hairline": 1.4,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -6.3,
+    "pitch": -5.5,
+    "roll": 1.5
+   },
+   "face_px": 131.7,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "gray",
+    "hairline": 1.4,
+    "skin": "tan"
+   },
+   "measurements": {
+    "skin_rgb": [
+     194,
+     132,
+     111
+    ],
+    "hair_pixels_per_face_area": 0.466,
+    "hair_rgb": [
+     103,
+     92,
+     92
+    ],
+    "hair_top_above_skull": 0.278,
+    "hair_lowest_beside_face": 0.99,
+    "hair_on_top": 0.598,
+    "forehead_over_face_length": 0.673,
+    "iris_rgb": [
+     79,
+     65,
+     63
+    ]
+   },
+   "render": {
+    "face_length": -6.207172179294018,
+    "forehead_width": -0.15100669818977064,
+    "cheek_width": 0.016241310093989547,
+    "jaw_width": -1.9595775545474647,
+    "chin_width": 0.20026592719870617,
+    "nose_length": -1.1433263750006306,
+    "nose_width": 3.5948768016592636,
+    "nose_out": 1.4681372463816178,
+    "eye_gap": 3.7903289061123724,
+    "eye_size": 2.539526008530979,
+    "eye_open": -14.609862245997496,
+    "eye_tilt": -1.8259915733259042,
+    "brow_height": 5.235630500535282,
+    "mouth_width": 3.0136978178237017,
+    "lips": 6.53144704327564,
+    "chin_length": 6.072481820810505,
+    "chin_out": 5.67235568289941
+   },
+   "error": {
+    "face_length": 1.3071721792940174,
+    "forehead_width": 0.8489933018102294,
+    "cheek_width": 1.7837586899060105,
+    "jaw_width": 3.1595775545474645,
+    "chin_width": 2.000265927198706,
+    "nose_length": 1.9566736249993695,
+    "nose_width": 5.494876801659263,
+    "nose_out": 0.7681372463816178,
+    "eye_gap": 7.990328906112373,
+    "eye_size": 1.239526008530979,
+    "eye_open": 22.109862245997498,
+    "eye_tilt": 0.22599157332590414,
+    "brow_height": 22.935630500535282,
+    "mouth_width": 6.013697817823702,
+    "lips": 16.43144704327564,
+    "chin_length": 1.7275181791894951,
+    "chin_out": 7.17235568289941
+   }
+  },
+  {
+   "person": "collins",
+   "photo": "collins-1.jpg",
+   "fields": {
+    "face_length": -6.8,
+    "forehead_width": -0.7,
+    "cheek_width": 1.7,
+    "jaw_width": 2.9,
+    "chin_width": 2.8,
+    "nose_length": -4.0,
+    "nose_width": -2.3,
+    "nose_out": -1.6,
+    "eye_gap": -3.2,
+    "eye_size": -5.5,
+    "eye_open": -39.5,
+    "eye_tilt": -4.6,
+    "brow_height": -23.1,
+    "mouth_width": -8.4,
+    "lips": -13.1,
+    "chin_length": 7.2,
+    "chin_out": -3.5,
+    "skin": "medium",
+    "hair_color": "gray",
+    "hair": "short",
+    "hairline": -3.5,
+    "eye_color": "gray"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -1.9,
+    "pitch": -3.6,
+    "roll": -3.6
+   },
+   "face_px": 125.9,
+   "guessed": {
+    "eye_color": "gray",
+    "hair": "short",
+    "hair_color": "gray",
+    "hairline": -3.5,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     237,
+     165,
+     147
+    ],
+    "hair_pixels_per_face_area": 0.569,
+    "hair_rgb": [
+     141,
+     135,
+     134
+    ],
+    "hair_top_above_skull": 0.25,
+    "hair_lowest_beside_face": 0.377,
+    "hair_on_top": 0.693,
+    "forehead_over_face_length": 0.641,
+    "iris_rgb": [
+     164,
+     131,
+     132
+    ]
+   },
+   "render": {
+    "face_length": -8.329245669630614,
+    "forehead_width": -1.1781717361499022,
+    "cheek_width": 1.6869402695266933,
+    "jaw_width": 2.9482316017767074,
+    "chin_width": 5.134698035728458,
+    "nose_length": -4.114503867281083,
+    "nose_width": -2.0177791257190214,
+    "nose_out": 2.369838348713227,
+    "eye_gap": 3.1526447381467593,
+    "eye_size": 6.675230300564605,
+    "eye_open": -62.38785032230165,
+    "eye_tilt": -4.819441779316618,
+    "brow_height": -3.3040222071667014,
+    "mouth_width": 1.908711904334881,
+    "lips": -8.811001551303965,
+    "chin_length": 8.32950498797671,
+    "chin_out": 4.875277543118273
+   },
+   "error": {
+    "face_length": 1.5292456696306145,
+    "forehead_width": 0.47817173614990227,
+    "cheek_width": 0.013059730473306663,
+    "jaw_width": 0.04823160177670749,
+    "chin_width": 2.334698035728458,
+    "nose_length": 0.11450386728108342,
+    "nose_width": 0.2822208742809784,
+    "nose_out": 3.969838348713227,
+    "eye_gap": 6.3526447381467595,
+    "eye_size": 12.175230300564605,
+    "eye_open": 22.887850322301652,
+    "eye_tilt": 0.21944177931661812,
+    "brow_height": 19.7959777928333,
+    "mouth_width": 10.308711904334881,
+    "lips": 4.288998448696034,
+    "chin_length": 1.12950498797671,
+    "chin_out": 8.375277543118273
+   }
+  },
+  {
+   "person": "chu",
+   "photo": "chu-1.jpg",
+   "fields": {
+    "face_length": -2.6,
+    "forehead_width": -0.1,
+    "cheek_width": -2.6,
+    "jaw_width": -4.1,
+    "chin_width": -6.5,
+    "nose_length": 7.0,
+    "nose_width": -3.5,
+    "nose_out": -3.4,
+    "eye_gap": 0.2,
+    "eye_size": -4.9,
+    "eye_open": 10.2,
+    "eye_tilt": 6.2,
+    "brow_height": 30.6,
+    "mouth_width": -7.8,
+    "lips": 0.0,
+    "chin_length": -9.1,
+    "chin_out": -1.2,
+    "skin": "medium",
+    "hair_color": "black",
+    "hair": "short",
+    "hairline": -29.4,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": -1.0,
+    "pitch": -4.1,
+    "roll": 0.7
+   },
+   "face_px": 203.9,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "black",
+    "hairline": -29.4,
+    "skin": "medium"
+   },
+   "measurements": {
+    "skin_rgb": [
+     200,
+     148,
+     126
+    ],
+    "hair_pixels_per_face_area": 0.897,
+    "hair_rgb": [
+     36,
+     34,
+     42
+    ],
+    "hair_top_above_skull": 0.306,
+    "hair_lowest_beside_face": 0.39,
+    "hair_on_top": 1.042,
+    "forehead_over_face_length": 0.469,
+    "iris_rgb": [
+     64,
+     52,
+     54
+    ]
+   },
+   "render": {
+    "face_length": 0.7783682240088741,
+    "forehead_width": 0.4434734914168459,
+    "cheek_width": -0.9816819851512726,
+    "jaw_width": -1.1073711853209822,
+    "chin_width": -0.4959131912087855,
+    "nose_length": 6.055263213741835,
+    "nose_width": -7.923769617195475,
+    "nose_out": -5.314970726012924,
+    "eye_gap": 0.7704233457535459,
+    "eye_size": 0.12231674191709452,
+    "eye_open": -0.7146779207556464,
+    "eye_tilt": 2.466808278470915,
+    "brow_height": 17.811308369281818,
+    "mouth_width": -6.07502114295867,
+    "lips": -1.3261509843335628,
+    "chin_length": -4.770684945231296,
+    "chin_out": -3.321507753378139
+   },
+   "error": {
+    "face_length": 3.378368224008874,
+    "forehead_width": 0.5434734914168459,
+    "cheek_width": 1.6183180148487275,
+    "jaw_width": 2.9926288146790174,
+    "chin_width": 6.0040868087912145,
+    "nose_length": 0.944736786258165,
+    "nose_width": 4.423769617195475,
+    "nose_out": 1.9149707260129243,
+    "eye_gap": 0.5704233457535459,
+    "eye_size": 5.022316741917095,
+    "eye_open": 10.914677920755645,
+    "eye_tilt": 3.733191721529085,
+    "brow_height": 12.788691630718183,
+    "mouth_width": 1.7249788570413296,
+    "lips": 1.3261509843335628,
+    "chin_length": 4.329315054768704,
+    "chin_out": 2.121507753378139
+   }
+  },
+  {
+   "person": "clyburn",
+   "photo": "clyburn-1.jpg",
+   "fields": {
+    "face_length": -3.7,
+    "forehead_width": 2.5,
+    "cheek_width": 0.6,
+    "jaw_width": 1.3,
+    "chin_width": 4.2,
+    "nose_length": -3.1,
+    "nose_width": 7.9,
+    "nose_out": 0.5,
+    "eye_gap": 8.1,
+    "eye_size": 6.2,
+    "eye_open": 15.3,
+    "eye_tilt": -0.1,
+    "brow_height": 19.6,
+    "mouth_width": 4.3,
+    "lips": 8.8,
+    "chin_length": 1.6,
+    "chin_out": -3.8,
+    "skin": "dark",
+    "hair_color": "gray",
+    "hair": "short",
+    "hairline": 7.7,
+    "eye_color": "dark_brown"
+   },
+   "clamped": {},
+   "pose": {
+    "yaw": 0.9,
+    "pitch": -7.9,
+    "roll": -0.8
+   },
+   "face_px": 191.7,
+   "guessed": {
+    "eye_color": "dark_brown",
+    "hair": "short",
+    "hair_color": "gray",
+    "hairline": 7.7,
+    "skin": "dark"
+   },
+   "measurements": {
+    "skin_rgb": [
+     109,
+     83,
+     80
+    ],
+    "hair_pixels_per_face_area": 0.271,
+    "hair_rgb": [
+     138,
+     126,
+     151
+    ],
+    "hair_top_above_skull": 0.097,
+    "hair_lowest_beside_face": 0.97,
+    "hair_on_top": 0.316,
+    "forehead_over_face_length": 0.715,
+    "iris_rgb": [
+     46,
+     40,
+     47
+    ]
+   },
+   "render": {
+    "face_length": -2.8598581959438096,
+    "forehead_width": 0.8211469006591088,
+    "cheek_width": 1.4750624390131861,
+    "jaw_width": 2.276847766536716,
+    "chin_width": 5.594333834228626,
+    "nose_length": -0.9300796233880582,
+    "nose_width": 7.991294300947938,
+    "nose_out": 5.498700812330171,
+    "eye_gap": 9.758251113793781,
+    "eye_size": 10.675367760442157,
+    "eye_open": -9.329227560322407,
+    "eye_tilt": -2.911170910602988,
+    "brow_height": 6.400522477670978,
+    "mouth_width": 6.699119103882478,
+    "lips": -4.606016337299279,
+    "chin_length": 3.528097444456524,
+    "chin_out": 7.132624878182048
+   },
+   "error": {
+    "face_length": 0.8401418040561905,
+    "forehead_width": 1.6788530993408912,
+    "cheek_width": 0.8750624390131861,
+    "jaw_width": 0.9768477665367159,
+    "chin_width": 1.3943338342286262,
+    "nose_length": 2.169920376611942,
+    "nose_width": 0.09129430094793722,
+    "nose_out": 4.998700812330171,
+    "eye_gap": 1.6582511137937814,
+    "eye_size": 4.475367760442157,
+    "eye_open": 24.629227560322406,
+    "eye_tilt": 2.811170910602988,
+    "brow_height": 13.199477522329023,
+    "mouth_width": 2.3991191038824784,
+    "lips": 13.40601633729928,
+    "chin_length": 1.9280974444565238,
+    "chin_out": 10.932624878182047
+   }
+  }
+ ],
+ "fields": {
+  "face_length": {
+   "mean_abs_error": 2.5268303993753176,
+   "photo_spread": 5.986688056371195,
+   "clamped_in": 0
+  },
+  "forehead_width": {
+   "mean_abs_error": 1.281582593327219,
+   "photo_spread": 1.2985051799971146,
+   "clamped_in": 0
+  },
+  "cheek_width": {
+   "mean_abs_error": 0.8951729386773741,
+   "photo_spread": 1.3708596566925104,
+   "clamped_in": 0
+  },
+  "jaw_width": {
+   "mean_abs_error": 1.391478100110991,
+   "photo_spread": 2.2401898163377005,
+   "clamped_in": 0
+  },
+  "chin_width": {
+   "mean_abs_error": 3.0868651596259813,
+   "photo_spread": 4.415639466807321,
+   "clamped_in": 0
+  },
+  "nose_length": {
+   "mean_abs_error": 2.5926014667911734,
+   "photo_spread": 3.7835687600443406,
+   "clamped_in": 0
+  },
+  "nose_width": {
+   "mean_abs_error": 4.491803688933186,
+   "photo_spread": 5.632559199910452,
+   "clamped_in": 0
+  },
+  "nose_out": {
+   "mean_abs_error": 2.3089418798931733,
+   "photo_spread": 2.6800456391821337,
+   "clamped_in": 0
+  },
+  "eye_gap": {
+   "mean_abs_error": 2.832719038665274,
+   "photo_spread": 5.6109912796667105,
+   "clamped_in": 0
+  },
+  "eye_size": {
+   "mean_abs_error": 3.259865294926648,
+   "photo_spread": 4.645794774945304,
+   "clamped_in": 0
+  },
+  "eye_open": {
+   "mean_abs_error": 17.400826927777942,
+   "photo_spread": 23.2613470933014,
+   "clamped_in": 0
+  },
+  "eye_tilt": {
+   "mean_abs_error": 2.4434116702668436,
+   "photo_spread": 4.253051894019533,
+   "clamped_in": 0
+  },
+  "brow_height": {
+   "mean_abs_error": 11.760422339532596,
+   "photo_spread": 21.725867679940446,
+   "clamped_in": 4
+  },
+  "mouth_width": {
+   "mean_abs_error": 6.428484138739916,
+   "photo_spread": 11.080128889067451,
+   "clamped_in": 0
+  },
+  "lips": {
+   "mean_abs_error": 14.50628105645747,
+   "photo_spread": 19.307685383702342,
+   "clamped_in": 1
+  },
+  "chin_length": {
+   "mean_abs_error": 2.7064680988525116,
+   "photo_spread": 5.823025327691968,
+   "clamped_in": 0
+  },
+  "chin_out": {
+   "mean_abs_error": 4.629412303872419,
+   "photo_spread": 4.9433819186249846,
+   "clamped_in": 0
+  }
+ }
+}

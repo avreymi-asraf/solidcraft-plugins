@@ -1,0 +1,6 @@
+{"1": "J", "2": "K", "3": "A", "4": "D", "5": "H", "6": "F", "7": "M", "8": "R", "9": "I", "10": "B", "11": "Q", "12": "L", "13": "N", "14": "G", "15": "T", "16": "O", "17": "C", "18": "P", "19": "U", "20": "S", "21": "E",
+ "judge": "the independent checker (Claude), by eye, before the key was opened, 2026-12-18. Looked at blind-shape-photos.jpg and blind-shape-heads.jpg (and zoomed crops of the heads sheet) only.",
+ "confidence": {"16": "fair: the only narrow head with large open eyes (O)", "12": "fair: the head with the highest brows over open eyes (L)",
+                "13": "some: the head with the most closed eyes (N); H was the other candidate", "5": "some: wide head, nearly closed eyes, high brows (H)",
+                "10": "some: open round eyes under low brows (B)", "others": "guesses: the remaining heads differ too little to tell apart"},
+ "cues_used": "eye opening (the clearest), brow height above the eyes, head width against length, mouth width and lip fullness; nothing else visibly differs"}
