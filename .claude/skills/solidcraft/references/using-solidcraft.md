@@ -4,7 +4,7 @@ Observed 2026-12-17: SolidCraft v0.66.0 on the owner's Windows PC, driven throug
 
 ## Running a plugin through MCP
 
-- **Every installed entry is a command:** `call_command` with id `<plugin-id>.<entry>` and params `{approval: <hash>, ...the entry's inputs}`. Leave the inputs out to get the schema defaults.
+- **Every installed entry is a command:** `call_command` with id `<plugin-id>.<entry>` and params `{approval: <hash>, params: {...the entry's inputs}}`. Inputs sent flat, beside `approval`, fail with "<Plugin>: is required" (measured with Lettering on 0.66, 2026-12-17). An input left out of `params` takes its schema default.
 - **Get the approval hash** from `call_command plugin.tools {name: "<plugin-id>.<entry>"}`. Without a `name`, it lists every installed entry with its input schema, but no hash.
 - **Add `delta: true`** to see the bodies added or changed, their volume, faces and bbox, and whether the result is valid.
 - **The reply carries the entry's own result plus `usage`:** fuel consumed and the limit, host calls and the limit, peak memory and running time. This is the best place to see how close a plugin is to its budgets.
