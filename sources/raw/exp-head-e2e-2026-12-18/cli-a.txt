@@ -1,0 +1,25 @@
+pass  add-defaults                                 must-work            ok        20922 ms fuel    86404538 calls   97  
+pass  add-face-code-and-a-field                    must-work            ok        25881 ms fuel    93194606 calls   97  
+pass  add-long-hair-stubble                        must-work            ok        61093 ms fuel    92860645 calls  126  
+pass  add-bun-mustache                             must-work            ok        28053 ms fuel    89554353 calls  118  
+pass  add-medium-hair-natural-lips                 must-work            ok        20525 ms fuel    86663286 calls   98  
+pass  add-every-shape-field-high                   must-work            ok        27307 ms fuel    86430812 calls   97  
+pass  add-mixed-face-emphasis-2                    must-work            ok        25279 ms fuel    88308108 calls   97  
+pass  add-emphasis-0                               must-work            ok        21548 ms fuel    86403931 calls   97  
+pass  refuse-size-as-text                          must-refuse-clearly  refused      17 ms fuel           - calls    -  Head: must be of type number
+pass  add-second-head                              must-work            ok        39978 ms fuel    93596710 calls   93  
+pass  add-next-to-own-work                         must-work            ok        24933 ms fuel    86628221 calls   97  
+pass  edit-hair-and-beard                          must-work            ok        47612 ms fuel    96968010 calls  128  
+pass  edit-no-head-named-takes-the-newest          must-work            ok        66465 ms fuel    98782541 calls  107  
+pass  edit-after-size-parameter-renamed            must-work            ok        38080 ms fuel    90627439 calls  101  
+pass  edit-face-code                               must-work            ok        44098 ms fuel    96885468 calls  100  
+pass  refuse-out-of-range                          must-refuse-clearly  refused      22 ms fuel           - calls    -  Head: must be at most 20
+pass  refuse-bad-face-code                         must-refuse-clearly  refused     399 ms fuel           - calls    -  Head: this face code has a typo (its check digit does not match): copy the whole code agai
+pass  refuse-size-negative-text                    must-refuse-clearly  refused      23 ms fuel           - calls    -  Head: must be of type number
+pass  refuse-every-face-field-high                 must-refuse-clearly  refused     456 ms fuel           - calls    -  Head: the face folds over itself with Forehead width at 30 and Cheek width at 30 together:
+pass  refuse-emphasis-folds                        must-refuse-clearly  refused     456 ms fuel           - calls    -  Head: the face folds over itself with Lip fullness at 40 and Chin length at 15 together: m
+pass  refuse-edit-without-heads                    must-refuse-clearly  refused     257 ms fuel           - calls    -  Head: is required
+pass  edit-with-own-feature-on-the-head            must-work            ok        47404 ms fuel    91821188 calls  101  
+pass  refuse-edit-head-deleted                     must-refuse-clearly  refused   18992 ms fuel           - calls    -  Head: Head 1 is no longer in the design: its features were deleted or renamed. Add a new h
+
+23 passed, 0 failed

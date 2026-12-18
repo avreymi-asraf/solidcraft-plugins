@@ -1,0 +1,182 @@
+{
+ "base_photo": "auchincloss-1.jpg",
+ "cases": [
+  {
+   "case": "photo tilted 15 degrees in the picture",
+   "max_change": 3.3,
+   "max_change_field": "nose_length",
+   "mean_change": 1.5,
+   "face_px": 158.4,
+   "pose": {
+    "yaw": 5.2,
+    "pitch": -1.8,
+    "roll": -0.0
+   },
+   "turned_upright_deg": -16.8
+  },
+  {
+   "case": "photo tilted 30 degrees in the picture",
+   "max_change": 10.3,
+   "max_change_field": "eye_open",
+   "mean_change": 1.2,
+   "face_px": 158.5,
+   "pose": {
+    "yaw": 5.1,
+    "pitch": -2.4,
+    "roll": -0.4
+   },
+   "turned_upright_deg": -31.8
+  },
+  {
+   "case": "photo tilted 45 degrees in the picture",
+   "max_change": 4.3,
+   "max_change_field": "lips",
+   "mean_change": 1.4,
+   "face_px": 159.6,
+   "pose": {
+    "yaw": 5.2,
+    "pitch": -1.8,
+    "roll": -0.3
+   },
+   "turned_upright_deg": -46.8
+  },
+  {
+   "case": "photo tilted 30 degrees, measured without turning it upright first",
+   "max_change": 23.9,
+   "max_change_field": "eye_open",
+   "mean_change": 4.8,
+   "face_px": 155.8,
+   "pose": {
+    "yaw": 6.6,
+    "pitch": -0.1,
+    "roll": 31.4
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "photo scaled so the face is 160 px wide",
+   "max_change": 1.4,
+   "max_change_field": "nose_length",
+   "mean_change": 0.4,
+   "face_px": 160.1,
+   "pose": {
+    "yaw": 5.3,
+    "pitch": -1.9,
+    "roll": 1.5
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "photo scaled so the face is 120 px wide",
+   "max_change": 1.2,
+   "max_change_field": "lips",
+   "mean_change": 0.3,
+   "face_px": 120.1,
+   "pose": {
+    "yaw": 5.4,
+    "pitch": -2.0,
+    "roll": 1.5
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "photo scaled so the face is 100 px wide",
+   "max_change": 2.6,
+   "max_change_field": "lips",
+   "mean_change": 1.0,
+   "face_px": 100.1,
+   "pose": {
+    "yaw": 5.4,
+    "pitch": -2.4,
+    "roll": 1.4
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "photo scaled so the face is 90 px wide",
+   "max_change": 2.6,
+   "max_change_field": "eye_open",
+   "mean_change": 0.8,
+   "face_px": 90.0,
+   "pose": {
+    "yaw": 5.4,
+    "pitch": -2.4,
+    "roll": 1.5
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "photo scaled so the face is 80 px wide",
+   "refused": "the face is 80 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+  },
+  {
+   "case": "photo scaled so the face is 60 px wide",
+   "refused": "the face is 60 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+  },
+  {
+   "case": "head turned 10 degrees (render, against its front render)",
+   "max_change": 27.8,
+   "max_change_field": "lips",
+   "mean_change": 3.7,
+   "face_px": 378.5,
+   "pose": {
+    "yaw": 12.6,
+    "pitch": -7.0,
+    "roll": -0.9
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "head turned 20 degrees (render, against its front render)",
+   "max_change": 13.3,
+   "max_change_field": "lips",
+   "mean_change": 4.5,
+   "face_px": 358.4,
+   "pose": {
+    "yaw": 22.6,
+    "pitch": -5.4,
+    "roll": -1.9
+   },
+   "turned_upright_deg": null
+  },
+  {
+   "case": "head turned 30 degrees (render, against its front render)",
+   "refused": "the head is turned 32 degrees sideways and 8 up or down: use a photo looking straight at the camera (give a turned one as --side)"
+  },
+  {
+   "case": "head turned 45 degrees (render, against its front render)",
+   "refused": "the head is turned 44 degrees sideways and 8 up or down: use a photo looking straight at the camera (give a turned one as --side)"
+  },
+  {
+   "case": "a picture with no face (a block)",
+   "refused": "no face found in the photo: use a photo where the face is clear, lit and not covered"
+  },
+  {
+   "case": "two portraits side by side",
+   "refused": "2 faces in the photo: crop it to the one person whose face you want"
+  },
+  {
+   "case": "glasses: bilirakis-1.jpg",
+   "refused": null,
+   "pose": {
+    "yaw": 2.1,
+    "pitch": -1.8,
+    "roll": -3.7
+   }
+  },
+  {
+   "case": "glasses: bilirakis-2.jpg",
+   "refused": "the face is 79 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)",
+   "pose": null
+  },
+  {
+   "case": "glasses: clyburn-1.jpg",
+   "refused": null,
+   "pose": {
+    "yaw": 0.9,
+    "pitch": -7.9,
+    "roll": -0.8
+   }
+  }
+ ]
+}

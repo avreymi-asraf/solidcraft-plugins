@@ -1,0 +1,28 @@
+[package]
+name = "head"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# A crate of its own, not part of any workspace around it.
+[workspace]
+
+[dependencies]
+# preserve_order: plugin.json's fields keep the order the dialog shows them in.
+serde_json = { version = "1", features = ["preserve_order"] }
+wit-bindgen = "0.63"
+
+[lib]
+name = "plugin"
+crate-type = ["cdylib", "rlib"]
+
+# Writes plugin.json's forms, CLI scripts of a head's commands, and a face's landmarks for the
+# photo check. Runs on the build machine, never in SolidCraft.
+[[bin]]
+name = "head-tool"
+path = "src/bin/head_tool.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

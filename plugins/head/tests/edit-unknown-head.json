@@ -1,0 +1,12 @@
+{
+ "entry": "edit",
+ "description": "Edit of a head the design does not hold is refused before anything changes.",
+ "design": "one-head.sc",
+ "params": {
+  "head": "Head 7",
+  "hair": "long"
+ },
+ "expect": {
+  "error": "invalid_input"
+ }
+}

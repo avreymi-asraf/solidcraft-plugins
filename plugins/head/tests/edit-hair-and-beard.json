@@ -1,0 +1,26 @@
+{
+ "entry": "edit",
+ "description": "Edit changes only what it is given: long hair and a goatee, the face as it was.",
+ "design": "one-head.sc",
+ "params": {
+  "head": "Head 1",
+  "hair": "long",
+  "beard": "goatee"
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "head": "Head 1",
+    "settings": {
+     "hair": "long",
+     "beard": "goatee",
+     "face_length": 0,
+     "size": 7
+    }
+   }
+  },
+  "model": {
+   "body_count": 5
+  }
+ }
+}

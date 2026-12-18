@@ -1,0 +1,24 @@
+pass  add-face-code                                must-work            ok        26050 ms fuel    93195840 calls   97  
+pass  add-bald-full-beard-whites-red-lips          must-work            ok        36649 ms fuel    88337573 calls  111  
+pass  add-afro-goatee-whites                       must-work            ok        35394 ms fuel    91090779 calls  122  
+pass  add-bald-on-top-short-beard                  must-work            ok        32590 ms fuel    91616722 calls  124  
+pass  add-buzz-whites-lips                         must-work            ok        32162 ms fuel    87277681 calls  108  
+pass  add-every-shape-field-low                    must-work            ok        24152 ms fuel    86375277 calls   97  
+pass  add-emphasis-3-capped                        must-work            ok        21479 ms fuel    86523979 calls   97  
+pass  add-size-300                                 must-work            ok        21452 ms fuel    86396127 calls   97  
+pass  refuse-choice-by-title                       must-refuse-clearly  refused      38 ms fuel           - calls    -  Head: must be one of "none", "stubble", "mustache", "goatee", "short", "full"
+pass  add-three-in-a-row                           must-work            ok        60243 ms fuel   101672133 calls   98  
+pass  edit-one-field-keeps-the-rest                must-work            ok        38168 ms fuel    90036961 calls   95  
+pass  edit-size                                    must-work            ok        38188 ms fuel    90615357 calls  101  
+pass  edit-the-first-of-two                        must-work            ok        95679 ms fuel    97522258 calls   95  
+pass  edit-after-size-changed-in-table             must-work            ok        40243 ms fuel    90590877 calls  100  
+pass  refuse-unknown-field                         must-refuse-clearly  refused      20 ms fuel           - calls    -  Head: is not an input of this entry
+pass  refuse-unknown-choice                        must-refuse-clearly  refused      16 ms fuel           - calls    -  Head: must be one of "none", "buzz", "short", "sides", "medium", "long", "bun", "afro"
+pass  refuse-size-zero                             must-refuse-clearly  refused      16 ms fuel           - calls    -  Head: must be at least 2
+pass  refuse-emphasis-5                            must-refuse-clearly  refused      18 ms fuel           - calls    -  Head: must be at most 3
+pass  refuse-nose-and-chin-long                    must-refuse-clearly  refused     364 ms fuel           - calls    -  Head: the face folds over itself with Nose length at 20 and Chin length at 20 together: ma
+pass  refuse-head-in-add                           must-refuse-clearly  refused      22 ms fuel           - calls    -  Head: is not an input of this entry
+pass  refuse-edit-unknown-head                     must-refuse-clearly  refused   20775 ms fuel           - calls    -  Head: `head` is outside the dialog hook's available choices
+pass  edit-after-moving-the-head                   must-work            ok        35153 ms fuel    91090192 calls   95  
+
+22 passed, 0 failed

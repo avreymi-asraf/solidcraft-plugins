@@ -21,6 +21,8 @@ cases.json: {"plugin": id, "cases": [{id, entry, params, class, design?, setup?,
 - design: a .sc/.json design file relative to cases.json, opened first (else an empty design);
 - setup: [{command, params}] run before the entry;
 - pre: [{entry, params}] runs of the plugin before the measured design state;
+- after_pre: [{command, params}] run after `pre`, before the measured state: what a person did
+  to the plugin's work since (renamed its parameter, built on it, deleted it);
 - repeat: run the entry that many times in one design;
 - bodies_added: how many bodies a must-work run should add (a panel 1, a cut 0), so a part
   that falls apart into pieces or vanishes fails;
@@ -63,6 +65,7 @@ def cli_case(case, base, approval, folder, profile):
     for pre in case.get("pre", []):
         steps.append({"command": "plugin.run", "params": {"path": folder, "entry": pre["entry"],
                                                           "approval": approvals[pre["entry"]], "params": pre["params"]}})
+    steps.extend(case.get("after_pre", []))
     steps.append({"command": "inspect.measure", "params": {}})
     for _ in range(case.get("repeat", 1)):
         steps.append({"command": "plugin.run", "params": {"path": folder, "entry": case["entry"],
@@ -83,7 +86,7 @@ def cli_case(case, base, approval, folder, profile):
             return {"outcome": "hang", "ms": 180000}
         ms = round((time.time() - t) * 1000)
         data = load(out) if os.path.exists(out) else {}
-    n_setup = len(case.get("setup", [])) + len(case.get("pre", []))
+    n_setup = len(case.get("setup", [])) + len(case.get("pre", [])) + len(case.get("after_pre", []))
     results = data.get("results", [])
     runs = [r for r in results[n_setup + 1:] if isinstance(r, dict) and "usage" in r]
     err = data.get("error")
@@ -164,6 +167,10 @@ def mcp_case(case, base, mcp, plugin, approvals):
         ok, _, text = mcp_run(mcp, plugin, pre["entry"], approvals[pre["entry"]], pre["params"])
         if not ok:
             return {"outcome": "error", "message": "pre: " + text[:300]}
+    for s in case.get("after_pre", []):
+        ok, _, text = mcp.tool("call_command", {"id": s["command"], "params": s.get("params", {})})
+        if not ok:
+            return {"outcome": "error", "message": "after_pre: " + text[:300]}
     before = mcp_measure(mcp)
     rec = {"runs": [], "before": before}
     t = time.time()

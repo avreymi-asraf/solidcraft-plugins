@@ -1,0 +1,47 @@
+pass  add-defaults                                 must-work            ok        20622 ms fuel    86403972 calls   97  
+pass  add-face-code                                must-work            ok        23012 ms fuel    93198232 calls   97  
+pass  add-face-code-and-a-field                    must-work            ok        24275 ms fuel    93195234 calls   97  
+pass  add-bald-full-beard-whites-red-lips          must-work            ok        31729 ms fuel    88339455 calls  111  
+pass  add-long-hair-stubble                        must-work            ok        66095 ms fuel    92862102 calls  126  
+pass  add-afro-goatee-whites                       must-work            ok        31843 ms fuel    91088032 calls  122  
+pass  add-bun-mustache                             must-work            ok        22547 ms fuel    89555323 calls  118  
+pass  add-bald-on-top-short-beard                  must-work            ok        28068 ms fuel    91617344 calls  124  
+pass  add-medium-hair-natural-lips                 must-work            ok        19530 ms fuel    86661040 calls   98  
+pass  add-buzz-whites-lips                         must-work            ok        28545 ms fuel    87275380 calls  108  
+pass  add-every-shape-field-high                   must-work            ok        22158 ms fuel    86427803 calls   97  
+pass  add-every-shape-field-low                    must-work            ok        16196 ms fuel    86374143 calls   97  
+pass  add-mixed-face-emphasis-2                    must-work            ok        20249 ms fuel    88305635 calls   97  
+pass  add-emphasis-3-capped                        must-work            ok        21988 ms fuel    86528242 calls   97  
+pass  add-emphasis-0                               must-work            ok        17805 ms fuel    86406125 calls   97  
+pass  add-size-300                                 must-work            ok        17363 ms fuel    86395039 calls   97  
+pass  refuse-size-as-text                          must-refuse-clearly  refused     214 ms fuel           - calls    -  Head: must be of type number
+pass  refuse-choice-by-title                       must-refuse-clearly  refused     150 ms fuel           - calls    -  Head: must be one of "none", "stubble", "mustache", "goatee", "short", "full"
+pass  add-second-head                              must-work            ok        17306 ms fuel    93594848 calls   93  
+pass  add-three-in-a-row                           must-work            ok        49879 ms fuel   101671458 calls   98  
+pass  add-next-to-own-work                         must-work            ok        13108 ms fuel    86628323 calls   97  
+pass  edit-one-field-keeps-the-rest                must-work            ok        12422 ms fuel    90036265 calls   95  
+pass  edit-hair-and-beard                          must-work            ok        16902 ms fuel    96963684 calls  128  
+pass  edit-size                                    must-work            ok        14670 ms fuel    90618375 calls  101  
+pass  edit-no-head-named-takes-the-newest          must-work            ok        19663 ms fuel    98783510 calls  107  
+pass  edit-the-first-of-two                        must-work            ok        41336 ms fuel    97522463 calls   95  
+pass  edit-after-size-parameter-renamed            must-work            ok        13254 ms fuel    90626827 calls  101  
+pass  edit-after-size-changed-in-table             must-work            ok        14373 ms fuel    90592851 calls  100  
+pass  edit-face-code                               must-work            ok        18276 ms fuel    96883199 calls  100  
+pass  refuse-unknown-field                         must-refuse-clearly  refused     115 ms fuel           - calls    -  Head: is not an input of this entry
+pass  refuse-out-of-range                          must-refuse-clearly  refused     105 ms fuel           - calls    -  Head: must be at most 20
+pass  refuse-unknown-choice                        must-refuse-clearly  refused     108 ms fuel           - calls    -  Head: must be one of "none", "buzz", "short", "sides", "medium", "long", "bun", "afro"
+pass  refuse-bad-face-code                         must-refuse-clearly  refused     524 ms fuel           - calls    -  Head: this face code has a typo (its check digit does not match): copy the whole code agai
+pass  refuse-size-zero                             must-refuse-clearly  refused     114 ms fuel           - calls    -  Head: must be at least 2
+pass  refuse-size-negative-text                    must-refuse-clearly  refused     113 ms fuel           - calls    -  Head: must be of type number
+pass  refuse-emphasis-5                            must-refuse-clearly  refused     107 ms fuel           - calls    -  Head: must be at most 3
+pass  refuse-every-face-field-high                 must-refuse-clearly  refused     384 ms fuel           - calls    -  Head: the face folds over itself with Forehead width at 30 and Cheek width at 30 together:
+pass  refuse-nose-and-chin-long                    must-refuse-clearly  refused     478 ms fuel           - calls    -  Head: the face folds over itself with Nose length at 20 and Chin length at 20 together: ma
+pass  refuse-emphasis-folds                        must-refuse-clearly  refused     419 ms fuel           - calls    -  Head: the face folds over itself with Lip fullness at 40 and Chin length at 15 together: m
+pass  refuse-head-in-add                           must-refuse-clearly  refused     115 ms fuel           - calls    -  Head: is not an input of this entry
+pass  refuse-edit-without-heads                    must-refuse-clearly  refused     296 ms fuel           - calls    -  Head: is required
+pass  refuse-edit-unknown-head                     must-refuse-clearly  refused     275 ms fuel           - calls    -  Head: `head` is outside the dialog hook's available choices
+pass  edit-with-own-feature-on-the-head            must-work            ok        15731 ms fuel    91821038 calls  101  
+pass  edit-after-moving-the-head                   must-work            ok        12148 ms fuel    91088385 calls   95  
+pass  refuse-edit-head-deleted                     must-refuse-clearly  refused     595 ms fuel           - calls    -  Head: Head 1 is no longer in the design: its features were deleted or renamed. Add a new h
+
+45 passed, 0 failed

@@ -1,0 +1,4 @@
+# face_from_photo.py and check.py (tested with Python 3.13 and these versions).
+mediapipe>=1.4.0   # face landmarker and selfie segmenter; brings opencv-contrib-python (cv2, used by check.py)
+numpy>=2.5
+pillow>=13.0

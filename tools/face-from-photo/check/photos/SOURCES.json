@@ -1,0 +1,261 @@
+{
+ "note": "Portraits for check.py: official portraits of members of the 118th/119th United States Congress from Wikimedia Commons, all public domain as works of the US Congress ({{PD-USGov-Congress}}). Each resized to 400 pixels wide, EXIF dropped. 'use': face (default) or robust (only for the robustness check); 'same_photo_as': a second crop of one photograph.",
+ "photos": [
+  {
+   "file": "auchincloss-1.jpg",
+   "person": "auchincloss",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Jake_Auchincloss_portrait_(118th_Congress).jpg",
+   "title": "Jake Auchincloss portrait (118th Congress).jpg",
+   "author": "U.S. House of Representatives \u2014 Office of the Clerk",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/A000148"
+  },
+  {
+   "file": "auchincloss-2.jpg",
+   "person": "auchincloss",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Auchincloss_Jake_119th_Congress.jpg",
+   "title": "Auchincloss Jake 119th Congress.jpg",
+   "author": "Ike Hayman, House Creative Services",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://bioguide.congress.gov/photo/A000148.jpg"
+  },
+  {
+   "file": "bilirakis-1.jpg",
+   "person": "bilirakis",
+   "glasses": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Gus_Bilirakis_portrait_(118th_Congress).jpg",
+   "title": "Gus Bilirakis portrait (118th Congress).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/B001257"
+  },
+  {
+   "file": "bilirakis-2.jpg",
+   "person": "bilirakis",
+   "glasses": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Gus_Bilirakis,_official_portrait,_118th_Congress.jpg",
+   "title": "Gus Bilirakis, official portrait, 118th Congress.jpg",
+   "use": "robust",
+   "note": "Full-length outdoor portrait: the face is too small to measure; used only to check the refusal.",
+   "author": "United States House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://bilirakis.house.gov/"
+  },
+  {
+   "file": "budd-1.jpg",
+   "person": "budd",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Ted_Budd_official_Senate_photo.jpg",
+   "title": "Ted Budd official Senate photo.jpg",
+   "author": "United States Senate",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://www.budd.senate.gov/"
+  },
+  {
+   "file": "budzinski-1.jpg",
+   "person": "budzinski",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep.-Budzinski-Official-Photo.jpg",
+   "title": "Rep.-Budzinski-Official-Photo.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://budzinski.house.gov/press"
+  },
+  {
+   "file": "budzinski-2.jpg",
+   "person": "budzinski",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Nikki_Budzinski_official_portrait,_118th_Congress.jpg",
+   "title": "Rep. Nikki Budzinski official portrait, 118th Congress.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://budzinski.house.gov/sites/evo-subsites/budzinski.house.gov/files/evo-media-image/official-nikki-budzinski-il13.jpg"
+  },
+  {
+   "file": "burlison-1.jpg",
+   "person": "burlison",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Eric_Burlison_portrait_118th.jpg",
+   "title": "Eric Burlison portrait 118th.jpg",
+   "author": "House Creative Services",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://burlison.house.gov/sites/evo-subsites/burlison.house.gov/files/evo-media-image/burlison_portrait.jpg"
+  },
+  {
+   "file": "burlison-2.jpg",
+   "person": "burlison",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Eric_Burlison_-_118th_Congress.jpg",
+   "title": "Rep. Eric Burlison - 118th Congress.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://www.facebook.com/profile.php?id=100089208900263"
+  },
+  {
+   "file": "casar-1.jpg",
+   "person": "casar",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Greg_Casar,_official_portrait,_118th_Congress_(cropped).jpg",
+   "title": "Greg Casar, official portrait, 118th Congress (cropped).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/323633283_686297459801248_3289953735439804989_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=09cbfe&_nc_ohc=fqiHAI5QbPwAX_cXrYo&_nc_ht=scontent-iad3-1.xx&oh=00_AfAr77-rlmoO22vFqpcqiyFlkdlXwtbP8HTYNhhseCOSrw&oe=63DE114C"
+  },
+  {
+   "file": "casar-2.jpg",
+   "person": "casar",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Greg_Casar_-_118th_Congress.jpg",
+   "title": "Rep. Greg Casar - 118th Congress.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/323633283_686297459801248_3289953735439804989_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=09cbfe&_nc_ohc=fqiHAI5QbPwAX_cXrYo&_nc_ht=scontent-iad3-1.xx&oh=00_AfAr77-rlmoO22vFqpcqiyFlkdlXwtbP8HTYNhhseCOSrw&oe=63DE114C",
+   "same_photo_as": "casar-1.jpg",
+   "note": "The same photograph as casar-1.jpg, cropped differently (faces correlate 0.97-0.99 once aligned): counted once per person in calibrate and repeat."
+  },
+  {
+   "file": "castro-1.jpg",
+   "person": "castro",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Joaquin_Castro,_official_portrait,_118th_Congress.jpg",
+   "title": "Joaquin Castro, official portrait, 118th Congress.jpg",
+   "author": "Nate Payne",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://prekcaucus-castro.house.gov/"
+  },
+  {
+   "file": "castro-2.jpg",
+   "person": "castro",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Joaquin_Castro,_118th_Congress_portrait.jpg",
+   "title": "Rep. Joaquin Castro, 118th Congress portrait.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/C001091"
+  },
+  {
+   "file": "caraveo-1.jpg",
+   "person": "caraveo",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Yadira_Caraveo,_Official_Portrait,_118th_Congress_(cropped).jpg",
+   "title": "Yadira Caraveo, Official Portrait, 118th Congress (cropped).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://caraveo.house.gov/sites/evo-subsites/caraveo.house.gov/files/evo-media-image/official-yadira-caraveo-co08.jpg"
+  },
+  {
+   "file": "amo-1.jpg",
+   "person": "amo",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Gabe_Amo_official_portrait,_118th_Congress.jpg",
+   "title": "Rep. Gabe Amo official portrait, 118th Congress.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://www.facebook.com/photo/?fbid=122099977130119380&set=a.122099971694119380"
+  },
+  {
+   "file": "amo-2.jpg",
+   "person": "amo",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Gabe_Amo_118th_Congress_Official_Portrait.jpg",
+   "title": "Gabe Amo 118th Congress Official Portrait.jpg",
+   "author": "Clerk of the United States House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/A000380",
+   "same_photo_as": "amo-1.jpg",
+   "note": "The same photograph as amo-1.jpg, cropped differently (faces correlate 0.97-0.99 once aligned): counted once per person in calibrate and repeat."
+  },
+  {
+   "file": "beyer-1.jpg",
+   "person": "beyer",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Don_Beyer_Portrait_118th_Congress.jpg",
+   "title": "Don Beyer Portrait 118th Congress.jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/B001292"
+  },
+  {
+   "file": "beyer-2.jpg",
+   "person": "beyer",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Don_Beyer,_official_portrait_(118th_Congress).jpg",
+   "title": "Rep. Don Beyer, official portrait (118th Congress).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "facebook.com/RepDonBeyer"
+  },
+  {
+   "file": "butler-1.jpg",
+   "person": "butler",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Laphonza_Butler_Senate_photo,_2023.jpg",
+   "title": "Laphonza Butler Senate photo, 2023.jpg",
+   "author": "United States Senate",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://www.butler.senate.gov/about/"
+  },
+  {
+   "file": "britt-1.jpg",
+   "person": "britt",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Katie_Boyd_Britt_official_Senate_photo.jpg",
+   "title": "Katie Boyd Britt official Senate photo.jpg",
+   "author": "United States Congress",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://twitter.com/Sen_KatieBritt"
+  },
+  {
+   "file": "bean-1.jpg",
+   "person": "bean",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Aaron_Bean_official_photo,_118th_Congress.jpg",
+   "title": "Rep. Aaron Bean official photo, 118th Congress.jpg",
+   "author": "United States Congress",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://bean.house.gov/sites/evo-subsites/bean.house.gov/files/evo-media-image/official-aaron-bean-fl04.jpg"
+  },
+  {
+   "file": "alford-1.jpg",
+   "person": "alford",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Mark_Alford_official_photo,_118th_Congress.jpg",
+   "title": "Rep. Mark Alford official photo, 118th Congress.jpg",
+   "author": "United States Congress",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://alford.house.gov/sites/evo-subsites/alford.house.gov/files/evo-media-image/official-mark-alford-mo04.jpg"
+  },
+  {
+   "file": "collins-1.jpg",
+   "person": "collins",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Rep._Mike_Collins_official_photo,_118th_Congress.jpg",
+   "title": "Rep. Mike Collins official photo, 118th Congress.jpg",
+   "author": "United States Congress",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://collins.house.gov/sites/evo-subsites/collins.house.gov/files/evo-media-image/mike_collins_portrait.jpg"
+  },
+  {
+   "file": "chu-1.jpg",
+   "person": "chu",
+   "glasses": false,
+   "source": "https://commons.wikimedia.org/wiki/File:Judy_Chu_portrait_(118th_Congress).jpg",
+   "title": "Judy Chu portrait (118th Congress).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/C001080"
+  },
+  {
+   "file": "clyburn-1.jpg",
+   "person": "clyburn",
+   "glasses": true,
+   "source": "https://commons.wikimedia.org/wiki/File:Jim_Clyburn_portrait_(118th_Congress).jpg",
+   "title": "Jim Clyburn portrait (118th Congress).jpg",
+   "author": "U.S. House of Representatives",
+   "license": "PD-USGov-Congress",
+   "original_source": "https://clerk.house.gov/members/C000537"
+  }
+ ]
+}
