@@ -1,0 +1,189 @@
+{
+ "face_length": {
+  "sd": 6.2,
+  "mean": 0.9,
+  "max_abs": 14.9,
+  "range": [
+   -30.0,
+   30.0
+  ],
+  "sd_over_half_range": 0.208,
+  "weak": false
+ },
+ "forehead_width": {
+  "sd": 2.6,
+  "mean": 1.1,
+  "max_abs": 5.4,
+  "range": [
+   -30.0,
+   30.0
+  ],
+  "sd_over_half_range": 0.085,
+  "weak": true
+ },
+ "cheek_width": {
+  "sd": 1.4,
+  "mean": -0.7,
+  "max_abs": 4.4,
+  "range": [
+   -20.0,
+   30.0
+  ],
+  "sd_over_half_range": 0.056,
+  "weak": true
+ },
+ "jaw_width": {
+  "sd": 2.2,
+  "mean": -0.9,
+  "max_abs": 5.5,
+  "range": [
+   -40.0,
+   40.0
+  ],
+  "sd_over_half_range": 0.055,
+  "weak": true
+ },
+ "chin_width": {
+  "sd": 4.2,
+  "mean": -0.7,
+  "max_abs": 8.3,
+  "range": [
+   -40.0,
+   40.0
+  ],
+  "sd_over_half_range": 0.105,
+  "weak": true
+ },
+ "nose_length": {
+  "sd": 3.6,
+  "mean": 1.2,
+  "max_abs": 9.4,
+  "range": [
+   -30.0,
+   20.0
+  ],
+  "sd_over_half_range": 0.145,
+  "weak": true
+ },
+ "nose_width": {
+  "sd": 5.8,
+  "mean": 1.1,
+  "max_abs": 12.0,
+  "range": [
+   -40.0,
+   40.0
+  ],
+  "sd_over_half_range": 0.145,
+  "weak": true
+ },
+ "nose_out": {
+  "sd": 3.9,
+  "mean": 1.8,
+  "max_abs": 8.6,
+  "range": [
+   -40.0,
+   50.0
+  ],
+  "sd_over_half_range": 0.087,
+  "weak": true
+ },
+ "eye_gap": {
+  "sd": 6.2,
+  "mean": 3.6,
+  "max_abs": 18.8,
+  "range": [
+   -20.0,
+   25.0
+  ],
+  "sd_over_half_range": 0.277,
+  "weak": false
+ },
+ "eye_size": {
+  "sd": 6.3,
+  "mean": 4.2,
+  "max_abs": 19.2,
+  "range": [
+   -30.0,
+   30.0
+  ],
+  "sd_over_half_range": 0.21,
+  "weak": true
+ },
+ "eye_open": {
+  "sd": 28.0,
+  "mean": 14.2,
+  "max_abs": 60.0,
+  "range": [
+   -50.0,
+   60.0
+  ],
+  "sd_over_half_range": 0.508,
+  "weak": false
+ },
+ "eye_tilt": {
+  "sd": 3.6,
+  "mean": -2.3,
+  "max_abs": 7.6,
+  "range": [
+   -15.0,
+   15.0
+  ],
+  "sd_over_half_range": 0.239,
+  "weak": false
+ },
+ "brow_height": {
+  "sd": 15.8,
+  "mean": 7.7,
+  "max_abs": 40.0,
+  "range": [
+   -30.0,
+   40.0
+  ],
+  "sd_over_half_range": 0.451,
+  "weak": false
+ },
+ "mouth_width": {
+  "sd": 12.3,
+  "mean": -3.3,
+  "max_abs": 27.2,
+  "range": [
+   -30.0,
+   30.0
+  ],
+  "sd_over_half_range": 0.41,
+  "weak": false
+ },
+ "lips": {
+  "sd": 19.0,
+  "mean": 6.8,
+  "max_abs": 45.0,
+  "range": [
+   -50.0,
+   50.0
+  ],
+  "sd_over_half_range": 0.379,
+  "weak": true
+ },
+ "chin_length": {
+  "sd": 4.5,
+  "mean": -2.9,
+  "max_abs": 10.6,
+  "range": [
+   -30.0,
+   20.0
+  ],
+  "sd_over_half_range": 0.179,
+  "weak": false
+ },
+ "chin_out": {
+  "sd": 5.2,
+  "mean": 2.5,
+  "max_abs": 13.3,
+  "range": [
+   -20.0,
+   20.0
+  ],
+  "sd_over_half_range": 0.258,
+  "weak": true
+ }
+}

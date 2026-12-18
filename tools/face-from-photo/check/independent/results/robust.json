@@ -1,0 +1,1124 @@
+[
+ {
+  "case": "hirono-1 mirrored left-right",
+  "photo": "hirono-1",
+  "note": "every measure is a left/right mean: should not change",
+  "result": "measured",
+  "pose": {
+   "yaw": 0.3,
+   "pitch": 2.1,
+   "roll": 2.1
+  },
+  "face_px": 208.7,
+  "warnings": [],
+  "change": {
+   "mean": 1.61,
+   "max": 7.0,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "hirono-1 tilted 15 degrees",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": 0.2,
+   "pitch": 2.6,
+   "roll": 0.2
+  },
+  "face_px": 205.5,
+  "warnings": [
+   "the face leaned 13 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 0.81,
+   "max": 2.5,
+   "max_field": "lips",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 tilted 30 degrees",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.1,
+   "pitch": 1.1,
+   "roll": -0.1
+  },
+  "face_px": 206.7,
+  "warnings": [
+   "the face leaned 28 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 2.81,
+   "max": 10.5,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 tilted 45 degrees",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": 0.0,
+   "pitch": -0.2,
+   "roll": -1.7
+  },
+  "face_px": 208.0,
+  "warnings": [
+   "the face leaned 44 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 4.29,
+   "max": 21.6,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 tilted 90 degrees",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.5,
+   "pitch": 2.7,
+   "roll": 0.4
+  },
+  "face_px": 206.2,
+  "warnings": [
+   "the face leaned 88 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 0.56,
+   "max": 4.1,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 scaled, face 150 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.7,
+   "pitch": 2.2,
+   "roll": -1.6
+  },
+  "face_px": 149.7,
+  "warnings": [],
+  "change": {
+   "mean": 0.54,
+   "max": 2.7,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "hirono-1 scaled, face 120 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.7,
+   "pitch": 1.9,
+   "roll": -1.6
+  },
+  "face_px": 119.4,
+  "warnings": [],
+  "change": {
+   "mean": 0.45,
+   "max": 1.9,
+   "max_field": "mouth_width",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "hirono-1 scaled, face 100 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.7,
+   "pitch": 1.7,
+   "roll": -1.5
+  },
+  "face_px": 99.6,
+  "warnings": [],
+  "change": {
+   "mean": 0.6,
+   "max": 2.7,
+   "max_field": "chin_out",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "hirono-1 scaled, face 90 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "refused: the face is 90 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "hirono-1 scaled, face 85 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "refused: the face is 86 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "hirono-1 scaled, face 70 px",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "refused: the face is 71 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "hirono-1 at its size in a 1200 px square picture",
+  "photo": "hirono-1",
+  "note": "the face stays 207 px wide, 17% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.7,
+   "pitch": 2.2,
+   "roll": -2.0
+  },
+  "face_px": 205.6,
+  "warnings": [],
+  "change": {
+   "mean": 2.51,
+   "max": 8.6,
+   "max_field": "lips",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 at its size in a 1600 px square picture",
+  "photo": "hirono-1",
+  "note": "the face stays 207 px wide, 13% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.7,
+   "pitch": 1.4,
+   "roll": -1.6
+  },
+  "face_px": 206.5,
+  "warnings": [],
+  "change": {
+   "mean": 0.83,
+   "max": 2.3,
+   "max_field": "chin_out",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 at its size in a 2400 px square picture",
+  "photo": "hirono-1",
+  "note": "the face stays 207 px wide, 9% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "hirono-1 at its size in a 3200 px square picture",
+  "photo": "hirono-1",
+  "note": "the face stays 207 px wide, 6% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "hirono-1 saved as JPEG quality 8",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.5,
+   "pitch": 1.3,
+   "roll": -1.7
+  },
+  "face_px": 207.1,
+  "warnings": [],
+  "change": {
+   "mean": 2.36,
+   "max": 9.7,
+   "max_field": "lips",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 in black and white",
+  "photo": "hirono-1",
+  "note": "skin/hair colors cannot be read from gray",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.2,
+   "pitch": 1.8,
+   "roll": -1.9
+  },
+  "face_px": 207.8,
+  "warnings": [],
+  "change": {
+   "mean": 1.44,
+   "max": 10.1,
+   "max_field": "lips",
+   "guesses_changed": {
+    "skin": [
+     "tan",
+     "light"
+    ],
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ],
+    "eye_color": [
+     "brown",
+     "gray"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 underexposed (35% brightness)",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.4,
+   "pitch": 2.1,
+   "roll": -1.7
+  },
+  "face_px": 206.1,
+  "warnings": [],
+  "change": {
+   "mean": 0.59,
+   "max": 2.4,
+   "max_field": "lips",
+   "guesses_changed": {
+    "skin": [
+     "tan",
+     "dark"
+    ],
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ],
+    "eye_color": [
+     "brown",
+     "dark_brown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "hirono-1 warm white balance (R x1.15, B x0.8)",
+  "photo": "hirono-1",
+  "note": "a common indoor colour cast",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.8,
+   "pitch": 2.6,
+   "roll": -1.8
+  },
+  "face_px": 205.2,
+  "warnings": [],
+  "change": {
+   "mean": 0.86,
+   "max": 3.2,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 mirrored left-right",
+  "photo": "pettit-1",
+  "note": "every measure is a left/right mean: should not change",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.2,
+   "pitch": -9.5,
+   "roll": -1.3
+  },
+  "face_px": 180.2,
+  "warnings": [],
+  "change": {
+   "mean": 1.68,
+   "max": 6.4,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 tilted 15 degrees",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.6,
+   "pitch": -9.4,
+   "roll": 0.1
+  },
+  "face_px": 179.7,
+  "warnings": [
+   "the face leaned 17 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 0.72,
+   "max": 2.6,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 tilted 30 degrees",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.4,
+   "pitch": -9.8,
+   "roll": -0.1
+  },
+  "face_px": 178.5,
+  "warnings": [
+   "the face leaned 32 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 1.36,
+   "max": 3.6,
+   "max_field": "chin_length",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 tilted 45 degrees",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.7,
+   "pitch": -10.2,
+   "roll": -0.1
+  },
+  "face_px": 179.0,
+  "warnings": [
+   "the face leaned 47 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 2.19,
+   "max": 5.4,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair": [
+     "short",
+     "medium"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 tilted 90 degrees",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.6,
+   "pitch": -9.5,
+   "roll": 1.1
+  },
+  "face_px": 180.5,
+  "warnings": [
+   "the face leaned 91 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 0.82,
+   "max": 2.7,
+   "max_field": "eye_size",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 scaled, face 150 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.8,
+   "pitch": -9.8,
+   "roll": 1.6
+  },
+  "face_px": 150.2,
+  "warnings": [],
+  "change": {
+   "mean": 0.49,
+   "max": 1.4,
+   "max_field": "eye_size",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 scaled, face 120 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.6,
+   "pitch": -9.7,
+   "roll": 1.6
+  },
+  "face_px": 119.7,
+  "warnings": [],
+  "change": {
+   "mean": 0.46,
+   "max": 1.1,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 scaled, face 100 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.8,
+   "pitch": -9.9,
+   "roll": 1.6
+  },
+  "face_px": 100.3,
+  "warnings": [],
+  "change": {
+   "mean": 0.71,
+   "max": 2.0,
+   "max_field": "eye_size",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 scaled, face 90 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.8,
+   "pitch": -9.8,
+   "roll": 1.5
+  },
+  "face_px": 90.1,
+  "warnings": [],
+  "change": {
+   "mean": 0.85,
+   "max": 2.4,
+   "max_field": "eye_size",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "pettit-1 scaled, face 85 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "refused: the face is 85 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "pettit-1 scaled, face 70 px",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "refused: the face is 70 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "pettit-1 at its size in a 1200 px square picture",
+  "photo": "pettit-1",
+  "note": "the face stays 179 px wide, 15% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.5,
+   "pitch": -10.7,
+   "roll": 1.5
+  },
+  "face_px": 179.7,
+  "warnings": [],
+  "change": {
+   "mean": 2.72,
+   "max": 8.1,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair": [
+     "short",
+     "medium"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 at its size in a 1600 px square picture",
+  "photo": "pettit-1",
+  "note": "the face stays 179 px wide, 11% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.9,
+   "pitch": -10.0,
+   "roll": 1.5
+  },
+  "face_px": 180.2,
+  "warnings": [],
+  "change": {
+   "mean": 1.51,
+   "max": 5.5,
+   "max_field": "lips",
+   "guesses_changed": {
+    "hair": [
+     "short",
+     "long"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 at its size in a 2400 px square picture",
+  "photo": "pettit-1",
+  "note": "the face stays 179 px wide, 7% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "pettit-1 at its size in a 3200 px square picture",
+  "photo": "pettit-1",
+  "note": "the face stays 179 px wide, 6% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "pettit-1 saved as JPEG quality 8",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.1,
+   "pitch": -12.2,
+   "roll": 2.5
+  },
+  "face_px": 180.8,
+  "warnings": [],
+  "change": {
+   "mean": 3.32,
+   "max": 20.3,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair": [
+     "short",
+     "sides"
+    ],
+    "eye_color": [
+     "dark_brown",
+     "brown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 in black and white",
+  "photo": "pettit-1",
+  "note": "skin/hair colors cannot be read from gray",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.7,
+   "pitch": -9.9,
+   "roll": 1.8
+  },
+  "face_px": 179.9,
+  "warnings": [],
+  "change": {
+   "mean": 1.28,
+   "max": 5.0,
+   "max_field": "brow_height",
+   "guesses_changed": {
+    "skin": [
+     "medium",
+     "porcelain"
+    ],
+    "hair": [
+     "short",
+     "medium"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 underexposed (35% brightness)",
+  "photo": "pettit-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -0.6,
+   "pitch": -10.1,
+   "roll": 1.6
+  },
+  "face_px": 179.5,
+  "warnings": [],
+  "change": {
+   "mean": 1.3,
+   "max": 7.9,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "skin": [
+     "medium",
+     "dark"
+    ],
+    "hair_color": [
+     "gray",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "pettit-1 warm white balance (R x1.15, B x0.8)",
+  "photo": "pettit-1",
+  "note": "a common indoor colour cast",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.1,
+   "pitch": -9.7,
+   "roll": 1.8
+  },
+  "face_px": 178.8,
+  "warnings": [],
+  "change": {
+   "mean": 0.74,
+   "max": 1.9,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "hair_color": [
+     "gray",
+     "light_brown"
+    ],
+    "eye_color": [
+     "dark_brown",
+     "brown"
+    ]
+   }
+  }
+ },
+ {
+  "case": "epps-1 mirrored left-right",
+  "photo": "epps-1",
+  "note": "every measure is a left/right mean: should not change",
+  "result": "measured",
+  "pose": {
+   "yaw": 11.4,
+   "pitch": -1.6,
+   "roll": 0.3
+  },
+  "face_px": 190.9,
+  "warnings": [],
+  "change": {
+   "mean": 1.73,
+   "max": 7.0,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 tilted 15 degrees",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.8,
+   "pitch": -1.3,
+   "roll": 0.3
+  },
+  "face_px": 188.8,
+  "warnings": [
+   "the face leaned 14 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 1.71,
+   "max": 9.7,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 tilted 30 degrees",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -12.5,
+   "pitch": -1.7,
+   "roll": 0.8
+  },
+  "face_px": 187.8,
+  "warnings": [
+   "the face leaned 29 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 3.09,
+   "max": 23.5,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 tilted 45 degrees",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -12.0,
+   "pitch": -2.1,
+   "roll": 0.5
+  },
+  "face_px": 190.8,
+  "warnings": [
+   "the face leaned 44 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 2.6,
+   "max": 9.8,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 tilted 90 degrees",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.2,
+   "pitch": -0.9,
+   "roll": 0.1
+  },
+  "face_px": 189.3,
+  "warnings": [
+   "the face leaned 89 degrees in the picture: turned upright before measuring"
+  ],
+  "change": {
+   "mean": 1.45,
+   "max": 6.8,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 scaled, face 150 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.4,
+   "pitch": -1.3,
+   "roll": -0.7
+  },
+  "face_px": 149.8,
+  "warnings": [],
+  "change": {
+   "mean": 0.31,
+   "max": 1.2,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 scaled, face 120 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.4,
+   "pitch": -1.7,
+   "roll": -0.7
+  },
+  "face_px": 120.1,
+  "warnings": [],
+  "change": {
+   "mean": 0.31,
+   "max": 1.0,
+   "max_field": "eye_size",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 scaled, face 100 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.4,
+   "pitch": -2.0,
+   "roll": -0.7
+  },
+  "face_px": 100.4,
+  "warnings": [],
+  "change": {
+   "mean": 1.02,
+   "max": 3.7,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 scaled, face 90 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.5,
+   "pitch": -2.3,
+   "roll": -0.6
+  },
+  "face_px": 90.2,
+  "warnings": [],
+  "change": {
+   "mean": 1.45,
+   "max": 5.9,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 scaled, face 85 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "refused: the face is 85 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "epps-1 scaled, face 70 px",
+  "photo": "epps-1",
+  "note": "",
+  "result": "refused: the face is 70 pixels wide, too small to measure: use a photo where it is at least 90 pixels wide (a closer or larger photo)"
+ },
+ {
+  "case": "epps-1 at its size in a 1200 px square picture",
+  "photo": "epps-1",
+  "note": "the face stays 190 px wide, 16% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -12.4,
+   "pitch": -2.4,
+   "roll": -0.5
+  },
+  "face_px": 187.8,
+  "warnings": [],
+  "change": {
+   "mean": 3.45,
+   "max": 24.6,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 at its size in a 1600 px square picture",
+  "photo": "epps-1",
+  "note": "the face stays 190 px wide, 12% of the picture's width",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.3,
+   "pitch": -1.1,
+   "roll": -0.6
+  },
+  "face_px": 192.4,
+  "warnings": [],
+  "change": {
+   "mean": 1.24,
+   "max": 7.1,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 at its size in a 2400 px square picture",
+  "photo": "epps-1",
+  "note": "the face stays 190 px wide, 8% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "epps-1 at its size in a 3200 px square picture",
+  "photo": "epps-1",
+  "note": "the face stays 190 px wide, 6% of the picture's width",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "epps-1 saved as JPEG quality 8",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -10.3,
+   "pitch": -3.6,
+   "roll": -0.2
+  },
+  "face_px": 193.0,
+  "warnings": [],
+  "change": {
+   "mean": 2.94,
+   "max": 13.1,
+   "max_field": "eye_open",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "epps-1 in black and white",
+  "photo": "epps-1",
+  "note": "skin/hair colors cannot be read from gray",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.5,
+   "pitch": -2.4,
+   "roll": -0.6
+  },
+  "face_px": 190.8,
+  "warnings": [],
+  "change": {
+   "mean": 1.98,
+   "max": 11.7,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "skin": [
+     "tan",
+     "light"
+    ]
+   }
+  }
+ },
+ {
+  "case": "epps-1 underexposed (35% brightness)",
+  "photo": "epps-1",
+  "note": "",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.4,
+   "pitch": -1.7,
+   "roll": -0.7
+  },
+  "face_px": 189.9,
+  "warnings": [],
+  "change": {
+   "mean": 1.56,
+   "max": 6.7,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "skin": [
+     "tan",
+     "dark"
+    ]
+   }
+  }
+ },
+ {
+  "case": "epps-1 warm white balance (R x1.15, B x0.8)",
+  "photo": "epps-1",
+  "note": "a common indoor colour cast",
+  "result": "measured",
+  "pose": {
+   "yaw": -11.4,
+   "pitch": -0.6,
+   "roll": -0.5
+  },
+  "face_px": 188.5,
+  "warnings": [],
+  "change": {
+   "mean": 1.23,
+   "max": 6.9,
+   "max_field": "lips",
+   "guesses_changed": {}
+  }
+ },
+ {
+  "case": "two portraits side by side",
+  "photo": "hirono-1",
+  "note": "",
+  "result": "refused: 2 faces in the photo: crop it to the one person whose face you want"
+ },
+ {
+  "case": "a large face with a small second face (40%) beside it",
+  "photo": "hirono-1",
+  "note": "measures the larger one, says nothing",
+  "result": "measured",
+  "pose": {
+   "yaw": -1.2,
+   "pitch": 1.1,
+   "roll": -1.9
+  },
+  "face_px": 206.1,
+  "warnings": [],
+  "change": {
+   "mean": 2.07,
+   "max": 8.2,
+   "max_field": "lips",
+   "guesses_changed": {
+    "hair_color": [
+     "dark_brown",
+     "black"
+    ]
+   }
+  }
+ },
+ {
+  "case": "no face: a crop of the flag behind a portrait",
+  "photo": "-",
+  "note": "",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "no face: plain gray",
+  "photo": "-",
+  "note": "",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "no face: noise",
+  "photo": "-",
+  "note": "",
+  "result": "refused: no face found in the photo: use a photo where the face is clear, lit and not covered"
+ },
+ {
+  "case": "glasses: frost-1 (none) against frost-2 (glasses)",
+  "change": {
+   "mean": 8.81,
+   "max": 41.2,
+   "max_field": "eye_open",
+   "guesses_changed": {
+    "eye_color": [
+     "brown",
+     "dark_brown"
+    ]
+   }
+  }
+ }
+]

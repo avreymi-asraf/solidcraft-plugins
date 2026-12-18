@@ -1,0 +1,3231 @@
+{
+ "aoc-1.jpg": {
+  "fields": {
+   "face_length": 5.3,
+   "forehead_width": 4.9,
+   "cheek_width": -4.1,
+   "jaw_width": -4.0,
+   "chin_width": -1.6,
+   "nose_length": 3.5,
+   "nose_width": 2.0,
+   "nose_out": 7.5,
+   "eye_gap": 18.8,
+   "eye_size": 19.2,
+   "eye_open": 60.0,
+   "eye_tilt": 0.2,
+   "brow_height": 27.9,
+   "mouth_width": -8.4,
+   "lips": 43.3,
+   "chin_length": -3.2,
+   "chin_out": 5.5,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": 5.3,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-YXTTUV-XWZefz-VjVRrT-YVVVVY-200200-09",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "eye_open": 82.5
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 5.5,
+   "pitch": -11.3,
+   "roll": -1.2
+  },
+  "face_width_px": 128.5,
+  "measurements": {
+   "skin_rgb": [
+    208,
+    141,
+    119
+   ],
+   "hair_pixels_per_face_area": 0.635,
+   "hair_rgb": [
+    13,
+    10,
+    12
+   ],
+   "hair_top_above_skull": 0.279,
+   "hair_lowest_beside_face": 0.408,
+   "hair_on_top": 0.679,
+   "forehead_over_face_length": 0.699,
+   "iris_rgb": [
+    33,
+    20,
+    23
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "aoc-2.jpg": {
+  "fields": {
+   "face_length": 1.7,
+   "forehead_width": 5.4,
+   "cheek_width": -4.4,
+   "jaw_width": -2.7,
+   "chin_width": -0.3,
+   "nose_length": 5.0,
+   "nose_width": -0.1,
+   "nose_out": 7.8,
+   "eye_gap": 14.2,
+   "eye_size": 15.9,
+   "eye_open": 38.4,
+   "eye_tilt": -3.9,
+   "brow_height": 15.8,
+   "mouth_width": -9.6,
+   "lips": 45.0,
+   "chin_length": -4.8,
+   "chin_out": 9.1,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "medium",
+   "hairline": -0.1,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-WYTUVV-YVZcdo-RdVQsT-aVVVVV-400200-0Y",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 2.1,
+   "pitch": -7.7,
+   "roll": -3.6
+  },
+  "face_width_px": 187.5,
+  "measurements": {
+   "skin_rgb": [
+    228,
+    155,
+    118
+   ],
+   "hair_pixels_per_face_area": 0.759,
+   "hair_rgb": [
+    27,
+    18,
+    15
+   ],
+   "hair_top_above_skull": 0.247,
+   "hair_lowest_beside_face": -0.093,
+   "hair_on_top": 0.619,
+   "forehead_over_face_length": 0.663,
+   "iris_rgb": [
+    39,
+    21,
+    22
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "grassley-1.jpg": {
+  "fields": {
+   "face_length": 7.1,
+   "forehead_width": 4.0,
+   "cheek_width": -1.4,
+   "jaw_width": -1.4,
+   "chin_width": 0.7,
+   "nose_length": 1.8,
+   "nose_width": 3.2,
+   "nose_out": 3.7,
+   "eye_gap": 1.2,
+   "eye_size": -3.7,
+   "eye_open": -50.0,
+   "eye_tilt": -4.7,
+   "brow_height": -1.6,
+   "mouth_width": 3.5,
+   "lips": -4.9,
+   "chin_length": -1.4,
+   "chin_out": -5.0,
+   "skin": "medium",
+   "hair_color": "gray",
+   "hair": "short",
+   "hairline": 5.7,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-ZXUUVV-WXXWT6-QUVXTU-SVVVVY-206201-06",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "eye_open": -56.1
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 3.0,
+   "pitch": -7.7,
+   "roll": 3.5
+  },
+  "face_width_px": 206.7,
+  "measurements": {
+   "skin_rgb": [
+    201,
+    139,
+    117
+   ],
+   "hair_pixels_per_face_area": 0.305,
+   "hair_rgb": [
+    154,
+    136,
+    132
+   ],
+   "hair_top_above_skull": 0.107,
+   "hair_lowest_beside_face": 0.898,
+   "hair_on_top": 0.34,
+   "forehead_over_face_length": 0.701,
+   "iris_rgb": [
+    141,
+    102,
+    97
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "grassley-2.jpg": {
+  "fields": {
+   "face_length": 7.9,
+   "forehead_width": 2.5,
+   "cheek_width": -0.6,
+   "jaw_width": -0.8,
+   "chin_width": 3.0,
+   "nose_length": 0.9,
+   "nose_width": 6.4,
+   "nose_out": 5.3,
+   "eye_gap": 5.9,
+   "eye_size": -5.8,
+   "eye_open": -50.0,
+   "eye_tilt": -3.7,
+   "brow_height": 2.5,
+   "mouth_width": 4.7,
+   "lips": -12.6,
+   "chin_length": 1.7,
+   "chin_out": -4.4,
+   "skin": "tan",
+   "hair_color": "brown",
+   "hair": "short",
+   "hairline": -0.8,
+   "eye_color": "hazel"
+  },
+  "face_code": "H1-ZWVVXV-VYYYS6-RWVXPW-TVVVVV-202302-08",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "eye_open": -58.6
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 0.2,
+   "pitch": -8.4,
+   "roll": 7.1
+  },
+  "face_width_px": 195.9,
+  "measurements": {
+   "skin_rgb": [
+    182,
+    134,
+    107
+   ],
+   "hair_pixels_per_face_area": 0.391,
+   "hair_rgb": [
+    100,
+    91,
+    77
+   ],
+   "hair_top_above_skull": 0.177,
+   "hair_lowest_beside_face": 1.001,
+   "hair_on_top": 0.519,
+   "forehead_over_face_length": 0.658,
+   "iris_rgb": [
+    141,
+    117,
+    100
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "gallego-1.jpg": {
+  "fields": {
+   "face_length": -8.4,
+   "forehead_width": -1.6,
+   "cheek_width": 1.4,
+   "jaw_width": 1.3,
+   "chin_width": -0.0,
+   "nose_length": -2.1,
+   "nose_width": -7.0,
+   "nose_out": -2.7,
+   "eye_gap": -7.8,
+   "eye_size": -3.6,
+   "eye_open": 7.6,
+   "eye_tilt": -3.8,
+   "brow_height": 1.0,
+   "mouth_width": -21.1,
+   "lips": -5.3,
+   "chin_length": -0.2,
+   "chin_out": 3.4,
+   "skin": "light",
+   "hair_color": "dark_brown",
+   "hair": "short",
+   "hairline": -8.8,
+   "eye_color": "gray"
+  },
+  "face_code": "H1-RUWWVV-URURTZ-RWVKSV-XVVVVR-201105-0v",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -2.8,
+   "pitch": -2.0,
+   "roll": 1.0
+  },
+  "face_width_px": 158.2,
+  "measurements": {
+   "skin_rgb": [
+    219,
+    168,
+    155
+   ],
+   "hair_pixels_per_face_area": 0.38,
+   "hair_rgb": [
+    81,
+    68,
+    70
+   ],
+   "hair_top_above_skull": 0.119,
+   "hair_lowest_beside_face": 0.851,
+   "hair_on_top": 0.477,
+   "forehead_over_face_length": 0.605,
+   "iris_rgb": [
+    124,
+    113,
+    118
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "gallego-2.jpg": {
+  "fields": {
+   "face_length": -2.6,
+   "forehead_width": -1.5,
+   "cheek_width": 1.3,
+   "jaw_width": 1.6,
+   "chin_width": 1.5,
+   "nose_length": -2.8,
+   "nose_width": -5.5,
+   "nose_out": -1.7,
+   "eye_gap": -5.3,
+   "eye_size": -3.7,
+   "eye_open": -18.3,
+   "eye_tilt": -5.1,
+   "brow_height": -9.3,
+   "mouth_width": -11.4,
+   "lips": -2.9,
+   "chin_length": 3.5,
+   "chin_out": 0.9,
+   "skin": "tan",
+   "hair_color": "dark_brown",
+   "hair": "short",
+   "hairline": -9.5,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-UUWWWV-USUSTM-QQVPUX-VVVVVQ-201300-0A",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -4.5,
+   "pitch": -3.0,
+   "roll": -2.5
+  },
+  "face_width_px": 231.5,
+  "measurements": {
+   "skin_rgb": [
+    186,
+    128,
+    108
+   ],
+   "hair_pixels_per_face_area": 0.417,
+   "hair_rgb": [
+    57,
+    37,
+    32
+   ],
+   "hair_top_above_skull": 0.114,
+   "hair_lowest_beside_face": 0.837,
+   "hair_on_top": 0.518,
+   "forehead_over_face_length": 0.601,
+   "iris_rgb": [
+    86,
+    73,
+    72
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "frost-1.jpg": {
+  "fields": {
+   "face_length": -14.9,
+   "forehead_width": -1.4,
+   "cheek_width": 1.2,
+   "jaw_width": 0.8,
+   "chin_width": -1.7,
+   "nose_length": -0.1,
+   "nose_width": 5.9,
+   "nose_out": -4.0,
+   "eye_gap": -2.8,
+   "eye_size": -1.7,
+   "eye_open": -38.6,
+   "eye_tilt": -3.9,
+   "brow_height": 12.6,
+   "mouth_width": 13.0,
+   "lips": 9.8,
+   "chin_length": 1.5,
+   "chin_out": 6.2,
+   "skin": "tan",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -9.8,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-OUWVUV-VYTUUC-RbVcaW-YVVVVQ-200301-0W",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 0.8,
+   "pitch": 5.1,
+   "roll": 0.5
+  },
+  "face_width_px": 193.6,
+  "measurements": {
+   "skin_rgb": [
+    181,
+    122,
+    93
+   ],
+   "hair_pixels_per_face_area": 0.588,
+   "hair_rgb": [
+    12,
+    11,
+    11
+   ],
+   "hair_top_above_skull": 0.238,
+   "hair_lowest_beside_face": 0.849,
+   "hair_on_top": 0.721,
+   "forehead_over_face_length": 0.599,
+   "iris_rgb": [
+    109,
+    76,
+    60
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "frost-2.jpg": {
+  "fields": {
+   "face_length": -3.8,
+   "forehead_width": 1.8,
+   "cheek_width": 0.1,
+   "jaw_width": 0.1,
+   "chin_width": 3.4,
+   "nose_length": -1.2,
+   "nose_width": 3.3,
+   "nose_out": 2.6,
+   "eye_gap": 3.3,
+   "eye_size": -0.1,
+   "eye_open": 2.6,
+   "eye_tilt": -6.0,
+   "brow_height": 3.3,
+   "mouth_width": -13.9,
+   "lips": 35.7,
+   "chin_length": -1.3,
+   "chin_out": 8.5,
+   "skin": "tan",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -7.9,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-TWVVXV-UXWXVW-PXVOnU-ZVVVVR-200300-0q",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -11.7,
+   "pitch": -4.3,
+   "roll": 1.3
+  },
+  "face_width_px": 187.3,
+  "measurements": {
+   "skin_rgb": [
+    166,
+    115,
+    85
+   ],
+   "hair_pixels_per_face_area": 0.807,
+   "hair_rgb": [
+    21,
+    18,
+    18
+   ],
+   "hair_top_above_skull": 0.338,
+   "hair_lowest_beside_face": 0.768,
+   "hair_on_top": 0.878,
+   "forehead_over_face_length": 0.611,
+   "iris_rgb": [
+    70,
+    56,
+    62
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "harris-1.jpg": {
+  "fields": {
+   "face_length": 5.1,
+   "forehead_width": 1.3,
+   "cheek_width": -2.5,
+   "jaw_width": -4.0,
+   "chin_width": -4.1,
+   "nose_length": 2.9,
+   "nose_width": 3.1,
+   "nose_out": 2.7,
+   "eye_gap": 3.1,
+   "eye_size": 5.5,
+   "eye_open": 34.5,
+   "eye_tilt": 4.7,
+   "brow_height": 9.4,
+   "mouth_width": 7.8,
+   "lips": 19.7,
+   "chin_length": -6.7,
+   "chin_out": -3.7,
+   "skin": "tan",
+   "hair_color": "black",
+   "hair": "long",
+   "hairline": 8.1,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-YWUTTV-WXWXYm-aaVZfS-TVVVVZ-500301-0H",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 0.1,
+   "pitch": -11.2,
+   "roll": 0.1
+  },
+  "face_width_px": 203.2,
+  "measurements": {
+   "skin_rgb": [
+    181,
+    117,
+    89
+   ],
+   "hair_pixels_per_face_area": 2.46,
+   "hair_rgb": [
+    29,
+    18,
+    14
+   ],
+   "hair_top_above_skull": 0.425,
+   "hair_lowest_beside_face": -0.602,
+   "hair_on_top": 0.752,
+   "forehead_over_face_length": 0.718,
+   "iris_rgb": [
+    81,
+    53,
+    43
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "harris-2.jpg": {
+  "fields": {
+   "face_length": 5.3,
+   "forehead_width": -1.6,
+   "cheek_width": -1.6,
+   "jaw_width": -4.9,
+   "chin_width": -6.5,
+   "nose_length": -0.6,
+   "nose_width": 5.8,
+   "nose_out": 1.8,
+   "eye_gap": 5.7,
+   "eye_size": 10.5,
+   "eye_open": 34.2,
+   "eye_tilt": 5.9,
+   "brow_height": 16.6,
+   "mouth_width": 7.2,
+   "lips": 18.5,
+   "chin_length": -7.5,
+   "chin_out": -3.3,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "long",
+   "hairline": 2.8,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-YUUTSV-VYWYam-bdVZeR-TVVVVW-500200-0t",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 0.8,
+   "pitch": -7.2,
+   "roll": 1.8
+  },
+  "face_width_px": 175.1,
+  "measurements": {
+   "skin_rgb": [
+    203,
+    160,
+    132
+   ],
+   "hair_pixels_per_face_area": 2.014,
+   "hair_rgb": [
+    35,
+    31,
+    27
+   ],
+   "hair_top_above_skull": 0.28,
+   "hair_lowest_beside_face": -0.421,
+   "hair_on_top": 0.646,
+   "forehead_over_face_length": 0.683,
+   "iris_rgb": [
+    61,
+    54,
+    48
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "hirono-1.jpg": {
+  "fields": {
+   "face_length": -4.6,
+   "forehead_width": -1.4,
+   "cheek_width": -0.6,
+   "jaw_width": -1.3,
+   "chin_width": -8.3,
+   "nose_length": 8.3,
+   "nose_width": 3.4,
+   "nose_out": -5.9,
+   "eye_gap": 10.4,
+   "eye_size": -5.3,
+   "eye_open": -5.8,
+   "eye_tilt": 2.1,
+   "brow_height": 40.0,
+   "mouth_width": 5.7,
+   "lips": -3.6,
+   "chin_length": -7.5,
+   "chin_out": 4.1,
+   "skin": "tan",
+   "hair_color": "dark_brown",
+   "hair": "medium",
+   "hairline": -15.3,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-TUVURV-ZXSaSS-XpVYTR-XVVVVN-401301-0v",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "brow_height": 42.4
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -0.4,
+   "pitch": 2.4,
+   "roll": -1.6
+  },
+  "face_width_px": 206.7,
+  "measurements": {
+   "skin_rgb": [
+    192,
+    122,
+    91
+   ],
+   "hair_pixels_per_face_area": 1.12,
+   "hair_rgb": [
+    43,
+    30,
+    23
+   ],
+   "hair_top_above_skull": 0.229,
+   "hair_lowest_beside_face": 0.166,
+   "hair_on_top": 0.752,
+   "forehead_over_face_length": 0.562,
+   "iris_rgb": [
+    118,
+    83,
+    69
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "duckworth-1.jpg": {
+  "fields": {
+   "face_length": -12.1,
+   "forehead_width": -3.8,
+   "cheek_width": -0.2,
+   "jaw_width": 0.2,
+   "chin_width": -2.9,
+   "nose_length": 1.5,
+   "nose_width": -1.9,
+   "nose_out": -4.8,
+   "eye_gap": 4.3,
+   "eye_size": 6.6,
+   "eye_open": 0.4,
+   "eye_tilt": 1.9,
+   "brow_height": 23.8,
+   "mouth_width": -2.6,
+   "lips": 16.0,
+   "chin_length": -8.6,
+   "chin_out": 6.4,
+   "skin": "brown",
+   "hair_color": "dark_brown",
+   "hair": "long",
+   "hairline": -2.3,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 3.7,
+   "pitch": 2.3,
+   "roll": 0.8
+  },
+  "face_width_px": 180.0,
+  "measurements": {
+   "skin_rgb": [
+    167,
+    103,
+    84
+   ],
+   "hair_pixels_per_face_area": 2.485,
+   "hair_rgb": [
+    50,
+    29,
+    24
+   ],
+   "hair_top_above_skull": 0.125,
+   "hair_lowest_beside_face": -1.165,
+   "hair_on_top": 0.542,
+   "forehead_over_face_length": 0.648,
+   "iris_rgb": [
+    54,
+    35,
+    30
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "fetterman-1.jpg": {
+  "fields": {
+   "face_length": -4.5,
+   "forehead_width": 2.3,
+   "cheek_width": -0.2,
+   "jaw_width": 1.6,
+   "chin_width": 2.8,
+   "nose_length": 2.0,
+   "nose_width": -8.7,
+   "nose_out": 1.8,
+   "eye_gap": 4.4,
+   "eye_size": 10.9,
+   "eye_open": 60.0,
+   "eye_tilt": -6.2,
+   "brow_height": -6.2,
+   "mouth_width": -18.8,
+   "lips": 6.8,
+   "chin_length": 2.5,
+   "chin_out": 9.9,
+   "skin": "medium",
+   "hair": "none",
+   "eye_color": "brown"
+  },
+  "face_code": "H1-TWVWWV-WRWXaz-PSVMYW-aVVVVV-001201-07",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "eye_open": 60.3
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -5.8,
+   "pitch": -7.0,
+   "roll": 2.7
+  },
+  "face_width_px": 202.9,
+  "measurements": {
+   "skin_rgb": [
+    205,
+    153,
+    132
+   ],
+   "hair_pixels_per_face_area": 0.014,
+   "hair_top_above_skull": -0.489,
+   "hair_lowest_beside_face": 0.957,
+   "hair_on_top": 0.0,
+   "iris_rgb": [
+    91,
+    79,
+    74
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "booker-1.jpg": {
+  "fields": {
+   "face_length": 6.8,
+   "forehead_width": -2.9,
+   "cheek_width": 0.6,
+   "jaw_width": 1.4,
+   "chin_width": 7.4,
+   "nose_length": -9.4,
+   "nose_width": -0.1,
+   "nose_out": 4.1,
+   "eye_gap": -2.2,
+   "eye_size": 6.7,
+   "eye_open": 28.0,
+   "eye_tilt": -3.8,
+   "brow_height": -2.7,
+   "mouth_width": -8.7,
+   "lips": -34.1,
+   "chin_length": 1.3,
+   "chin_out": 8.3,
+   "skin": "medium",
+   "hair_color": "gray",
+   "hair": "sides",
+   "eye_color": "gray"
+  },
+  "face_code": "H1-YUVWZV-QVXUYj-RUVREW-ZVVVVV-306205-07",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 0.5,
+   "pitch": -5.7,
+   "roll": 0.3
+  },
+  "face_width_px": 208.2,
+  "measurements": {
+   "skin_rgb": [
+    203,
+    145,
+    126
+   ],
+   "hair_pixels_per_face_area": 0.027,
+   "hair_rgb": [
+    165,
+    134,
+    125
+   ],
+   "hair_top_above_skull": -0.179,
+   "hair_lowest_beside_face": 0.995,
+   "hair_on_top": 0.0,
+   "iris_rgb": [
+    93,
+    81,
+    83
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "pressley-1.jpg": {
+  "fields": {
+   "face_length": 5.3,
+   "forehead_width": 3.7,
+   "cheek_width": -2.4,
+   "jaw_width": -5.5,
+   "chin_width": -7.3,
+   "nose_length": 2.7,
+   "nose_width": 4.7,
+   "nose_out": 3.7,
+   "eye_gap": 2.5,
+   "eye_size": 6.3,
+   "eye_open": 38.8,
+   "eye_tilt": 1.1,
+   "brow_height": 19.4,
+   "mouth_width": 9.0,
+   "lips": 31.2,
+   "chin_length": -8.7,
+   "chin_out": -2.2,
+   "skin": "tan",
+   "hair": "none",
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-YXUSRV-WXXWYo-WfValR-UVVVVV-001300-03",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -0.6,
+   "pitch": -5.5,
+   "roll": -1.0
+  },
+  "face_width_px": 228.3,
+  "measurements": {
+   "skin_rgb": [
+    198,
+    136,
+    109
+   ],
+   "hair_pixels_per_face_area": 0.014,
+   "hair_top_above_skull": 0.089,
+   "hair_lowest_beside_face": 0.131,
+   "hair_on_top": 0.017,
+   "iris_rgb": [
+    38,
+    25,
+    27
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "sanders-1.jpg": {
+  "fields": {
+   "face_length": 12.1,
+   "forehead_width": 4.0,
+   "cheek_width": 0.4,
+   "jaw_width": 2.3,
+   "chin_width": 4.3,
+   "nose_length": 1.0,
+   "nose_width": 4.9,
+   "nose_out": 7.8,
+   "eye_gap": 3.9,
+   "eye_size": 1.3,
+   "eye_open": -2.6,
+   "eye_tilt": -3.4,
+   "brow_height": -8.7,
+   "mouth_width": 3.3,
+   "lips": -13.8,
+   "chin_length": 3.7,
+   "chin_out": -1.3,
+   "skin": "brown",
+   "hair_color": "white",
+   "hair": "short",
+   "hairline": 35.0,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-bXVWXV-WXZXWU-SRVXOX-UVVVVn-207401-06",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 4.5,
+   "pitch": -13.1,
+   "roll": -0.6
+  },
+  "face_width_px": 188.3,
+  "measurements": {
+   "skin_rgb": [
+    164,
+    105,
+    85
+   ],
+   "hair_pixels_per_face_area": 0.456,
+   "hair_rgb": [
+    201,
+    184,
+    164
+   ],
+   "hair_top_above_skull": 0.287,
+   "hair_lowest_beside_face": 0.987,
+   "hair_on_top": 0.357,
+   "forehead_over_face_length": 0.896,
+   "iris_rgb": [
+    76,
+    51,
+    37
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "kelly-1.jpg": {
+  "fields": {
+   "face_length": -3.4,
+   "forehead_width": 4.6,
+   "cheek_width": -2.4,
+   "jaw_width": -3.5,
+   "chin_width": -6.2,
+   "nose_length": 4.8,
+   "nose_width": -2.1,
+   "nose_out": 3.1,
+   "eye_gap": 10.9,
+   "eye_size": 6.3,
+   "eye_open": 25.7,
+   "eye_tilt": -3.8,
+   "brow_height": 14.1,
+   "mouth_width": -10.1,
+   "lips": -5.7,
+   "chin_length": -0.4,
+   "chin_out": -1.2,
+   "skin": "medium",
+   "hair_color": "dark_brown",
+   "hair": "sides",
+   "eye_color": "gray"
+  },
+  "face_code": "H1-TXUTSV-XUXaYi-RcVQSV-UVVVVV-301205-09",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -7.4,
+   "pitch": -13.2,
+   "roll": 4.5
+  },
+  "face_width_px": 179.0,
+  "measurements": {
+   "skin_rgb": [
+    202,
+    146,
+    133
+   ],
+   "hair_pixels_per_face_area": 0.116,
+   "hair_rgb": [
+    90,
+    81,
+    70
+   ],
+   "hair_top_above_skull": 0.312,
+   "hair_lowest_beside_face": 1.021,
+   "hair_on_top": 0.079,
+   "iris_rgb": [
+    117,
+    104,
+    103
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "kelly-2.jpg": {
+  "fields": {
+   "face_length": -7.6,
+   "forehead_width": 4.3,
+   "cheek_width": -1.0,
+   "jaw_width": -0.4,
+   "chin_width": -2.8,
+   "nose_length": 7.5,
+   "nose_width": -5.2,
+   "nose_out": 2.5,
+   "eye_gap": 11.7,
+   "eye_size": 6.9,
+   "eye_open": 46.7,
+   "eye_tilt": -4.8,
+   "brow_height": 6.6,
+   "mouth_width": -27.2,
+   "lips": -18.2,
+   "chin_length": -6.4,
+   "chin_out": 7.3,
+   "skin": "tan",
+   "hair_color": "dark_brown",
+   "hair": "sides",
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-RXUVUV-ZSWbYs-QYVHMS-ZVVVVV-301300-0w",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -9.1,
+   "pitch": -8.5,
+   "roll": 4.8
+  },
+  "face_width_px": 176.3,
+  "measurements": {
+   "skin_rgb": [
+    190,
+    132,
+    105
+   ],
+   "hair_pixels_per_face_area": 0.077,
+   "hair_rgb": [
+    90,
+    65,
+    55
+   ],
+   "hair_top_above_skull": 0.242,
+   "hair_lowest_beside_face": 1.02,
+   "hair_on_top": 0.046,
+   "iris_rgb": [
+    82,
+    66,
+    69
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "melvin-1.jpg": {
+  "fields": {
+   "face_length": 3.3,
+   "forehead_width": 2.9,
+   "cheek_width": 0.3,
+   "jaw_width": -0.3,
+   "chin_width": 5.1,
+   "nose_length": -4.0,
+   "nose_width": 12.0,
+   "nose_out": 5.4,
+   "eye_gap": 3.2,
+   "eye_size": 7.2,
+   "eye_open": 13.3,
+   "eye_tilt": -4.8,
+   "brow_height": 1.6,
+   "mouth_width": 5.7,
+   "lips": 36.4,
+   "chin_length": -6.8,
+   "chin_out": -3.7,
+   "skin": "dark",
+   "hair": "none",
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-XWVVYV-TbYXZc-QWVYnS-TVVVVV-001500-0m",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -4.4,
+   "pitch": -6.6,
+   "roll": -2.4
+  },
+  "face_width_px": 199.8,
+  "measurements": {
+   "skin_rgb": [
+    104,
+    72,
+    52
+   ],
+   "hair_pixels_per_face_area": 0.001,
+   "hair_top_above_skull": 0.085,
+   "hair_lowest_beside_face": 1.131,
+   "hair_on_top": 0.0,
+   "iris_rgb": [
+    55,
+    42,
+    31
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "melvin-2.jpg": {
+  "fields": {
+   "face_length": 3.1,
+   "forehead_width": 1.4,
+   "cheek_width": 0.8,
+   "jaw_width": 0.5,
+   "chin_width": 5.7,
+   "nose_length": -5.1,
+   "nose_width": 10.2,
+   "nose_out": 3.1,
+   "eye_gap": 3.6,
+   "eye_size": 4.1,
+   "eye_open": -19.8,
+   "eye_tilt": -7.6,
+   "brow_height": 4.8,
+   "mouth_width": 4.8,
+   "lips": 18.9,
+   "chin_length": -1.2,
+   "chin_out": -0.4,
+   "skin": "dark",
+   "hair_color": "dark_brown",
+   "hair": "buzz",
+   "hairline": -3.8,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-XWVVYV-SaXXXL-NXVXeU-VVVVVT-101500-0R",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -3.1,
+   "pitch": 1.1,
+   "roll": 1.1
+  },
+  "face_width_px": 193.1,
+  "measurements": {
+   "skin_rgb": [
+    107,
+    71,
+    46
+   ],
+   "hair_pixels_per_face_area": 0.224,
+   "hair_rgb": [
+    75,
+    53,
+    35
+   ],
+   "hair_top_above_skull": 0.009,
+   "hair_lowest_beside_face": 0.916,
+   "hair_on_top": 0.3,
+   "forehead_over_face_length": 0.639,
+   "iris_rgb": [
+    50,
+    30,
+    21
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "pettit-1.jpg": {
+  "fields": {
+   "face_length": 12.4,
+   "forehead_width": 0.3,
+   "cheek_width": -0.7,
+   "jaw_width": -1.5,
+   "chin_width": -2.7,
+   "nose_length": 4.4,
+   "nose_width": 0.7,
+   "nose_out": 3.3,
+   "eye_gap": -5.3,
+   "eye_size": 6.4,
+   "eye_open": 19.9,
+   "eye_tilt": 0.8,
+   "brow_height": -20.6,
+   "mouth_width": -6.3,
+   "lips": -10.4,
+   "chin_length": 3.1,
+   "chin_out": -1.0,
+   "skin": "medium",
+   "hair_color": "gray",
+   "hair": "short",
+   "hairline": -2.5,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-bVVUUV-XVXSYf-WLVSQX-UVVVVU-206200-0T",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -0.8,
+   "pitch": -9.7,
+   "roll": 1.6
+  },
+  "face_width_px": 179.1,
+  "measurements": {
+   "skin_rgb": [
+    200,
+    149,
+    132
+   ],
+   "hair_pixels_per_face_area": 0.399,
+   "hair_rgb": [
+    127,
+    112,
+    106
+   ],
+   "hair_top_above_skull": 0.196,
+   "hair_lowest_beside_face": 0.988,
+   "hair_on_top": 0.501,
+   "forehead_over_face_length": 0.647,
+   "iris_rgb": [
+    68,
+    44,
+    44
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "pettit-2.jpg": {
+  "fields": {
+   "face_length": 6.3,
+   "forehead_width": -0.9,
+   "cheek_width": -0.6,
+   "jaw_width": -1.4,
+   "chin_width": -1.9,
+   "nose_length": 0.5,
+   "nose_width": -5.0,
+   "nose_out": 0.8,
+   "eye_gap": -7.2,
+   "eye_size": 1.6,
+   "eye_open": 22.8,
+   "eye_tilt": -2.1,
+   "brow_height": -9.1,
+   "mouth_width": -10.1,
+   "lips": -9.4,
+   "chin_length": 3.7,
+   "chin_out": 1.9,
+   "skin": "medium",
+   "hair_color": "gray",
+   "hair": "short",
+   "hairline": -2.0,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 3.9,
+   "pitch": -6.1,
+   "roll": 0.3
+  },
+  "face_width_px": 188.2,
+  "measurements": {
+   "skin_rgb": [
+    201,
+    148,
+    128
+   ],
+   "hair_pixels_per_face_area": 0.267,
+   "hair_rgb": [
+    176,
+    149,
+    134
+   ],
+   "hair_top_above_skull": 0.098,
+   "hair_lowest_beside_face": 0.951,
+   "hair_on_top": 0.343,
+   "forehead_over_face_length": 0.651,
+   "iris_rgb": [
+    63,
+    40,
+    36
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "rubio-1.jpg": {
+  "fields": {
+   "face_length": 1.6,
+   "forehead_width": 0.9,
+   "cheek_width": 0.0,
+   "jaw_width": -1.0,
+   "chin_width": -1.2,
+   "nose_length": 0.3,
+   "nose_width": 1.2,
+   "nose_out": 3.9,
+   "eye_gap": 2.2,
+   "eye_size": 4.0,
+   "eye_open": 5.3,
+   "eye_tilt": -6.3,
+   "brow_height": -14.5,
+   "mouth_width": 0.3,
+   "lips": -10.4,
+   "chin_length": 0.5,
+   "chin_out": 2.9,
+   "skin": "brown",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -6.1,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-WVVUUV-VWXWXY-POVVQV-WVVVVS-200400-0w",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 11.4,
+   "pitch": -2.0,
+   "roll": 5.4
+  },
+  "face_width_px": 210.3,
+  "measurements": {
+   "skin_rgb": [
+    149,
+    93,
+    68
+   ],
+   "hair_pixels_per_face_area": 0.408,
+   "hair_rgb": [
+    37,
+    26,
+    21
+   ],
+   "hair_top_above_skull": 0.104,
+   "hair_lowest_beside_face": 0.926,
+   "hair_on_top": 0.443,
+   "forehead_over_face_length": 0.623,
+   "iris_rgb": [
+    41,
+    20,
+    14
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "rubio-2.jpg": {
+  "fields": {
+   "face_length": 3.5,
+   "forehead_width": -0.1,
+   "cheek_width": 0.1,
+   "jaw_width": -1.0,
+   "chin_width": -3.1,
+   "nose_length": 0.1,
+   "nose_width": 5.9,
+   "nose_out": 4.0,
+   "eye_gap": 2.3,
+   "eye_size": -2.1,
+   "eye_open": -2.8,
+   "eye_tilt": -3.0,
+   "brow_height": -14.3,
+   "mouth_width": 4.0,
+   "lips": -9.4,
+   "chin_length": 4.5,
+   "chin_out": -1.3,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -8.2,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-XVVUTV-VYXWUU-SOVXQX-UVVVVR-200200-0e",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -7.4,
+   "pitch": -5.0,
+   "roll": 7.3
+  },
+  "face_width_px": 187.5,
+  "measurements": {
+   "skin_rgb": [
+    203,
+    138,
+    106
+   ],
+   "hair_pixels_per_face_area": 0.44,
+   "hair_rgb": [
+    31,
+    29,
+    26
+   ],
+   "hair_top_above_skull": 0.165,
+   "hair_lowest_beside_face": 1.002,
+   "hair_on_top": 0.547,
+   "forehead_over_face_length": 0.609,
+   "iris_rgb": [
+    74,
+    56,
+    46
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "wakata-1.jpg": {
+  "fields": {
+   "face_length": -5.7,
+   "forehead_width": -0.5,
+   "cheek_width": -0.8,
+   "jaw_width": -1.2,
+   "chin_width": -5.9,
+   "nose_length": 4.8,
+   "nose_width": -9.0,
+   "nose_out": -1.6,
+   "eye_gap": -6.5,
+   "eye_size": -7.0,
+   "eye_open": 24.8,
+   "eye_tilt": -0.9,
+   "brow_height": 2.8,
+   "mouth_width": -25.9,
+   "lips": 18.8,
+   "chin_length": -10.6,
+   "chin_out": -0.5,
+   "skin": "tan",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": 0.1,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-SVVUSV-XQUSRh-UWVIeQ-VVVVVV-200300-03",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -4.5,
+   "pitch": -6.5,
+   "roll": -1.1
+  },
+  "face_width_px": 181.5,
+  "measurements": {
+   "skin_rgb": [
+    159,
+    111,
+    80
+   ],
+   "hair_pixels_per_face_area": 0.695,
+   "hair_rgb": [
+    27,
+    23,
+    20
+   ],
+   "hair_top_above_skull": 0.375,
+   "hair_lowest_beside_face": 0.913,
+   "hair_on_top": 0.821,
+   "forehead_over_face_length": 0.664,
+   "iris_rgb": [
+    48,
+    32,
+    27
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "wakata-2.jpg": {
+  "fields": {
+   "face_length": 1.6,
+   "forehead_width": -2.4,
+   "cheek_width": -1.1,
+   "jaw_width": -2.2,
+   "chin_width": -3.0,
+   "nose_length": 2.6,
+   "nose_width": -5.1,
+   "nose_out": -3.1,
+   "eye_gap": 0.8,
+   "eye_size": -1.6,
+   "eye_open": 37.8,
+   "eye_tilt": 5.4,
+   "brow_height": 11.7,
+   "mouth_width": -14.4,
+   "lips": 13.8,
+   "chin_length": -10.0,
+   "chin_out": -7.0,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -19.6,
+   "eye_color": "brown"
+  },
+  "face_code": "H1-WUUUTV-WSTVUo-abVOcQ-RVVVVL-200201-0o",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 4.3,
+   "pitch": -2.3,
+   "roll": -1.9
+  },
+  "face_width_px": 169.3,
+  "measurements": {
+   "skin_rgb": [
+    226,
+    168,
+    130
+   ],
+   "hair_pixels_per_face_area": 0.889,
+   "hair_rgb": [
+    13,
+    9,
+    6
+   ],
+   "hair_top_above_skull": 0.229,
+   "hair_lowest_beside_face": 0.748,
+   "hair_on_top": 0.842,
+   "forehead_over_face_length": 0.534,
+   "iris_rgb": [
+    82,
+    55,
+    41
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "watkins-1.jpg": {
+  "fields": {
+   "face_length": 2.5,
+   "forehead_width": 3.5,
+   "cheek_width": -2.1,
+   "jaw_width": -3.9,
+   "chin_width": -1.0,
+   "nose_length": -1.7,
+   "nose_width": 10.2,
+   "nose_out": 2.6,
+   "eye_gap": 14.2,
+   "eye_size": 9.7,
+   "eye_open": 10.8,
+   "eye_tilt": -3.9,
+   "brow_height": 14.8,
+   "mouth_width": 18.0,
+   "lips": 4.0,
+   "chin_length": -4.4,
+   "chin_out": 5.1,
+   "skin": "tan",
+   "hair_color": "dark_brown",
+   "hair": "medium",
+   "hairline": -13.2,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-WXUTUV-UaWcaa-RcVeXT-YVVVVO-401300-08",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 3.3,
+   "pitch": 6.7,
+   "roll": 3.5
+  },
+  "face_width_px": 184.9,
+  "measurements": {
+   "skin_rgb": [
+    174,
+    115,
+    90
+   ],
+   "hair_pixels_per_face_area": 0.737,
+   "hair_rgb": [
+    50,
+    36,
+    31
+   ],
+   "hair_top_above_skull": 0.284,
+   "hair_lowest_beside_face": 0.302,
+   "hair_on_top": 0.803,
+   "forehead_over_face_length": 0.576,
+   "iris_rgb": [
+    69,
+    41,
+    31
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "watkins-2.jpg": {
+  "fields": {
+   "face_length": 5.9,
+   "forehead_width": 4.9,
+   "cheek_width": -0.9,
+   "jaw_width": -3.6,
+   "chin_width": -2.1,
+   "nose_length": -2.5,
+   "nose_width": 9.6,
+   "nose_out": 6.0,
+   "eye_gap": 10.1,
+   "eye_size": 9.1,
+   "eye_open": 1.8,
+   "eye_tilt": -0.3,
+   "brow_height": 4.8,
+   "mouth_width": 17.0,
+   "lips": 4.6,
+   "chin_length": -4.2,
+   "chin_out": 2.2,
+   "skin": "medium",
+   "hair_color": "black",
+   "hair": "short",
+   "hairline": -11.7,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-YXVTUV-UaYaaW-VXVeXT-WVVVVP-200200-0C",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 9.0,
+   "pitch": -0.8,
+   "roll": -3.5
+  },
+  "face_width_px": 152.4,
+  "measurements": {
+   "skin_rgb": [
+    192,
+    136,
+    115
+   ],
+   "hair_pixels_per_face_area": 0.964,
+   "hair_rgb": [
+    34,
+    27,
+    25
+   ],
+   "hair_top_above_skull": 0.435,
+   "hair_lowest_beside_face": 0.72,
+   "hair_on_top": 1.018,
+   "forehead_over_face_length": 0.586,
+   "iris_rgb": [
+    74,
+    47,
+    37
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "douglas-1.jpg": {
+  "fields": {
+   "face_length": -1.7,
+   "forehead_width": -2.3,
+   "cheek_width": 1.5,
+   "jaw_width": 3.2,
+   "chin_width": 4.5,
+   "nose_length": 2.4,
+   "nose_width": -2.3,
+   "nose_out": -8.6,
+   "eye_gap": 3.0,
+   "eye_size": 8.1,
+   "eye_open": 60.0,
+   "eye_tilt": -5.5,
+   "brow_height": 40.0,
+   "mouth_width": -14.7,
+   "lips": 32.8,
+   "chin_length": -1.9,
+   "chin_out": 8.1,
+   "skin": "brown",
+   "hair_color": "black",
+   "hair": "sides",
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-UUWXXV-WURXZz-PpVOlU-ZVVVVV-300400-0K",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {
+   "eye_open": 61.5,
+   "brow_height": 46.6
+  },
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -3.7,
+   "pitch": 9.2,
+   "roll": 3.8
+  },
+  "face_width_px": 212.9,
+  "measurements": {
+   "skin_rgb": [
+    122,
+    69,
+    38
+   ],
+   "hair_pixels_per_face_area": 0.024,
+   "hair_rgb": [
+    10,
+    10,
+    8
+   ],
+   "hair_top_above_skull": -0.398,
+   "hair_lowest_beside_face": 0.928,
+   "hair_on_top": 0.0,
+   "iris_rgb": [
+    33,
+    23,
+    18
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "epps-1.jpg": {
+  "fields": {
+   "face_length": 0.9,
+   "forehead_width": 1.0,
+   "cheek_width": -1.3,
+   "jaw_width": -2.3,
+   "chin_width": -5.8,
+   "nose_length": 2.9,
+   "nose_width": 4.1,
+   "nose_out": 0.3,
+   "eye_gap": 2.0,
+   "eye_size": 3.1,
+   "eye_open": 21.9,
+   "eye_tilt": 3.0,
+   "brow_height": 35.1,
+   "mouth_width": 10.2,
+   "lips": -0.1,
+   "chin_length": -8.4,
+   "chin_out": 4.3,
+   "skin": "tan",
+   "hair_color": "black",
+   "hair": "long",
+   "hairline": 2.9,
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-VWUUSV-WXVWXg-YnVaVR-XVVVVW-500300-0t",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": -11.5,
+   "pitch": -1.4,
+   "roll": -0.7
+  },
+  "face_width_px": 189.6,
+  "measurements": {
+   "skin_rgb": [
+    183,
+    119,
+    87
+   ],
+   "hair_pixels_per_face_area": 1.642,
+   "hair_rgb": [
+    32,
+    25,
+    23
+   ],
+   "hair_top_above_skull": 0.174,
+   "hair_lowest_beside_face": -0.701,
+   "hair_on_top": 0.506,
+   "forehead_over_face_length": 0.683,
+   "iris_rgb": [
+    57,
+    40,
+    34
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "glover-1.jpg": {
+  "fields": {
+   "face_length": 3.0,
+   "forehead_width": 1.5,
+   "cheek_width": -0.6,
+   "jaw_width": 1.1,
+   "chin_width": 6.8,
+   "nose_length": 0.2,
+   "nose_width": -3.0,
+   "nose_out": 3.0,
+   "eye_gap": 4.8,
+   "eye_size": 1.6,
+   "eye_open": 13.5,
+   "eye_tilt": -6.1,
+   "brow_height": 4.5,
+   "mouth_width": -14.8,
+   "lips": 16.2,
+   "chin_length": -5.5,
+   "chin_out": 11.1,
+   "skin": "brown",
+   "hair": "none",
+   "eye_color": "dark_brown"
+  },
+  "face_code": "H1-XWVWYV-VTXXWc-PXVOdS-bVVVVV-001400-03",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 4.2,
+   "pitch": 5.2,
+   "roll": 3.4
+  },
+  "face_width_px": 229.3,
+  "measurements": {
+   "skin_rgb": [
+    151,
+    96,
+    66
+   ],
+   "hair_pixels_per_face_area": 0.001,
+   "hair_top_above_skull": -0.437,
+   "hair_lowest_beside_face": 0.97,
+   "hair_on_top": 0.0,
+   "iris_rgb": [
+    65,
+    35,
+    22
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "whitson-1.jpg": {
+  "fields": {
+   "face_length": -2.6,
+   "forehead_width": 1.9,
+   "cheek_width": -0.5,
+   "jaw_width": -0.2,
+   "chin_width": -2.7,
+   "nose_length": 6.7,
+   "nose_width": 4.8,
+   "nose_out": 4.5,
+   "eye_gap": 4.1,
+   "eye_size": 7.4,
+   "eye_open": 10.9,
+   "eye_tilt": -2.8,
+   "brow_height": -9.7,
+   "mouth_width": 12.8,
+   "lips": -12.2,
+   "chin_length": -5.0,
+   "chin_out": -0.7,
+   "skin": "medium",
+   "hair_color": "dark_brown",
+   "hair": "afro",
+   "hairline": -42.6,
+   "eye_color": "gray"
+  },
+  "face_code": "H1-UWVVUV-YXXXZa-SQVbPS-VVVVVA-701205-0Y",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "hairline",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 4.9,
+   "pitch": -10.0,
+   "roll": -0.4
+  },
+  "face_width_px": 175.7,
+  "measurements": {
+   "skin_rgb": [
+    189,
+    146,
+    129
+   ],
+   "hair_pixels_per_face_area": 1.358,
+   "hair_rgb": [
+    86,
+    68,
+    53
+   ],
+   "hair_top_above_skull": 0.627,
+   "hair_lowest_beside_face": 0.826,
+   "hair_on_top": 1.315,
+   "forehead_over_face_length": 0.381,
+   "iris_rgb": [
+    123,
+    104,
+    94
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "moghbeli-1.jpg": {
+  "fields": {
+   "face_length": 0.5,
+   "forehead_width": -0.1,
+   "cheek_width": 0.4,
+   "jaw_width": 2.4,
+   "chin_width": 3.8,
+   "nose_length": 1.2,
+   "nose_width": -9.5,
+   "nose_out": -0.9,
+   "eye_gap": 6.0,
+   "eye_size": 13.7,
+   "eye_open": 35.5,
+   "eye_tilt": -5.1,
+   "brow_height": 36.2,
+   "mouth_width": -16.8,
+   "lips": 7.0,
+   "chin_length": -6.3,
+   "chin_out": 13.3,
+   "skin": "brown",
+   "hair_color": "black",
+   "hair": "sides",
+   "eye_color": "brown"
+  },
+  "face_code": "H1-VVVWXV-WQVYcn-QnVNZS-cVVVVV-300401-0j",
+  "guessed": [
+   "eye_color",
+   "hair",
+   "hair_color",
+   "skin"
+  ],
+  "not_read": [
+   "beard"
+  ],
+  "weak": [
+   "forehead_width",
+   "cheek_width",
+   "jaw_width",
+   "chin_width",
+   "nose_length",
+   "nose_width",
+   "nose_out",
+   "eye_size",
+   "lips",
+   "chin_out"
+  ],
+  "clamped": {},
+  "sources": {
+   "face_length": "front",
+   "forehead_width": "front",
+   "cheek_width": "front",
+   "jaw_width": "front",
+   "chin_width": "front",
+   "nose_length": "front",
+   "nose_width": "front",
+   "nose_out": "front",
+   "eye_gap": "front",
+   "eye_size": "front",
+   "eye_open": "front",
+   "eye_tilt": "front",
+   "brow_height": "front",
+   "mouth_width": "front",
+   "lips": "front",
+   "chin_length": "front",
+   "chin_out": "front"
+  },
+  "pose": {
+   "yaw": 16.3,
+   "pitch": 5.4,
+   "roll": 3.9
+  },
+  "face_width_px": 215.8,
+  "measurements": {
+   "skin_rgb": [
+    151,
+    97,
+    79
+   ],
+   "hair_pixels_per_face_area": 0.308,
+   "hair_rgb": [
+    31,
+    18,
+    16
+   ],
+   "hair_top_above_skull": -0.016,
+   "hair_lowest_beside_face": 0.255,
+   "hair_on_top": 0.221,
+   "iris_rgb": [
+    87,
+    53,
+    35
+   ]
+  },
+  "warnings": [],
+  "exit": 0
+ },
+ "kim-1.jpg": {
+  "refused": "the head is turned 32 degrees sideways and 0 up or down: use a photo looking straight at the camera (give a turned one as --side)",
+  "exit": 2
+ }
+}

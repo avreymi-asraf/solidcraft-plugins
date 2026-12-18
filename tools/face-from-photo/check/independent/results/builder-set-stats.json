@@ -1,0 +1,129 @@
+{
+ "people": 17,
+ "pairs": [
+  "auchincloss",
+  "budzinski",
+  "burlison",
+  "castro",
+  "beyer"
+ ],
+ "fields": {
+  "face_length": {
+   "within": 1.46,
+   "between_single_photos": 6.89,
+   "ratio": 0.21
+  },
+  "forehead_width": {
+   "within": 0.9,
+   "between_single_photos": 1.65,
+   "ratio": 0.55
+  },
+  "cheek_width": {
+   "within": 0.36,
+   "between_single_photos": 1.77,
+   "ratio": 0.2
+  },
+  "jaw_width": {
+   "within": 1.2,
+   "between_single_photos": 3.0,
+   "ratio": 0.4
+  },
+  "chin_width": {
+   "within": 1.1,
+   "between_single_photos": 5.79,
+   "ratio": 0.19
+  },
+  "nose_length": {
+   "within": 2.42,
+   "between_single_photos": 4.81,
+   "ratio": 0.5
+  },
+  "nose_width": {
+   "within": 2.52,
+   "between_single_photos": 6.58,
+   "ratio": 0.38
+  },
+  "nose_out": {
+   "within": 2.36,
+   "between_single_photos": 3.12,
+   "ratio": 0.76
+  },
+  "eye_gap": {
+   "within": 2.78,
+   "between_single_photos": 5.51,
+   "ratio": 0.5
+  },
+  "eye_size": {
+   "within": 1.96,
+   "between_single_photos": 4.59,
+   "ratio": 0.43
+  },
+  "eye_open": {
+   "within": 5.86,
+   "between_single_photos": 28.31,
+   "ratio": 0.21
+  },
+  "eye_tilt": {
+   "within": 1.46,
+   "between_single_photos": 5.53,
+   "ratio": 0.26
+  },
+  "brow_height": {
+   "within": 3.44,
+   "between_single_photos": 24.69,
+   "ratio": 0.14
+  },
+  "mouth_width": {
+   "within": 1.14,
+   "between_single_photos": 12.52,
+   "ratio": 0.09
+  },
+  "lips": {
+   "within": 6.48,
+   "between_single_photos": 21.21,
+   "ratio": 0.31
+  },
+  "chin_length": {
+   "within": 2.6,
+   "between_single_photos": 7.28,
+   "ratio": 0.36
+  },
+  "chin_out": {
+   "within": 3.18,
+   "between_single_photos": 5.58,
+   "ratio": 0.57
+  }
+ },
+ "identification": {
+  "all 17": {
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "gallery": 17
+  },
+  "good 7": {
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "gallery": 17
+  },
+  "rough 6": {
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "gallery": 17
+  }
+ }
+}

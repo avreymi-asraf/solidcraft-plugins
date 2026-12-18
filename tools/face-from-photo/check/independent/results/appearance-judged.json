@@ -1,0 +1,454 @@
+{
+ "what": "The tool's appearance guesses against the checker's own reading of each photo (judged by eye from the photo, after the blind tests). 'near' is a neighbouring choice that is defensible but not the best.",
+ "counts": {
+  "skin": {
+   "ok": 21,
+   "near": 7,
+   "wrong": 5,
+   "n/a": 0
+  },
+  "hair": {
+   "ok": 23,
+   "near": 6,
+   "wrong": 4,
+   "n/a": 0
+  },
+  "hair_color": {
+   "ok": 23,
+   "near": 1,
+   "wrong": 5,
+   "n/a": 4
+  }
+ },
+ "photos": {
+  "aoc-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "near (hair pulled back; short reads as such from the front)",
+    "hair_color": "ok"
+   }
+  },
+  "aoc-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "medium",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "near (shoulder length: long fits better than medium)",
+    "hair_color": "ok"
+   }
+  },
+  "grassley-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "gray",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "near (light, not medium)",
+    "hair": "ok",
+    "hair_color": "ok (white/gray)"
+   }
+  },
+  "grassley-2": {
+   "tool": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_color": "brown",
+    "eye_color": "hazel"
+   },
+   "checker": {
+    "skin": "wrong (tan for a light-skinned man)",
+    "hair": "ok",
+    "hair_color": "wrong (brown for white hair)"
+   }
+  },
+  "gallego-1": {
+   "tool": {
+    "skin": "light",
+    "hair": "short",
+    "hair_color": "dark_brown",
+    "eye_color": "gray"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "gallego-2": {
+   "tool": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_color": "dark_brown",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "near (tan; photo 1 gave light)",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "frost-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "frost-2": {
+   "tool": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "harris-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "long",
+    "hair_color": "black",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "harris-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "long",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "hirono-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "medium",
+    "hair_color": "dark_brown",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "near (black hair, dark brown)"
+   }
+  },
+  "duckworth-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "long",
+    "hair_color": "dark_brown",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "wrong (brown for a light-medium skin)",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "fetterman-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "none",
+    "hair_color": null,
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "near (light, not medium)",
+    "hair": "ok (none)",
+    "hair_color": "n/a"
+   }
+  },
+  "booker-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "sides",
+    "hair_color": "gray",
+    "eye_color": "gray"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "wrong (gray sides on a shaved head)",
+    "hair_color": "wrong (gray)"
+   }
+  },
+  "pressley-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "none",
+    "hair_color": null,
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "near (brown, not tan)",
+    "hair": "ok (none)",
+    "hair_color": "n/a"
+   }
+  },
+  "sanders-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "short",
+    "hair_color": "white",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "wrong (brown for a very light skin)",
+    "hair": "wrong (short; bald on top with white sides)",
+    "hair_color": "ok (white)"
+   }
+  },
+  "kelly-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "sides",
+    "hair_color": "dark_brown",
+    "eye_color": "gray"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok (sides)",
+    "hair_color": "wrong (dark brown for light reddish hair)"
+   }
+  },
+  "kelly-2": {
+   "tool": {
+    "skin": "tan",
+    "hair": "sides",
+    "hair_color": "dark_brown",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "near (tan for a light skin)",
+    "hair": "ok (sides)",
+    "hair_color": "wrong (dark brown for light reddish hair)"
+   }
+  },
+  "melvin-1": {
+   "tool": {
+    "skin": "dark",
+    "hair": "none",
+    "hair_color": null,
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "n/a"
+   }
+  },
+  "melvin-2": {
+   "tool": {
+    "skin": "dark",
+    "hair": "buzz",
+    "hair_color": "dark_brown",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok (buzz)",
+    "hair_color": "ok"
+   }
+  },
+  "pettit-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "gray",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "near (balding: sides fits better)",
+    "hair_color": "ok"
+   }
+  },
+  "pettit-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "gray",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "near (balding: sides fits better)",
+    "hair_color": "ok"
+   }
+  },
+  "rubio-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "near (brown; photo 2 gave medium)",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "rubio-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "wakata-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "wakata-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "watkins-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "medium",
+    "hair_color": "dark_brown",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "near (brown, not tan)",
+    "hair": "near (curly volume; medium)",
+    "hair_color": "ok"
+   }
+  },
+  "watkins-2": {
+   "tool": {
+    "skin": "medium",
+    "hair": "short",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "wrong (medium for a brown skin)",
+    "hair": "near (curly volume; short)",
+    "hair_color": "ok"
+   }
+  },
+  "douglas-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "sides",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok (sides)",
+    "hair_color": "ok"
+   }
+  },
+  "epps-1": {
+   "tool": {
+    "skin": "tan",
+    "hair": "long",
+    "hair_color": "black",
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok",
+    "hair_color": "ok"
+   }
+  },
+  "glover-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "none",
+    "hair_color": null,
+    "eye_color": "dark_brown"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "ok (none)",
+    "hair_color": "n/a"
+   }
+  },
+  "whitson-1": {
+   "tool": {
+    "skin": "medium",
+    "hair": "afro",
+    "hair_color": "dark_brown",
+    "eye_color": "gray"
+   },
+   "checker": {
+    "skin": "ok",
+    "hair": "wrong (afro for short wavy hair)",
+    "hair_color": "wrong (dark brown for light gray-blond)"
+   }
+  },
+  "moghbeli-1": {
+   "tool": {
+    "skin": "brown",
+    "hair": "sides",
+    "hair_color": "black",
+    "eye_color": "brown"
+   },
+   "checker": {
+    "skin": "wrong (brown for a light olive skin)",
+    "hair": "wrong (sides: her hair is tied back on top)",
+    "hair_color": "ok"
+   }
+  }
+ }
+}

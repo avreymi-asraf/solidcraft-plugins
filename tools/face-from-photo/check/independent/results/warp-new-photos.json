@@ -1,0 +1,125 @@
+{
+ "photos": 34,
+ "fields": {
+  "face_length": {
+   "gain_new_photos": 0.7110875887975603,
+   "middle_half": [
+    0.6241356973921064,
+    0.7823155683857028
+   ],
+   "gain_builder_photos": 0.7607958609909049
+  },
+  "forehead_width": {
+   "gain_new_photos": 0.13274912010912443,
+   "middle_half": [
+    0.1046217546954433,
+    0.17395893637739318
+   ],
+   "gain_builder_photos": 0.15661051115279012
+  },
+  "cheek_width": {
+   "gain_new_photos": 0.13290420253768423,
+   "middle_half": [
+    0.09756787162991545,
+    0.15959069955246138
+   ],
+   "gain_builder_photos": 0.13218246659015764
+  },
+  "jaw_width": {
+   "gain_new_photos": 0.12964829597302174,
+   "middle_half": [
+    0.0825010093715944,
+    0.16810960194449878
+   ],
+   "gain_builder_photos": 0.12083870995439866
+  },
+  "chin_width": {
+   "gain_new_photos": 0.06650452112310529,
+   "middle_half": [
+    0.043246249619500715,
+    0.09049702596432924
+   ],
+   "gain_builder_photos": 0.05857318859603794
+  },
+  "nose_length": {
+   "gain_new_photos": 0.3214841736292827,
+   "middle_half": [
+    0.2818569960721915,
+    0.40706492714233733
+   ],
+   "gain_builder_photos": 0.3217339875869618
+  },
+  "nose_width": {
+   "gain_new_photos": 0.20715816434127143,
+   "middle_half": [
+    0.18489927500035797,
+    0.2502403672686648
+   ],
+   "gain_builder_photos": 0.19714409121269144
+  },
+  "eye_gap": {
+   "gain_new_photos": 0.7363963388166304,
+   "middle_half": [
+    0.6460976945297882,
+    0.7993868729209206
+   ],
+   "gain_builder_photos": 0.7111582630863797
+  },
+  "eye_size": {
+   "gain_new_photos": 0.35750625048584056,
+   "middle_half": [
+    0.26232919476324085,
+    0.4172883053216023
+   ],
+   "gain_builder_photos": 0.3291854966663939
+  },
+  "eye_open": {
+   "gain_new_photos": 0.7741017335936982,
+   "middle_half": [
+    0.6555898804329825,
+    0.8834750651204536
+   ],
+   "gain_builder_photos": 0.7146069403012021
+  },
+  "eye_tilt": {
+   "gain_new_photos": 0.49541330437964803,
+   "middle_half": [
+    0.4304144881028352,
+    0.5587271483008185
+   ],
+   "gain_builder_photos": 0.48205821462458925
+  },
+  "brow_height": {
+   "gain_new_photos": 0.7147664050565534,
+   "middle_half": [
+    0.6474623911425619,
+    0.7670072158338237
+   ],
+   "gain_builder_photos": 0.7655961883975471
+  },
+  "mouth_width": {
+   "gain_new_photos": 0.7813317637236141,
+   "middle_half": [
+    0.7128786031165935,
+    0.845470170069658
+   ],
+   "gain_builder_photos": 0.7814939637748616
+  },
+  "lips": {
+   "gain_new_photos": 0.2678260781542874,
+   "middle_half": [
+    0.1643133169770416,
+    0.6566957779030942
+   ],
+   "gain_builder_photos": 0.2573332776141303
+  },
+  "chin_length": {
+   "gain_new_photos": 0.6277670122849457,
+   "middle_half": [
+    0.5489277190260525,
+    0.707156441143953
+   ],
+   "gain_builder_photos": 0.6700947845029768
+  }
+ }
+}

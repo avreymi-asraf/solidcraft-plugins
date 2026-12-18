@@ -1,0 +1,163 @@
+{
+ "what": "Heads that fail to build from real face codes (solidcraft-cli 0.67.0, Head package built from commit 4aca9d4).",
+ "full_condition": {
+  "heads_tried": 33,
+  "failed": [
+   "duckworth-1",
+   "pettit-2"
+  ]
+ },
+ "shape_condition_failed": [],
+ "finding": "Both failures are SMLib refusing the skin's boolean (Bad CurveCusp) when the head has hair. The same codes build with hair none, and with hairline -4; they fail with hairline -2 (from the code) and 0, at size 7 and 8, and with hair short, medium or long. The average face with hairline -2 builds. So a particular face shape and hairline height together make the skin/hair cut nearly tangent.",
+ "cases": [
+  {
+   "head": "duckworth-1",
+   "condition": "full (the face code alone; hair as the tool guessed)",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "duckworth-1",
+   "condition": "shape (hair none)",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "hair": "none",
+    "beard": "none",
+    "skin": "medium",
+    "hair_color": "dark_brown",
+    "eyes": "dark",
+    "lips_color": "skin"
+   },
+   "result": "built"
+  },
+  {
+   "head": "pettit-2",
+   "condition": "full (the face code alone; hair as the tool guessed)",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "pettit-2",
+   "condition": "shape (hair none)",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+    "hair": "none",
+    "beard": "none",
+    "skin": "medium",
+    "hair_color": "dark_brown",
+    "eyes": "dark",
+    "lips_color": "skin"
+   },
+   "result": "built"
+  },
+  {
+   "head": "duck-code",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "duck-hairnone",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "hair": "none"
+   },
+   "result": "built"
+  },
+  {
+   "head": "duck-hairshort",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "hair": "short"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "pett2-hairnone",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+    "hair": "none"
+   },
+   "result": "built"
+  },
+  {
+   "head": "pett2-hairmedium",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+    "hair": "medium"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "pett2-code",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n"
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "duck-hairline0",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "hairline": 0
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "duck-hairline-4",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "hairline": -4
+   },
+   "result": "built"
+  },
+  {
+   "head": "pett2-hairline0",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+    "hairline": 0
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "duck-size8",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-PTVVUV-WUTXYV-XhVUdR-YVVVVU-501400-00",
+    "size": 8
+   },
+   "result": "refused: Head: command solid.combine failed: body `Head 1 skin`: the operation failed: SMLib boolean: SMLib's check refuses the result: 1 failed tests:"
+  },
+  {
+   "head": "avg-hairline-2",
+   "condition": "narrowing",
+   "params": {
+    "hairline": -2
+   },
+   "result": "built"
+  },
+  {
+   "head": "pett2-hairline-4",
+   "condition": "narrowing",
+   "params": {
+    "face_code": "H1-YVVUUV-VSVRWg-TQVQQX-WVVVVU-206200-0n",
+    "hairline": -4
+   },
+   "result": "built"
+  }
+ ]
+}

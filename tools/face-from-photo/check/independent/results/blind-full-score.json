@@ -1,0 +1,149 @@
+{
+ "condition": "full",
+ "n": 20,
+ "correct": 11,
+ "expected_by_chance": 1.0,
+ "p_at_least_this_many_by_chance": 0.0,
+ "rows": [
+  {
+   "photo": "1",
+   "person": "epps-1",
+   "guess": "M",
+   "guessed_head_of": "epps-1",
+   "correct": true
+  },
+  {
+   "photo": "2",
+   "person": "melvin-1",
+   "guess": "F",
+   "guessed_head_of": "melvin-1",
+   "correct": true
+  },
+  {
+   "photo": "3",
+   "person": "wakata-1",
+   "guess": "G",
+   "guessed_head_of": "aoc-1",
+   "correct": false
+  },
+  {
+   "photo": "4",
+   "person": "grassley-1",
+   "guess": "S",
+   "guessed_head_of": "grassley-1",
+   "correct": true
+  },
+  {
+   "photo": "5",
+   "person": "pettit-1",
+   "guess": "D",
+   "guessed_head_of": "pettit-1",
+   "correct": true
+  },
+  {
+   "photo": "6",
+   "person": "sanders-1",
+   "guess": "L",
+   "guessed_head_of": "sanders-1",
+   "correct": true
+  },
+  {
+   "photo": "7",
+   "person": "whitson-1",
+   "guess": "P",
+   "guessed_head_of": "whitson-1",
+   "correct": true
+  },
+  {
+   "photo": "8",
+   "person": "douglas-1",
+   "guess": "T",
+   "guessed_head_of": "glover-1",
+   "correct": false
+  },
+  {
+   "photo": "9",
+   "person": "fetterman-1",
+   "guess": "H",
+   "guessed_head_of": "fetterman-1",
+   "correct": true
+  },
+  {
+   "photo": "10",
+   "person": "hirono-1",
+   "guess": "A",
+   "guessed_head_of": "watkins-1",
+   "correct": false
+  },
+  {
+   "photo": "11",
+   "person": "frost-1",
+   "guess": "B",
+   "guessed_head_of": "frost-1",
+   "correct": true
+  },
+  {
+   "photo": "12",
+   "person": "pressley-1",
+   "guess": "C",
+   "guessed_head_of": "moghbeli-1",
+   "correct": false
+  },
+  {
+   "photo": "13",
+   "person": "rubio-1",
+   "guess": "K",
+   "guessed_head_of": "wakata-1",
+   "correct": false
+  },
+  {
+   "photo": "14",
+   "person": "glover-1",
+   "guess": "N",
+   "guessed_head_of": "douglas-1",
+   "correct": false
+  },
+  {
+   "photo": "15",
+   "person": "kelly-1",
+   "guess": "Q",
+   "guessed_head_of": "kelly-1",
+   "correct": true
+  },
+  {
+   "photo": "16",
+   "person": "watkins-1",
+   "guess": "I",
+   "guessed_head_of": "rubio-1",
+   "correct": false
+  },
+  {
+   "photo": "17",
+   "person": "gallego-1",
+   "guess": "E",
+   "guessed_head_of": "gallego-1",
+   "correct": true
+  },
+  {
+   "photo": "18",
+   "person": "harris-1",
+   "guess": "R",
+   "guessed_head_of": "harris-1",
+   "correct": true
+  },
+  {
+   "photo": "19",
+   "person": "moghbeli-1",
+   "guess": "J",
+   "guessed_head_of": "hirono-1",
+   "correct": false
+  },
+  {
+   "photo": "20",
+   "person": "aoc-1",
+   "guess": "O",
+   "guessed_head_of": "pressley-1",
+   "correct": false
+  }
+ ]
+}
