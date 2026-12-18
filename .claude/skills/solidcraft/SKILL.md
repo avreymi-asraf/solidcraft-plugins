@@ -11,6 +11,8 @@ Everything here was observed on 2026-12-17 with SolidCraft v0.66.0 on the PC and
 
 ## The loop
 
+The whole cycle on one page, from a change to the owner's PC, with what each step taught us: [deployment-cycle.md](../../../deployment-cycle.md).
+
 1. **Build** the component in the sandbox: Rust, target `wasm32-unknown-unknown`, then `wasm-tools component new`. See [Toolchain](#toolchain).
 2. **Check and test** with the CLI: `solidcraft-cli plugin check <package>` and `solidcraft-cli plugin test <package> --require-cases`. That's fast, and it catches what the docs don't spell out.
 3. **Start the app in the sandbox**: `tools/cloud-app/start.sh` (see below). Copy the plugin's `.zip` to `/mnt/project-files/plugins/` too, so the owner has it.
