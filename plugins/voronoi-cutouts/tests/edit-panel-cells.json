@@ -1,0 +1,27 @@
+{
+ "entry": "edit",
+ "description": "Edit Voronoi Panel: only Cells changes; the reply says what changed and keeps the names.",
+ "design": "panelled.sc",
+ "params": {
+  "panel": "Voronoi Panel 1",
+  "cells": 20
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "panel": "Voronoi Panel 1",
+    "changed": {
+     "cells": {
+      "from": 12,
+      "to": 20
+     }
+    },
+    "folder": "Voronoi Panel 1"
+   }
+  },
+  "model": {
+   "body_count": 1
+  },
+  "tolerance": 0.0001
+ }
+}

@@ -97,11 +97,21 @@ SCCLI=solidcraft-cli python3 tools/e2e/e2e.py mcp plugins/<id>/dist/<id> plugins
 
 - **It first closes every open tab, discarding changes,** so save what you need before running it.
 - **The two agent runs agree case by case.** Lettering 0.1.1 passed 115 of 115 on both.
+- **Without the app, run the same cases against headless SolidCraft.** Install the zip into a
+  `HOME` of its own (`HOME=/tmp/mcphome solidcraft-cli exec plugin.install '{"path": "<zip>",
+  "replace": true}'`), then give `e2e.py mcp` that folder as `--plugin-path` and
+  `-- --headless --allow-path "$PWD" --allow-path /tmp`. Keep `--plugin-path`: headless 0.67
+  drops fields sent flat to `<plugin>.<entry>` and runs the defaults instead.
 
 **Test the UI by hand** with `tools/cloud-app/ui.sh`: the ribbon buttons, the dialog, the
 preview, the face picks and some odd values. This step finds what agents miss, such as wording
 written for agents, angles without a unit, and host errors that only the dialog's picks reach.
 
+- **After a run, close the dialog and go through "Check before shipping"** in
+  [docs/plugin-interface-principles.md](docs/plugin-interface-principles.md): names in the
+  Browser and History, one folder, a change made in the Parameters table or with Move/Copy, then
+  the plugin's Edit, which must keep it. Open every dialog once: 0.2.0 of both plugins passed
+  all agent runs with a red error and ten-line descriptions in their dialogs.
 - **Move the pointer off the part before a screenshot.** The selection highlight hides the
   preview's colours.
 - **To replace a number,** click the field, press ctrl+a and type. Use `ui.sh paste` for Hebrew or

@@ -1,0 +1,101 @@
+pass  panel-defaults                               must-work            ok         2266 ms fuel     7148859 calls   55  
+pass  panel-small-honeycomb                        must-work            ok          705 ms fuel     3106475 calls   27  
+pass  panel-wild-sharp                             must-work            ok         1074 ms fuel     4989659 calls   74  
+pass  panel-thick-wide-border                      must-work            ok         1276 ms fuel     4489815 calls   40  
+pass  panel-max-cells                              must-work            ok        21670 ms fuel    37391032 calls  217  
+pass  panel-one-cell                               must-work            ok          327 ms fuel      930046 calls   16  
+pass  cut-defaults-top                             must-work            ok         1169 ms fuel     4767242 calls   37  
+pass  cut-depth-pockets                            must-work            ok          889 ms fuel     4050548 calls   34  
+pass  cut-dense-rounded                            must-work            ok         5217 ms fuel    14739759 calls   93  
+pass  cut-then-panel                               must-work            ok         2379 ms fuel     7790184 calls   55  
+pass  panel-cells-1-border-0-sharp                 must-work            ok          297 ms fuel      831584 calls   15  
+pass  panel-border-0                               must-work            ok         2719 ms fuel     7435505 calls   55  
+pass  panel-strip-1000x1                           must-work            ok         4333 ms fuel    13890260 calls  214  
+pass  panel-wall-50                                must-refuse-clearly  refused     312 ms fuel           - calls    -  Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding small
+pass  panel-rounding-20                            must-refuse-clearly  refused     281 ms fuel           - calls    -  Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding small
+pass  panel-200-cells-1mm2                         must-refuse-clearly  refused     285 ms fuel           - calls    -  Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding small
+pass  panel-200-relax-20                           must-work            ok        17205 ms fuel    72982584 calls  211  
+pass  panel-rounding-0.001                         must-work            ok         2476 ms fuel     7425825 calls   55  
+pass  panel-thickness-0.001                        must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: must be at least 0.1
+pass  panel-1e9                                    out-of-scope         refused   61241 ms fuel           - calls    -  Voronoi Cutouts: command solid.extrude failed: body `Voronoi Panel 1`: the operation faile
+pass  panel-cells-12.5                             must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: must be of type integer
+pass  panel-cells-40.0                             must-work            ok         2692 ms fuel     7334151 calls   55  
+pass  panel-seed-negative                          must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: must be at least 0
+pass  panel-seed-1e30                              out-of-scope         ok         2443 ms fuel     7356051 calls   55  
+pass  panel-string-expressions                     must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: must be of type integer
+pass  panel-wrong-fields                           must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: is not an input of this entry
+pass  panel-10-times                               must-work            ok        19659 ms fuel    11364039 calls   55  
+pass  cut-face-index-no-point                      must-work            ok         1022 ms fuel     4750290 calls   37  
+pass  cut-point-outside-face                       must-refuse-clearly  refused     290 ms fuel           - calls    -  Voronoi Cutouts: the picked point is outside the face; pick a point on it
+pass  cut-small-side-face                          must-refuse-clearly  refused     278 ms fuel           - calls    -  Voronoi Cutouts: the 60 × 40 mm window reaches past the face's edge: make it smaller, or p
+pass  cut-curved-face                              must-refuse-clearly  refused     275 ms fuel           - calls    -  Voronoi Cutouts: the picked point is -15.000 mm off the face; pick it again
+pass  cut-face-already-cut                         out-of-scope         ok         2260 ms fuel    32356011 calls   37  
+pass  cut-twice-same                               must-work            ok         2802 ms fuel    33010061 calls   42  
+pass  cut-depth-500                                must-work            ok         1107 ms fuel     4845491 calls   38  
+pass  cut-depth-missing                            must-work            ok         1045 ms fuel     4844847 calls   38  
+pass  cut-extent-3                                 must-refuse-clearly  refused       3 ms fuel           - calls    -  Voronoi Cutouts: must be of type string
+pass  cut-strip-1-cell-relax-20                    must-refuse-clearly  refused     305 ms fuel           - calls    -  Voronoi Cutouts: the 1000 × 1 mm window reaches past the face's edge: make it smaller, or 
+pass  cut-strip-in-face-relax-20                   must-work            ok          326 ms fuel     1205692 calls   13  
+pass  cut-body-gone                                must-refuse-clearly  refused     321 ms fuel           - calls    -  Voronoi Cutouts: there is no body named Body9 in the design: pick the face again
+pass  cut-no-face                                  must-refuse-clearly  refused     159 ms fuel           - calls    -  Voronoi Cutouts: is required
+pass  leave-panel-names                            must-work            ok         2210 ms fuel     7306112 calls   55  
+pass  leave-panel-second                           must-work            ok         2500 ms fuel     8030328 calls   55  
+pass  leave-panel-third                            must-work            ok          859 ms fuel     2924282 calls   23  
+pass  leave-panel-name-taken                       must-work            ok          699 ms fuel     1953200 calls   23  
+pass  leave-panel-thickness-in-parameters          must-work            ok          341 ms fuel     1593442 calls    7  
+pass  edit-panel-cells                             must-work            ok         1321 ms fuel     7395292 calls   33  
+pass  edit-panel-after-move                        must-work            ok         1730 ms fuel     7581399 calls   36  
+pass  edit-panel-thickness-after-move              must-work            ok          808 ms fuel     1909553 calls    9  
+pass  edit-panel-renamed                           must-work            ok         1676 ms fuel     5467026 calls   28  
+pass  edit-panel-fillet-on-outline                 must-work            ok         2134 ms fuel     6019452 calls   31  
+pass  edit-panel-chamfer-on-hole                   must-refuse-clearly  refused    1089 ms fuel           - calls    -  Voronoi Cutouts: Edit would break Chamfer1: it is built on the holes or outline of Voronoi
+pass  edit-panel-chamfer-on-hole-thickness         must-work            ok         1207 ms fuel     1911827 calls    9  
+pass  edit-panel-own-hole-kept                     must-work            ok         1352 ms fuel     7529579 calls   33  
+pass  edit-panel-outline-resized-by-hand           must-work            ok         1204 ms fuel     5468869 calls   27  
+pass  edit-panel-outline-reshaped-resize           must-refuse-clearly  refused     273 ms fuel           - calls    -  Voronoi Cutouts: Edit can't change the size of Voronoi Panel 1: its outline was reshaped i
+pass  edit-panel-outline-reshaped-cells            must-work            ok         1211 ms fuel     5420164 calls   27  
+pass  edit-panel-pattern-hand-edited               must-work            ok          869 ms fuel     4601390 calls   25  
+pass  edit-panel-repeat-3                          must-work            ok         1882 ms fuel     1823669 calls    7  
+pass  edit-panel-second-of-two                     must-work            ok          804 ms fuel     4580549 calls   23  
+pass  edit-panel-no-name                           must-work            ok          994 ms fuel     5422791 calls   27  
+pass  edit-panel-nothing                           must-work            ok          327 ms fuel     1592280 calls    7  
+pass  edit-panel-deleted-feature                   must-refuse-clearly  refused     333 ms fuel           - calls    -  Voronoi Cutouts: Voronoi Panel 1 is no longer whole in this design: Voronoi Panel 1 holes 
+pass  edit-panel-deleted-folder                    must-refuse-clearly  refused     341 ms fuel           - calls    -  Voronoi Cutouts: Voronoi Panel 1 is no longer whole in this design: Voronoi Panel 1 outlin
+pass  edit-panel-unknown                           must-refuse-clearly  refused     315 ms fuel           - calls    -  Voronoi Cutouts: there is no Voronoi Panel 7; this design has Voronoi Panel 1
+pass  edit-panel-not-a-name                        must-refuse-clearly  refused     307 ms fuel           - calls    -  Voronoi Cutouts: "the big one" is not the name of a Voronoi panel; this design has Voronoi
+pass  edit-panel-none                              must-refuse-clearly  refused     292 ms fuel           - calls    -  Voronoi Cutouts: there is no Voronoi Panel 1; this design has no Voronoi panel yet: make o
+pass  edit-panel-cutout-name                       must-refuse-clearly  refused     313 ms fuel           - calls    -  Voronoi Cutouts: "Voronoi Cutout 1" is not the name of a Voronoi panel; this design has no
+pass  edit-panel-border-too-wide                   must-refuse-clearly  refused     294 ms fuel           - calls    -  Voronoi Cutouts: Border leaves no room for holes: make it less than half the plate's small
+pass  edit-panel-sketch-open                       must-refuse-clearly  refused     325 ms fuel           - calls    -  Voronoi Cutouts: a sketch is open for editing: finish it first, then run this again
+pass  edit-panel-wall-50                           must-refuse-clearly  refused     331 ms fuel           - calls    -  Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding small
+pass  leave-cut-names                              must-work            ok         1153 ms fuel     4767515 calls   37  
+pass  leave-cut-depth-parameter                    must-work            ok         1070 ms fuel     4845080 calls   38  
+pass  leave-cut-side-face                          must-work            ok          598 ms fuel     1664872 calls   18  
+pass  leave-cut-second                             must-work            ok         1015 ms fuel    13793242 calls   19  
+pass  leave-cut-on-panel                           out-of-scope         ok          772 ms fuel    13386873 calls   17  
+pass  edit-cutout-cells                            must-work            ok         1340 ms fuel    18707724 calls   34  
+pass  edit-cutout-moved-in-parameters              must-work            ok          749 ms fuel     4481068 calls   24  
+pass  edit-cutout-through-all                      must-work            ok          667 ms fuel     1642530 calls   10  
+pass  edit-cutout-back-to-depth                    must-work            ok          704 ms fuel     1616492 calls    9  
+pass  edit-cutout-depth-in-parameters              must-work            ok          828 ms fuel     4402582 calls   24  
+pass  edit-cutout-body-renamed                     must-work            ok          760 ms fuel     4749592 calls   26  
+pass  edit-cutout-past-the-edge                    must-refuse-clearly  refused     393 ms fuel           - calls    -  Voronoi Cutouts: the 120 × 30 mm window reaches past the face's edge: make it smaller, or 
+pass  edit-cutout-deleted                          must-refuse-clearly  refused     312 ms fuel           - calls    -  Voronoi Cutouts: Voronoi Cutout 1 is no longer whole in this design: Voronoi Cutout 1 hole
+pass  edit-cutout-none                             must-refuse-clearly  refused     318 ms fuel           - calls    -  Voronoi Cutouts: there is no Voronoi Cutout 1; this design has no Voronoi cutout yet: make
+pass  edit-cutout-nothing                          must-work            ok          283 ms fuel     1362977 calls    6  
+pass  irr-panel-parameter-name-taken               must-work            ok          590 ms fuel     1967476 calls   23  
+pass  irr-edit-thickness-over-expression           must-work            ok          812 ms fuel     1921544 calls    9  
+pass  irr-edit-holes-suppressed                    must-work            ok          379 ms fuel     5407603 calls   27  
+pass  irr-edit-panel-number                        must-refuse-clearly  refused       5 ms fuel           - calls    -  Voronoi Cutouts: must be of type string
+pass  irr-edit-panel-negative-width                must-refuse-clearly  refused       4 ms fuel           - calls    -  Voronoi Cutouts: must be at least 1
+pass  irr-edit-cutout-on-panel-entry               must-refuse-clearly  refused       4 ms fuel           - calls    -  Voronoi Cutouts: is not an input of this entry
+pass  irr-edit-cutout-given-a-panel                must-refuse-clearly  refused     306 ms fuel           - calls    -  Voronoi Cutouts: "Voronoi Panel 1" is not the name of a Voronoi cutout; this design has no
+pass  irr-edit-panel-tiny                          must-refuse-clearly  refused     322 ms fuel           - calls    -  Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding small
+pass  irr-edit-panel-strip                         must-work            ok         4641 ms fuel    23902654 calls  215  
+pass  irr-edit-panel-max-cells                     must-work            ok        24399 ms fuel    76296534 calls  218  
+pass  cut-max-cells                                must-work            ok        24182 ms fuel    37321033 calls  215  
+pass  irr-edit-cutout-max-cells                    must-work            ok        13121 ms fuel    73742608 calls  214  
+pass  irr-edit-after-combine                       out-of-scope         ok         1240 ms fuel     5486297 calls   27  
+pass  irr-edit-twice-different                     must-work            ok         1135 ms fuel     2295551 calls    9  
+
+99 passed, 0 failed

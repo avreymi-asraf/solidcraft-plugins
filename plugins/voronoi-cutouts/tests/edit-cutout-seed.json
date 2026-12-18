@@ -1,0 +1,29 @@
+{
+ "entry": "edit-cutout",
+ "description": "Edit Voronoi Cutout: another seed; the cut stays a pocket of its depth parameter, on the same body.",
+ "design": "cutout.sc",
+ "params": {
+  "cutout": "Voronoi Cutout 1",
+  "seed": 5
+ },
+ "expect": {
+  "reply": {
+   "result": {
+    "cutout": "Voronoi Cutout 1",
+    "body": "Body1",
+    "changed": {
+     "seed": {
+      "from": 1,
+      "to": 5
+     }
+    },
+    "parameters": {
+     "depth": "VoronoiCutout1_depth"
+    }
+   }
+  },
+  "model": {
+   "body_count": 1
+  }
+ }
+}

@@ -13,7 +13,8 @@ use crate::craft::plugin::types::PluginError;
 use crate::fonts;
 use crate::geom::{Plane, V2, V3, add, angle, at_angle, dot, dot3, left, mul, sub, sub3, tidy, unit3, vec2, vec3, wrap};
 use crate::host::{first, invalid, round6, run};
-use crate::layout::{self, Band, Guide, HALF_SPAN, Layout, Projected, Spot};
+use crate::layout::{self, Band, Guide, Layout, Projected, Spot};
+use crate::place::{self, Found, Position, num};
 use crate::settings::{Curve, Line, Pick, Relief, Settings};
 use crate::store::strings;
 use crate::store::{self, Design, Names};
@@ -40,7 +41,7 @@ pub fn add_lettering(v: &Value) -> Result<Value, PluginError> {
     let params = store::parameters()?;
     let names = Names::new(store::next_number(&saved, &params, &design));
     let made = build(&names, &s, &params, &design, None)?;
-    let s = Settings { place: Some(made.place.clone()), ..s };
+    let s = Settings { place: Some(made.place.clone()), gap: made.gap.unwrap_or(s.gap), ..s };
     store::save(names.n, made.record(&s))?;
     Ok(made.reply(&s))
 }
@@ -48,6 +49,7 @@ pub fn add_lettering(v: &Value) -> Result<Value, PluginError> {
 /// Edit Lettering: the fields given change, the rest stay; the lettering is built again in its
 /// own place in the history, so features made after it (a fillet, a pattern) still come after.
 pub fn edit_lettering(v: &Value) -> Result<Value, PluginError> {
+    let mut v = v.clone();
     let saved = store::letterings()?;
     let (n, record) = store::chosen(&v["lettering"], &saved)?;
     let design = Design::read()?;
@@ -59,10 +61,56 @@ pub fn edit_lettering(v: &Value) -> Result<Value, PluginError> {
             format!("{} is no longer in the design: its features were deleted or renamed. Add a new lettering instead", names.group),
         ));
     }
-    let base = store::current_settings(&names, &record, &params);
-    let mut s = Settings::read(v, Some(&base))?;
-    if !moves(&v["place"]) {
+    let mut base = store::current_settings(&names, &record, &params);
+
+    // Where the words are now is what the design says, not where the face was first clicked: the
+    // place parameters, or the sketch when someone moved the words there (or the lettering was
+    // made before it had place parameters). Only a new Move to pick changes it.
+    let moving = moves(&v["place"]);
+    let built = Settings::read(&json!({}), Some(&base))?;
+    let plane = design.plane(&names.sketch).and_then(Plane::from_json);
+    let (mut warnings, mut notes) = (Vec::new(), Vec::new());
+    let mut spot = None;
+    if !moving && let Some(plane) = &plane {
+        match place::read(&names, &built, plane, design.has(&names.plane), &params, &design)? {
+            Found::Parameters { click } => spot = Some(plane.world(click)),
+            Found::Sketch { click, direction, had_parameters } => {
+                spot = Some(plane.world(click));
+                if let Some(d) = direction {
+                    // The dialog (and SolidCraft, for a program) fills Direction with the value
+                    // the lettering had: that is no change, so the turn made in the sketch stays.
+                    match v["direction"].as_f64() {
+                        Some(given) if wrap(given - built.direction).abs() < 1e-6 => {
+                            v.as_object_mut().map(|o| o.remove("direction"));
+                        }
+                        Some(given) if wrap(given - d).abs() > 1e-6 => {
+                            warnings.push(format!("The words had been turned to {}° in {} sketch; Edit turned them to the Direction given, {}°.", num(d), names.group, num(given)));
+                        }
+                        _ => {}
+                    }
+                    base["direction"] = json!(round6(d));
+                }
+                let saved = built.place.as_ref().and_then(|p| p.point).map(|pt| plane.point(pt));
+                let moved = saved.is_none_or(|p| dot(sub(p, click), sub(p, click)).sqrt() > 1e-3);
+                if had_parameters {
+                    warnings.push(format!("The words had been moved in {} sketch, away from where its place parameters put them. Edit kept them where they were and set the parameters to match.", names.group));
+                } else {
+                    notes.push(format!(
+                        "{} was made by an older version of Lettering. Edit gave it place parameters, set to where the words are now{}, so from now on it can be moved in the Parameters table.",
+                        names.group,
+                        if moved { " (the move made in its sketch is kept)" } else { "" }
+                    ));
+                }
+            }
+            Found::Saved { why } => warnings.extend(why),
+        }
+    }
+    let mut s = Settings::read(&v, Some(&base))?;
+    if !moving {
         s.place = s.place.map(|p| follow(p, design.plane(&names.sketch), &design));
+        s.spot = spot;
+        // Along a straight edge a moved spot is kept as it is: its distance from the edge becomes the Gap.
+        s.keep_spot = spot.is_some() && s.line == Line::Edge && built.line == Line::Edge;
     }
 
     // Edit takes away only the lettering's own features. A feature a person built on them would
@@ -92,7 +140,10 @@ pub fn edit_lettering(v: &Value) -> Result<Value, PluginError> {
     if !would_fail.is_empty() {
         made.warnings.extend(failing(&would_fail)?);
     }
-    let s = Settings { place: Some(made.place.clone()), ..s };
+    warnings.append(&mut made.warnings);
+    made.warnings = warnings;
+    made.notes = notes;
+    let s = Settings { place: Some(made.place.clone()), gap: made.gap.unwrap_or(s.gap), ..s };
     store::save(n, made.record(&s))?;
     Ok(made.reply(&s))
 }
@@ -136,7 +187,7 @@ fn failing(names: &[String]) -> Result<Vec<String>, PluginError> {
 fn build(names: &Names, s: &Settings, params: &[Value], design: &Design, into: Option<u64>) -> Result<Made, PluginError> {
     let pick = s.place.as_ref().ok_or_else(|| invalid("place", "click the face the words go on"))?;
     let face = Face::find(pick, design)?;
-    let place = Pick { body: Some(face.body.clone()), index: Some(face.index), point: Some(face.point) };
+    let mut place = Pick { body: Some(face.body.clone()), index: Some(face.index), point: Some(face.point) };
     if s.relief == Relief::Cut && !face.flat {
         return Err(invalid("relief", "Cut through works on flat faces: on a round face choose Raised or Recessed"));
     }
@@ -151,7 +202,7 @@ fn build(names: &Names, s: &Settings, params: &[Value], design: &Design, into: O
 
     // 1. Frame: a sketch on the face, or on a plane touching a round face, facing out of it.
     let (plane, plane_feature) = face.sketch(names)?;
-    let spot = Spot { click: plane.point(face.point), right: plane.reading() };
+    let spot = Spot { click: plane.point(s.spot.unwrap_or(face.point)), right: plane.reading() };
 
     // 2. Line: the guide the words follow, as construction geometry.
     let layout = match s.line {
@@ -163,23 +214,41 @@ fn build(names: &Names, s: &Settings, params: &[Value], design: &Design, into: O
             layout::along(&spot, s, project(curve, &spot)?)?
         }
     };
-    let guide = draw_guide(&layout.guide)?;
+
+    // The place belongs to the design: parameters for where the words are (and which way
+    // straight words read), and every point of the sketch fixed by an expression of them.
+    let position = if layout.anchored {
+        let frame = place::Frame::of(&plane, !face.flat);
+        Some(place::ensure(names, &frame, layout.spot, place::what(s), layout.turns.then_some(s.direction), params)?)
+    } else {
+        place::forget(names, params)?;
+        None
+    };
+    let anchor = position.as_ref().map(|p| Anchor::new(p, layout.spot, angle(spot.right)));
+    let guide = draw_guide(&layout.guide, anchor.as_ref())?;
 
     // 3. Words: native text on the guide, and the line beside them when it is drawn.
-    let (link, warnings) = words(names, s, &guide, &layout, &spot)?;
+    let (link, warnings) = words(names, s, guide.as_deref(), &layout, &spot, anchor.as_ref())?;
     let outline = word_points(&link)?;
     check_wrap(&outline, &layout.guide, s)?;
     let mut world: Vec<V3> = outline.iter().map(|(_, w)| *w).collect();
     let mut chosen = None;
     if let Some(band) = &layout.band {
-        let drawn = draw_band(band, &outline, s)?;
+        let drawn = draw_band(band, &outline, s, anchor.as_ref())?;
         world.extend(drawn.iter().map(|p| plane.world(*p)));
         if s.relief != Relief::Cut {
             chosen = Some(even_odd(&run("sketch.inspect", json!({}))?["profiles"]));
         }
     }
     if face.flat {
-        face.check_fit(&world, s, layout.band.is_some())?;
+        face.check_fit(&world, s, layout.band.is_some()).map_err(|e| placed_by(e, s, position.as_ref()))?;
+        // Saved with the lettering: the spot, when it lies on the face (a circle's centre may be
+        // in a hole), so the record says where the words are.
+        if let Some(at) = s.spot
+            && face.holds(at)?
+        {
+            place.point = Some(at.map(round6));
+        }
     }
     let look = camera(&world, &plane);
     let finished = run("sketch.finish", json!({}))?;
@@ -211,7 +280,103 @@ fn build(names: &Names, s: &Settings, params: &[Value], design: &Design, into: O
     if s.relief != Relief::Cut {
         parameters["depth"] = json!(names.depth);
     }
-    Ok(Made { name: names.group.clone(), body: face.body.clone(), place, font: fonts::shown(&s.font).to_string(), features, group, parameters, warnings, look })
+    if let Some(p) = &position {
+        for (key, name) in p.named() {
+            parameters[key] = json!(name);
+        }
+    }
+    Ok(Made {
+        name: names.group.clone(),
+        body: face.body.clone(),
+        place,
+        font: fonts::shown(&s.font).to_string(),
+        features,
+        group,
+        parameters,
+        position,
+        gap: layout.gap.map(round6),
+        warnings,
+        notes: Vec::new(),
+        look,
+    })
+}
+
+/// A refusal of words that run off the face, when the design put them where they are (Edit read
+/// the place back): it says which parameters did, and how to bring the words back.
+fn placed_by(e: PluginError, s: &Settings, position: Option<&Position>) -> PluginError {
+    match (e, s.spot, position) {
+        (PluginError::InvalidInput(f), Some(_), Some(p)) => {
+            let at: Vec<String> = (0..2).map(|i| format!("{} {} mm", p.names[i], num(p.values[i]))).collect();
+            invalid(
+                &f.field,
+                format!("{}. They are where {} put them: change those in the Parameters table to bring them back onto the face, or click a spot on the face in Move to", f.reason, at.join(" and ")),
+            )
+        }
+        (e, ..) => e,
+    }
+}
+
+/// Writes sketch points as expressions of the lettering's place parameters, so the geometry
+/// follows them and is fixed by them: moving a parameter moves the words, a drag can't.
+struct Anchor {
+    /// The spot, in the sketch, that the parameters stand for.
+    click: V2,
+    x: String,
+    y: String,
+    /// Straight words: the reading angle as an expression of the direction parameter, and its
+    /// value now in degrees; the points turn with it about the spot.
+    turn: Option<(String, f64)>,
+}
+
+impl Anchor {
+    fn new(p: &Position, click: V2, base: f64) -> Anchor {
+        let turn = p.direction.as_ref().map(|(name, d)| {
+            let e = if base.abs() < 1e-9 { name.clone() } else if base > 0.0 { format!("{name} + {} deg", num(base)) } else { format!("{name} - {} deg", num(-base)) };
+            (e, base + d)
+        });
+        Anchor { click, x: p.frame.expr(0, &p.names[0]), y: p.frame.expr(1, &p.names[1]), turn }
+    }
+
+    /// A sketch point as expressions.
+    fn point(&self, p: V2) -> Value {
+        let d = sub(p, self.click);
+        match &self.turn {
+            None => json!([plus(&self.x, d[0], ""), plus(&self.y, d[1], "")]),
+            Some((th, deg)) => {
+                let r = at_angle(*deg);
+                let (a, b) = (dot(d, r), dot(d, left(r)));
+                let (cos, sin) = (format!(" * cos({th})"), format!(" * sin({th})"));
+                json!([plus(&plus(&self.x, a, &cos), -b, &sin), plus(&plus(&self.y, a, &sin), b, &cos)])
+            }
+        }
+    }
+
+    /// An angle in degrees: the direction parameter's expression for straight words.
+    fn angle(&self, deg: f64) -> Value {
+        match &self.turn {
+            Some((th, _)) => json!(th),
+            None => json!(round6(deg)),
+        }
+    }
+}
+
+/// `e` plus `k` mm (times `factor`, such as " * cos(…)"), left out when `k` is 0.
+fn plus(e: &str, k: f64, factor: &str) -> String {
+    if k.abs() < 5e-7 {
+        e.to_string()
+    } else if k > 0.0 {
+        format!("{e} + {} mm{factor}", num(k))
+    } else {
+        format!("{e} - {} mm{factor}", num(-k))
+    }
+}
+
+/// A point as the anchor writes it, or as plain numbers for words that follow a curve.
+fn point(anchor: Option<&Anchor>, p: V2) -> Value {
+    match anchor {
+        Some(a) => a.point(p),
+        None => json!(tidy(p)),
+    }
 }
 
 /// What a build made, for the reply and the saved record.
@@ -224,7 +389,14 @@ struct Made {
     features: Vec<String>,
     group: Option<u64>,
     parameters: Value,
+    /// The place parameters, when the words have a place of their own.
+    position: Option<Position>,
+    /// Along a straight edge, from a spot the design held: the gap there now.
+    gap: Option<f64>,
     warnings: Vec<String>,
+    /// What an edit did besides what was asked, that is no loss (an older lettering got its
+    /// place parameters).
+    notes: Vec<String>,
     /// A camera looking straight at the words.
     look: Option<Value>,
 }
@@ -234,23 +406,67 @@ impl Made {
         json!({"name": self.name, "settings": s.to_json(), "group": self.group, "features": self.features, "body": self.body, "font": self.font})
     }
 
-    /// The reply an agent reads: what was made, the settings it was made with (so a caller sees
-    /// what an edit kept and changed), and the calls that change it.
+    /// How to move the words, in plain words for a person and an agent alike.
+    fn moving(&self) -> String {
+        match &self.position {
+            Some(p) => {
+                let turn = p.direction.as_ref().map(|(name, _)| format!(", and {name} turns them")).unwrap_or_default();
+                format!(
+                    "To move {}, change {} and {} in the Parameters table (mm; their comments say what they measure){turn}. Or use Edit Lettering and click a spot in Move to.",
+                    self.name, p.names[0], p.names[1]
+                )
+            }
+            None => format!("{}'s words follow the edge they were set along: to move them, use Edit Lettering and click another spot in Move to.", self.name),
+        }
+    }
+
+    /// One sentence that says what was made and where: the body changed, the folder and its
+    /// features, and the parameters.
+    fn message(&self, s: &Settings) -> String {
+        let words = s.text.replace('\n', " ");
+        let words: String = if words.chars().count() > 40 { words.chars().take(39).chain(['…']).collect() } else { words };
+        let how = match s.relief {
+            Relief::Raised => format!("raised {} mm", num(s.depth)),
+            Relief::Recessed => format!("recessed {} mm", num(s.depth)),
+            Relief::Cut => "cut through".to_string(),
+        };
+        let params: Vec<&str> = self.parameters.as_object().into_iter().flat_map(|m| m.values()).filter_map(Value::as_str).collect();
+        format!(
+            "{}: \"{words}\" {how} on {}. History folder {}: {}. Parameters: {}.",
+            self.name,
+            self.body,
+            self.name,
+            self.features.join(", "),
+            params.join(", ")
+        )
+    }
+
+    /// The reply an agent reads: what was made and where, the settings it was made with (so a
+    /// caller sees what an edit kept and changed), and the calls that change it.
     fn reply(&self, s: &Settings) -> Value {
         let mut next = vec![
             json!({"command": "parameters.change", "params": {"name": self.parameters["text"], "expression": "'New words'"}, "does": "changes the words; the lettering follows"}),
             json!({"command": "parameters.change", "params": {"name": self.parameters["size"], "expression": format!("{} mm", round6(s.size * 1.5))}, "does": "changes the size of the letters"}),
         ];
-        next.push(json!({"command": "lettering.edit", "params": {"lettering": self.name, "line": "circle", "radius": 30}, "does": "changes anything else (place, line, side, relief, spacing, font). MCP: call_command id `lettering.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params"}));
+        if let Some(p) = &self.position {
+            let key = p.frame.axes[0].key;
+            next.push(json!({"command": "parameters.change", "params": {"name": p.names[0], "expression": format!("{} mm", num(p.values[0] + 5.0))}, "does": format!("moves the words 5 mm along {key}; {} moves them along {}", p.names[1], p.frame.axes[1].key)}));
+        }
+        next.push(json!({"command": "lettering.edit", "params": {"lettering": self.name, "line": "circle", "radius": 30}, "does": "changes anything else (line, side, relief, spacing, font), or the face with `place` (Move to). MCP: call_command id `lettering.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params"}));
         json!({
             "lettering": self.name,
+            "message": self.message(s),
             "body": self.body,
-            "font": self.font,
+            "folder": self.name,
+            "folder_id": self.group,
             "features": self.features,
-            "folder": self.group,
             "parameters": self.parameters,
+            "at": self.position.as_ref().map(Position::at),
+            "moving": self.moving(),
+            "font": self.font,
             "settings": s.to_json(),
             "warnings": self.warnings,
+            "notes": self.notes,
             "next": next,
             "look": self.look.as_ref().map(|camera| json!({
                 "camera": camera,
@@ -375,8 +591,12 @@ impl Face {
         Ok((plane, plane_feature))
     }
 
-    /// Refuses words (and line) that run off this flat face, past its edge or over a hole, before
-    /// SolidCraft refuses to raise them or cuts only part of them.
+    /// Whether a point lies on this face (not past its edge, in a hole or under something on it).
+    fn holds(&self, p: V3) -> Result<bool, PluginError> {
+        let c = &run("inspect.classify_points", json!({"body": self.body, "points": [p.map(round6)]}))?["results"][0];
+        Ok(c["class"].as_str() == Some("on") && (self.name.is_none() || c["face"].as_str() == self.name.as_deref()))
+    }
+
     /// Refuses words (and their drawn line, when `drawn`) that run past the face's edge or over
     /// a hole, naming the change that brings them back for this kind of line.
     fn check_fit(&self, points: &[V3], s: &Settings, drawn: bool) -> Result<(), PluginError> {
@@ -579,27 +799,37 @@ fn project(curve: &Curve, spot: &Spot) -> Result<Projected, PluginError> {
     })
 }
 
-fn draw_guide(g: &Guide) -> Result<String, PluginError> {
+/// Draws the guide the words follow, as construction geometry fixed where it is: by the place
+/// parameters, or by the centre of the edge it follows. Straight words have none.
+fn draw_guide(g: &Guide, anchor: Option<&Anchor>) -> Result<Option<String>, PluginError> {
     match g {
-        Guide::Line { from, to } => first(&run("sketch.line", json!({"points": [tidy(*from), tidy(*to)], "construction": true}))?, "curves"),
-        Guide::Arc { center, center_point, radius, mid } => {
-            let start = add(*center, mul(at_angle(mid - HALF_SPAN), *radius));
-            let c = match center_point {
-                Some(id) => json!(id),
-                None => json!(tidy(*center)),
+        Guide::Free { .. } => Ok(None),
+        Guide::Arc { center, center_point, radius, mid, span } => {
+            let start = add(*center, mul(at_angle(mid - span / 2.0), *radius));
+            let end = add(*center, mul(at_angle(mid + span / 2.0), *radius));
+            let (c, a, b) = match center_point {
+                // round an edge: its ends fixed from the edge's centre, so it follows the edge
+                Some(id) => {
+                    let from = |p: V2| {
+                        let d = sub(p, *center);
+                        json!([plus(&format!("{id}.x"), d[0], ""), plus(&format!("{id}.y"), d[1], "")])
+                    };
+                    (json!(id), from(start), from(end))
+                }
+                None => (point(anchor, *center), point(anchor, start), point(anchor, end)),
             };
-            first(&run("sketch.arc.center_point", json!({"center": c, "start": tidy(start), "sweep": 2.0 * HALF_SPAN, "construction": true}))?, "curves")
+            first(&run("sketch.arc.center_point", json!({"center": c, "start": a, "end": b, "construction": true}))?, "curves").map(Some)
         }
         Guide::Curve { id, offset, toward } => {
             if *offset <= 0.0 {
-                return Ok(id.clone());
+                return Ok(Some(id.clone()));
             }
             let r = run("sketch.offset", json!({"curves": [id], "distance": offset, "side": tidy(*toward), "construction": true, "chain": false}))?;
             r["created"]["curves"]
                 .as_array()
                 .and_then(|a| a.first())
                 .and_then(Value::as_str)
-                .map(str::to_string)
+                .map(|c| Some(c.to_string()))
                 .ok_or_else(|| PluginError::Trap(format!("sketch.offset made no curve: {r}")))
         }
     }
@@ -608,23 +838,34 @@ fn draw_guide(g: &Guide) -> Result<String, PluginError> {
 /// Places the words on the guide, in the font chosen. SolidCraft draws a letter the font lacks
 /// as a box and only warns; the plugin refuses instead, naming the letters and fonts that have
 /// them. Returns the text's link and SolidCraft's other warnings.
-fn words(names: &Names, s: &Settings, guide: &str, layout: &Layout, spot: &Spot) -> Result<(String, Vec<String>), PluginError> {
-    let reply = run(
-        "sketch.text",
-        json!({
-            "text_expression": names.text,
-            "at": tidy(spot.click),
-            "path": guide,
-            "align": "center",
-            "vertical_align": layout.valign,
-            "height": names.size,
-            "font": s.font,
-            "bold": s.style.bold(),
-            "italic": s.style.italic(),
-            "reverse": layout.reverse,
-            "letter_spacing": letter_spacing(layout.spacing, s.spacing, &names.size),
-        }),
-    )?;
+fn words(names: &Names, s: &Settings, guide: Option<&str>, layout: &Layout, spot: &Spot, anchor: Option<&Anchor>) -> Result<(String, Vec<String>), PluginError> {
+    let mut args = json!({
+        "text_expression": names.text,
+        "align": "center",
+        "vertical_align": layout.valign,
+        "height": names.size,
+        "font": s.font,
+        "bold": s.style.bold(),
+        "italic": s.style.italic(),
+        "letter_spacing": letter_spacing(layout.spacing, s.spacing, &names.size),
+    });
+    match (&layout.guide, guide) {
+        // Straight words stand at a point and read at an angle, both following the parameters.
+        (Guide::Free { at, angle }, _) => {
+            args["at"] = point(anchor, *at);
+            args["angle"] = match anchor {
+                Some(a) => a.angle(*angle),
+                None => json!(round6(*angle)),
+            };
+        }
+        (_, Some(path)) => {
+            args["at"] = json!(tidy(spot.click));
+            args["path"] = json!(path);
+            args["reverse"] = json!(layout.reverse);
+        }
+        (_, None) => return Err(PluginError::Trap("a guide curve was expected".into())),
+    }
+    let reply = run("sketch.text", args)?;
     let link = reply["link"].as_str().ok_or_else(|| PluginError::Trap(format!("sketch.text gave no link: {reply}")))?.to_string();
     let curves = reply["curves"].as_array().map_or(0, Vec::len);
     if curves > MAX_CURVES {
@@ -662,7 +903,7 @@ fn letter_spacing(auto: f64, extra: f64, size: &str) -> Value {
 /// Draws the shown line: a strip under straight words, a curved strip under arched words, a
 /// ring for a circle. Its length follows the words unless one is given. Returns points along
 /// its outline, in the sketch, for the check that it lies on the face.
-fn draw_band(band: &Band, outline: &[(V2, V3)], s: &Settings) -> Result<Vec<V2>, PluginError> {
+fn draw_band(band: &Band, outline: &[(V2, V3)], s: &Settings, anchor: Option<&Anchor>) -> Result<Vec<V2>, PluginError> {
     let words: Vec<V2> = outline.iter().map(|(p, _)| *p).collect();
     let round = |center: V2, r: f64, from: f64, span: f64| -> Vec<V2> { (0..=16).map(|i| add(center, mul(at_angle(from + span * i as f64 / 16.0), r))).collect() };
     match band {
@@ -678,7 +919,7 @@ fn draw_band(band: &Band, outline: &[(V2, V3)], s: &Settings) -> Result<Vec<V2>,
             };
             let (h, w) = (mul(*dir, length / 2.0), mul(left(*dir), width / 2.0));
             let corners = [sub(sub(mid, h), w), sub(add(mid, h), w), add(add(mid, h), w), add(sub(mid, h), w)].map(tidy);
-            run("sketch.line", json!({"points": corners, "closed": true}))?;
+            run("sketch.line", json!({"points": corners.map(|c| point(anchor, c)), "closed": true}))?;
             Ok(corners.to_vec())
         }
         Band::Sector { center, radius, width, mid, length } => {
@@ -699,7 +940,8 @@ fn draw_band(band: &Band, outline: &[(V2, V3)], s: &Settings) -> Result<Vec<V2>,
             let outer = radius + width / 2.0;
             let arc = |r: f64| -> Result<String, PluginError> {
                 let start = add(*center, mul(at_angle(mid - span / 2.0), r));
-                first(&run("sketch.arc.center_point", json!({"center": tidy(*center), "start": tidy(start), "sweep": span}))?, "curves")
+                let end = add(*center, mul(at_angle(mid + span / 2.0), r));
+                first(&run("sketch.arc.center_point", json!({"center": point(anchor, *center), "start": point(anchor, start), "end": point(anchor, end)}))?, "curves")
             };
             let (a, b) = (arc(outer)?, arc(inner)?);
             run("sketch.line", json!({"points": [format!("{a}.start"), format!("{b}.start")]}))?;
@@ -715,10 +957,13 @@ fn draw_band(band: &Band, outline: &[(V2, V3)], s: &Settings) -> Result<Vec<V2>,
             }
             let c = match center_point {
                 Some(id) => json!(id),
-                None => json!(tidy(*center)),
+                None => point(anchor, *center),
             };
-            run("sketch.circle.center", json!({"center": c, "radius": radius + width / 2.0}))?;
-            run("sketch.circle.center", json!({"center": c, "radius": inner}))?;
+            // A circle's radius stays free unless dimensioned: dimensioned, the ring can't be dragged.
+            for r in [radius + width / 2.0, inner] {
+                let circle = first(&run("sketch.circle.center", json!({"center": c, "radius": r}))?, "curves")?;
+                run("sketch.dimension", json!({"entities": [circle], "type": "radius", "value": format!("{} mm", num(r)), "scale_sketch": false}))?;
+            }
             let mut points = round(*center, radius + width / 2.0, 0.0, 360.0);
             points.extend(round(*center, inner, 0.0, 360.0));
             Ok(points)

@@ -1,0 +1,8425 @@
+[
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7148859,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 3
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2266,
+  "after": {
+   "bodies": 1,
+   "volume": 14286.001,
+   "open_bodies": []
+  },
+  "id": "panel-defaults",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       25.0,
+       25.0,
+       3.0
+      ],
+      "min": [
+       -25.0,
+       -25.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "message": "Made Voronoi Panel 1: a 50 \u00d7 50 \u00d7 3 mm plate with 12 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 848.149,
+     "open_percent": 33.926,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 50.0,
+      "relax": 8,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 50.0
+     },
+     "volume_mm3": 4955.553,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 3106475,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 705,
+  "after": {
+   "bodies": 1,
+   "volume": 4955.553,
+   "open_bodies": []
+  },
+  "id": "panel-small-honeycomb",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 60,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 60 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 5437.024,
+     "open_percent": 56.636,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 60,
+      "height": 80.0,
+      "relax": 0,
+      "rounding": 0.0,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 1.5,
+      "width": 120.0
+     },
+     "volume_mm3": 12488.929,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4989659,
+     "fuel_limit": 2000000000,
+     "host_calls": 74,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1074,
+  "after": {
+   "bodies": 1,
+   "volume": 12488.929,
+   "open_bodies": []
+  },
+  "id": "panel-wild-sharp",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       100.0,
+       30.0,
+       12.0
+      ],
+      "min": [
+       -100.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 25,
+     "message": "Made Voronoi Panel 1: a 200 \u00d7 60 \u00d7 12 mm plate with 25 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "13 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3414.285,
+     "open_percent": 28.452,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 15.0,
+      "cells": 25,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 12.0,
+      "wall": 2.5,
+      "width": 200.0
+     },
+     "volume_mm3": 103028.581,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4489815,
+     "fuel_limit": 2000000000,
+     "host_calls": 40,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1276,
+  "after": {
+   "bodies": 1,
+   "volume": 103028.581,
+   "open_bodies": []
+  },
+  "id": "panel-thick-wide-border",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       150.0,
+       100.0,
+       3.0
+      ],
+      "min": [
+       -150.0,
+       -100.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 200,
+     "message": "Made Voronoi Panel 1: a 300 \u00d7 200 \u00d7 3 mm plate with 200 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 39066.85,
+     "open_percent": 65.111,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 200,
+      "height": 200.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 300.0
+     },
+     "volume_mm3": 62799.451,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 37391032,
+     "fuel_limit": 2000000000,
+     "host_calls": 217,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 9
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 21670,
+  "after": {
+   "bodies": 1,
+   "volume": 62799.451,
+   "open_bodies": []
+  },
+  "id": "panel-max-cells",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 1,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 1 hole, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 6908.319,
+     "open_percent": 71.962,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 1,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 8075.044,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 930046,
+     "fuel_limit": 2000000000,
+     "host_calls": 16,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 327,
+  "after": {
+   "bodies": 1,
+   "volume": 8075.044,
+   "open_bodies": []
+  },
+  "id": "panel-one-cell",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4767242,
+     "fuel_limit": 2000000000,
+     "host_calls": 37,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1169,
+  "after": {
+   "bodies": 1,
+   "volume": 46790.423,
+   "open_bodies": []
+  },
+  "id": "cut-defaults-top",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 20,
+     "message": "Cut Voronoi Cutout 1 into Body1: 20 holes in a 70 \u00d7 40 mm window, 4 mm deep, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters, its depth with VoronoiCutout1_depth; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1677.413,
+     "open_percent": 59.908,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 20,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 70.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4050548,
+     "fuel_limit": 2000000000,
+     "host_calls": 34,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 889,
+  "after": {
+   "bodies": 1,
+   "volume": 53290.349,
+   "open_bodies": []
+  },
+  "id": "cut-depth-pockets",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 80,
+     "message": "Cut Voronoi Cutout 1 into Body1: 80 holes in a 90 \u00d7 50 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3176.114,
+     "open_percent": 70.58,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 80,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 50.0,
+      "relax": 3,
+      "rounding": 0.6,
+      "seed": 1,
+      "wall": 1.2,
+      "width": 90.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 14739759,
+     "fuel_limit": 2000000000,
+     "host_calls": 93,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1507328,
+     "running_ms": 3
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 5217,
+  "after": {
+   "bodies": 1,
+   "volume": 28238.858,
+   "open_bodies": []
+  },
+  "id": "cut-dense-rounded",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4852.929,
+     "open_percent": 50.551,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 9,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14241.214,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7790184,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 46790.423,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2379,
+  "after": {
+   "bodies": 2,
+   "volume": 61031.637,
+   "open_bodies": []
+  },
+  "id": "cut-then-panel",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 1,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 1 hole, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 9106.25,
+     "open_percent": 94.857,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 0.0,
+      "cells": 1,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 0.0,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 1481.25,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 831584,
+     "fuel_limit": 2000000000,
+     "host_calls": 15,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 297,
+  "after": {
+   "bodies": 1,
+   "volume": 1481.25,
+   "open_bodies": []
+  },
+  "id": "panel-cells-1-border-0-sharp",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 6730.252,
+     "open_percent": 70.107,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 0.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 8609.244,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7435505,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2719,
+  "after": {
+   "bodies": 1,
+   "volume": 8609.244,
+   "open_bodies": []
+  },
+  "id": "panel-border-0",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       500.0,
+       0.5,
+       3.0
+      ],
+      "min": [
+       -500.0,
+       -0.5,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 200,
+     "message": "Made Voronoi Panel 1: a 1000 \u00d7 1 \u00d7 3 mm plate with 200 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 882.0,
+     "open_percent": 88.2,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 0.0,
+      "cells": 200,
+      "height": 1.0,
+      "relax": 3,
+      "rounding": 0.0,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 0.1,
+      "width": 1000.0
+     },
+     "volume_mm3": 354.0,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 13890260,
+     "fuel_limit": 2000000000,
+     "host_calls": 214,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 8
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 4333,
+  "after": {
+   "bodies": 1,
+   "volume": 354.0,
+   "open_bodies": []
+  },
+  "id": "panel-strip-1000x1",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding smaller",
+  "ms": 312,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-wall-50",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding smaller",
+  "ms": 281,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-rounding-20",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding smaller",
+  "ms": 285,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-200-cells-1mm2",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 195,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 195 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3507.307,
+     "open_percent": 36.534,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 1.0,
+      "cells": 200,
+      "height": 80.0,
+      "relax": 20,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 18278.079,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 72982584,
+     "fuel_limit": 2000000000,
+     "host_calls": 211,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 17205,
+  "after": {
+   "bodies": 1,
+   "volume": 18278.079,
+   "open_bodies": []
+  },
+  "id": "panel-200-relax-20",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4904.887,
+     "open_percent": 51.093,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 0.001,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14085.34,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7425825,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2476,
+  "after": {
+   "bodies": 1,
+   "volume": 14085.34,
+   "open_bodies": []
+  },
+  "id": "panel-rounding-0.001",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be at least 0.1",
+  "ms": 3,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-thickness-0.001",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: command solid.extrude failed: body `Voronoi Panel 1`: the operation failed: SMLib extrude: SMLib's check refuses the result: invalid B-rep record: flat arrays",
+  "ms": 61241,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-1e9",
+  "entry": "panel",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type integer",
+  "ms": 3,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-cells-12.5",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4841.41,
+     "open_percent": 50.431,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 7,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14275.771,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7334151,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2692,
+  "after": {
+   "bodies": 1,
+   "volume": 14275.771,
+   "open_bodies": []
+  },
+  "id": "panel-cells-40.0",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be at least 0",
+  "ms": 3,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-seed-negative",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4836.512,
+     "open_percent": 50.38,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 18446744073709551615,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14290.464,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7356051,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2443,
+  "after": {
+   "bodies": 1,
+   "volume": 14290.464,
+   "open_bodies": []
+  },
+  "id": "panel-seed-1e30",
+  "entry": "panel",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type integer",
+  "ms": 3,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-string-expressions",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: is not an input of this entry",
+  "ms": 3,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "panel-wrong-fields",
+  "entry": "panel",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7306112,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 2",
+     "features": [
+      "Voronoi Panel 2 outline",
+      "Voronoi Panel 2 plate",
+      "Voronoi Panel 2 hole pattern",
+      "Voronoi Panel 2 holes"
+     ],
+     "folder": "Voronoi Panel 2",
+     "holes": 40,
+     "message": "Made Voronoi Panel 2: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 2; its sketches and features are in the History folder Voronoi Panel 2. Change its thickness with VoronoiPanel2_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel2_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 2"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 2"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 2",
+     "parameters": {
+      "thickness": "VoronoiPanel2_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7745967,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 3
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 3",
+     "features": [
+      "Voronoi Panel 3 outline",
+      "Voronoi Panel 3 plate",
+      "Voronoi Panel 3 hole pattern",
+      "Voronoi Panel 3 holes"
+     ],
+     "folder": "Voronoi Panel 3",
+     "holes": 40,
+     "message": "Made Voronoi Panel 3: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 3; its sketches and features are in the History folder Voronoi Panel 3. Change its thickness with VoronoiPanel3_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel3_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 3"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 3"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 3",
+     "parameters": {
+      "thickness": "VoronoiPanel3_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 8214123,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 4",
+     "features": [
+      "Voronoi Panel 4 outline",
+      "Voronoi Panel 4 plate",
+      "Voronoi Panel 4 hole pattern",
+      "Voronoi Panel 4 holes"
+     ],
+     "folder": "Voronoi Panel 4",
+     "holes": 40,
+     "message": "Made Voronoi Panel 4: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 4; its sketches and features are in the History folder Voronoi Panel 4. Change its thickness with VoronoiPanel4_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel4_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 4"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 4"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 4",
+     "parameters": {
+      "thickness": "VoronoiPanel4_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 8653258,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 5",
+     "features": [
+      "Voronoi Panel 5 outline",
+      "Voronoi Panel 5 plate",
+      "Voronoi Panel 5 hole pattern",
+      "Voronoi Panel 5 holes"
+     ],
+     "folder": "Voronoi Panel 5",
+     "holes": 40,
+     "message": "Made Voronoi Panel 5: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 5; its sketches and features are in the History folder Voronoi Panel 5. Change its thickness with VoronoiPanel5_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel5_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 5"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 5"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 5",
+     "parameters": {
+      "thickness": "VoronoiPanel5_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 9136437,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 6",
+     "features": [
+      "Voronoi Panel 6 outline",
+      "Voronoi Panel 6 plate",
+      "Voronoi Panel 6 hole pattern",
+      "Voronoi Panel 6 holes"
+     ],
+     "folder": "Voronoi Panel 6",
+     "holes": 40,
+     "message": "Made Voronoi Panel 6: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 6; its sketches and features are in the History folder Voronoi Panel 6. Change its thickness with VoronoiPanel6_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel6_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 6"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 6"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 6",
+     "parameters": {
+      "thickness": "VoronoiPanel6_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 9590659,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 3
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 7",
+     "features": [
+      "Voronoi Panel 7 outline",
+      "Voronoi Panel 7 plate",
+      "Voronoi Panel 7 hole pattern",
+      "Voronoi Panel 7 holes"
+     ],
+     "folder": "Voronoi Panel 7",
+     "holes": 40,
+     "message": "Made Voronoi Panel 7: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 7; its sketches and features are in the History folder Voronoi Panel 7. Change its thickness with VoronoiPanel7_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel7_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 7"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 7"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 7",
+     "parameters": {
+      "thickness": "VoronoiPanel7_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 10018610,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 3
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 8",
+     "features": [
+      "Voronoi Panel 8 outline",
+      "Voronoi Panel 8 plate",
+      "Voronoi Panel 8 hole pattern",
+      "Voronoi Panel 8 holes"
+     ],
+     "folder": "Voronoi Panel 8",
+     "holes": 40,
+     "message": "Made Voronoi Panel 8: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 8; its sketches and features are in the History folder Voronoi Panel 8. Change its thickness with VoronoiPanel8_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel8_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 8"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 8"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 8",
+     "parameters": {
+      "thickness": "VoronoiPanel8_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 10511178,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 3
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 9",
+     "features": [
+      "Voronoi Panel 9 outline",
+      "Voronoi Panel 9 plate",
+      "Voronoi Panel 9 hole pattern",
+      "Voronoi Panel 9 holes"
+     ],
+     "folder": "Voronoi Panel 9",
+     "holes": 40,
+     "message": "Made Voronoi Panel 9: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 9; its sketches and features are in the History folder Voronoi Panel 9. Change its thickness with VoronoiPanel9_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel9_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 9"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 9"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 9",
+     "parameters": {
+      "thickness": "VoronoiPanel9_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 10951912,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 3
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 10",
+     "features": [
+      "Voronoi Panel 10 outline",
+      "Voronoi Panel 10 plate",
+      "Voronoi Panel 10 hole pattern",
+      "Voronoi Panel 10 holes"
+     ],
+     "folder": "Voronoi Panel 10",
+     "holes": 40,
+     "message": "Made Voronoi Panel 10: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 10; its sketches and features are in the History folder Voronoi Panel 10. Change its thickness with VoronoiPanel10_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel10_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 10"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 10"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 10",
+     "parameters": {
+      "thickness": "VoronoiPanel10_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 11364039,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1376256,
+     "running_ms": 3
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 19659,
+  "after": {
+   "bodies": 10,
+   "volume": 142860.012,
+   "open_bodies": []
+  },
+  "id": "panel-10-times",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4750290,
+     "fuel_limit": 2000000000,
+     "host_calls": 37,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1022,
+  "after": {
+   "bodies": 1,
+   "volume": 46790.423,
+   "open_bodies": []
+  },
+  "id": "cut-face-index-no-point",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the picked point is outside the face; pick a point on it",
+  "ms": 290,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-point-outside-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the 60 \u00d7 40 mm window reaches past the face's edge: make it smaller, or pick nearer the middle of the face",
+  "ms": 278,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-small-side-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 37699.112,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the picked point is -15.000 mm off the face; pick it again",
+  "ms": 275,
+  "after": {
+   "bodies": 1,
+   "volume": 37699.112,
+   "open_bodies": []
+  },
+  "id": "cut-curved-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 2",
+     "feature": "Voronoi Cutout 2 holes",
+     "features": [
+      "Voronoi Cutout 2 hole pattern",
+      "Voronoi Cutout 2 holes"
+     ],
+     "folder": "Voronoi Cutout 2",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 2 into Body1: 24 holes in a 60 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 2. Move it with VoronoiCutout2_x and VoronoiCutout2_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout2_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 2"
+       }
+      }
+     ],
+     "open_area_mm2": 1325.265,
+     "open_percent": 55.219,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout2_x",
+      "y": "VoronoiCutout2_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 2,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 32356011,
+     "fuel_limit": 2000000000,
+     "host_calls": 37,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 2031616,
+     "running_ms": 4
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 42274.049,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2260,
+  "after": {
+   "bodies": 5,
+   "volume": 37172.698,
+   "open_bodies": []
+  },
+  "id": "cut-face-already-cut",
+  "entry": "cut",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 29,
+     "message": "Cut Voronoi Cutout 1 into Body1: 29 holes in a 80 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1772.595,
+     "open_percent": 55.394,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 30,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 4,
+      "wall": 2.5,
+      "width": 80.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5449349,
+     "fuel_limit": 2000000000,
+     "host_calls": 42,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 2",
+     "feature": "Voronoi Cutout 2 holes",
+     "features": [
+      "Voronoi Cutout 2 hole pattern",
+      "Voronoi Cutout 2 holes"
+     ],
+     "folder": "Voronoi Cutout 2",
+     "holes": 29,
+     "message": "Cut Voronoi Cutout 2 into Body1: 29 holes in a 80 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 2. Move it with VoronoiCutout2_x and VoronoiCutout2_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout2_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 2"
+       }
+      }
+     ],
+     "open_area_mm2": 1772.595,
+     "open_percent": 55.394,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout2_x",
+      "y": "VoronoiCutout2_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 30,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 4,
+      "wall": 2.5,
+      "width": 80.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 33010061,
+     "fuel_limit": 2000000000,
+     "host_calls": 42,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 2031616,
+     "running_ms": 4
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2802,
+  "after": {
+   "bodies": 1,
+   "volume": 42274.049,
+   "open_bodies": []
+  },
+  "id": "cut-twice-same",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, 500 mm deep, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters, its depth with VoronoiCutout1_depth; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "501 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 500.0,
+      "extent": "depth",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4845491,
+     "fuel_limit": 2000000000,
+     "host_calls": 38,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1107,
+  "after": {
+   "bodies": 1,
+   "volume": 46790.423,
+   "open_bodies": []
+  },
+  "id": "cut-depth-500",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, 3 mm deep, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters, its depth with VoronoiCutout1_depth; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 3.0,
+      "extent": "depth",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4844847,
+     "fuel_limit": 2000000000,
+     "host_calls": 38,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1045,
+  "after": {
+   "bodies": 1,
+   "volume": 56037.127,
+   "open_bodies": []
+  },
+  "id": "cut-depth-missing",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type string",
+  "ms": 3,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-extent-3",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the 1000 \u00d7 1 mm window reaches past the face's edge: make it smaller, or pick nearer the middle of the face",
+  "ms": 305,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-strip-1-cell-relax-20",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 1,
+     "message": "Cut Voronoi Cutout 1 into Body1: 1 hole in a 90 \u00d7 1 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 80.91,
+     "open_percent": 89.9,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 1,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 1.0,
+      "relax": 20,
+      "rounding": 0.0,
+      "seed": 1,
+      "wall": 0.1,
+      "width": 90.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1205692,
+     "fuel_limit": 2000000000,
+     "host_calls": 13,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 326,
+  "after": {
+   "bodies": 1,
+   "volume": 59190.9,
+   "open_bodies": []
+  },
+  "id": "cut-strip-in-face-relax-20",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: there is no body named Body9 in the design: pick the face again",
+  "ms": 321,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-body-gone",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: is required",
+  "ms": 159,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "cut-no-face",
+  "entry": "cut",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 40,
+     "message": "Made Voronoi Panel 1: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 1; its sketches and features are in the History folder Voronoi Panel 1. Change its thickness with VoronoiPanel1_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 4838.0,
+     "open_percent": 50.396,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14286.001,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7306112,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2210,
+  "after": {
+   "bodies": 1,
+   "volume": 14286.001,
+   "open_bodies": []
+  },
+  "id": "leave-panel-names",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 2",
+     "features": [
+      "Voronoi Panel 2 outline",
+      "Voronoi Panel 2 plate",
+      "Voronoi Panel 2 hole pattern",
+      "Voronoi Panel 2 holes"
+     ],
+     "folder": "Voronoi Panel 2",
+     "holes": 40,
+     "message": "Made Voronoi Panel 2: a 120 \u00d7 80 \u00d7 3 mm plate with 40 holes, the body Voronoi Panel 2; its sketches and features are in the History folder Voronoi Panel 2. Change its thickness with VoronoiPanel2_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel2_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 2"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 2"
+       }
+      }
+     ],
+     "open_area_mm2": 4815.506,
+     "open_percent": 50.162,
+     "panel": "Voronoi Panel 2",
+     "parameters": {
+      "thickness": "VoronoiPanel2_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 40,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 2,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 14353.483,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 8030328,
+     "fuel_limit": 2000000000,
+     "host_calls": 55,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2500,
+  "after": {
+   "bodies": 2,
+   "volume": 23051.87,
+   "open_bodies": []
+  },
+  "id": "leave-panel-second",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 3",
+     "features": [
+      "Voronoi Panel 3 outline",
+      "Voronoi Panel 3 plate",
+      "Voronoi Panel 3 hole pattern",
+      "Voronoi Panel 3 holes"
+     ],
+     "folder": "Voronoi Panel 3",
+     "holes": 8,
+     "message": "Made Voronoi Panel 3: a 120 \u00d7 80 \u00d7 3 mm plate with 8 holes, the body Voronoi Panel 3; its sketches and features are in the History folder Voronoi Panel 3. Change its thickness with VoronoiPanel3_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel3_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 3"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 3"
+       }
+      }
+     ],
+     "open_area_mm2": 6128.634,
+     "open_percent": 63.84,
+     "panel": "Voronoi Panel 3",
+     "parameters": {
+      "thickness": "VoronoiPanel3_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 8,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 10414.099,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 2924282,
+     "fuel_limit": 2000000000,
+     "host_calls": 23,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 2,
+   "volume": 18987.401,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 859,
+  "after": {
+   "bodies": 3,
+   "volume": 29401.5,
+   "open_bodies": []
+  },
+  "id": "leave-panel-third",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 2",
+     "features": [
+      "Voronoi Panel 2 outline",
+      "Voronoi Panel 2 plate",
+      "Voronoi Panel 2 hole pattern",
+      "Voronoi Panel 2 holes"
+     ],
+     "folder": "Voronoi Panel 2",
+     "holes": 8,
+     "message": "Made Voronoi Panel 2: a 120 \u00d7 80 \u00d7 3 mm plate with 8 holes, the body Voronoi Panel 2; its sketches and features are in the History folder Voronoi Panel 2. Change its thickness with VoronoiPanel2_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel2_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 2"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 2"
+       }
+      }
+     ],
+     "open_area_mm2": 6134.458,
+     "open_percent": 63.901,
+     "panel": "Voronoi Panel 2",
+     "parameters": {
+      "thickness": "VoronoiPanel2_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 8,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 10396.627,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1953200,
+     "fuel_limit": 2000000000,
+     "host_calls": 23,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 1000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 699,
+  "after": {
+   "bodies": 2,
+   "volume": 11396.627,
+   "open_bodies": []
+  },
+  "id": "leave-panel-name-taken",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       6.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {},
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Nothing to change: Voronoi Panel 1 already has these settings.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "7 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3100.538,
+     "open_percent": 51.676,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 6.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 17396.774,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1593442,
+     "fuel_limit": 2000000000,
+     "host_calls": 7,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 17396.774,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 341,
+  "after": {
+   "bodies": 1,
+   "volume": 17396.774,
+   "open_bodies": []
+  },
+  "id": "leave-panel-thickness-in-parameters",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 20
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 20,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 20.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 2889.51,
+     "open_percent": 48.158,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 20,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 9331.47,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7395292,
+     "fuel_limit": 2000000000,
+     "host_calls": 33,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1321,
+  "after": {
+   "bodies": 1,
+   "volume": 9331.47,
+   "open_bodies": []
+  },
+  "id": "edit-panel-cells",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       100.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -20.0,
+       -20.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 20
+      },
+      "width": {
+       "from": 100.0,
+       "to": 120.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 20,
+     "kept": [
+      "Move1"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 20, Width 100 \u2192 120. Kept the later changes to its body: Move1.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3679.235,
+     "open_percent": 51.1,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 20,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 10562.296,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7581399,
+     "fuel_limit": 2000000000,
+     "host_calls": 36,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1730,
+  "after": {
+   "bodies": 1,
+   "volume": 10562.296,
+   "open_bodies": []
+  },
+  "id": "edit-panel-after-move",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       25.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       20.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "thickness": {
+       "from": 3.0,
+       "to": 5.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [
+      "Move1"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Thickness 3 \u2192 5. Kept the later changes to its body: Move1.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "6 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3100.538,
+     "open_percent": 51.676,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 5.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 14497.312,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1909553,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 808,
+  "after": {
+   "bodies": 1,
+   "volume": 14497.312,
+   "open_bodies": []
+  },
+  "id": "edit-panel-thickness-after-move",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       4.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Lid",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      },
+      "thickness": {
+       "from": 3.0,
+       "to": 4.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Lid plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14, Thickness 3 \u2192 4.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "5 mm",
+        "name": "LidThickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Lid"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3057.912,
+     "open_percent": 50.965,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "LidThickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 4.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 11768.35,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5467026,
+     "fuel_limit": 2000000000,
+     "host_calls": 28,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1676,
+  "after": {
+   "bodies": 1,
+   "volume": 11768.35,
+   "open_bodies": []
+  },
+  "id": "edit-panel-renamed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       55.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -55.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 15
+      },
+      "width": {
+       "from": 100.0,
+       "to": 110.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 15,
+     "kept": [
+      "Fillet1"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 15, Width 100 \u2192 110. Kept the later changes to its body: Fillet1.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3417.962,
+     "open_percent": 51.787,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 15,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 110.0
+     },
+     "volume_mm3": 9546.115,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6019452,
+     "fuel_limit": 2000000000,
+     "host_calls": 31,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8692.593,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 2134,
+  "after": {
+   "bodies": 1,
+   "volume": 9540.321,
+   "open_bodies": []
+  },
+  "id": "edit-panel-fillet-on-outline",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8690.522,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Edit would break Chamfer1: it is built on the holes or outline of Voronoi Panel 1 and would no longer build after this change. Nothing was changed. Delete or change Chamfer1 first, or change only the thickness, in Parameters",
+  "ms": 1089,
+  "after": {
+   "bodies": 1,
+   "volume": 8690.522,
+   "open_bodies": []
+  },
+  "id": "edit-panel-chamfer-on-hole",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       4.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "thickness": {
+       "from": 3.0,
+       "to": 4.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [
+      "Chamfer1"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Thickness 3 \u2192 4. Kept the later changes to its body: Chamfer1.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3100.538,
+     "open_percent": 51.676,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 4.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 11597.85,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1911827,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8690.522,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1207,
+  "after": {
+   "bodies": 1,
+   "volume": 11589.985,
+   "open_bodies": []
+  },
+  "id": "edit-panel-chamfer-on-hole-thickness",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 20
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 20,
+     "kept": [
+      "Mounting hole cut"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 20. Kept the later changes to its body: Mounting hole cut.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 2889.51,
+     "open_percent": 48.158,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 20,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 9331.47,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 7529579,
+     "fuel_limit": 2000000000,
+     "host_calls": 33,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1310720,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8677.181,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1352,
+  "after": {
+   "bodies": 1,
+   "volume": 9310.265,
+   "open_bodies": []
+  },
+  "id": "edit-panel-own-hole-kept",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3469.469,
+     "open_percent": 52.568,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 110.0
+     },
+     "volume_mm3": 9391.592,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5468869,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 10498.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1204,
+  "after": {
+   "bodies": 1,
+   "volume": 9391.592,
+   "open_bodies": []
+  },
+  "id": "edit-panel-outline-resized-by-hand",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 10648.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Edit can't change the size of Voronoi Panel 1: its outline was reshaped in the sketch Voronoi Panel 1 outline. Change the shape there, or leave Width and Height as they are to change only the holes",
+  "ms": 273,
+  "after": {
+   "bodies": 1,
+   "volume": 10648.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-outline-reshaped-resize",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       55.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3057.912,
+     "open_percent": 50.965,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8826.263,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5420164,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 10648.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1211,
+  "after": {
+   "bodies": 1,
+   "volume": 10776.263,
+   "open_bodies": []
+  },
+  "id": "edit-panel-outline-reshaped-cells",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "seed": {
+       "from": 3,
+       "to": 9
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Seed 3 \u2192 9.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3149.204,
+     "open_percent": 52.487,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 9,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8552.387,
+     "warnings": [
+      "The sketch Voronoi Panel 1 hole pattern had been changed by hand; Edit drew the hole pattern again, so those changes are gone (Undo brings them back)"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4601390,
+     "fuel_limit": 2000000000,
+     "host_calls": 25,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 869,
+  "after": {
+   "bodies": 1,
+   "volume": 8552.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-pattern-hand-edited",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 16
+      },
+      "seed": {
+       "from": 3,
+       "to": 4
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 16,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 16, Seed 3 \u2192 4.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3010.206,
+     "open_percent": 50.17,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 16,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 4,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8969.382,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 6090136,
+     "fuel_limit": 2000000000,
+     "host_calls": 29,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {},
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 16,
+     "kept": [],
+     "message": "Nothing to change: Voronoi Panel 1 already has these settings.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3010.206,
+     "open_percent": 50.17,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 16,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 4,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8969.382,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1823669,
+     "fuel_limit": 2000000000,
+     "host_calls": 7,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   },
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {},
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 16,
+     "kept": [],
+     "message": "Nothing to change: Voronoi Panel 1 already has these settings.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3010.206,
+     "open_percent": 50.17,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 16,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 4,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8969.382,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1823669,
+     "fuel_limit": 2000000000,
+     "host_calls": 7,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1882,
+  "after": {
+   "bodies": 1,
+   "volume": 8969.382,
+   "open_bodies": []
+  },
+  "id": "edit-panel-repeat-3",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 2",
+     "changed": {
+      "cells": {
+       "from": 8,
+       "to": 10
+      }
+     },
+     "features": [
+      "Voronoi Panel 2 outline",
+      "Voronoi Panel 2 plate",
+      "Voronoi Panel 2 hole pattern",
+      "Voronoi Panel 2 holes"
+     ],
+     "folder": "Voronoi Panel 2",
+     "holes": 10,
+     "kept": [],
+     "message": "Changed Voronoi Panel 2 in place: Cells 8 \u2192 10.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel2_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 2"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 2"
+       }
+      }
+     ],
+     "open_area_mm2": 6006.451,
+     "open_percent": 62.567,
+     "panel": "Voronoi Panel 2",
+     "parameters": {
+      "thickness": "VoronoiPanel2_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 10,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 2,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 10780.647,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4580549,
+     "fuel_limit": 2000000000,
+     "host_calls": 23,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 2,
+   "volume": 18987.401,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 804,
+  "after": {
+   "bodies": 2,
+   "volume": 19479.035,
+   "open_bodies": []
+  },
+  "id": "edit-panel-second-of-two",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3057.912,
+     "open_percent": 50.965,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8826.263,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5422791,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 994,
+  "after": {
+   "bodies": 1,
+   "volume": 8826.263,
+   "open_bodies": []
+  },
+  "id": "edit-panel-no-name",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {},
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Nothing to change: Voronoi Panel 1 already has these settings.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3100.538,
+     "open_percent": 51.676,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8698.387,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1592280,
+     "fuel_limit": 2000000000,
+     "host_calls": 7,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 327,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-nothing",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 18000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Voronoi Panel 1 is no longer whole in this design: Voronoi Panel 1 holes was deleted. Undo the delete, or make a new panel",
+  "ms": 333,
+  "after": {
+   "bodies": 1,
+   "volume": 18000.0,
+   "open_bodies": []
+  },
+  "id": "edit-panel-deleted-feature",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Voronoi Panel 1 is no longer whole in this design: Voronoi Panel 1 outline, Voronoi Panel 1 plate, Voronoi Panel 1 hole pattern, Voronoi Panel 1 holes were deleted. Undo the delete, or make a new panel",
+  "ms": 341,
+  "after": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "id": "edit-panel-deleted-folder",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: there is no Voronoi Panel 7; this design has Voronoi Panel 1",
+  "ms": 315,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-unknown",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: \"the big one\" is not the name of a Voronoi panel; this design has Voronoi Panel 1",
+  "ms": 307,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-not-a-name",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: there is no Voronoi Panel 1; this design has no Voronoi panel yet: make one with Voronoi Panel first",
+  "ms": 292,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "edit-panel-none",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: \"Voronoi Cutout 1\" is not the name of a Voronoi panel; this design has no Voronoi panel yet: make one with Voronoi Panel first",
+  "ms": 313,
+  "after": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "id": "edit-panel-cutout-name",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Border leaves no room for holes: make it less than half the plate's smaller side",
+  "ms": 294,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-border-too-wide",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: a sketch is open for editing: finish it first, then run this again",
+  "ms": 325,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-sketch-open",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding smaller",
+  "ms": 331,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-panel-wall-50",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4767515,
+     "fuel_limit": 2000000000,
+     "host_calls": 37,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1153,
+  "after": {
+   "bodies": 1,
+   "volume": 46790.423,
+   "open_bodies": []
+  },
+  "id": "leave-cut-names",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 24,
+     "message": "Cut Voronoi Cutout 1 into Body1: 24 holes in a 60 \u00d7 40 mm window, 4 mm deep, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters, its depth with VoronoiCutout1_depth; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1320.958,
+     "open_percent": 55.04,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 24,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 40.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4845080,
+     "fuel_limit": 2000000000,
+     "host_calls": 38,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1070,
+  "after": {
+   "bodies": 1,
+   "volume": 54716.169,
+   "open_bodies": []
+  },
+  "id": "leave-cut-depth-parameter",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 5,
+     "message": "Cut Voronoi Cutout 1 into Body1: 5 holes in a 40 \u00d7 6 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 68.55,
+     "open_percent": 28.563,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 5.0
+     },
+     "settings": {
+      "cells": 6,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 6.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 40.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1664872,
+     "fuel_limit": 2000000000,
+     "host_calls": 18,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 598,
+  "after": {
+   "bodies": 1,
+   "volume": 55886.973,
+   "open_bodies": []
+  },
+  "id": "leave-cut-side-face",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 2",
+     "feature": "Voronoi Cutout 2 holes",
+     "features": [
+      "Voronoi Cutout 2 hole pattern",
+      "Voronoi Cutout 2 holes"
+     ],
+     "folder": "Voronoi Cutout 2",
+     "holes": 6,
+     "message": "Cut Voronoi Cutout 2 into Body1: 6 holes in a 30 \u00d7 20 mm window, through the body, in the History folder Voronoi Cutout 2. Move it with VoronoiCutout2_x and VoronoiCutout2_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout2_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 2"
+       }
+      }
+     ],
+     "open_area_mm2": 311.946,
+     "open_percent": 51.991,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout2_x",
+      "y": "VoronoiCutout2_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 6,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 20.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "wall": 2.5,
+      "width": 30.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 13793242,
+     "fuel_limit": 2000000000,
+     "host_calls": 19,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1015,
+  "after": {
+   "bodies": 1,
+   "volume": 53225.828,
+   "open_bodies": []
+  },
+  "id": "leave-cut-second",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Voronoi Panel 1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 4,
+     "message": "Cut Voronoi Cutout 1 into Voronoi Panel 1: 4 holes in a 20 \u00d7 20 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "5.69 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 217.885,
+     "open_percent": 54.471,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 0.69,
+      "y": 0.22
+     },
+     "settings": {
+      "cells": 4,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 20.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 20.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 13386873,
+     "fuel_limit": 2000000000,
+     "host_calls": 17,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 2
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 772,
+  "after": {
+   "bodies": 4,
+   "volume": 8438.182,
+   "open_bodies": []
+  },
+  "id": "leave-cut-on-panel",
+  "entry": "cut",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 20
+      },
+      "width": {
+       "from": 60.0,
+       "to": 70.0
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 20,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Cells 12 \u2192 20, Width 60 \u2192 70.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1161.835,
+     "open_percent": 55.325,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 20,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 70.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 18707724,
+     "fuel_limit": 2000000000,
+     "host_calls": 34,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 3
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1340,
+  "after": {
+   "bodies": 1,
+   "volume": 55352.662,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-cells",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "seed": {
+       "from": 1,
+       "to": 5
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Seed 1 \u2192 5.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "45 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1129.952,
+     "open_percent": 62.775,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 40.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 12,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 5,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4481068,
+     "fuel_limit": 2000000000,
+     "host_calls": 24,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 749,
+  "after": {
+   "bodies": 1,
+   "volume": 55480.19,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-moved-in-parameters",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "extent": {
+       "from": "depth",
+       "to": "all"
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Extent depth \u2192 through all.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1110.56,
+     "open_percent": 61.698,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 12,
+      "depth": 4.0,
+      "extent": "all",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1642530,
+     "fuel_limit": 2000000000,
+     "host_calls": 10,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 667,
+  "after": {
+   "bodies": 1,
+   "volume": 48894.396,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-through-all",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "depth": {
+       "from": 4.0,
+       "to": 2.0
+      },
+      "extent": {
+       "from": "all",
+       "to": "depth"
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Depth 4 \u2192 2, Extent through all \u2192 depth.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "3 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1110.56,
+     "open_percent": 61.698,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 12,
+      "depth": 2.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1616492,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 48894.396,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 704,
+  "after": {
+   "bodies": 1,
+   "volume": 57778.879,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-back-to-depth",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "seed": {
+       "from": 1,
+       "to": 2
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Seed 1 \u2192 2.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "7 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1111.047,
+     "open_percent": 61.725,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 12,
+      "depth": 6.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 2,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4402582,
+     "fuel_limit": 2000000000,
+     "host_calls": 24,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 53336.638,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 828,
+  "after": {
+   "bodies": 1,
+   "volume": 53333.717,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-depth-in-parameters",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Base plate",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Cells 12 \u2192 14.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1044.359,
+     "open_percent": 58.02,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 14,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 4749592,
+     "fuel_limit": 2000000000,
+     "host_calls": 26,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 760,
+  "after": {
+   "bodies": 1,
+   "volume": 55822.565,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-body-renamed",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: the 120 \u00d7 30 mm window reaches past the face's edge: make it smaller, or move it nearer the middle with VoronoiCutout1_x and VoronoiCutout1_y in Parameters",
+  "ms": 393,
+  "after": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-past-the-edge",
+  "entry": "edit-cutout",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: Voronoi Cutout 1 is no longer whole in this design: Voronoi Cutout 1 holes was deleted. Undo the delete, or cut a new pattern",
+  "ms": 312,
+  "after": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-deleted",
+  "entry": "edit-cutout",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: there is no Voronoi Cutout 1; this design has no Voronoi cutout yet: make one with Voronoi Cutout first",
+  "ms": 318,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-none",
+  "entry": "edit-cutout",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {},
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Nothing to change: Voronoi Cutout 1 already has these settings.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1110.56,
+     "open_percent": 61.698,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 12,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "wall": 2.5,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1362977,
+     "fuel_limit": 2000000000,
+     "host_calls": 6,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 283,
+  "after": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "id": "edit-cutout-nothing",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       3.0
+      ],
+      "min": [
+       -60.0,
+       -40.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 2",
+     "features": [
+      "Voronoi Panel 2 outline",
+      "Voronoi Panel 2 plate",
+      "Voronoi Panel 2 hole pattern",
+      "Voronoi Panel 2 holes"
+     ],
+     "folder": "Voronoi Panel 2",
+     "holes": 8,
+     "message": "Made Voronoi Panel 2: a 120 \u00d7 80 \u00d7 3 mm plate with 8 holes, the body Voronoi Panel 2; its sketches and features are in the History folder Voronoi Panel 2. Change its thickness with VoronoiPanel2_thickness in Parameters, move it with Move/Copy, and change the rest with Edit Voronoi Panel.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel2_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 2"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 2"
+       }
+      }
+     ],
+     "open_area_mm2": 6134.458,
+     "open_percent": 63.901,
+     "panel": "Voronoi Panel 2",
+     "parameters": {
+      "thickness": "VoronoiPanel2_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 8,
+      "height": 80.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 1,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 120.0
+     },
+     "volume_mm3": 10396.627,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1967476,
+     "fuel_limit": 2000000000,
+     "host_calls": 23,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 0,
+   "volume": -0.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 590,
+  "after": {
+   "bodies": 1,
+   "volume": 10396.627,
+   "open_bodies": []
+  },
+  "id": "irr-panel-parameter-name-taken",
+  "entry": "panel",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       4.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "thickness": {
+       "from": 6.0,
+       "to": 4.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 12,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Thickness 6 \u2192 4.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3100.538,
+     "open_percent": 51.676,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 12,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 4.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 11597.85,
+     "warnings": [
+      "VoronoiPanel1_thickness was the expression \"Base * 3\"; Edit set it to a plain value"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 1921544,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 17396.774,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 812,
+  "after": {
+   "bodies": 1,
+   "volume": 11597.85,
+   "open_bodies": []
+  },
+  "id": "irr-edit-thickness-over-expression",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       3.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3057.912,
+     "open_percent": 50.965,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8826.263,
+     "warnings": [
+      "Voronoi Panel 1 holes is suppressed, so the change does not show until you unsuppress it"
+     ]
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5407603,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 18000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 379,
+  "after": {
+   "bodies": 1,
+   "volume": 18000.0,
+   "open_bodies": []
+  },
+  "id": "irr-edit-holes-suppressed",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be of type string",
+  "ms": 5,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "irr-edit-panel-number",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: must be at least 1",
+  "ms": 4,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "irr-edit-panel-negative-width",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: is not an input of this entry",
+  "ms": 4,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "irr-edit-cutout-on-panel-entry",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: \"Voronoi Panel 1\" is not the name of a Voronoi cutout; this design has no Voronoi cutout yet: make one with Voronoi Cutout first",
+  "ms": 306,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "irr-edit-cutout-given-a-panel",
+  "entry": "edit-cutout",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "refused",
+  "message": "Voronoi Cutouts: no hole fits: make the plate larger, or the wall or corner rounding smaller",
+  "ms": 322,
+  "after": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "id": "irr-edit-panel-tiny",
+  "entry": "edit",
+  "cls": "must-refuse-clearly",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       500.0,
+       0.5,
+       3.0
+      ],
+      "min": [
+       -500.0,
+       -0.5,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "border": {
+       "from": 6.0,
+       "to": 0.0
+      },
+      "cells": {
+       "from": 12,
+       "to": 200
+      },
+      "height": {
+       "from": 60.0,
+       "to": 1.0
+      },
+      "rounding": {
+       "from": 1.5,
+       "to": 0.0
+      },
+      "wall": {
+       "from": 2.5,
+       "to": 0.1
+      },
+      "width": {
+       "from": 100.0,
+       "to": 1000.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 200,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Border 6 \u2192 0, Cells 12 \u2192 200, Height 60 \u2192 1, Corner rounding 1.5 \u2192 0, Wall 2.5 \u2192 0.1, Width 100 \u2192 1000.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 882.0,
+     "open_percent": 88.2,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 0.0,
+      "cells": 200,
+      "height": 1.0,
+      "relax": 3,
+      "rounding": 0.0,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 0.1,
+      "width": 1000.0
+     },
+     "volume_mm3": 354.0,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 23902654,
+     "fuel_limit": 2000000000,
+     "host_calls": 215,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1507328,
+     "running_ms": 7
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 4641,
+  "after": {
+   "bodies": 1,
+   "volume": 354.0,
+   "open_bodies": []
+  },
+  "id": "irr-edit-panel-strip",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       150.0,
+       100.0,
+       3.0
+      ],
+      "min": [
+       -150.0,
+       -100.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 200
+      },
+      "height": {
+       "from": 60.0,
+       "to": 200.0
+      },
+      "width": {
+       "from": 100.0,
+       "to": 300.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 200,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 200, Height 60 \u2192 200, Width 100 \u2192 300.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 38991.352,
+     "open_percent": 64.986,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 200,
+      "height": 200.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 300.0
+     },
+     "volume_mm3": 63025.945,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 76296534,
+     "fuel_limit": 2000000000,
+     "host_calls": 218,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 2621440,
+     "running_ms": 19
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 8698.387,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 24399,
+  "after": {
+   "bodies": 1,
+   "volume": 63025.945,
+   "open_bodies": []
+  },
+  "id": "irr-edit-panel-max-cells",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 200,
+     "message": "Cut Voronoi Cutout 1 into Body1: 200 holes in a 90 \u00d7 50 mm window, through the body, in the History folder Voronoi Cutout 1. Move it with VoronoiCutout1_x and VoronoiCutout1_y in Parameters; change the rest with Edit Voronoi Cutout.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3449.227,
+     "open_percent": 76.649,
+     "parameters": {
+      "depth": null,
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 200,
+      "depth": 3.0,
+      "extent": "all",
+      "height": 50.0,
+      "relax": 3,
+      "rounding": 0.3,
+      "seed": 1,
+      "wall": 0.6,
+      "width": 90.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 37321033,
+     "fuel_limit": 2000000000,
+     "host_calls": 215,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1572864,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 60000.0,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 24182,
+  "after": {
+   "bodies": 1,
+   "volume": 25507.735,
+   "open_bodies": []
+  },
+  "id": "cut-max-cells",
+  "entry": "cut",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "body": "Body1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 200
+      },
+      "rounding": {
+       "from": 1.5,
+       "to": 0.3
+      },
+      "wall": {
+       "from": 2.5,
+       "to": 0.6
+      }
+     },
+     "cutout": "Voronoi Cutout 1",
+     "feature": "Voronoi Cutout 1 holes",
+     "features": [
+      "Voronoi Cutout 1 hole pattern",
+      "Voronoi Cutout 1 holes"
+     ],
+     "folder": "Voronoi Cutout 1",
+     "holes": 200,
+     "kept": [],
+     "message": "Changed Voronoi Cutout 1 in place: Cells 12 \u2192 200, Corner rounding 1.5 \u2192 0.3, Wall 2.5 \u2192 0.6.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "moves the pattern 5 mm along the face; the holes follow",
+       "params": {
+        "expression": "55 mm",
+        "name": "VoronoiCutout1_x"
+       }
+      },
+      {
+       "command": "parameters.change",
+       "does": "changes how deep the holes go",
+       "params": {
+        "expression": "5 mm",
+        "name": "VoronoiCutout1_depth"
+       }
+      },
+      {
+       "does": "changes the window's size, the extent or the hole pattern, in place",
+       "entry": "edit-cutout",
+       "params": {
+        "cells": 30,
+        "cutout": "Voronoi Cutout 1"
+       }
+      }
+     ],
+     "open_area_mm2": 1155.602,
+     "open_percent": 64.2,
+     "parameters": {
+      "depth": "VoronoiCutout1_depth",
+      "x": "VoronoiCutout1_x",
+      "y": "VoronoiCutout1_y"
+     },
+     "position": {
+      "x": 50.0,
+      "y": 30.0
+     },
+     "settings": {
+      "cells": 200,
+      "depth": 4.0,
+      "extent": "depth",
+      "height": 30.0,
+      "relax": 3,
+      "rounding": 0.3,
+      "seed": 1,
+      "wall": 0.6,
+      "width": 60.0
+     },
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 73742608,
+     "fuel_limit": 2000000000,
+     "host_calls": 214,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 2621440,
+     "running_ms": 12
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 55557.758,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 13121,
+  "after": {
+   "bodies": 1,
+   "volume": 55377.593,
+   "open_bodies": []
+  },
+  "id": "irr-edit-cutout-max-cells",
+  "entry": "edit-cutout",
+  "cls": "must-work",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       60.0,
+       40.0,
+       20.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "cells": {
+       "from": 12,
+       "to": 14
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 14,
+     "kept": [
+      "Box1",
+      "Combine1"
+     ],
+     "message": "Changed Voronoi Panel 1 in place: Cells 12 \u2192 14. Kept the later changes to its body: Box1, Combine1.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "4 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 3057.912,
+     "open_percent": 50.965,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 14,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 3.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 8826.263,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 5486297,
+     "fuel_limit": 2000000000,
+     "host_calls": 27,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1245184,
+     "running_ms": 1
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 16419.626,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1240,
+  "after": {
+   "bodies": 1,
+   "volume": 16547.502,
+   "open_bodies": []
+  },
+  "id": "irr-edit-after-combine",
+  "entry": "edit",
+  "cls": "out-of-scope",
+  "verdict": "pass"
+ },
+ {
+  "runs": [
+   {
+    "result": {
+     "bbox": {
+      "max": [
+       50.0,
+       30.0,
+       2.0
+      ],
+      "min": [
+       -50.0,
+       -30.0,
+       -0.0
+      ]
+     },
+     "body": "Voronoi Panel 1",
+     "changed": {
+      "thickness": {
+       "from": 3.0,
+       "to": 2.0
+      }
+     },
+     "features": [
+      "Voronoi Panel 1 outline",
+      "Voronoi Panel 1 plate",
+      "Voronoi Panel 1 hole pattern",
+      "Voronoi Panel 1 holes"
+     ],
+     "folder": "Voronoi Panel 1",
+     "holes": 18,
+     "kept": [],
+     "message": "Changed Voronoi Panel 1 in place: Thickness 3 \u2192 2.",
+     "next": [
+      {
+       "command": "parameters.change",
+       "does": "changes the plate's thickness; the panel follows",
+       "params": {
+        "expression": "3 mm",
+        "name": "VoronoiPanel1_thickness"
+       }
+      },
+      {
+       "command": "solid.move",
+       "does": "moves the panel; Edit keeps the move",
+       "params": {
+        "bodies": [
+         "Voronoi Panel 1"
+        ],
+        "translate": [
+         0,
+         0,
+         10
+        ]
+       }
+      },
+      {
+       "does": "changes the size, border or hole pattern: the panel is redrawn in place, and later features stay",
+       "entry": "edit",
+       "params": {
+        "cells": 60,
+        "panel": "Voronoi Panel 1"
+       }
+      }
+     ],
+     "open_area_mm2": 2931.208,
+     "open_percent": 48.853,
+     "panel": "Voronoi Panel 1",
+     "parameters": {
+      "thickness": "VoronoiPanel1_thickness"
+     },
+     "settings": {
+      "border": 6.0,
+      "cells": 18,
+      "height": 60.0,
+      "relax": 3,
+      "rounding": 1.5,
+      "seed": 3,
+      "thickness": 2.0,
+      "wall": 2.5,
+      "width": 100.0
+     },
+     "volume_mm3": 6137.584,
+     "warnings": []
+    },
+    "usage": {
+     "deadline_ms": 10000,
+     "fuel_consumed": 2295551,
+     "fuel_limit": 2000000000,
+     "host_calls": 9,
+     "host_calls_limit": 256,
+     "memory_limit_bytes": 33554432,
+     "memory_peak_bytes": 1179648,
+     "running_ms": 0
+    }
+   }
+  ],
+  "before": {
+   "bodies": 1,
+   "volume": 9206.377,
+   "open_bodies": []
+  },
+  "outcome": "ok",
+  "ms": 1135,
+  "after": {
+   "bodies": 1,
+   "volume": 6137.584,
+   "open_bodies": []
+  },
+  "id": "irr-edit-twice-different",
+  "entry": "edit",
+  "cls": "must-work",
+  "verdict": "pass"
+ }
+]
