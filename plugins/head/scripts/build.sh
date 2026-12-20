@@ -13,7 +13,7 @@ mkdir -p "dist/$id"
 wasm-tools component new target/wasm32-unknown-unknown/release/plugin.wasm -o "dist/$id/plugin.wasm"
 cp plugin.json "dist/$id/"
 cp -R icons "dist/$id/"
-for d in pictures swatches tests; do
+for d in swatches tests; do
   if [ -d "$d" ]; then cp -R "$d" "dist/$id/"; fi
 done
 (cd "dist/$id" && zip -qr "../$id.zip" . -x 'tests/*')

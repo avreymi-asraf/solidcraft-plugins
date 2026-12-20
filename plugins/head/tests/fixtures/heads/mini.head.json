@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "name": "mini",
+  "obj": "mini.obj",
+  "size_mm": 10.0,
+  "color_mode": "u1_4color",
+  "bodies": ["head_skin", "eye_white", "eye_dark", "brows", "hair", "lips"],
+  "u1_colors": {
+    "skin": "#d29c74",
+    "white": "#f3f1ec",
+    "dark": "#1d1a18",
+    "hair": "#3a271b"
+  },
+  "body_colors": {
+    "u1_4color": {
+      "head_skin": "#d29c74",
+      "eye_white": "#f3f1ec",
+      "eye_dark": "#1d1a18",
+      "brows": "#3a271b",
+      "hair": "#3a271b"
+    },
+    "full": {
+      "head_skin": "#d29c74",
+      "eye_white": "#f3f1ec",
+      "eye_dark": "#4a6f9a",
+      "brows": "#3a271b",
+      "hair": "#3a271b",
+      "lips": "#b46558"
+    }
+  },
+  "traits": {
+    "hair": "short",
+    "beard": "none",
+    "glasses": "none",
+    "skin": "medium",
+    "hair_color": "dark_brown",
+    "eye_color": "blue",
+    "gender": "neutral",
+    "femininity": 0.0
+  },
+  "metrics": {
+    "tris": 72,
+    "face_px": 256,
+    "yaw_deg": 0.0,
+    "smile_score": 0.0,
+    "jaw_open": 0.0
+  },
+  "warnings": []
+}

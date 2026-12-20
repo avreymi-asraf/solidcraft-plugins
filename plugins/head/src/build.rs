@@ -1,70 +1,169 @@
-//! Add Head and Edit Head. Both end in `build`, which runs the plan of `plan.rs` and tidies up:
-//! one timeline folder, the sketches out of sight, the size as a parameter, the settings saved.
-//! The dialog's preview runs the same code on a scratch copy of the design (`plugin.preview`
-//! says so), with the color-tidying booleans left out; in an Edit of a head with features after
-//! it, the preview builds the head in full, so those features find all its bodies.
+//! Add Head and Edit Head for Head 0.2.0.
 //!
-//! A command that fails inside a plugin run fails the whole run with SolidCraft's own message,
-//! so every check happens before the first command that changes the design: the fields are read
-//! and checked, the face is solved and checked for folds, the names are checked to be free.
+//! Imports a pre-generated `.obj` mesh from the read-only `heads` folder via `file.insert_mesh`,
+//! reads optional `<stem>.head.json` metadata via `files.read_file`, renames every imported body
+//! to `Head N <part>`, scales parametrically via `HeadN_size`, places `Head 2+` cleanly beside
+//! earlier heads, assigns colors (strictly ≤4 unique spool colors in `u1_4color` auto mode), hides
+//! mesh edge lines, groups everything into one History folder `Head N`, and saves the record.
 
 use crate::craft::plugin::types::PluginError;
-use crate::face::MEASURED;
-use crate::host::{invalid, round6, run};
-use crate::plan::{GATHER, Names, Plan, plan};
+use crate::host::{HEADS_GRANT, invalid, read_granted_file, round6, run};
 use crate::settings::{self, Settings};
-use crate::shape::{H_LIFE, Head};
-use crate::store::{self, Design};
+use crate::sidecar::{Sidecar, base_part_key, group_by_color, resolve_color, spool_colors_json};
+use crate::store::{self, Design, Names};
 use serde_json::{Value, json};
 
 fn refusal(r: settings::Refusal) -> PluginError {
     invalid(&r.field, r.reason)
 }
 
-/// Whether this run is the dialog's preview.
 fn previewing() -> Result<bool, PluginError> {
     Ok(run("plugin.preview", json!({}))?["preview"].as_bool().unwrap_or(false))
 }
 
-/// Add Head: a new head, numbered after the ones the design has.
+/// Loads optional `<stem>.head.json` via `files.read_file`, falling back gracefully with a warning.
+fn load_sidecar(stem: &str) -> Sidecar {
+    let filename = format!("{stem}.head.json");
+    match read_granted_file(&filename) {
+        Ok(bytes) => match Sidecar::parse_bytes(&bytes) {
+            Ok(sc) => sc,
+            Err(err) => Sidecar::fallback_with_warning(format!(
+                "Could not parse {filename} ({err}); using default colors and 10 mm reference height."
+            )),
+        },
+        Err(_) => Sidecar::fallback_with_warning(format!(
+            "No {filename} sidecar found in your heads folder; using default colors and 10 mm reference height. Run tools/face-from-photo to generate both files together."
+        )),
+    }
+}
+
+/// Calls `file.insert_mesh` directly (no 1 MiB WASM read-file limit on large OBJs).
+fn insert_mesh(obj_file: &str, feature_name: &str) -> Result<Value, PluginError> {
+    let grant_path = format!("grant:{HEADS_GRANT}/{obj_file}");
+    run(
+        "file.insert_mesh",
+        json!({"path": grant_path, "units": "mm", "name": feature_name}),
+    )
+}
+
+/// Computes a parametric X-offset factor (multiplied by `HeadN_size`) so Head 2+ sits cleanly
+/// beside existing bodies in the design without overlapping.
+fn compute_place_factor(design: &Design, size_mm: f64) -> Result<f64, PluginError> {
+    if design.bodies.is_empty() {
+        return Ok(0.0);
+    }
+    let measured = run("inspect.measure", json!({}))?;
+    let mut max_x: Option<f64> = None;
+    if let Some(bodies) = measured["bodies"].as_array() {
+        for b in bodies {
+            if let Some(x) = b["bbox"]["max"][0].as_f64().filter(|v| v.is_finite()) {
+                max_x = Some(max_x.map_or(x, |cur| cur.max(x)));
+            }
+        }
+    }
+    let offset_mm = match max_x {
+        Some(mx) => (mx + size_mm * 0.9).max(size_mm * 1.6),
+        None => size_mm * 1.6,
+    };
+    Ok(round6((offset_mm / size_mm.max(0.1)).max(1.6)))
+}
+
+/// Adds a new head (`Head N`).
 pub fn add_head(v: &Value) -> Result<Value, PluginError> {
     if v.get("head").is_some_and(|h| !h.is_null()) {
-        return Err(invalid("head", "Add Head makes a new head; to change Head N use Edit Head (entry edit) with {\"head\": \"Head N\"}"));
+        return Err(invalid(
+            "head",
+            "Add Head creates a new head; to modify an existing one use Edit Head (entry `edit`) with {\"head\": \"Head N\"}.",
+        ));
     }
-    let s = Settings::read(v, None).map_err(refusal)?;
+    let s = Settings::read(v, None, true).map_err(refusal)?;
+    let sidecar = load_sidecar(&s.stem);
     let preview = previewing()?;
     let design = Design::read()?;
     let saved = store::heads()?;
     let params = store::parameters()?;
     let names = Names::new(store::next_number(&saved, &params, &design));
-    let made = build(&names, &s, preview, preview, None, None, &design.bodies)?;
+    let place_factor = if saved.is_empty() && design.bodies.is_empty() {
+        0.0
+    } else {
+        compute_place_factor(&design, s.size)?
+    };
+    let made = build_fresh(&names, &s, &sidecar, place_factor, None, None)?;
     if !preview {
-        store::save(names.n, made.record(&s))?;
+        store::save(names.n, made.record(&s, place_factor))?;
     }
-    Ok(made.reply(&s))
+    Ok(made.reply(&s, preview, place_factor))
 }
 
-/// Edit Head: the fields given change, the rest stay; the head is built again in its own place
-/// in the history, so features made after it (a move, a join) still come after.
+/// Edits an existing head in place.
+/// - If `head_file` is unchanged and all recorded bodies exist, updates `HeadN_size` and/or
+///   appearances directly without rebuilding timeline features (zero churn!).
+/// - If `head_file` changed (or bodies are missing), checks `timeline.dependents`, rolls to the
+///   head's last feature, deletes only its own group/features, rebuilds in place (preserving
+///   existing `HeadN_size` name and placement offset), and rolls back to end so downstream
+///   `Move/Copy` features remain intact!
 pub fn edit_head(v: &Value) -> Result<Value, PluginError> {
     let saved = store::heads()?;
     let design = Design::read()?;
     let (n, record) = store::chosen(&v["head"], &saved, &design)?;
     let params = store::parameters()?;
     let mut names = Names::new(n);
-    let size_param = store::size_parameter(&names, &params).and_then(|p| p["name"].as_str()).map(str::to_string);
-    if let Some(p) = &size_param {
-        names.size = p.clone();
+    let size_param_name = store::size_parameter(&names, &params)
+        .and_then(|p| p["name"].as_str())
+        .map(str::to_string);
+    if let Some(p) = &size_param_name {
+        names.size_param = p.clone();
     }
     let base = store::current_settings(&names, &record, &params);
-    let s = Settings::read(v, Some(&base)).map_err(refusal)?;
+    let size_explicitly_given = v.get("size").is_some_and(|x| !x.is_null());
+    let s = Settings::read(v, Some(&base), true).map_err(refusal)?;
+    let sidecar = load_sidecar(&s.stem);
     let preview = previewing()?;
+    let place_factor = record["place_factor"].as_f64().filter(|x| x.is_finite()).unwrap_or(0.0);
 
-    // Edit takes away only the head's own features. A feature a person built on them would go
-    // too, so that is refused; anything a person put in the head's folder stays there.
+    let old_obj = base.obj_file.clone();
+    let old_parts: Vec<(String, String)> = record["part_map"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|p| Some((p["part"].as_str()?.to_string(), p["body"].as_str()?.to_string())))
+        .collect();
+    let all_bodies_present = !old_parts.is_empty() && old_parts.iter().all(|(_, b)| design.has_body(b));
+    let same_file = old_obj.eq_ignore_ascii_case(&s.obj_file);
+
+    // Fast non-destructive path: only size and/or colors changed.
+    if same_file && all_bodies_present {
+        if size_explicitly_given || size_param_name.is_none() {
+            upsert_size_param(&names, &params, size_param_name.as_deref(), s.size)?;
+        }
+        let mut warnings = sidecar.warnings.clone();
+        let mut resolved_bodies = Vec::with_capacity(old_parts.len());
+        for (part_key, body_name) in &old_parts {
+            let color = resolve_color(part_key, &sidecar, &s);
+            resolved_bodies.push((part_key.clone(), body_name.clone(), color));
+        }
+        let groups = apply_colors_and_edges(&resolved_bodies, &s, &mut warnings)?;
+        let features = store::strings(&record["features"]);
+        let group = record["group"].as_u64().or_else(|| design.folder(&names.group));
+        let made = Made {
+            names,
+            group,
+            features,
+            bodies: resolved_bodies,
+            spool_groups: groups,
+            warnings,
+            obj_file: s.obj_file.clone(),
+        };
+        if !preview {
+            store::save(n, made.record(&s, place_factor))?;
+        }
+        return Ok(made.reply(&s, preview, place_factor));
+    }
+
+    // Full in-place rebuild path (swapping head_file or recovering missing bodies).
     let own: Vec<String> = store::strings(&record["features"]).into_iter().filter(|f| design.has(f)).collect();
     let Some(first) = own.first() else {
-        return Err(invalid("head", format!("{} is no longer in the design: add a new head instead", names.group)));
+        return Err(invalid("head", format!("{} is no longer in the design: add a new head instead.", names.group)));
     };
     let deps = run("timeline.dependents", json!({"feature": first}))?;
     let taken: Vec<String> = store::strings(&deps["deleted_with_it"]).into_iter().filter(|f| !own.contains(f)).collect();
@@ -72,14 +171,14 @@ pub fn edit_head(v: &Value) -> Result<Value, PluginError> {
         let list = taken.join(", ");
         return Err(invalid(
             "head",
-            format!("Edit builds {} again, and that would delete {list} too: it is built on the head. Change the size in the Parameters table instead, or delete {list} first", names.group),
+            format!(
+                "Edit rebuilds {}, which would delete downstream feature(s) {list}. Change the size in Parameters instead, or delete {list} first.",
+                names.group
+            ),
         ));
     }
+    let has_later = design.has_later(&own);
     let last = own.last().cloned().unwrap_or_else(|| first.clone());
-    // The quick preview's bodies are not quite the head's (the neck and ears stand apart), so a
-    // feature after the head, such as a person's move of its bodies, would take only some of them
-    // and leave the rest where the head was. With later features the preview builds it in full.
-    let quick = preview && !design.has_later(&own);
     run("timeline.roll_to", json!({"feature": last}))?;
     let folder = design.folder(&names.group);
     let keep = folder.filter(|id| design.holds_others(*id, &own));
@@ -87,180 +186,222 @@ pub fn edit_head(v: &Value) -> Result<Value, PluginError> {
         (Some(id), None) => run("timeline.delete", json!({"groups": [id]}))?,
         _ => run("timeline.delete", json!({"features": own}))?,
     };
-    let made = build(&names, &s, preview, quick, keep, size_param.as_deref(), &design.bodies)?;
-    run("timeline.roll_to_end", json!({}))?;
-    if !preview {
-        store::save(n, made.record(&s))?;
-    }
-    Ok(made.reply(&s))
-}
-
-/// What a build made, for the reply and the saved record.
-struct Made {
-    names: Names,
-    plan: Plan,
-    group: Option<u64>,
-    warnings: Vec<String>,
-    preview: bool,
-    head_size: (f64, f64),
-}
-
-/// `quick`: the preview's plan, without the booleans that only tidy the colors. `before`: the
-/// bodies the design had before this run, which are never taken for pieces.
-fn build(names: &Names, s: &Settings, preview: bool, quick: bool, into: Option<u64>, size_param: Option<&str>, before: &[String]) -> Result<Made, PluginError> {
-    let head = Head::new(s);
-    if head.face.folds() > 0 {
-        // The fields furthest toward their ends are the ones to name.
-        let e = s.num("emphasis");
-        let mut far: Vec<(&str, f64, f64)> = MEASURED
+    let mut made = build_fresh(&names, &s, &sidecar, place_factor, keep, size_param_name.as_deref())?;
+    if has_later && !old_parts.is_empty() {
+        let new_names: Vec<&str> = made.bodies.iter().map(|(_, b, _)| b.as_str()).collect();
+        let old_names: Vec<&str> = old_parts.iter().map(|(_, b)| b.as_str()).collect();
+        let dropped: Vec<String> = old_parts
             .iter()
-            .map(|m| {
-                let v = s.num(m.key);
-                let end = if v * e >= 0.0 { m.reach.1 } else { -m.reach.0 };
-                (m.key, v, (v * e).abs() / end.max(1e-9))
-            })
-            .filter(|f| f.1 != 0.0)
+            .filter(|(_, old_b)| !new_names.contains(&old_b.as_str()))
+            .map(|(_, old_b)| old_b.clone())
             .collect();
-        far.sort_by(|a, b| b.2.total_cmp(&a.2));
-        let title = |k: &str| settings::field(k).map(|x| x.title).unwrap_or("Emphasis");
-        let emphasis = if e > 1.0 { ", or lower Emphasis" } else { "" };
-        let (field, reason) = match far.as_slice() {
-            [] => ("emphasis", "the face folds over itself: lower Emphasis".to_string()),
-            [(k, v, _)] => (*k, format!("the face folds over itself with {} at {}: make it smaller{emphasis}", title(k), round6(*v))),
-            [(k, v, _), (k2, v2, _), ..] => (*k, format!("the face folds over itself with {} at {} and {} at {} together: make one of them smaller{emphasis}", title(k), round6(*v), title(k2), round6(*v2))),
-        };
-        return Err(invalid(field, reason));
-    }
-    if let Some((what, fields)) = head.crossing_fields() {
-        let e = s.num("emphasis");
-        let field = fields.iter().copied().max_by(|a, b| (s.num(a) * e).abs().total_cmp(&(s.num(b) * e).abs())).unwrap_or("emphasis");
-        let titles: Vec<&str> = fields.iter().map(|f| settings::field(f).map(|x| x.title).unwrap_or(f)).collect();
-        let (last, rest) = titles.split_last().unwrap_or((&"", &[]));
-        let list = if rest.is_empty() { last.to_string() } else { format!("{} or {last}", rest.join(", ")) };
-        let emphasis = if e > 1.0 { ", or lower Emphasis" } else { "" };
-        return Err(invalid(field, format!("with these differences {what}: make {list} smaller{emphasis}")));
-    }
-    let mut warnings = Vec::new();
-    let e = s.num("emphasis");
-    for m in MEASURED.iter() {
-        let asked = s.num(m.key) * e;
-        if asked < m.reach.0 || asked > m.reach.1 {
-            let title = settings::field(m.key).map(|f| f.title).unwrap_or(m.key);
-            let unit = if m.key == "eye_tilt" { " degrees" } else { "%" };
-            let most = if asked < m.reach.0 { m.reach.0 } else { m.reach.1 };
-            warnings.push(format!("{title} times Emphasis asks for {}{unit}; the head is built with {}{unit}, the most it takes", round6(asked), most));
+        let added: Vec<String> = made
+            .bodies
+            .iter()
+            .filter(|(_, new_b, _)| !old_names.contains(&new_b.as_str()))
+            .map(|(_, new_b, _)| new_b.clone())
+            .collect();
+        if !dropped.is_empty() {
+            made.warnings.push(format!(
+                "Swapping to {} removed {}; check any later feature that referenced them.",
+                s.obj_file,
+                dropped.join(", ")
+            ));
+        }
+        if !added.is_empty() {
+            made.warnings.push(format!(
+                "Swapping to {} added {}; update any later Move/Copy or feature if it should include them.",
+                s.obj_file,
+                added.join(", ")
+            ));
         }
     }
-    if s.pick("eyes") == "whites" && s.num("size") < 15.0 {
-        warnings.push(format!("Whites and iris on a head {} mm high gives irises under 0.5 mm across: Dark eyes print better below 15 mm", s.num("size")));
+    run("timeline.roll_to_end", json!({}))?;
+    if !preview {
+        store::save(n, made.record(&s, place_factor))?;
     }
-    if shape_hides_ears(s) {
-        warnings.push("The hair covers the ears, so the head has none".into());
-    }
+    Ok(made.reply(&s, preview, place_factor))
+}
 
-    // The size parameter: added, or set again (a renamed one keeps its name).
-    let params = store::parameters()?;
-    let expression = format!("{} mm", round6(s.num("size")));
-    match size_param.and_then(|p| store::find(&params, p)) {
+fn upsert_size_param(names: &Names, params: &[Value], existing: Option<&str>, size_mm: f64) -> Result<(), PluginError> {
+    let expr = format!("{} mm", round6(size_mm));
+    match existing.and_then(|p| store::find(params, p)) {
         Some(p) => {
-            let name = p["name"].as_str().unwrap_or(&names.size).to_string();
-            if p["value"].as_f64().is_none_or(|v| (v - s.num("size")).abs() > 1e-9) {
-                run("parameters.change", json!({"name": name, "expression": expression}))?;
+            let pname = p["name"].as_str().unwrap_or(&names.size_param);
+            if p["value"].as_f64().is_none_or(|cur| (cur - size_mm).abs() > 1e-9) {
+                run("parameters.change", json!({"name": pname, "expression": expr}))?;
             }
         }
         None => {
-            run("parameters.add", json!({"name": names.size, "expression": expression, "comment": names.size_comment()}))?;
+            run(
+                "parameters.add",
+                json!({"name": names.size_param, "expression": expr, "comment": names.size_comment()}),
+            )?;
         }
+    }
+    Ok(())
+}
+
+fn apply_colors_and_edges(
+    bodies: &[(String, String, String)],
+    s: &Settings,
+    warnings: &mut Vec<String>,
+) -> Result<Vec<(String, Vec<String>)>, PluginError> {
+    let pairs: Vec<(String, String)> = bodies.iter().map(|(_, b, c)| (b.clone(), c.clone())).collect();
+    let groups = group_by_color(&pairs);
+    for (hex, body_list) in &groups {
+        run("appearance.assign", json!({"bodies": body_list, "color": hex}))?;
+    }
+    if s.color_mode == "u1_4color" && groups.len() > 4 {
+        warnings.push(format!(
+            "Assigned {} unique colors because of explicit color overrides (Snapmaker U1 supports 4 spools per head). Set glasses_color to auto or switch color_mode to full.",
+            groups.len()
+        ));
+    }
+    let all_names: Vec<&str> = bodies.iter().map(|(_, b, _)| b.as_str()).collect();
+    if !all_names.is_empty() {
+        run("body.edge_lines", json!({"bodies": all_names, "show": false}))?;
+    }
+    Ok(groups)
+}
+
+fn build_fresh(
+    names: &Names,
+    s: &Settings,
+    sidecar: &Sidecar,
+    place_factor: f64,
+    into: Option<u64>,
+    existing_size_param: Option<&str>,
+) -> Result<Made, PluginError> {
+    let mut warnings = sidecar.warnings.clone();
+    let inserted = insert_mesh(&s.obj_file, &names.mesh_feature)?;
+    let raw_bodies = store::strings(&inserted["created_bodies"]);
+    if raw_bodies.is_empty() {
+        return Err(invalid(
+            "head_file",
+            format!("head_file `{}` imported no bodies: regenerate it with tools/face-from-photo.", s.obj_file),
+        ));
     }
 
-    let mut p = plan(&head, s, names, quick);
-    let mut joined = Vec::new();
-    for step in &p.steps {
-        if step.command == GATHER {
-            joined = gather(&store::strings(&step.params["bodies"]), before)?;
-        } else {
-            run(step.command, step.params.clone())?;
+    let params = store::parameters()?;
+    upsert_size_param(names, &params, existing_size_param, s.size)?;
+
+    let mut features = vec![names.mesh_feature.clone()];
+    let mut bodies: Vec<(String, String, String)> = Vec::with_capacity(raw_bodies.len());
+    for raw in &raw_bodies {
+        let part_key = base_part_key(raw).to_string();
+        let target = names.body_name(&part_key);
+        if raw != &target {
+            run("body.rename", json!({"body": raw, "name": target}))?;
         }
+        let color = resolve_color(&part_key, sidecar, s);
+        bodies.push((part_key, target, color));
     }
-    p.features.extend(joined);
-    run("browser.visibility", json!({"visible": false, "items": p.sketches}))?;
-    let bodies: Vec<&String> = p.bodies.iter().map(|(b, _)| b).collect();
-    run("body.edge_lines", json!({"bodies": bodies, "show": false}))?;
+
+    let body_names: Vec<String> = bodies.iter().map(|(_, b, _)| b.clone()).collect();
+    let scale_expr = format!("{} / {} mm", names.size_param, round6(sidecar.size_mm));
+    run(
+        "solid.scale",
+        json!({"bodies": body_names, "factor": scale_expr, "origin": [0, 0, 0], "name": names.size_feature}),
+    )?;
+    features.push(names.size_feature.clone());
+
+    if place_factor.abs() > 1e-6 {
+        let tx = format!("{} * {}", round6(place_factor), names.size_param);
+        run(
+            "solid.move",
+            json!({"bodies": body_names, "translate": [tx, 0, 0], "name": names.place_feature}),
+        )?;
+        features.push(names.place_feature.clone());
+    }
+
+    let spool_groups = apply_colors_and_edges(&bodies, s, &mut warnings)?;
+
     let group = match into {
         Some(folder) => {
-            run("timeline.move_to_group", json!({"features": p.features, "group": folder}))?;
+            run("timeline.move_to_group", json!({"features": features, "group": folder}))?;
             Some(folder)
         }
-        None => run("timeline.group", json!({"name": names.group, "features": p.features}))?["group"].as_u64(),
+        None => run("timeline.group", json!({"name": names.group, "features": features}))?["group"].as_u64(),
     };
-    let scale = s.num("size") / H_LIFE;
-    let (w, _) = head.face_size();
-    Ok(Made { names: names.clone(), plan: p, group, warnings, preview, head_size: (w * scale, (H_LIFE + head.neck_length) * scale) })
+
+    Ok(Made {
+        names: names.clone(),
+        group,
+        features,
+        bodies,
+        spool_groups,
+        warnings,
+        obj_file: s.obj_file.clone(),
+    })
 }
 
-/// Joins back into each body the pieces a cut split it into ("<body> (1)" and on, new in this
-/// run), so the head keeps exactly its named bodies. Returns the features it made.
-fn gather(bodies: &[String], before: &[String]) -> Result<Vec<String>, PluginError> {
-    let now = Design::read()?.bodies;
-    let mut made = Vec::new();
-    for body in bodies {
-        let prefix = format!("{body} (");
-        let pieces: Vec<&String> = now
-            .iter()
-            // A piece is a body the cut made: not one that was there before, and not one of the
-            // plan's own (the mirrored ear, "Head 1 ear (2)", stays apart in the preview).
-            .filter(|n| n.strip_prefix(&prefix).and_then(|r| r.strip_suffix(')')).is_some_and(|k| k.parse::<u32>().is_ok()) && !before.contains(n) && !bodies.contains(n))
-            .collect();
-        if !pieces.is_empty() {
-            let name = format!("{body} pieces");
-            run("solid.combine", json!({"target": body, "tools": pieces, "operation": "join", "touching": "one_body", "name": name}))?;
-            made.push(name);
-        }
-    }
-    Ok(made)
-}
-
-fn shape_hides_ears(s: &Settings) -> bool {
-    crate::shape::hair_style(s.pick("hair")).is_some_and(|h| h.covers_ears)
+struct Made {
+    names: Names,
+    group: Option<u64>,
+    features: Vec<String>,
+    bodies: Vec<(String, String, String)>, // (part_key, renamed_body, hex_color)
+    spool_groups: Vec<(String, Vec<String>)>,
+    warnings: Vec<String>,
+    obj_file: String,
 }
 
 impl Made {
-    fn record(&self, s: &Settings) -> Value {
+    fn record(&self, s: &Settings, place_factor: f64) -> Value {
+        let part_map: Vec<Value> = self
+            .bodies
+            .iter()
+            .map(|(part, body, color)| json!({"part": part, "body": body, "color": color}))
+            .collect();
         json!({
             "name": self.names.group,
             "settings": s.to_json(),
             "group": self.group,
-            "features": self.plan.features,
-            "bodies": self.plan.bodies.iter().map(|(b, _)| b).collect::<Vec<_>>(),
+            "features": self.features,
+            "bodies": self.bodies.iter().map(|(_, b, _)| b).collect::<Vec<_>>(),
+            "part_map": part_map,
+            "place_factor": place_factor,
         })
     }
 
-    /// The reply an agent reads: what was made, the settings it was made with (so a caller sees
-    /// what an edit kept and changed), and the calls that change it.
-    fn reply(&self, s: &Settings) -> Value {
-        let size = s.num("size");
-        let what = |b: &str| b.strip_prefix(&format!("{} ", self.names.group)).unwrap_or(b).to_string();
-        let bodies: Vec<Value> = self.plan.bodies.iter().map(|(b, c)| json!({"body": b, "part": what(b), "color": c})).collect();
+    fn reply(&self, s: &Settings, preview: bool, place_factor: f64) -> Value {
+        let body_names: Vec<&str> = self.bodies.iter().map(|(_, b, _)| b.as_str()).collect();
+        let tx = place_factor * s.size;
+        let ty = 0.0;
+        let tz = s.size * 0.55;
+        let dist = (s.size * 2.4).max(8.0);
+        let front_cam = json!({"target": [round6(tx), round6(ty), round6(tz)], "yaw": 0.0, "pitch": 0.06, "distance": round6(dist)});
+        let tq_cam = json!({"target": [round6(tx), round6(ty), round6(tz)], "yaw": 0.52, "pitch": 0.12, "distance": round6(dist)});
         json!({
             "head": self.names.group,
-            "preview": self.preview,
-            "bodies": bodies,
-            "folder": self.group,
-            "features": self.plan.features.len(),
-            "parameters": {"size": self.names.size},
-            "size": {"head_height_mm": round6(size), "face_width_mm": round6(self.head_size.0), "with_neck_mm": round6(self.head_size.1)},
+            "folder": self.names.group,
+            "folder_id": self.group,
+            "bodies": body_names,
+            "size_parameter": self.names.size_param,
+            "size_mm": round6(s.size),
+            "color_mode": s.color_mode,
+            "spool_colors": spool_colors_json(&self.spool_groups),
+            "head_file": self.obj_file,
+            "preview": preview,
+            "features": self.features,
             "settings": s.to_json(),
-            "face_code": s.code(),
+            "camera": {
+                "front": front_cam,
+                "three_quarter": tq_cam,
+            },
             "warnings": self.warnings,
             "next": [
-                {"command": "parameters.change", "params": {"name": self.names.size, "expression": format!("{} mm", round6(size * 1.5))}, "does": "makes the head larger or smaller; the head follows"},
-                {"command": "head.edit", "params": {"head": self.names.group, "hair": "long", "nose_length": 10}, "does": "changes anything else, in the head's own place in the history. MCP: call_command id `head.edit` with {approval, params: <these params>}; a script: plugin.run with entry edit and these params"},
-                {"does": "fills the face from a photo: python tools/face-from-photo/face_from_photo.py photo.jpg prints the fields and a face code to pass as face_code"}
-            ],
-            "look": {
-                "camera": self.plan.camera,
-                "does": "a picture of the head, three-quarter from the front: MCP `screenshot` with this `camera`, or `solidcraft-cli snapshot <design> --camera '<camera as JSON>' --out look.png`",
-            },
+                {
+                    "command": "parameters.change",
+                    "params": {"name": self.names.size_param, "expression": format!("{} mm", round6(s.size * 1.5))},
+                    "does": "Resizes the head live; the mesh scales proportionally."
+                },
+                {
+                    "command": "head.edit",
+                    "params": {"head": self.names.group, "color_mode": "u1_4color", "skin": "auto"},
+                    "does": "Changes colors, size, or head_file in place while keeping later Move/Copy features."
+                }
+            ]
         })
     }
 }

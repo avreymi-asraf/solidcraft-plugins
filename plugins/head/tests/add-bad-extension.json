@@ -1,0 +1,11 @@
+{
+  "entry": "add",
+  "description": "Non-.obj extension is refused clearly.",
+  "params": {
+    "head_file": "harris-1.stl"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "head_file"
+  }
+}

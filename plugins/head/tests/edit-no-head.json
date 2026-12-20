@@ -1,0 +1,12 @@
+{
+  "entry": "edit",
+  "description": "Edit Head with no head in the design is refused clearly.",
+  "params": {
+    "head": "Head 1",
+    "size": 15
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "no head yet"
+  }
+}

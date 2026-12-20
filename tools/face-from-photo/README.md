@@ -1,82 +1,62 @@
 # face-from-photo
 
-Fills the [Head plugin](../../plugins/head/)'s face fields from a photo of a face, on this machine.
-A front photo goes in (and, if you have one, a photo with the head turned); a **face code** and the
-fields come out. Paste the code into the **Face code** field of Add Head or Edit Head, or pass
-`{"face_code": CODE}` to `head.add` / `head.edit`. Every field the code fills can still be changed
-by hand; a field you change keeps your value.
+Local photo-to-3D-head generator for the [Head plugin](../../plugins/head/).
+A portrait goes in; a watertight, smooth-normal, multi-body `.obj` (canonical **10 mm chin-to-crown**, bare chin at `Z=0`, facing `-Y`, `+Z` up) and a `.head.json` sidecar come out.
+
+By default it emits a **strict ≤4-color Snapmaker U1** configuration (`skin`, `white`, `dark`, `hair`, with sculpted lips merged into `head_skin`). Pass `--full-color` to emit a separate `lips` body and distinct iris/frame colors, or `--clay` for bare neutral shape-only geometry.
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python face_from_photo.py front.jpg                 # the face code and the fields
-.venv/bin/python face_from_photo.py front.jpg --side side.jpg # the nose and chin depth from the side photo
-.venv/bin/python face_from_photo.py front.jpg --json          # everything, for a program
-.venv/bin/python face_from_photo.py front.jpg --debug out.png # the photo with its landmarks and hair marked
+.venv/bin/python face_from_photo.py photo.jpg --out-dir ./heads
+.venv/bin/python face_from_photo.py photo.jpg --out-dir ./heads --name alice --size 10 --json
+.venv/bin/python face_from_photo.py photo.jpg --out-dir ./heads --full-color
+.venv/bin/python face_from_photo.py photo.jpg --out-dir ./heads --clay
+.venv/bin/python face_from_photo.py photo.jpg --out-dir ./heads --hair long --beard none --glasses oval_wire
+```
+
+## CLI Contract
+
+```text
+python3 tools/face-from-photo/face_from_photo.py <photo> --out-dir <dir>
+  [--name <stem>] [--size 10] [--clay] [--full-color]
+  [--hair auto|none|buzz|short|short_curly|receding|sides|curly|afro|medium|bob|long|bun]
+  [--beard auto|none|stubble|mustache|goatee|short|full]
+  [--glasses auto|none|round|oval|rectangular|rect_thick|rect_wire|oval_wire|round_wire]
+  [--skin auto|<name>|#rrggbb] [--hair-color auto|<name>|#rrggbb] [--eye-color auto|<name>|#rrggbb]
+  [--side <side.jpg>] [--debug <out.png>] [--no-mesh] [--json]
+```
+
+Writes `<stem>.obj` (always at **10 mm** canonical chin-to-crown height so SolidCraft scales it via `Head1_size / 10 mm`) and `<stem>.head.json`:
+
+```json
+{
+  "version": 2,
+  "name": "<stem>",
+  "obj": "<stem>.obj",
+  "size_mm": 10.0,
+  "color_mode": "u1_4color",
+  "bodies": ["head_skin", "eye_white", "eye_dark", "brows", "hair"],
+  "u1_colors": {"skin": "#...", "white": "#f3f1ec", "dark": "#1d1a18", "hair": "#..."},
+  "body_colors": {
+    "u1_4color": {"head_skin": "#...", "eye_white": "#f3f1ec", "eye_dark": "#1d1a18", "brows": "#...", "hair": "#...", "beard": "#...", "glasses": "#1d1a18"},
+    "full": {"head_skin": "#...", "eye_white": "#f3f1ec", "eye_dark": "#1d1a18", "brows": "#...", "hair": "#...", "beard": "#...", "glasses": "#1d1a18", "lips": "#..."}
+  },
+  "traits": {"hair": "...", "beard": "...", "glasses": "...", "skin": "...", "hair_color": "...", "eye_color": "...", "gender": "...", "femininity": 0.0},
+  "metrics": {"tris": 0, "face_px": 0, "yaw_deg": 0.0, "smile_score": 0.0, "jaw_open": 0.0, "bounds_z_mm": [-3.2, 10.0], "chin_z_mm": 0.0, "crown_z_mm": 10.0},
+  "warnings": []
+}
 ```
 
 ## Nothing leaves the machine
 
-The photo is read here and never sent anywhere. MediaPipe's face landmarker and its hair and skin
-segmenter run locally; their two model files are downloaded once from Google's MediaPipe model
-storage, checked against the SHA-256 sums pinned in `face_from_photo.py`, and kept in
-`~/.cache/face-from-photo/` (or `$FACE_FROM_PHOTO_MODELS`).
+MediaPipe's face landmarker (478 3D landmarks + 52 ARKit blendshapes) and multiclass selfie segmenter run locally; model files are downloaded once, verified against pinned SHA-256 digests, and cached in `~/.cache/face-from-photo/` (override with `$FACE_FROM_PHOTO_MODELS`).
 
-## How it measures a face
+## Modules
 
-1. MediaPipe finds 478 landmarks on the face.
-2. The upper face's landmarks are fitted to MediaPipe's canonical face mesh, which turns the face
-   to look at the camera and gives its pose. A face that leans in the picture is first turned
-   upright.
-3. Each field is one ratio of landmarks, the same ratio the plugin builds its face for
-   (`plugins/head/src/face.rs`), read against the average of the test portraits.
-4. MediaPipe gives back only part of a face's real difference from the average: its face model
-   pulls every face toward its own mean. Where the check measured that share (the *gain*) as at
-   least 0.45, the field is divided by it. The other fields stay near the average and are listed as
-   **weak**: set them by eye if they matter.
-5. Skin, hair color, hair style, hairline and eye color are **guessed** from the photo's colors and
-   a hair segmentation: check them. The **beard is not read** (the segmenter counts a beard as
-   skin): choose it in the dialog.
+- `face_from_photo.py` — Multi-scale small-face recovery (down to ~40 px), 2D silhouette contour extraction, blendshape expression neutralization, white-balanced color matching, automatic hair/glasses/beard cue detection, CLI, and `.head.json` sidecar export.
+- `head_mesh.py` — Watertight multi-body 3D head mesh builder with smooth `vn` normals, outward-verified winding, blendshape-driven smile mouth closure, calm eyelids/irises, nose-tip relaxation, polished parametric hair silhouettes, toy-safe `>=0.50 mm` glasses/ear durability floor at 10 mm head height, and strict ≤4-color Snapmaker U1 consolidation.
+- `check.py` — Legacy regression check harness against `check/photos/`.
 
-## How well it works
+## Limitations & Refusals
 
-From `check.py all` on 22 public-domain portraits of 17 people (`check/results/summary.md`; the
-photos and their sources are in `check/photos/`):
-
-| A photo gives | Fields | Evidence |
-|---|---|---|
-| **Well** | face length, eye spacing, eye opening, eye tilt, brow height, mouth width, chin length | MediaPipe gives back 48 to 78% of a known change to a real photo, and two photos of one person agree 2 to 11 times better than two people's |
-| **Roughly** | cheek, jaw and chin width, nose width, eye width, lip fullness | two photos of one person agree (within / between 0.2 to 0.4), but MediaPipe gives back only 6 to 33% of a real difference, so the value stays near the average |
-| **Weakly** | forehead width, nose length, nose and chin depth | neither test holds well (the side photo for the depth was not tested on real photos: the test set has none) |
-| **A guess** | skin, hair color, hair style, hairline, eye color | by eye on the side-by-side pictures: a fitting hair style on all 22 (its afro threshold was set on these portraits, none of which has an afro), hair color right but for one blond read as brown, skin plausible on all; eye color not judged |
-| **Nothing** | beard, back of head, ears, neck | not read: choose them |
-
-A smile changes eye opening, brow height, lip fullness and mouth width: use a photo with a neutral
-face. What to expect of the head: its proportions move toward the person's, and its hair and
-colors follow the photo, but the face is one generic adult face, so it does not become a
-recognizable likeness. At 7 mm high, hair, colors and beard do more for a resemblance than the face.
-
-## What it refuses
-
-Exit status 2 and a message saying what to change, for: no face in the picture; two or more faces
-(crop to one); a face under 90 pixels wide; a head turned more than 25 degrees (use it as `--side`).
-A face that leans in the picture is turned upright and measured, with a note.
-
-## The check
-
-```sh
-SCCLI=/path/to/solidcraft-cli .venv/bin/python check.py all     # 40 to 60 minutes on 4 cores
-.venv/bin/python check.py summary                               # the tables again, from the reports
-```
-
-It writes `check/results/`: `summary.md` (every table), `report-*.json`, `side-by-side/` (each
-photo next to the head built from it, front and three-quarter) and `warp/` (a photo warped the way
-the plugin moves its landmarks for one field). The checks:
-
-- **warp**: each portrait warped as the plugin would change one field, read again: the gain.
-- **calibrate**: the average portrait and the gains, written to `average_photo.json`.
-- **synthetic** (a): heads built from known fields, rendered by SolidCraft, read again.
-- **photos** (b): each portrait to fields to a head to a render, read again; the side-by-side
-  pictures.
-- **repeat** (c): two portraits of one person against two people, field by field.
-- **robust** (d): a tilted photo, small photos, a turned head, a picture with no face, two faces,
-  glasses.
+Exits with status `2` (and JSON `{"refused": "..."}` with `--json`) for: no face found, multiple comparably sized faces, native face width under `40 px`, small blurry faces, or head turn/pitch over `25°`. `age_maturity` is logged for diagnostics only and does **not** drive 3D geometry (the real 3D landmarks already encode age structure).

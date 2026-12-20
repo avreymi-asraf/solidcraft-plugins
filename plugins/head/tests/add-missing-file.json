@@ -1,0 +1,11 @@
+{
+  "entry": "add",
+  "description": "Missing OBJ file is refused cleanly by file.insert_mesh naming the missing path.",
+  "params": {
+    "head_file": "does-not-exist"
+  },
+  "expect": {
+    "error": "command_failed",
+    "message": "does-not-exist.obj"
+  }
+}

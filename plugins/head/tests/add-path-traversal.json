@@ -1,0 +1,11 @@
+{
+  "entry": "add",
+  "description": "Path traversal in head_file is refused clearly.",
+  "params": {
+    "head_file": "../secret.obj"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "head_file"
+  }
+}

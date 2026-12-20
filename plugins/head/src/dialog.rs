@@ -1,69 +1,96 @@
-//! The forms' hook. Add Head: a pasted face code fills every field (as defaults, so a field the
-//! person changed keeps their value), and a hint under Emphasis names any difference the head
-//! cannot take that far. Edit Head: lists the design's heads and fills every field with the
-//! chosen one's settings, the size as the Parameters table has it now. The hook only reads.
+//! Dialog hook for Head 0.2.0.
+//!
+//! Validates `head_file` syntax and `size` range, returns a clear contextual hint (since desktop
+//! dialog live previews run without folder grants and are disabled), and for Edit Head populates
+//! the head dropdown and saved defaults (with the live size from the Parameters table).
 
 use crate::craft::plugin::types::PluginError;
-use crate::face::MEASURED;
-use crate::settings::{self, Val, decode};
-use crate::store::{self, Design};
-use crate::plan::Names;
+use crate::settings::normalize_head_file;
+use crate::store::{self, Design, Names};
 use serde_json::{Map, Value, json};
-
-fn val(v: &Val) -> Value {
-    match v {
-        Val::Num(x) => json!(x),
-        Val::Pick(p) => json!(p),
-    }
-}
 
 pub fn update(entry: &str, values: &Value) -> Result<Value, PluginError> {
     let mut reply = Map::new();
+    let mut active_file = values["head_file"].as_str().unwrap_or("").trim().to_string();
+    let mut active_size = values["size"].as_f64().unwrap_or(10.0);
+    let mut active_mode = values["color_mode"].as_str().unwrap_or("u1_4color").to_string();
+
     if entry == "edit" {
         let saved = store::heads()?;
         let design = Design::read()?;
         let params = store::parameters()?;
-        let live: Vec<(u64, &Value)> = store::sorted(&saved).into_iter().filter(|(n, _)| store::present(*n, &design)).collect();
+        let live: Vec<(u64, &Value)> = store::sorted(&saved)
+            .into_iter()
+            .filter(|(n, _)| store::present(*n, &design))
+            .collect();
         let Some(last) = live.last() else {
-            return Ok(json!({"head": {"hint": "This design has no head yet: add one with the Head button first."}}));
+            return Ok(json!({
+                "head": {"hint": "This design has no head yet: add one with the Head button first."}
+            }));
         };
-        let choices: Vec<Value> = live.iter().map(|(n, _)| json!({"const": format!("Head {n}"), "title": format!("Head {n}")})).collect();
+        let choices: Vec<Value> = live
+            .iter()
+            .map(|(n, _)| json!({"const": format!("Head {n}"), "title": format!("Head {n}")}))
+            .collect();
         let wanted = store::number_of(&values["head"]);
         let (n, record) = live.iter().find(|(n, _)| Some(*n) == wanted).unwrap_or(last);
         reply.insert("head".into(), json!({"choices": choices, "default": format!("Head {n}")}));
         let names = Names::new(*n);
         let s = store::current_settings(&names, record, &params);
-        for (k, v) in &s.values {
-            reply.insert((*k).into(), json!({"default": val(v)}));
+        if active_file.is_empty() {
+            active_file = s.head_file.clone();
         }
+        if values.get("size").is_none_or(Value::is_null) {
+            active_size = s.size;
+        }
+        if values.get("color_mode").is_none_or(Value::is_null) {
+            active_mode = s.color_mode.clone();
+        }
+        reply.insert("head_file".into(), json!({"default": s.head_file}));
+        reply.insert("size".into(), json!({"default": s.size}));
+        reply.insert("color_mode".into(), json!({"default": s.color_mode}));
+        reply.insert("skin".into(), json!({"default": s.skin}));
+        reply.insert("hair_color".into(), json!({"default": s.hair_color}));
+        reply.insert("glasses_color".into(), json!({"default": s.glasses_color}));
+        reply.insert("eye_color".into(), json!({"default": s.eye_color}));
     }
-    // A face code fills the fields it holds.
-    let code = values["face_code"].as_str().unwrap_or("").trim();
-    if !code.is_empty() {
-        match decode(code) {
-            Ok(fields) => {
-                let n = fields.len();
-                for (k, v) in fields {
-                    reply.insert(k.into(), json!({"default": val(&v)}));
+
+    let mode_label = if active_mode == "full" {
+        "full-color mode"
+    } else {
+        "4-color Snapmaker U1 mode"
+    };
+    let action_label = if entry == "edit" { "Update head" } else { "Add head" };
+
+    if !active_file.is_empty() {
+        match normalize_head_file(&active_file) {
+            Ok((stem, _obj)) => {
+                let size_text = if (active_size - active_size.round()).abs() < 1e-6 {
+                    format!("{}", active_size.round() as i64)
+                } else {
+                    format!("{active_size:.1}")
+                };
+                if !(2.0..=300.0).contains(&active_size) {
+                    reply.insert(
+                        "size".into(),
+                        json!({"hint": format!("Size must be between 2 and 300 mm (got {size_text} mm).")}),
+                    );
                 }
-                reply.insert("face_code".into(), json!({"hint": format!("This code filled {n} fields below. A field you change keeps your value.")}));
+                let hint = format!(
+                    "Imports {stem}.obj at {size_text} mm in {mode_label}. Run {action_label} to build (file previews aren't supported)."
+                );
+                reply.insert("head_file".into(), json!({"hint": hint}));
             }
             Err(r) => {
-                reply.insert("face_code".into(), json!({"hint": r.reason}));
+                reply.insert("head_file".into(), json!({"hint": r.reason}));
             }
         }
+    } else if entry == "add" {
+        reply.insert(
+            "head_file".into(),
+            json!({"hint": "Enter a stem or .obj filename from your granted heads folder (for example harris-1 or harris-1.obj)."}),
+        );
     }
-    // Differences that, times the emphasis, go past what the head takes.
-    let e = values["emphasis"].as_f64().unwrap_or(1.0);
-    let mut capped = Vec::new();
-    for m in MEASURED.iter() {
-        let v = values[m.key].as_f64().unwrap_or(0.0);
-        if v * e < m.reach.0 || v * e > m.reach.1 {
-            capped.push(settings::field(m.key).map(|f| f.title).unwrap_or(m.key).to_string());
-        }
-    }
-    if !capped.is_empty() {
-        reply.insert("emphasis".into(), json!({"hint": format!("At this emphasis the head stops short of what {} ask for: it takes them as far as it can.", capped.join(", "))}));
-    }
+
     Ok(Value::Object(reply))
 }

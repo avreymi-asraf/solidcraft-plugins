@@ -190,7 +190,7 @@ def calibrate():
         vals = []
         for f in files:
             try:
-                ans, _ = ffp.fields_from_photos(str(f))
+                ans, _, _ = ffp.fields_from_photos(str(f))
                 if "forehead_over_face_length" in ans["measurements"]:
                     vals.append(ans["measurements"]["forehead_over_face_length"])
             except ffp.Refused:
@@ -205,6 +205,7 @@ def calibrate():
            "people": len(per), "ratios": avg, "forehead": float(np.mean(foreheads)) if foreheads else ffp.FOREHEAD_RATIO,
            "gain": gain, "canonical": ffp.AVERAGE}
     (HERE / "average_photo.json").write_text(json.dumps(out, indent=1))
+    ffp.reload_calibration()
     print(f"calibrated on {len(per)} people")
     return out
 
@@ -392,7 +393,7 @@ def photos():
     def one(item):
         person, f = item
         try:
-            ans, m = ffp.fields_from_photos(str(f))
+            ans, m, _ = ffp.fields_from_photos(str(f))
         except ffp.Refused as e:
             return {"person": person, "photo": f.name, "refused": str(e)}
         fields = dict(ans["fields"])

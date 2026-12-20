@@ -1,0 +1,37 @@
+{
+  "entry": "add",
+  "description": "Adds mini.obj with its sidecar at 10 mm in 4-color U1 mode; lips share skin so 6 bodies stay at 4 spools.",
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [
+      {"name": "heads", "read": true, "write": false, "from": "fixtures/heads"}
+    ]
+  },
+  "params": {
+    "head_file": "mini"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "head": "Head 1",
+        "folder": "Head 1",
+        "size_parameter": "Head1_size",
+        "size_mm": 10.0,
+        "color_mode": "u1_4color",
+        "head_file": "mini.obj",
+        "bodies": [
+          "Head 1 skin",
+          "Head 1 eye whites",
+          "Head 1 eyes dark",
+          "Head 1 brows",
+          "Head 1 hair",
+          "Head 1 lips"
+        ],
+        "warnings": []
+      }
+    },
+    "model": {
+      "body_count": 6
+    }
+  }
+}

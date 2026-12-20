@@ -1,0 +1,31 @@
+{
+  "entry": "add",
+  "description": "Adds mini.obj in full-color mode with eye_color override: keeps separate lip and iris colors.",
+  "grants": {
+    "command_groups": ["file"],
+    "folders": [
+      {"name": "heads", "read": true, "write": false, "from": "fixtures/heads"}
+    ]
+  },
+  "params": {
+    "head_file": "mini.obj",
+    "size": 15,
+    "color_mode": "full",
+    "eye_color": "green"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "head": "Head 1",
+        "size_parameter": "Head1_size",
+        "size_mm": 15.0,
+        "color_mode": "full",
+        "head_file": "mini.obj",
+        "warnings": []
+      }
+    },
+    "model": {
+      "body_count": 6
+    }
+  }
+}

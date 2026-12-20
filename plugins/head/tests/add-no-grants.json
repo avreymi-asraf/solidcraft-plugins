@@ -1,0 +1,11 @@
+{
+  "entry": "add",
+  "description": "Running without granted file/heads permissions is refused with permission_denied.",
+  "grants": {},
+  "params": {
+    "head_file": "mini.obj"
+  },
+  "expect": {
+    "error": "permission_denied"
+  }
+}

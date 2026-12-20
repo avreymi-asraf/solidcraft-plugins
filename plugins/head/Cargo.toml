@@ -1,6 +1,6 @@
 [package]
 name = "head"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 
@@ -16,8 +16,8 @@ wit-bindgen = "0.63"
 name = "plugin"
 crate-type = ["cdylib", "rlib"]
 
-# Writes plugin.json's forms, CLI scripts of a head's commands, and a face's landmarks for the
-# photo check. Runs on the build machine, never in SolidCraft.
+# Generates plugin.json from the fields in src/settings.rs and prints color tables.
+# Runs on the build machine, never in SolidCraft.
 [[bin]]
 name = "head-tool"
 path = "src/bin/head_tool.rs"
